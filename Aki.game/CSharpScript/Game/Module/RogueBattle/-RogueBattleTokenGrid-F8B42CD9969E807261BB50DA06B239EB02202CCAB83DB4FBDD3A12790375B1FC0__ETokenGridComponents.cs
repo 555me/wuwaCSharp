@@ -1,0 +1,6 @@
+namespace CSharpScript.Game.Module.RogueBattle;
+
+internal enum _003CRogueBattleTokenGrid_003EF8B42CD9969E807261BB50DA06B239EB02202CCAB83DB4FBDD3A12790375B1FC0__ETokenGridComponents
+{
+
+}

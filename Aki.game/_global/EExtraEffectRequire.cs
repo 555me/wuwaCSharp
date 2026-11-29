@@ -1,0 +1,25 @@
+public enum EExtraEffectRequire
+{
+	SpecifiedSkillId = 1,
+	SpecifiedSkillGenre,
+	SpecifiedLifeInterval,
+	SpecifiedSmashType,
+	SpecifiedBulletId,
+	ShouldCritical,
+	SpecifiedElementType,
+	SpecifiedWeaponType,
+	SpecifiedTagExistence,
+	SpecifiedPartTag,
+	SpecifiedBulletTag,
+	SpecifiedDamageGenre,
+	MonsterGenre,
+	BuffStackCount,
+	SpecifiedFollowTagExistence,
+	CalculateType,
+	DamageSubType,
+	BattleFlags,
+	DamageSourceType,
+	ChangeWeaknessType,
+	Relationship,
+	SpecifiedDamageId
+}

@@ -1,0 +1,6 @@
+namespace CSharpScript.Game.Module.Activity.ActivityContent.TotalTopUp;
+
+internal enum _003CTotalTopUpPreviewWeaponSubView_003EF6D0D0D81C0D1481244BD86678D02B59C88D69CBAACFA67A6EF53795E56ABA3AA__ENode
+{
+	BtnCheck
+}

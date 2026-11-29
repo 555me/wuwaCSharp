@@ -1,0 +1,36 @@
+namespace CSharpScript.Game.Module.Activity.ActivityContent.FeiXue;
+
+internal enum _003CFeiXuePreheatMainView_003EF37035A5128568621822105AC98D4CE78879E3C8936117DCA3587999D821B9CFB__EChildType
+{
+	CaptionItem,
+	SpriteDay1,
+	PanelDay1L,
+	PanelDay1R,
+	SpriteDay2,
+	PanelDay2L,
+	PanelDay2R,
+	SpriteDay3,
+	PanelDay3L,
+	PanelDay3R,
+	SpriteDay4,
+	PanelDay4L,
+	PanelDay4R,
+	SpriteDay5,
+	PanelDay5L,
+	PanelDay5R,
+	SpriteDay6,
+	PanelDay6L,
+	PanelDay6R,
+	SpriteDay7,
+	PanelDay7L,
+	PanelDay7R,
+	TextureIcon,
+	BtnReward,
+	RewardBtnRedDot,
+	FinishCountTxtNum,
+	BtnGo,
+	PanelComplete,
+	PanelLineL,
+	BtnIconActive,
+	PnlDays
+}

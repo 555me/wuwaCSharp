@@ -1,0 +1,8 @@
+namespace CSharpScript.Game.Module.RogueBattle;
+
+internal enum _003CRogueBattleElementTipPanel_003EF2845739B68D146C65EBDB71F1E896742F4DBE24CBAB488458925B137C9575EDB__ERogueBattleElementTipPanelCom
+{
+	SpriteIcon,
+	TxtNum,
+	TxtDesc
+}

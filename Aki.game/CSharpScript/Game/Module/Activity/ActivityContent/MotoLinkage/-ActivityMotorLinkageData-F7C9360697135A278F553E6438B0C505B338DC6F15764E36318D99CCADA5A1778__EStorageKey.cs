@@ -1,0 +1,7 @@
+namespace CSharpScript.Game.Module.Activity.ActivityContent.MotoLinkage;
+
+internal enum _003CActivityMotorLinkageData_003EF7C9360697135A278F553E6438B0C505B338DC6F15764E36318D99CCADA5A1778__EStorageKey
+{
+	FirstOpenPage,
+	FirstOpenReward
+}

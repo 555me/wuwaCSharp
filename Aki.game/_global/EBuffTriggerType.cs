@@ -1,0 +1,22 @@
+public enum EBuffTriggerType
+{
+	ForAfterDamageAsAttacker,
+	ForAfterDamageAsVictim,
+	ForSkillStart,
+	ForSkillEnd,
+	ForGoBattle,
+	ForGoDown,
+	ForKillingEnemy,
+	ForWhenAppendShield,
+	ForWhenRemoveShield,
+	ForWhenOneElementActivated,
+	ForWhenElementFusionGoDown,
+	ForWhenCounter,
+	ForWhenBeCountered,
+	ForWhenElementFusionGoBattle,
+	WhenOwnerDie,
+	WhenCompanionDie,
+	WhenBulletHit,
+	ForOnStage,
+	BeforeBulletHit
+}

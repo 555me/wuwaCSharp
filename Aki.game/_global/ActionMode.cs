@@ -1,0 +1,21 @@
+public class ActionMode : PerformModeBase
+{
+	public ActionMode(EPerformMode mode, BasePerformComponent performComp, PerformMachine machine)
+		: base(mode, performComp, machine)
+	{
+	}
+
+	public override bool CheckEnter()
+	{
+		return CachePerformAction.Size > 0;
+	}
+
+	public override bool CheckExit()
+	{
+		if (!Machine.Modes[EPerformMode.Plot].CheckEnter())
+		{
+			return Machine.CurrentAction == null;
+		}
+		return true;
+	}
+}

@@ -1,0 +1,7 @@
+namespace CSharpScript.Game.Module.Activity.ActivityContent.TotalTopUp;
+
+internal enum _003CTotalTopUpPreviewWeapon37SubView_003EF36725DB21F362280DFD1BB9DEC8411B3ADE1645ED1BCE242E458269933A8D544__ENode
+{
+	ItemRechargeInfo,
+	BtnPreview
+}

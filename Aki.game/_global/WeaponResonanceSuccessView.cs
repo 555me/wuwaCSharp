@@ -1,0 +1,57 @@
+using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using CSharpScript.Game.Ui;
+using UnrealEngine;
+
+public class WeaponResonanceSuccessView : UiViewBase
+{
+	private enum EComponent
+	{
+		ConfirmButton,
+		LastLevelText,
+		CurLevelText
+	}
+
+	public WeaponResonanceSuccessView(UiViewInfo viewInfo)
+		: base(viewInfo)
+	{
+	}
+
+	protected override void OnRegisterComponent()
+	{
+		int num = 3;
+		List<(int, Type)> list = new List<(int, Type)>(num);
+		CollectionsMarshal.SetCount(list, num);
+		Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
+		int num2 = 0;
+		span[num2] = (0, typeof(UUIButtonComponent));
+		num2++;
+		span[num2] = (1, typeof(UUIText));
+		num2++;
+		span[num2] = (2, typeof(UUIText));
+		ComponentRegisterInfos = list;
+		num2 = 1;
+		List<(int, Delegate)> list2 = new List<(int, Delegate)>(num2);
+		CollectionsMarshal.SetCount(list2, num2);
+		Span<(int, Delegate)> span2 = CollectionsMarshal.AsSpan(list2);
+		num = 0;
+		span2[num] = (0, new Action(ConfirmClick));
+		BtnBindInfo = list2;
+	}
+
+	protected override void OnBeforeShow()
+	{
+		IWeaponResonanceSuccessViewParam obj = OpenParam as IWeaponResonanceSuccessViewParam;
+		int weaponIncId = obj.WeaponIncId;
+		int lastLevel = obj.LastLevel;
+		int resonanceLevel = WeaponModel.Instance.GetWeaponDataByIncId(weaponIncId).GetResonanceLevel();
+		LguiUtil.Instance.SetLocalText(GetText(1), "WeaponResonanceLevelText", new _003C_003Ez__ReadOnlySingleElementList<object>(lastLevel));
+		LguiUtil.Instance.SetLocalText(GetText(2), "WeaponResonanceLevelText", new _003C_003Ez__ReadOnlySingleElementList<object>(resonanceLevel));
+	}
+
+	private void ConfirmClick()
+	{
+		UiManager.Instance.CloseView(EUiViewName.WeaponResonanceSuccessView);
+	}
+}

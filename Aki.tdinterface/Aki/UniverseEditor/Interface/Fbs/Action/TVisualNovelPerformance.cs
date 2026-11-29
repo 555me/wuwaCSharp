@@ -1,0 +1,22 @@
+namespace Aki.UniverseEditor.Interface.Fbs.Action;
+
+public enum TVisualNovelPerformance : byte
+{
+	NONE,
+	IVisualNovelPerformanceActivityAction,
+	IVisualNovelPerformanceBackgroundMove,
+	IVisualNovelPerformanceCgMove,
+	IVisualNovelPerformanceEnter,
+	IVisualNovelPerformanceEnterBlackScreen,
+	IVisualNovelPerformanceExit,
+	IVisualNovelPerformanceLeaveBlackScreen,
+	IVisualNovelPerformanceModifyRole,
+	IVisualNovelPerformanceMove,
+	IVisualNovelPerformancePlayScreenEffect,
+	IVisualNovelPerformancePortraitEffect,
+	IVisualNovelPerformanceRoleIntroduction,
+	IVisualNovelPerformanceSendAudioEvent,
+	IVisualNovelPerformanceStopScreenEffect,
+	IVisualNovelPerformanceSwitchAudioState,
+	IVisualNovelPerformanceTransition
+}

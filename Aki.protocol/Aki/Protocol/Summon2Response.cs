@@ -1,0 +1,236 @@
+using System;
+using System.CodeDom.Compiler;
+using System.Diagnostics;
+using Google.Protobuf;
+using Google.Protobuf.Reflection;
+
+namespace Aki.Protocol;
+
+[NetMessage(EMessageId.Summon2Response)]
+public sealed class Summon2Response : IMessage<Summon2Response>, IMessage, IEquatable<Summon2Response>, IDeepCloneable<Summon2Response>, IBufferMessage
+{
+	private UnknownFieldSet _unknownFields;
+
+	public const int ErrorCodeFieldNumber = 5;
+
+	private ErrorCode errorCode_;
+
+	public const int VersionFieldNumber = 4;
+
+	private int version_;
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public static MessageDescriptor Descriptor => null;
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	MessageDescriptor IMessage.Descriptor => Descriptor;
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public ErrorCode ErrorCode
+	{
+		get
+		{
+			return errorCode_;
+		}
+		set
+		{
+			errorCode_ = value;
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public int Version
+	{
+		get
+		{
+			return version_;
+		}
+		set
+		{
+			version_ = value;
+		}
+	}
+
+	public static Summon2Response Create()
+	{
+		return new Summon2Response();
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public Summon2Response()
+	{
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public Summon2Response(Summon2Response other)
+		: this()
+	{
+		errorCode_ = other.errorCode_;
+		version_ = other.version_;
+		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public Summon2Response Clone()
+	{
+		return new Summon2Response(this);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public override bool Equals(object other)
+	{
+		return Equals(other as Summon2Response);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public bool Equals(Summon2Response other)
+	{
+		if (other == null)
+		{
+			return false;
+		}
+		if (other == this)
+		{
+			return true;
+		}
+		if (ErrorCode != other.ErrorCode)
+		{
+			return false;
+		}
+		if (Version != other.Version)
+		{
+			return false;
+		}
+		return object.Equals(_unknownFields, other._unknownFields);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public override int GetHashCode()
+	{
+		int num = 1;
+		if (ErrorCode != ErrorCode.Success)
+		{
+			num ^= ErrorCode.GetHashCode();
+		}
+		if (Version != 0)
+		{
+			num ^= Version.GetHashCode();
+		}
+		if (_unknownFields != null)
+		{
+			num ^= ((object)_unknownFields).GetHashCode();
+		}
+		return num;
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public override string ToString()
+	{
+		return GetType().Name;
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public void WriteTo(CodedOutputStream output)
+	{
+		output.WriteRawMessage((IMessage)(object)this);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	void IBufferMessage.InternalWriteTo(ref WriteContext output)
+	{
+		if (Version != 0)
+		{
+			output.WriteRawTag((byte)32);
+			output.WriteInt32(Version);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteEnum((int)ErrorCode);
+		}
+		if (_unknownFields != null)
+		{
+			_unknownFields.WriteTo(ref output);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public int CalculateSize()
+	{
+		int num = 0;
+		if (ErrorCode != ErrorCode.Success)
+		{
+			num += 1 + CodedOutputStream.ComputeEnumSize((int)ErrorCode);
+		}
+		if (Version != 0)
+		{
+			num += 1 + CodedOutputStream.ComputeInt32Size(Version);
+		}
+		if (_unknownFields != null)
+		{
+			num += _unknownFields.CalculateSize();
+		}
+		return num;
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public void MergeFrom(Summon2Response other)
+	{
+		if (other != null)
+		{
+			if (other.ErrorCode != ErrorCode.Success)
+			{
+				ErrorCode = other.ErrorCode;
+			}
+			if (other.Version != 0)
+			{
+				Version = other.Version;
+			}
+			_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public void MergeFrom(CodedInputStream input)
+	{
+		input.ReadRawMessage((IMessage)(object)this);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	void IBufferMessage.InternalMergeFrom(ref ParseContext input)
+	{
+		uint num;
+		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
+		{
+			switch (num)
+			{
+			default:
+				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+				break;
+			case 32u:
+				Version = input.ReadInt32();
+				break;
+			case 40u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			}
+		}
+	}
+}

@@ -1,0 +1,8 @@
+internal enum _003CWheelTowerCoverRecordResetScoreItem_003EFA9823E534BD7B972B6E8873874DC9B0F94AB3660F9FE7BD7DE7FDD4C9FBDAA8B__EWheelTowerCoverRecordResetScoreItemComponent
+{
+	TxtTitle,
+	TxtOldScore,
+	TexOldScoreIcon,
+	TxtNewScore,
+	TexNewScoreIcon
+}

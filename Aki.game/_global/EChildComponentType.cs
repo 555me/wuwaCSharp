@@ -1,0 +1,27 @@
+internal enum EChildComponentType
+{
+	ItemContent,
+	CommonTabComponent,
+	CapacityText,
+	DescriptionPanel,
+	EmptyItem,
+	CapacityNameText,
+	ItemScrollView,
+	SourceItemView,
+	ItemViewPort,
+	CurrencyItem1,
+	CurrencyItem2,
+	ItemTipsNew,
+	FilterSortEntrance,
+	DestroyEnterButton,
+	DestroyExitButton,
+	RedBg,
+	TextTips1,
+	TextTips2,
+	ToggleAllSelect,
+	NumberSelect,
+	DestroyExecuteButton,
+	BtnManage,
+	BtnRecovery,
+	BtnPhantomPlan
+}

@@ -1,0 +1,752 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using Aki.Protocol;
+using CSharpScript.Game.Common.Event;
+using CSharpScript.Game.Input;
+using CSharpScript.Game.Module.SkillButtonUi;
+using CSharpScript.Game.NewWorld.Character.Role.Mecha.Utils;
+using Cysharp.Threading.Tasks;
+using Cysharp.Threading.Tasks.CompilerServices;
+using Google.Protobuf;
+
+[Controller(0)]
+public class MechaController : ControllerBase
+{
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CAsyncMechaCreateRequest_003Ed__23 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public bool isCreate;
+
+		public MechaController _003C_003E4__this;
+
+		private Awaiter<IMessage> _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00fb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0111: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0117: Expected Obj, but got Unknown
+			//IL_0083: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0089: Expected Obj, but got Unknown
+			//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00be: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0153: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0143: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0191: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			MechaController mechaController = _003C_003E4__this;
+			try
+			{
+				Awaiter<IMessage> val;
+				if (num == 0)
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_010a;
+				}
+				if (!isCreate || mechaController.CheckMechaAllowed(checkDisableMechaTag: false))
+				{
+					if (!mechaController.MechaCreateRequesting)
+					{
+						mechaController.MechaCreateRequesting = true;
+						Log.Instance.Info((ELogModule)357, (ELogAuthor)114, "请求创建机甲", new ReadOnlySpan<(string, object)>(("isCreate", (object)isCreate)));
+						MechaCreateRequest val2 = new MechaCreateRequest();
+						val2.IsCreate = isCreate;
+						val2.IsRecover = mechaController.WorldDoneCount < 1;
+						val = Net.Instance.CallAsync((ERequestMessageId)17558, (IMessage)(object)val2, 0).GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 0);
+							_003C_003Eu__1 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CAsyncMechaCreateRequest_003Ed__23>(ref val, ref this);
+							return;
+						}
+						goto IL_010a;
+					}
+					mechaController.MechaCreateQueue.Push(isCreate);
+				}
+				goto end_IL_000e;
+				IL_010a:
+				MechaCreateResponse val3 = (MechaCreateResponse)val.GetResult();
+				mechaController.MechaCreateRequesting = false;
+				if (mechaController.MechaCreateQueue != null && !mechaController.MechaCreateQueue.Empty)
+				{
+					bool flag = mechaController.MechaCreateQueue.Pop();
+					UniTaskExtensions.Forget(mechaController.AsyncMechaCreateRequest(flag));
+				}
+				if (val3 != null && (int)val3.ErrorCode != 0)
+				{
+					FunctionInstance? functionInstance = FunctionModel.Instance.GetFunctionInstance(10171);
+					if (functionInstance == null || !functionInstance.GetIsOpen())
+					{
+						Log.Instance.Warn((ELogModule)357, (ELogAuthor)114, "MechaCreateRequest failed, Mecha function is not set or open", new ReadOnlySpan<(string, object)>(("errorCode", (object)val3.ErrorCode)));
+					}
+				}
+				end_IL_000e:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	private int enableMechaTagId = GameplayTagDefine.EGameplayTagId["角色.Common.探索技能.准用机甲"];
+
+	private int disableMechaTagId = GameplayTagDefine.EGameplayTagId["角色.Common.探索技能.禁用机甲"];
+
+	private int forceMechaTagId = GameplayTagDefine.EGameplayTagId["角色.Common.探索技能.禁止下机甲"];
+
+	private int switchMechaSkillId = 800072;
+
+	private bool IsWaitingDestroyMecha;
+
+	private bool LastIsOnMecha;
+
+	private int LastMechaEntityId;
+
+	private EInputDataType LastMechaInputDataType = EInputDataType.MeleeMecha;
+
+	private readonly List<ITagTask> MechaKeyModuleTagTaskList = new List<ITagTask>();
+
+	private Queue<bool>? MechaCreateQueue;
+
+	private bool MechaCreateRequesting;
+
+	private int WorldDoneCount;
+
+	private readonly Dictionary<long, MechaSuitPb> PendingMechaSuits = new Dictionary<long, MechaSuitPb>();
+
+	private static MechaController? _Instance;
+
+	public static MechaController Instance => _Instance;
+
+	protected override bool OnInit()
+	{
+		MechaCreateQueue = new Queue<bool>(4);
+		WorldDoneCount = 0;
+		Net.Instance.Register((ENotifyMessageId)22800, (Action<IMessage, CallbackStatus>)MechaSwitchDriverNotify);
+		Net.Instance.Register((ENotifyMessageId)15672, (Action<IMessage, CallbackStatus>)OnMechaChangeSuitNotify);
+		EventSystem.Instance.Add(EEventName.ChangeMode, (Action)ClearPendingMechaSuits);
+		EventSystem.Instance.Add<Entity>(EEventName.CharOnEndPlay, OnMechaOutlookEntityEnded);
+		EventSystem.Instance.Add<EFunctionType, bool>(EEventName.OnFunctionOpenSet, UpdateMechaFunctionOpen);
+		EventSystem.Instance.Add<EFunctionType, bool>(EEventName.OnFunctionOpenUpdate, UpdateMechaFunctionOpen);
+		EventSystem.Instance.Add<int, Entity>(EEventName.PlayerEntityStarted, OnPlayerEntityStarted);
+		EventSystem.Instance.Add<int, Entity>(EEventName.PlayerEntityEnded, OnPlayerEntityEnded);
+		EventSystem.Instance.Add(EEventName.WorldDoneAndCloseLoading, (Action)OnWorldDone);
+		EventSystem.Instance.Add(EEventName.ChangeMode, (Action)ResetWorldDoneCount);
+		EventSystem.Instance.Add(EEventName.EnterGameSuccess, (Action)ResetWorldDoneCount);
+		EventSystem.Instance.Add(EEventName.OnSkillEnd, (Delegate)new Action<int, int>(OnSwitchMechaSkillEnd));
+		EventSystem.Instance.Add<EntityHandle, EntityHandle>(EEventName.OnChangeRole, OnChangeRole);
+		return true;
+	}
+
+	protected override bool OnClear()
+	{
+		MechaCreateQueue?.Clear();
+		MechaCreateQueue = null;
+		WorldDoneCount = 0;
+		IsWaitingDestroyMecha = false;
+		LastIsOnMecha = false;
+		LastMechaEntityId = 0;
+		LastMechaInputDataType = EInputDataType.MeleeMecha;
+		ClearMechaKeyModuleTagListeners();
+		Net.Instance.UnRegister((ENotifyMessageId)22800);
+		Net.Instance.UnRegister((ENotifyMessageId)15672);
+		EventSystem.Instance.Remove(EEventName.ChangeMode, (Action)ClearPendingMechaSuits);
+		EventSystem.Instance.Remove<Entity>(EEventName.CharOnEndPlay, OnMechaOutlookEntityEnded);
+		ClearPendingMechaSuits();
+		EventSystem.Instance.Remove<EFunctionType, bool>(EEventName.OnFunctionOpenSet, UpdateMechaFunctionOpen);
+		EventSystem.Instance.Remove<EFunctionType, bool>(EEventName.OnFunctionOpenUpdate, UpdateMechaFunctionOpen);
+		EventSystem.Instance.Remove<int, Entity>(EEventName.PlayerEntityStarted, OnPlayerEntityStarted);
+		EventSystem.Instance.Remove<int, Entity>(EEventName.PlayerEntityEnded, OnPlayerEntityEnded);
+		EventSystem.Instance.Remove(EEventName.WorldDoneAndCloseLoading, (Action)OnWorldDone);
+		EventSystem.Instance.Remove(EEventName.ChangeMode, (Action)ResetWorldDoneCount);
+		EventSystem.Instance.Remove(EEventName.EnterGameSuccess, (Action)ResetWorldDoneCount);
+		EventSystem.Instance.Remove(EEventName.OnSkillEnd, (Delegate)new Action<int, int>(OnSwitchMechaSkillEnd));
+		EventSystem.Instance.Remove<EntityHandle, EntityHandle>(EEventName.OnChangeRole, OnChangeRole);
+		return true;
+	}
+
+	private void OnChangeRole(EntityHandle newEntityHandle, EntityHandle? oldEntityHandle)
+	{
+		bool flag = MechaFunctionUtils.CurrentIsOnMecha();
+		int num = (flag ? (SceneTeamModel.Instance.GetCurrentEntity?.Id ?? 0) : 0);
+		if (LastIsOnMecha != flag || LastMechaEntityId != num)
+		{
+			LastIsOnMecha = flag;
+			LastMechaEntityId = num;
+			ClearMechaKeyModuleTagListeners();
+			if (flag)
+			{
+				ListenMechaKeyModuleTags();
+				LastMechaInputDataType = MechaFunctionUtils.GetCurrentMechaInputDataType();
+			}
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+			buffer[0] = ("isOnMecha", flag);
+			buffer[1] = ("mechaEntityId", num);
+			buffer[2] = ("inputDataType", flag ? LastMechaInputDataType.ToString() : "无");
+			instance.Info((ELogModule)357, (ELogAuthor)114, "上下机甲，刷新输入映射", (ReadOnlySpan<(string, object)>)buffer);
+			EventSystem.Instance.Emit(EEventName.RefreshInputData, flag ? "进入机甲" : "退出机甲", (int?)0);
+		}
+	}
+
+	private void ListenMechaKeyModuleTags()
+	{
+		BaseTagComponent currentMechaTagComponent = MechaFunctionUtils.GetCurrentMechaTagComponent();
+		if (currentMechaTagComponent == null)
+		{
+			Log.Instance.Warn((ELogModule)357, (ELogAuthor)114, "机甲Tag组件不存在，无法监听键位模组Tag变化", default(ReadOnlySpan<(string, object)>));
+			return;
+		}
+		AddMechaKeyModuleTagTask(currentMechaTagComponent, MechaFunctionUtils.MeleeKeyModuleTagId);
+		AddMechaKeyModuleTagTask(currentMechaTagComponent, MechaFunctionUtils.RemoteKeyModuleTagId);
+	}
+
+	private void AddMechaKeyModuleTagTask(BaseTagComponent tagComponent, int tagId)
+	{
+		ITagTask tagTask = tagComponent.ListenForTagAddOrRemove(tagId, OnMechaKeyModuleTagChanged);
+		if (tagTask != null)
+		{
+			MechaKeyModuleTagTaskList.Add(tagTask);
+		}
+	}
+
+	private void ClearMechaKeyModuleTagListeners()
+	{
+		foreach (ITagTask mechaKeyModuleTagTask in MechaKeyModuleTagTaskList)
+		{
+			mechaKeyModuleTagTask.EndTask();
+		}
+		MechaKeyModuleTagTaskList.Clear();
+	}
+
+	private void OnMechaKeyModuleTagChanged(int tagId, bool tagExist)
+	{
+		if (MechaFunctionUtils.CurrentIsOnMecha())
+		{
+			EInputDataType currentMechaInputDataType = MechaFunctionUtils.GetCurrentMechaInputDataType();
+			if (LastMechaInputDataType != currentMechaInputDataType)
+			{
+				LastMechaInputDataType = currentMechaInputDataType;
+				Log instance = Log.Instance;
+				_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+				buffer[0] = ("tag", GameplayTagUtils.GetNameByTagId(tagId));
+				buffer[1] = ("tagExist", tagExist);
+				buffer[2] = ("inputDataType", currentMechaInputDataType);
+				instance.Info((ELogModule)357, (ELogAuthor)114, "机甲键位模组变化，刷新输入映射", (ReadOnlySpan<(string, object)>)buffer);
+				EventSystem.Instance.Emit(EEventName.RefreshInputData, "机甲键位模组变化", (int?)0);
+				SkillButtonUiModel.Instance.GetCurSkillButtonEntityData()?.RefreshSkillButtonData(ESkillButtonRefreshReason.MechaTypeChange);
+			}
+		}
+	}
+
+	private void OnWorldDone()
+	{
+		WorldDoneCount++;
+	}
+
+	private void ResetWorldDoneCount()
+	{
+		if (!GameModeModel.Instance.IsMulti)
+		{
+			WorldDoneCount = 0;
+		}
+	}
+
+	private SwitchRoleType GetSwitchType()
+	{
+		if (!BattleTeamModel.Instance.IsInInstanceDungeon)
+		{
+			if (!GameModeModel.Instance.IsMulti)
+			{
+				return (SwitchRoleType)0;
+			}
+			return (SwitchRoleType)1;
+		}
+		return (SwitchRoleType)2;
+	}
+
+	public bool CheckMechaAllowed(bool checkDisableMechaTag = true)
+	{
+		if (!FunctionModel.Instance.IsOpen(EFunctionType.MechaDevelop))
+		{
+			return false;
+		}
+		if (FunctionModel.Instance.IsLimit(10171))
+		{
+			return false;
+		}
+		int? num = CreatureModel.Instance?.GetPlayerId();
+		WorldEntity? playerEntity = FormationDataController.Instance.GetPlayerEntity(num ?? (-1));
+		PlayerTagComponent playerTagComponent = ((playerEntity != null) ? ((Entity)playerEntity).CheckGetComponent<PlayerTagComponent>() : null);
+		if (playerTagComponent == null || !playerTagComponent.HasTag(enableMechaTagId))
+		{
+			return false;
+		}
+		if (checkDisableMechaTag && playerTagComponent.HasTag(disableMechaTagId))
+		{
+			return false;
+		}
+		return true;
+	}
+
+	[AsyncStateMachine(typeof(_003CAsyncMechaCreateRequest_003Ed__23))]
+	private UniTask AsyncMechaCreateRequest(bool isCreate)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		_003CAsyncMechaCreateRequest_003Ed__23 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj.isCreate = isCreate;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CAsyncMechaCreateRequest_003Ed__23>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	private void UpdateMechaFunctionOpen(EFunctionType id, bool isOpen)
+	{
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		if (id == EFunctionType.MechaDevelop)
+		{
+			if (!isOpen)
+			{
+				TryDestroyMecha();
+				return;
+			}
+			IsWaitingDestroyMecha = false;
+			UniTaskExtensions.Forget(AsyncMechaCreateRequest(isOpen));
+		}
+	}
+
+	public void TryLeaveMecha()
+	{
+		SceneTeamItem getCurrentTeamItem = SceneTeamModel.Instance.GetCurrentTeamItem;
+		if (getCurrentTeamItem == null)
+		{
+			return;
+		}
+		if (getCurrentTeamItem.IsMecha())
+		{
+			EntityHandle? entityHandle = getCurrentTeamItem.EntityHandle;
+			object obj;
+			if (entityHandle == null)
+			{
+				obj = null;
+			}
+			else
+			{
+				WorldEntity? entity = entityHandle.Entity;
+				obj = ((entity != null) ? ((Entity)entity).GetComponent<MechaPerformComponent>() : null);
+			}
+			long? num = ((MechaPerformComponent)obj)?.GetDriver();
+			if (!num.HasValue || num.Value == 0L)
+			{
+				Log.Instance.Warn((ELogModule)357, (ELogAuthor)114, "TryLeaveMecha： 未找到驾驶员信息", new ReadOnlySpan<(string, object)>(("mecha CreatureId", (object)getCurrentTeamItem.GetCreatureDataId())));
+				return;
+			}
+			CooperationController.Instance.TryCooperate(num.Value, new CooperationParams
+			{
+				Source = ECooperationActionSource.MechaCommonSkill
+			});
+			return;
+		}
+		EntityHandle playerMecha = CharacterUtils.GetPlayerMecha(CreatureModel.Instance.GetPlayerId());
+		if (playerMecha != null)
+		{
+			WorldEntity? entity2 = playerMecha.Entity;
+			if (entity2 != null && ((Entity)entity2).GetComponent<RoleTeamComponent>()?.GetTeamState() == ETeamState.OnStageWithAi)
+			{
+				CooperationController.Instance.TryGoDownOnly(playerMecha.CreatureDataId, new CooperationParams
+				{
+					Source = ECooperationActionSource.MechaCommonSkill
+				});
+			}
+		}
+	}
+
+	public void TrySwitchMechaBySkill(bool active)
+	{
+		//IL_008e: Unknown result type (might be due to invalid IL or missing references)
+		SceneTeamItem getCurrentTeamItem = SceneTeamModel.Instance.GetCurrentTeamItem;
+		if (getCurrentTeamItem != null && getCurrentTeamItem.IsMecha() != active)
+		{
+			EntityHandle? entityHandle = getCurrentTeamItem.EntityHandle;
+			object obj;
+			if (entityHandle == null)
+			{
+				obj = null;
+			}
+			else
+			{
+				WorldEntity? entity = entityHandle.Entity;
+				obj = ((entity != null) ? ((Entity)entity).GetComponent<CharacterSkillComponent>() : null);
+			}
+			CharacterSkillComponent characterSkillComponent = (CharacterSkillComponent)obj;
+			if (characterSkillComponent?.CurrentSkill?.SkillId != switchMechaSkillId)
+			{
+				characterSkillComponent?.BeginSkillAsync(switchMechaSkillId);
+			}
+		}
+	}
+
+	public void TryDestroyMecha()
+	{
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
+		SceneTeamItem getCurrentTeamItem = SceneTeamModel.Instance.GetCurrentTeamItem;
+		if (getCurrentTeamItem == null || !getCurrentTeamItem.IsMecha())
+		{
+			UniTaskExtensions.Forget(AsyncMechaCreateRequest(isCreate: false));
+			return;
+		}
+		EntityHandle? entityHandle = getCurrentTeamItem.EntityHandle;
+		object obj;
+		if (entityHandle == null)
+		{
+			obj = null;
+		}
+		else
+		{
+			WorldEntity? entity = entityHandle.Entity;
+			obj = ((entity != null) ? ((Entity)entity).GetComponent<CharacterSkillComponent>() : null);
+		}
+		if (obj == null)
+		{
+			UniTaskExtensions.Forget(AsyncMechaCreateRequest(isCreate: false));
+			return;
+		}
+		TrySwitchMechaBySkill(active: false);
+		IsWaitingDestroyMecha = true;
+	}
+
+	private void OnSwitchMechaSkillEnd(int entityId, int skillId)
+	{
+		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+		if (!IsWaitingDestroyMecha || skillId != switchMechaSkillId)
+		{
+			return;
+		}
+		SceneTeamItem? teamItem = SceneTeamModel.Instance.GetTeamItem(entityId, new GetTeamItemOptions
+		{
+			ParamType = ETeamParamType.EntityId,
+			IncludeMecha = true
+		});
+		if (teamItem != null && teamItem.IsMyRole())
+		{
+			SceneTeamItem? getCurrentTeamItem = SceneTeamModel.Instance.GetCurrentTeamItem;
+			if (getCurrentTeamItem == null || !getCurrentTeamItem.IsMecha())
+			{
+				IsWaitingDestroyMecha = false;
+				UniTaskExtensions.Forget(AsyncMechaCreateRequest(isCreate: false));
+			}
+			else
+			{
+				TrySwitchMechaBySkill(active: false);
+			}
+		}
+	}
+
+	private void OnEnableMechaTagChanged(int gameplayTagId, bool tagExist)
+	{
+		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
+		if (gameplayTagId == enableMechaTagId)
+		{
+			if (tagExist)
+			{
+				IsWaitingDestroyMecha = false;
+				UniTaskExtensions.Forget(AsyncMechaCreateRequest(tagExist));
+			}
+			else
+			{
+				TryDestroyMecha();
+			}
+		}
+	}
+
+	private void OnDisableMechaTagChanged(int gameplayTagId, bool tagExist)
+	{
+		if (gameplayTagId == disableMechaTagId && tagExist)
+		{
+			TrySwitchMechaBySkill(active: false);
+		}
+	}
+
+	private void OnForceMechaTagChanged(int gameplayTagId, bool tagExist)
+	{
+		if (gameplayTagId == forceMechaTagId && tagExist)
+		{
+			TrySwitchMechaBySkill(active: true);
+		}
+	}
+
+	private void OnPlayerEntityStarted(int playerId, Entity playerEntity)
+	{
+		if (CreatureModel.Instance.GetPlayerId() == playerId)
+		{
+			PlayerTagComponent playerTagComponent = playerEntity.CheckGetComponent<PlayerTagComponent>();
+			playerTagComponent?.AddTagAddOrRemoveListener(enableMechaTagId, OnEnableMechaTagChanged);
+			playerTagComponent?.AddTagAddOrRemoveListener(disableMechaTagId, OnDisableMechaTagChanged);
+			playerTagComponent?.AddTagAddOrRemoveListener(forceMechaTagId, OnForceMechaTagChanged);
+		}
+	}
+
+	private void OnPlayerEntityEnded(int playerId, Entity playerEntity)
+	{
+		if (CreatureModel.Instance.GetPlayerId() == playerId)
+		{
+			PlayerTagComponent playerTagComponent = playerEntity.CheckGetComponent<PlayerTagComponent>();
+			playerTagComponent?.RemoveTagAddOrRemoveListener(enableMechaTagId, OnEnableMechaTagChanged);
+			playerTagComponent?.RemoveTagAddOrRemoveListener(disableMechaTagId, OnDisableMechaTagChanged);
+			playerTagComponent?.RemoveTagAddOrRemoveListener(forceMechaTagId, OnForceMechaTagChanged);
+		}
+	}
+
+	public void RequestChangeMechDriver(long creatureDataId)
+	{
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f7: Expected Obj, but got Unknown
+		SwitchRoleType switchType = GetSwitchType();
+		int playerId = CreatureModel.Instance.GetPlayerId();
+		SceneTeamPlayer? teamPlayerData = SceneTeamModel.Instance.GetTeamPlayerData(playerId);
+		EntityHandle entity = CreatureModel.Instance.GetEntity(creatureDataId);
+		if (teamPlayerData == null)
+		{
+			return;
+		}
+		EntityHandle playerMecha = CharacterUtils.GetPlayerMecha(playerId);
+		if (playerMecha?.Entity == null)
+		{
+			Log.Instance.Warn((ELogModule)357, (ELogAuthor)114, "请求切换机甲驾驶员  未找到玩家机甲", default(ReadOnlySpan<(string, object)>));
+			return;
+		}
+		long valueOrDefault = (((Entity)playerMecha.Entity).GetComponent<MechaPerformComponent>()?.GetDriver()).GetValueOrDefault();
+		if (valueOrDefault == creatureDataId)
+		{
+			return;
+		}
+		CharacterUtils.SetMechaDriver(creatureDataId);
+		if (valueOrDefault != 0L)
+		{
+			EntityHandle? entity2 = CreatureModel.Instance.GetEntity(valueOrDefault);
+			object obj;
+			if (entity2 == null)
+			{
+				obj = null;
+			}
+			else
+			{
+				WorldEntity? entity3 = entity2.Entity;
+				obj = ((entity3 != null) ? ((Entity)entity3).GetComponent<RoleTeamComponent>() : null);
+			}
+			((RoleTeamComponent)obj)?.CommitChangeRoleCoolDown(SceneTeamModel.Instance.GetChangeRoleCooldown());
+		}
+		if ((int)switchType == 0 && !GlobalData.Networking())
+		{
+			return;
+		}
+		MechaSwitchDriverRequest val = new MechaSwitchDriverRequest();
+		val.EntityId = playerMecha.CreatureDataId;
+		val.RoleId = entity?.PbDataId ?? 0;
+		Net.Instance.Call((ERequestMessageId)21744, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		{
+			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0007: Expected Obj, but got Unknown
+			//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+			MechaSwitchDriverResponse val2 = (MechaSwitchDriverResponse)msg;
+			if (val2 == null)
+			{
+				Log.Instance.Error((ELogModule)357, (ELogAuthor)114, "机甲切换驾驶员响应为空，前后端当前角色可能不一致", default(ReadOnlySpan<(string, object)>));
+			}
+			else
+			{
+				Log.Instance.Info((ELogModule)357, (ELogAuthor)114, "机甲切换驾驶员响应", default(ReadOnlySpan<(string, object)>));
+				if ((int)val2.ErrorCode != 0)
+				{
+					Log.Instance.Info((ELogModule)357, (ELogAuthor)114, "机甲切换驾驶员返回失败 回退驾驶员信息", default(ReadOnlySpan<(string, object)>));
+					CharacterUtils.RestoreMechaDriver();
+				}
+			}
+		}), 0);
+	}
+
+	private void OnMechaChangeSuitNotify(IMessage? message, CallbackStatus? status)
+	{
+		MechaChangeSuitNotify val = (MechaChangeSuitNotify)(object)((message is MechaChangeSuitNotify) ? message : null);
+		if (val == null || val.Suit == null)
+		{
+			return;
+		}
+		EntityHandle entity = CreatureModel.Instance.GetEntity(val.EntityId);
+		if (entity == null || !entity.PendingRemoving)
+		{
+			object obj;
+			if (entity == null || !entity.Valid)
+			{
+				obj = null;
+			}
+			else
+			{
+				WorldEntity? entity2 = entity.Entity;
+				obj = ((entity2 != null) ? ((Entity)entity2).GetComponent<MechaOutlookComponent>() : null);
+			}
+			MechaOutlookComponent mechaOutlookComponent = (MechaOutlookComponent)obj;
+			if (mechaOutlookComponent != null && ((EntityComponent)mechaOutlookComponent).Valid)
+			{
+				PendingMechaSuits.Remove(val.EntityId);
+				mechaOutlookComponent.SetServerSuit(val.Suit);
+			}
+			else
+			{
+				PendingMechaSuits[val.EntityId] = val.Suit.Clone();
+			}
+		}
+	}
+
+	public MechaSuitPb? TakePendingMechaSuit(long creatureDataId)
+	{
+		if (!PendingMechaSuits.Remove(creatureDataId, out MechaSuitPb value))
+		{
+			return null;
+		}
+		return value;
+	}
+
+	private void OnMechaOutlookEntityEnded(Entity entity)
+	{
+		CreatureDataComponent component = entity.GetComponent<CreatureDataComponent>();
+		if (component != null)
+		{
+			PendingMechaSuits.Remove(component.GetCreatureDataId());
+		}
+	}
+
+	protected override bool OnLeaveLevel()
+	{
+		ClearPendingMechaSuits();
+		return ((ControllerBase)this).OnLeaveLevel();
+	}
+
+	private void ClearPendingMechaSuits()
+	{
+		PendingMechaSuits.Clear();
+	}
+
+	private void MechaSwitchDriverNotify(IMessage? msg, CallbackStatus? status)
+	{
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Expected Obj, but got Unknown
+		MechaSwitchDriverNotify val = (MechaSwitchDriverNotify)msg;
+		if (val == null)
+		{
+			return;
+		}
+		long entityId = val.EntityId;
+		EntityHandle entity = CreatureModel.Instance.GetEntity(entityId);
+		if (entity == null || !entity.Valid)
+		{
+			return;
+		}
+		int roleId = val.RoleId;
+		int playerId = ((Entity)entity.Entity).GetComponent<CreatureDataComponent>().GetPlayerId();
+		if (roleId == 0)
+		{
+			CharacterUtils.ClearMechaDriver(clearLast: false, playerId);
+			return;
+		}
+		SceneTeamRole sceneTeamRole = SceneTeamModel.Instance.GetTeamPlayerData(playerId)?.GetCurrentGroup()?.GetRoleByConfigId(roleId);
+		if (sceneTeamRole == null)
+		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+			buffer[0] = ("mecha creatureDataId:", entityId);
+			buffer[1] = ("driver roleId", roleId);
+			instance.Warn((ELogModule)357, (ELogAuthor)114, "机甲切换驾驶员通知： 驾驶员 Role 不存在: ", (ReadOnlySpan<(string, object)>)buffer);
+		}
+		else
+		{
+			Log instance2 = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
+			buffer2[0] = ("mecha creatureDataId:", entityId);
+			buffer2[1] = ("driver roleId", roleId);
+			instance2.Info((ELogModule)357, (ELogAuthor)114, "机甲切换驾驶员通知", (ReadOnlySpan<(string, object)>)buffer2);
+			CharacterUtils.SetMechaDriver(sceneTeamRole.CreatureDataId, playerId);
+		}
+	}
+
+	public static MechaController GetOrCreateInstance()
+	{
+		if (_Instance == null)
+		{
+			CreateInstance();
+		}
+		return _Instance;
+	}
+
+	public static bool CreateInstance()
+	{
+		if (_Instance != null)
+		{
+			return true;
+		}
+		_Instance = new MechaController();
+		return true;
+	}
+
+	public static void CreateStaticDefaultValue()
+	{
+	}
+
+	public static void ResetStaticDefaultValue()
+	{
+		_Instance = null;
+	}
+
+	static MechaController()
+	{
+		StaticVariableRegister.RegisterAndExecute((Action)CreateStaticDefaultValue, (Action)ResetStaticDefaultValue);
+	}
+}

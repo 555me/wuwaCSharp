@@ -1,0 +1,1 @@
+public delegate void TRoleFavorContentItemButtonFunction(RoleFavorContentDataBase contentData, RoleFavorContentItem roleFavorContentItem);

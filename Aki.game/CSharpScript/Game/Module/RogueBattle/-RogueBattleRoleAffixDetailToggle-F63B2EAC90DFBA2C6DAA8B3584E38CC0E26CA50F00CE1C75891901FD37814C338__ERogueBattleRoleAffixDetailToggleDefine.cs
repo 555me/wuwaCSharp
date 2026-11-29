@@ -1,0 +1,7 @@
+namespace CSharpScript.Game.Module.RogueBattle;
+
+internal enum _003CRogueBattleRoleAffixDetailToggle_003EF63B2EAC90DFBA2C6DAA8B3584E38CC0E26CA50F00CE1C75891901FD37814C338__ERogueBattleRoleAffixDetailToggleDefine
+{
+	SpriteIcon,
+	ExtendToggle
+}

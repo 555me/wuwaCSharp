@@ -1,0 +1,27 @@
+internal enum _003CSpecialItemSummonShowView_003EF2848DE715A659D7DC910E03D8220121798790E99C24467AF34F813BB3706D212__EComponent
+{
+	CaptionItem = 0,
+	OnlyUiToggle = 1,
+	DetailIconButton = 2,
+	ButtonLeft = 3,
+	ButtonRight = 4,
+	TitleText = 5,
+	SubTitleText = 6,
+	SwitchItem = 7,
+	ToggleLeft = 8,
+	ExtraRewardItem = 9,
+	DescText = 12,
+	NotHaveRoleItem = 13,
+	AssembleButton = 17,
+	HideUiParentItem = 28,
+	DragComponent = 29,
+	ToggleRight = 31,
+	ItemNonCouponPrice = 38,
+	ItemGamePadKeyTipA = 45,
+	ItemGamePadKeyTipB = 46,
+	ToggleLayout = 47,
+	ExtraRewardText = 50,
+	ItemPanelBuy = 51,
+	ItemPanelRole = 52,
+	EffectPreviewButton = 59
+}

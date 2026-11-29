@@ -1,0 +1,1 @@
+public delegate UiModelComponentBase UiModelComponentHandler(UiModelBase model);

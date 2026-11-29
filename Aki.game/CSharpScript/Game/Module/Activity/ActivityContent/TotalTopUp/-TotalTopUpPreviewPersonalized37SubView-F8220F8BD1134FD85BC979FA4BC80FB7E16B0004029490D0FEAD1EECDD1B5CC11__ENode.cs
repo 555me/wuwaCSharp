@@ -1,0 +1,9 @@
+namespace CSharpScript.Game.Module.Activity.ActivityContent.TotalTopUp;
+
+internal enum _003CTotalTopUpPreviewPersonalized37SubView_003EF8220F8BD1134FD85BC979FA4BC80FB7E16B0004029490D0FEAD1EECDD1B5CC11__ENode
+{
+	ItemRechargeInfo,
+	BtnMagnifier1,
+	BtnMagnifier2,
+	BtnMagnifier3
+}

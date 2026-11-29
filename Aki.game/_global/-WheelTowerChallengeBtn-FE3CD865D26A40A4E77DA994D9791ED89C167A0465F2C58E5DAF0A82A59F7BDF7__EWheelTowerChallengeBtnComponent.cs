@@ -1,0 +1,7 @@
+internal enum _003CWheelTowerChallengeBtn_003EFE3CD865D26A40A4E77DA994D9791ED89C167A0465F2C58E5DAF0A82A59F7BDF7__EWheelTowerChallengeBtnComponent
+{
+	BtnRoot,
+	TextEnergy,
+	TextButton,
+	ItemRedDot
+}

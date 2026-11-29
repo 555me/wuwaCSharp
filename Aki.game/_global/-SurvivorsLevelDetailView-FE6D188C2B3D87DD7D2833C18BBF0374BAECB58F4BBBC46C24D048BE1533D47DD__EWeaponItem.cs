@@ -1,0 +1,7 @@
+internal enum _003CSurvivorsLevelDetailView_003EFE6D188C2B3D87DD7D2833C18BBF0374BAECB58F4BBBC46C24D048BE1533D47DD__EWeaponItem
+{
+	BtnWeaponItem,
+	TxtWeapon,
+	TexWeapon,
+	SpriteQuality
+}

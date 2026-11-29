@@ -1,0 +1,8 @@
+internal enum _003CSurvivorsScoreProgressPanel_003EF7A8AD8D386388C39ECA4C6F43D8820AEC99FAEBEDDEB82E8C98CD1024FE69419__EComponentScoreProgressPanel
+{
+	TxtProgress,
+	ProgressLayout,
+	ProgressItem,
+	DotStart,
+	BarProgress
+}

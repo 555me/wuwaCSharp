@@ -1,0 +1,322 @@
+using System;
+using System.CodeDom.Compiler;
+using System.Diagnostics;
+using Google.Protobuf;
+using Google.Protobuf.Reflection;
+
+namespace Aki.Protocol;
+
+[NetMessage(EMessageId.QuestActionRequest)]
+public sealed class QuestActionRequest : IMessage<QuestActionRequest>, IMessage, IEquatable<QuestActionRequest>, IDeepCloneable<QuestActionRequest>, IBufferMessage
+{
+	private UnknownFieldSet _unknownFields;
+
+	public const int QuestIdFieldNumber = 8;
+
+	private int questId_;
+
+	public const int NodeIdFieldNumber = 7;
+
+	private int nodeId_;
+
+	public const int ActionIdFieldNumber = 3;
+
+	private int actionId_;
+
+	public const int ActTimeFieldNumber = 14;
+
+	private ActionTime actTime_;
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public static MessageDescriptor Descriptor => null;
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	MessageDescriptor IMessage.Descriptor => Descriptor;
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public int QuestId
+	{
+		get
+		{
+			return questId_;
+		}
+		set
+		{
+			questId_ = value;
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public int NodeId
+	{
+		get
+		{
+			return nodeId_;
+		}
+		set
+		{
+			nodeId_ = value;
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public int ActionId
+	{
+		get
+		{
+			return actionId_;
+		}
+		set
+		{
+			actionId_ = value;
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public ActionTime ActTime
+	{
+		get
+		{
+			return actTime_;
+		}
+		set
+		{
+			actTime_ = value;
+		}
+	}
+
+	public static QuestActionRequest Create()
+	{
+		return new QuestActionRequest();
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public QuestActionRequest()
+	{
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public QuestActionRequest(QuestActionRequest other)
+		: this()
+	{
+		questId_ = other.questId_;
+		nodeId_ = other.nodeId_;
+		actionId_ = other.actionId_;
+		actTime_ = other.actTime_;
+		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public QuestActionRequest Clone()
+	{
+		return new QuestActionRequest(this);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public override bool Equals(object other)
+	{
+		return Equals(other as QuestActionRequest);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public bool Equals(QuestActionRequest other)
+	{
+		if (other == null)
+		{
+			return false;
+		}
+		if (other == this)
+		{
+			return true;
+		}
+		if (QuestId != other.QuestId)
+		{
+			return false;
+		}
+		if (NodeId != other.NodeId)
+		{
+			return false;
+		}
+		if (ActionId != other.ActionId)
+		{
+			return false;
+		}
+		if (ActTime != other.ActTime)
+		{
+			return false;
+		}
+		return object.Equals(_unknownFields, other._unknownFields);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public override int GetHashCode()
+	{
+		int num = 1;
+		if (QuestId != 0)
+		{
+			num ^= QuestId.GetHashCode();
+		}
+		if (NodeId != 0)
+		{
+			num ^= NodeId.GetHashCode();
+		}
+		if (ActionId != 0)
+		{
+			num ^= ActionId.GetHashCode();
+		}
+		if (ActTime != ActionTime.Enter)
+		{
+			num ^= ActTime.GetHashCode();
+		}
+		if (_unknownFields != null)
+		{
+			num ^= ((object)_unknownFields).GetHashCode();
+		}
+		return num;
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public override string ToString()
+	{
+		return GetType().Name;
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public void WriteTo(CodedOutputStream output)
+	{
+		output.WriteRawMessage((IMessage)(object)this);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	void IBufferMessage.InternalWriteTo(ref WriteContext output)
+	{
+		if (ActionId != 0)
+		{
+			output.WriteRawTag((byte)24);
+			output.WriteInt32(ActionId);
+		}
+		if (NodeId != 0)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteInt32(NodeId);
+		}
+		if (QuestId != 0)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(QuestId);
+		}
+		if (ActTime != ActionTime.Enter)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteEnum((int)ActTime);
+		}
+		if (_unknownFields != null)
+		{
+			_unknownFields.WriteTo(ref output);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public int CalculateSize()
+	{
+		int num = 0;
+		if (QuestId != 0)
+		{
+			num += 1 + CodedOutputStream.ComputeInt32Size(QuestId);
+		}
+		if (NodeId != 0)
+		{
+			num += 1 + CodedOutputStream.ComputeInt32Size(NodeId);
+		}
+		if (ActionId != 0)
+		{
+			num += 1 + CodedOutputStream.ComputeInt32Size(ActionId);
+		}
+		if (ActTime != ActionTime.Enter)
+		{
+			num += 1 + CodedOutputStream.ComputeEnumSize((int)ActTime);
+		}
+		if (_unknownFields != null)
+		{
+			num += _unknownFields.CalculateSize();
+		}
+		return num;
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public void MergeFrom(QuestActionRequest other)
+	{
+		if (other != null)
+		{
+			if (other.QuestId != 0)
+			{
+				QuestId = other.QuestId;
+			}
+			if (other.NodeId != 0)
+			{
+				NodeId = other.NodeId;
+			}
+			if (other.ActionId != 0)
+			{
+				ActionId = other.ActionId;
+			}
+			if (other.ActTime != ActionTime.Enter)
+			{
+				ActTime = other.ActTime;
+			}
+			_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public void MergeFrom(CodedInputStream input)
+	{
+		input.ReadRawMessage((IMessage)(object)this);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	void IBufferMessage.InternalMergeFrom(ref ParseContext input)
+	{
+		uint num;
+		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
+		{
+			switch (num)
+			{
+			default:
+				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+				break;
+			case 24u:
+				ActionId = input.ReadInt32();
+				break;
+			case 56u:
+				NodeId = input.ReadInt32();
+				break;
+			case 64u:
+				QuestId = input.ReadInt32();
+				break;
+			case 112u:
+				ActTime = (ActionTime)input.ReadEnum();
+				break;
+			}
+		}
+	}
+}

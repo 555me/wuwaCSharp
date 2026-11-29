@@ -1,0 +1,23 @@
+internal enum _003CPinballBattleMainBattlePanel_003EF13954715AA9E400802E82B74BFA19540AB238E6555C9E1ECFC5E2AF3E01CA6FF__EComp
+{
+	Caption,
+	BtnReset,
+	RoleSkillItem1,
+	RoleSkillItem2,
+	RoleSkillItem3,
+	BtnShoot,
+	BtnSkill,
+	SkillBar,
+	Time,
+	Score,
+	ProgressBarPanel,
+	ScoreProgressBar,
+	StarLayout,
+	StarItem,
+	ComboPanel,
+	ComboNum,
+	BossHpBar,
+	CenterPanel,
+	CenterButton,
+	CutScene
+}

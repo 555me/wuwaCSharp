@@ -1,0 +1,5 @@
+internal enum _003CSurvivorsRogueCardComponentCost_003EF83C607B6A24C5C5F79C82BE58295CD01B4D7E2A5710D830AB86E33DBAF9A9127__EComponents
+{
+	TexIcon,
+	TxtCost
+}

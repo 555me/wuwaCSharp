@@ -1,0 +1,8 @@
+namespace CSharpScript.Game.Module.Activity.ActivityContent.DropCatch;
+
+internal enum _003CDropCatchSubView_003EF374317F431DC4622D736322028D8D034A99709C80BECB2DB97AC2452501843CC__EComponent
+{
+	UiItemComActivityInfo,
+	TxtTitle,
+	PreOpenTipsItem
+}

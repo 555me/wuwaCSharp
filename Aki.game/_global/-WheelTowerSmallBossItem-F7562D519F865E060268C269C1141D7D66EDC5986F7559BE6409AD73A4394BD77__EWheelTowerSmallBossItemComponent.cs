@@ -1,0 +1,24 @@
+internal enum _003CWheelTowerSmallBossItem_003EF7562D519F865E060268C269C1141D7D66EDC5986F7559BE6409AD73A4394BD77__EWheelTowerSmallBossItemComponent
+{
+	ToggleRoot,
+	ItemSmallPanel,
+	TextureBossSmall,
+	ItemFinishSmall,
+	ItemBigPanel,
+	TextureBossBig,
+	ItemRoundPanel,
+	TextRoundNum,
+	ItemProgressPanel,
+	TextProgress,
+	SpriteProgressFill,
+	ItemFinishBig,
+	ItemCurrentIcon,
+	SpriteSelectLight,
+	TextureBgLight,
+	SpriteProgressBarEndless,
+	SpriteProgressBarNormal,
+	TextureBgFrame,
+	Niagara1,
+	Niagara2,
+	ItemCurrentSmallIcon
+}

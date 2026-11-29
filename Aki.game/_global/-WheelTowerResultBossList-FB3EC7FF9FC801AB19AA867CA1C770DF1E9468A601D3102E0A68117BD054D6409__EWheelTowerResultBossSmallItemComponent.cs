@@ -1,0 +1,6 @@
+internal enum _003CWheelTowerResultBossList_003EFB3EC7FF9FC801AB19AA867CA1C770DF1E9468A601D3102E0A68117BD054D6409__EWheelTowerResultBossSmallItemComponent
+{
+	BossItem,
+	RoundItem,
+	Round
+}

@@ -1,0 +1,8 @@
+namespace CSharpScript.Game.Module.Activity.ActivityContent.FeiXue;
+
+internal enum _003CActivityFeiXuePreheatData_003EFFEC046116DC2E4F38989B4F0217CFD3A4F11A6AA3E0890D4E68D04F3176E6EEC__EStorageKey
+{
+	FirstPlayFinishAnim = 100,
+	FirstPlayDoingAnim,
+	FirstPlayAllDoneAnim
+}

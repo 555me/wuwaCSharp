@@ -1,0 +1,6 @@
+namespace CSharpScript.Game.Module.VillageInfr;
+
+internal enum _003CVillageInfrBuildInfoDescItem_003EFA2F21FC04454B4E50C9CC5C9A8C88A557EAC3A193C9C53F4422D019D6C054D5E__EChatComps
+{
+	TextDesc
+}

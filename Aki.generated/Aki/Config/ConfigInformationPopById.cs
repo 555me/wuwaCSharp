@@ -1,0 +1,92 @@
+using System;
+using System.Collections.Generic;
+using Aki.Common.Proxy;
+using Google.FlatBuffers;
+
+namespace Aki.Config;
+
+public class ConfigInformationPopById : IConfigQuery, IStaticVariableResetter
+{
+	private const string DB = "db_informationpop.db";
+
+	private const string FILE = "x.信息展示浮窗.xlsx";
+
+	private const string TABLE = "InformationPop";
+
+	private const string COMMAND = "select BinData from `InformationPop` where Id=?";
+
+	private const string KEY_PREFIX = "InformationPopById";
+
+	private static ConfigLogList<(string, object?)>? LogPair;
+
+	private static int HandleId;
+
+	static ConfigInformationPopById()
+	{
+		StaticVariableRegister.RegisterAndExecute((Action)CreateStaticDefaultValue, (Action)ResetStaticDefaultValue);
+	}
+
+	public static void CreateStaticDefaultValue()
+	{
+		LogPair = new ConfigLogList<(string, object)>();
+		LogPair.SetHeaders(new (string, object)[4]
+		{
+			("数据库", "db_informationpop.db"),
+			("文件", "x.信息展示浮窗.xlsx"),
+			("表名", "InformationPop"),
+			("语句", "select BinData from `InformationPop` where Id=?")
+		});
+	}
+
+	public static void ResetStaticDefaultValue()
+	{
+		LogPair = null;
+		HandleId = 0;
+	}
+
+	public static void Init()
+	{
+		HandleId = ConfigCommon.InitDataStatement(HandleId, "db_informationpop.db", "select BinData from `InformationPop` where Id=?");
+	}
+
+	public static InformationPop? GetConfig(int p0Id, bool useCache = true)
+	{
+		//IL_0110: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0116: Expected Obj, but got Unknown
+		if (!ConfigCommon.CheckStatement(HandleId, (LogList<(string, object)>)(object)LogPair))
+		{
+			return null;
+		}
+		if (useCache)
+		{
+			ByteBuffer configBuffer = ConfigCommon.GetConfigBuffer($"{"InformationPopById"}#{p0Id}");
+			if (configBuffer != null)
+			{
+				return InformationPop.GetRootAsInformationPop(configBuffer);
+			}
+		}
+		((List<(string, object)>)(object)LogPair).Clear();
+		((List<(string, object)>)(object)LogPair).Add(("Id", (object)p0Id));
+		if (!ConfigCommon.BindInt(HandleId, 1, p0Id, (LogList<(string, object)>)(object)LogPair) || ConfigCommon.Step(HandleId, true, (LogList<(string, object)>)(object)LogPair) <= 0)
+		{
+			ConfigCommon.Reset(HandleId, (LogList<(string, object)>)(object)LogPair);
+			return null;
+		}
+		byte[] array = null;
+		bool flag;
+		(flag, array) = ConfigCommon.GetValue(HandleId, 0, (LogList<(string, object)>)(object)LogPair);
+		if (!flag)
+		{
+			ConfigCommon.Reset(HandleId, (LogList<(string, object)>)(object)LogPair);
+			return null;
+		}
+		ByteBuffer val = new ByteBuffer(array);
+		InformationPop rootAsInformationPop = InformationPop.GetRootAsInformationPop(val);
+		if (useCache)
+		{
+			ConfigCommon.SaveConfigBuffer($"{"InformationPopById"}#{p0Id}", val, 1);
+		}
+		ConfigCommon.Reset(HandleId, (LogList<(string, object)>)(object)LogPair);
+		return rootAsInformationPop;
+	}
+}

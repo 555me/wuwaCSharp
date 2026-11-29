@@ -1,0 +1,6 @@
+internal enum _003CWheelTowerBossHandBookBuffItem_003EF5464B7000EDB6B5E9E8E6DC2C36A1CCD6394FF25DDA7B3EF07F25B8ADA1DFE50__EWheelTowerBossHandBookBuffItemComponent
+{
+	TxtTitle,
+	DescLayout,
+	DescItem
+}

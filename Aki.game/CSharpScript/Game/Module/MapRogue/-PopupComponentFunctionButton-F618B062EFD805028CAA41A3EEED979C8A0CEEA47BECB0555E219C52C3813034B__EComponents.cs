@@ -1,0 +1,6 @@
+namespace CSharpScript.Game.Module.MapRogue;
+
+internal enum _003CPopupComponentFunctionButton_003EF618B062EFD805028CAA41A3EEED979C8A0CEEA47BECB0555E219C52C3813034B__EComponents
+{
+	ButtonItem
+}

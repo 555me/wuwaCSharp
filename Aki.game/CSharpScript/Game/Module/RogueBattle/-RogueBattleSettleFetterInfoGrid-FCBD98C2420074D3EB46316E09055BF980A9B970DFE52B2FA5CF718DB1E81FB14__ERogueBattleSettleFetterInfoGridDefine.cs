@@ -1,0 +1,8 @@
+namespace CSharpScript.Game.Module.RogueBattle;
+
+internal enum _003CRogueBattleSettleFetterInfoGrid_003EFCBD98C2420074D3EB46316E09055BF980A9B970DFE52B2FA5CF718DB1E81FB14__ERogueBattleSettleFetterInfoGridDefine
+{
+	ExtendToggleSelf,
+	TextureIcon,
+	TxtLevel
+}

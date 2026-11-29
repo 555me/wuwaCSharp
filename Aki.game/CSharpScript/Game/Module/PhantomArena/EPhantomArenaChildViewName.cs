@@ -1,0 +1,13 @@
+namespace CSharpScript.Game.Module.PhantomArena;
+
+public enum EPhantomArenaChildViewName
+{
+	PhantomArenaRoleSelectTabView,
+	PhantomArenaChallengeDetailTabView,
+	PhantomArenaDeckOverviewTabView,
+	PhantomArenaDeckBuilderTabView,
+	PhantomArenaEntranceRepeatTabView,
+	PhantomArenaEntranceGymTabView,
+	PhantomArenaNewDeckBuilderTabView,
+	PhantomArenaChallengeDetailTabViewNew
+}

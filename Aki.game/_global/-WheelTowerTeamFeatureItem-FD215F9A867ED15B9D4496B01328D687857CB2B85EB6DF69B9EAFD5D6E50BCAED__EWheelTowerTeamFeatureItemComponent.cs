@@ -1,0 +1,5 @@
+internal enum _003CWheelTowerTeamFeatureItem_003EFD215F9A867ED15B9D4496B01328D687857CB2B85EB6DF69B9EAFD5D6E50BCAED__EWheelTowerTeamFeatureItemComponent
+{
+	TextureIcon,
+	TextName
+}

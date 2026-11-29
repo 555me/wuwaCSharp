@@ -1,0 +1,12594 @@
+#define SHARPHEREAL_NATIVE_PTR_ASSERT_ENABLED
+using UnrealEngine.Interface;
+using UnrealEngine.Service;
+using UnrealEngine.Utils;
+
+namespace UnrealEngine;
+
+[UnrealObjectPath("/Script/Engine.PostProcessSettings")]
+[UnrealStructLayout(2640, 16, UnrealReflectionPropertyTypeCode.UnrealScriptStructProxy, PropertiesSize = 2640)]
+public class FPostProcessSettings : UnrealScriptStructProxy, IUnrealScriptStructProxy, IUnrealScriptStruct, IUnrealObject
+{
+	public const string __ObjectPath = "/Script/Engine.PostProcessSettings";
+
+	private static nint _ScriptStructPtr;
+
+	internal static int __PropertyOffset_bOverride_WhiteTemp;
+
+	internal static byte __PropertyMask_bOverride_WhiteTemp;
+
+	internal static int __PropertyOffset_bOverride_WhiteTint;
+
+	internal static byte __PropertyMask_bOverride_WhiteTint;
+
+	internal static int __PropertyOffset_bOverride_ColorSaturation;
+
+	internal static byte __PropertyMask_bOverride_ColorSaturation;
+
+	internal static int __PropertyOffset_bOverride_ColorContrast;
+
+	internal static byte __PropertyMask_bOverride_ColorContrast;
+
+	internal static int __PropertyOffset_bOverride_ColorGamma;
+
+	internal static byte __PropertyMask_bOverride_ColorGamma;
+
+	internal static int __PropertyOffset_bOverride_ColorGain;
+
+	internal static byte __PropertyMask_bOverride_ColorGain;
+
+	internal static int __PropertyOffset_bOverride_ColorOffset;
+
+	internal static byte __PropertyMask_bOverride_ColorOffset;
+
+	internal static int __PropertyOffset_bOverride_ColorSaturationShadows;
+
+	internal static byte __PropertyMask_bOverride_ColorSaturationShadows;
+
+	internal static int __PropertyOffset_bOverride_ColorContrastShadows;
+
+	internal static byte __PropertyMask_bOverride_ColorContrastShadows;
+
+	internal static int __PropertyOffset_bOverride_ColorGammaShadows;
+
+	internal static byte __PropertyMask_bOverride_ColorGammaShadows;
+
+	internal static int __PropertyOffset_bOverride_ColorGainShadows;
+
+	internal static byte __PropertyMask_bOverride_ColorGainShadows;
+
+	internal static int __PropertyOffset_bOverride_ColorOffsetShadows;
+
+	internal static byte __PropertyMask_bOverride_ColorOffsetShadows;
+
+	internal static int __PropertyOffset_bOverride_ColorSaturationMidtones;
+
+	internal static byte __PropertyMask_bOverride_ColorSaturationMidtones;
+
+	internal static int __PropertyOffset_bOverride_ColorContrastMidtones;
+
+	internal static byte __PropertyMask_bOverride_ColorContrastMidtones;
+
+	internal static int __PropertyOffset_bOverride_ColorGammaMidtones;
+
+	internal static byte __PropertyMask_bOverride_ColorGammaMidtones;
+
+	internal static int __PropertyOffset_bOverride_ColorGainMidtones;
+
+	internal static byte __PropertyMask_bOverride_ColorGainMidtones;
+
+	internal static int __PropertyOffset_bOverride_ColorOffsetMidtones;
+
+	internal static byte __PropertyMask_bOverride_ColorOffsetMidtones;
+
+	internal static int __PropertyOffset_bOverride_ColorSaturationHighlights;
+
+	internal static byte __PropertyMask_bOverride_ColorSaturationHighlights;
+
+	internal static int __PropertyOffset_bOverride_ColorContrastHighlights;
+
+	internal static byte __PropertyMask_bOverride_ColorContrastHighlights;
+
+	internal static int __PropertyOffset_bOverride_ColorGammaHighlights;
+
+	internal static byte __PropertyMask_bOverride_ColorGammaHighlights;
+
+	internal static int __PropertyOffset_bOverride_ColorGainHighlights;
+
+	internal static byte __PropertyMask_bOverride_ColorGainHighlights;
+
+	internal static int __PropertyOffset_bOverride_ColorOffsetHighlights;
+
+	internal static byte __PropertyMask_bOverride_ColorOffsetHighlights;
+
+	internal static int __PropertyOffset_bOverride_ColorCorrectionShadowsMax;
+
+	internal static byte __PropertyMask_bOverride_ColorCorrectionShadowsMax;
+
+	internal static int __PropertyOffset_bOverride_ColorCorrectionHighlightsMin;
+
+	internal static byte __PropertyMask_bOverride_ColorCorrectionHighlightsMin;
+
+	internal static int __PropertyOffset_bOverride_BlueCorrection;
+
+	internal static byte __PropertyMask_bOverride_BlueCorrection;
+
+	internal static int __PropertyOffset_bOverride_ExpandGamut;
+
+	internal static byte __PropertyMask_bOverride_ExpandGamut;
+
+	internal static int __PropertyOffset_bOverride_ToneCurveAmount;
+
+	internal static byte __PropertyMask_bOverride_ToneCurveAmount;
+
+	internal static int __PropertyOffset_bOverride_FilmWhitePoint;
+
+	internal static byte __PropertyMask_bOverride_FilmWhitePoint;
+
+	internal static int __PropertyOffset_bOverride_FilmSaturation;
+
+	internal static byte __PropertyMask_bOverride_FilmSaturation;
+
+	internal static int __PropertyOffset_bOverride_FilmChannelMixerRed;
+
+	internal static byte __PropertyMask_bOverride_FilmChannelMixerRed;
+
+	internal static int __PropertyOffset_bOverride_FilmChannelMixerGreen;
+
+	internal static byte __PropertyMask_bOverride_FilmChannelMixerGreen;
+
+	internal static int __PropertyOffset_bOverride_FilmChannelMixerBlue;
+
+	internal static byte __PropertyMask_bOverride_FilmChannelMixerBlue;
+
+	internal static int __PropertyOffset_bOverride_FilmContrast;
+
+	internal static byte __PropertyMask_bOverride_FilmContrast;
+
+	internal static int __PropertyOffset_bOverride_FilmDynamicRange;
+
+	internal static byte __PropertyMask_bOverride_FilmDynamicRange;
+
+	internal static int __PropertyOffset_bOverride_FilmHealAmount;
+
+	internal static byte __PropertyMask_bOverride_FilmHealAmount;
+
+	internal static int __PropertyOffset_bOverride_FilmToeAmount;
+
+	internal static byte __PropertyMask_bOverride_FilmToeAmount;
+
+	internal static int __PropertyOffset_bOverride_FilmShadowTint;
+
+	internal static byte __PropertyMask_bOverride_FilmShadowTint;
+
+	internal static int __PropertyOffset_bOverride_FilmShadowTintBlend;
+
+	internal static byte __PropertyMask_bOverride_FilmShadowTintBlend;
+
+	internal static int __PropertyOffset_bOverride_FilmShadowTintAmount;
+
+	internal static byte __PropertyMask_bOverride_FilmShadowTintAmount;
+
+	internal static int __PropertyOffset_bOverride_FilmSlope;
+
+	internal static byte __PropertyMask_bOverride_FilmSlope;
+
+	internal static int __PropertyOffset_bOverride_FilmToe;
+
+	internal static byte __PropertyMask_bOverride_FilmToe;
+
+	internal static int __PropertyOffset_bOverride_FilmShoulder;
+
+	internal static byte __PropertyMask_bOverride_FilmShoulder;
+
+	internal static int __PropertyOffset_bOverride_FilmBlackClip;
+
+	internal static byte __PropertyMask_bOverride_FilmBlackClip;
+
+	internal static int __PropertyOffset_bOverride_FilmWhiteClip;
+
+	internal static byte __PropertyMask_bOverride_FilmWhiteClip;
+
+	internal static int __PropertyOffset_bOverride_SceneColorTint;
+
+	internal static byte __PropertyMask_bOverride_SceneColorTint;
+
+	internal static int __PropertyOffset_bOverride_DecalSaturation;
+
+	internal static byte __PropertyMask_bOverride_DecalSaturation;
+
+	internal static int __PropertyOffset_bOverride_DecalOpacity;
+
+	internal static byte __PropertyMask_bOverride_DecalOpacity;
+
+	internal static int __PropertyOffset_bOverride_TranslucentColorTint;
+
+	internal static byte __PropertyMask_bOverride_TranslucentColorTint;
+
+	internal static int __PropertyOffset_bOverride_SceneColorDesaturate;
+
+	internal static byte __PropertyMask_bOverride_SceneColorDesaturate;
+
+	internal static int __PropertyOffset_bOverride_SceneObjectSaturation;
+
+	internal static byte __PropertyMask_bOverride_SceneObjectSaturation;
+
+	internal static int __PropertyOffset_bOverride_SceneColorClear;
+
+	internal static byte __PropertyMask_bOverride_SceneColorClear;
+
+	internal static int __PropertyOffset_bOverride_SceneColorClearColor;
+
+	internal static byte __PropertyMask_bOverride_SceneColorClearColor;
+
+	internal static int __PropertyOffset_bOverride_SceneColorClearCenter;
+
+	internal static byte __PropertyMask_bOverride_SceneColorClearCenter;
+
+	internal static int __PropertyOffset_bOverride_SceneColorClearRadius;
+
+	internal static byte __PropertyMask_bOverride_SceneColorClearRadius;
+
+	internal static int __PropertyOffset_bOverride_SceneColorClearFadeDistance;
+
+	internal static byte __PropertyMask_bOverride_SceneColorClearFadeDistance;
+
+	internal static int __PropertyOffset_bOverride_TranslucentColorDesaturate;
+
+	internal static byte __PropertyMask_bOverride_TranslucentColorDesaturate;
+
+	internal static int __PropertyOffset_bOverride_FightTranslucentNoDesaturate;
+
+	internal static byte __PropertyMask_bOverride_FightTranslucentNoDesaturate;
+
+	internal static int __PropertyOffset_bOverride_SceneTranslucentColorTint;
+
+	internal static byte __PropertyMask_bOverride_SceneTranslucentColorTint;
+
+	internal static int __PropertyOffset_bOverride_SceneEmissiveTint;
+
+	internal static byte __PropertyMask_bOverride_SceneEmissiveTint;
+
+	internal static int __PropertyOffset_bOverride_SceneTranslucentColorDesaturate;
+
+	internal static byte __PropertyMask_bOverride_SceneTranslucentColorDesaturate;
+
+	internal static int __PropertyOffset_bOverride_EnableSPD;
+
+	internal static byte __PropertyMask_bOverride_EnableSPD;
+
+	internal static int __PropertyOffset_bOverride_SceneFringeIntensity;
+
+	internal static byte __PropertyMask_bOverride_SceneFringeIntensity;
+
+	internal static int __PropertyOffset_bOverride_ChromaticAberrationStartOffset;
+
+	internal static byte __PropertyMask_bOverride_ChromaticAberrationStartOffset;
+
+	internal static int __PropertyOffset_bOverride_BaoChromaticAberrationIntensity;
+
+	internal static byte __PropertyMask_bOverride_BaoChromaticAberrationIntensity;
+
+	internal static int __PropertyOffset_bOverride_BaoChromaticAberrationMaskCenter;
+
+	internal static byte __PropertyMask_bOverride_BaoChromaticAberrationMaskCenter;
+
+	internal static int __PropertyOffset_bOverride_BaoChromaticAberrationYScale;
+
+	internal static byte __PropertyMask_bOverride_BaoChromaticAberrationYScale;
+
+	internal static int __PropertyOffset_bOverride_BaoChromaticAberrationYPan;
+
+	internal static byte __PropertyMask_bOverride_BaoChromaticAberrationYPan;
+
+	internal static int __PropertyOffset_bOverride_bMegaLights;
+
+	internal static byte __PropertyMask_bOverride_bMegaLights;
+
+	internal static int __PropertyOffset_bOverride_AmbientCubemapTint;
+
+	internal static byte __PropertyMask_bOverride_AmbientCubemapTint;
+
+	internal static int __PropertyOffset_bOverride_AmbientCubemapIntensity;
+
+	internal static byte __PropertyMask_bOverride_AmbientCubemapIntensity;
+
+	internal static int __PropertyOffset_bOverride_BloomMethod;
+
+	internal static byte __PropertyMask_bOverride_BloomMethod;
+
+	internal static int __PropertyOffset_bOverride_BloomIntensity;
+
+	internal static byte __PropertyMask_bOverride_BloomIntensity;
+
+	internal static int __PropertyOffset_bOverride_KuroFoliageMaterialAO;
+
+	internal static byte __PropertyMask_bOverride_KuroFoliageMaterialAO;
+
+	internal static int __PropertyOffset_bOverride_KuroFoliageScreenSpaceAO;
+
+	internal static byte __PropertyMask_bOverride_KuroFoliageScreenSpaceAO;
+
+	internal static int __PropertyOffset_bOverride_UseFixCharacterRim;
+
+	internal static byte __PropertyMask_bOverride_UseFixCharacterRim;
+
+	internal static int __PropertyOffset_bOverride_FixCharacterRimAngleV;
+
+	internal static byte __PropertyMask_bOverride_FixCharacterRimAngleV;
+
+	internal static int __PropertyOffset_bOverride_FixCharacterRimAngleH;
+
+	internal static byte __PropertyMask_bOverride_FixCharacterRimAngleH;
+
+	internal static int __PropertyOffset_bOverride_UseCustomRim;
+
+	internal static byte __PropertyMask_bOverride_UseCustomRim;
+
+	internal static int __PropertyOffset_bOverride_CustomRimColor_Stencil1;
+
+	internal static byte __PropertyMask_bOverride_CustomRimColor_Stencil1;
+
+	internal static int __PropertyOffset_bOverride_FixCharacterRimAngleV_Stencil1;
+
+	internal static byte __PropertyMask_bOverride_FixCharacterRimAngleV_Stencil1;
+
+	internal static int __PropertyOffset_bOverride_FixCharacterRimAngleH_Stencil1;
+
+	internal static byte __PropertyMask_bOverride_FixCharacterRimAngleH_Stencil1;
+
+	internal static int __PropertyOffset_bOverride_CustomRimColor_Stencil2;
+
+	internal static byte __PropertyMask_bOverride_CustomRimColor_Stencil2;
+
+	internal static int __PropertyOffset_bOverride_FixCharacterRimAngleV_Stencil2;
+
+	internal static byte __PropertyMask_bOverride_FixCharacterRimAngleV_Stencil2;
+
+	internal static int __PropertyOffset_bOverride_FixCharacterRimAngleH_Stencil2;
+
+	internal static byte __PropertyMask_bOverride_FixCharacterRimAngleH_Stencil2;
+
+	internal static int __PropertyOffset_bOverride_CustomRimColor_Stencil3;
+
+	internal static byte __PropertyMask_bOverride_CustomRimColor_Stencil3;
+
+	internal static int __PropertyOffset_bOverride_FixCharacterRimAngleV_Stencil3;
+
+	internal static byte __PropertyMask_bOverride_FixCharacterRimAngleV_Stencil3;
+
+	internal static int __PropertyOffset_bOverride_FixCharacterRimAngleH_Stencil3;
+
+	internal static byte __PropertyMask_bOverride_FixCharacterRimAngleH_Stencil3;
+
+	internal static int __PropertyOffset_bOverride_KuroBloomIntensity;
+
+	internal static byte __PropertyMask_bOverride_KuroBloomIntensity;
+
+	internal static int __PropertyOffset_bOverride_KuroBloomThreshold;
+
+	internal static byte __PropertyMask_bOverride_KuroBloomThreshold;
+
+	internal static int __PropertyOffset_bOverride_EnableSplitCharBloom;
+
+	internal static byte __PropertyMask_bOverride_EnableSplitCharBloom;
+
+	internal static int __PropertyOffset_bOverride_EnableExtraCharBloomOffset;
+
+	internal static byte __PropertyMask_bOverride_EnableExtraCharBloomOffset;
+
+	internal static int __PropertyOffset_bOverride_KuroCharacterBloomIntensity;
+
+	internal static byte __PropertyMask_bOverride_KuroCharacterBloomIntensity;
+
+	internal static int __PropertyOffset_bOverride_KuroCharacterBloomThreshold;
+
+	internal static byte __PropertyMask_bOverride_KuroCharacterBloomThreshold;
+
+	internal static int __PropertyOffset_bOverride_KuroExtraCharacterBloomIntensityOffset;
+
+	internal static byte __PropertyMask_bOverride_KuroExtraCharacterBloomIntensityOffset;
+
+	internal static int __PropertyOffset_bOverride_KuroExtraCharacterBloomThresholdOffset;
+
+	internal static byte __PropertyMask_bOverride_KuroExtraCharacterBloomThresholdOffset;
+
+	internal static int __PropertyOffset_bOverride_SunDirBloomIntensity;
+
+	internal static byte __PropertyMask_bOverride_SunDirBloomIntensity;
+
+	internal static int __PropertyOffset_bOverride_KuroBloomCombineParameter;
+
+	internal static byte __PropertyMask_bOverride_KuroBloomCombineParameter;
+
+	internal static int __PropertyOffset_bOverride_KuroBloomStreakIntensity;
+
+	internal static byte __PropertyMask_bOverride_KuroBloomStreakIntensity;
+
+	internal static int __PropertyOffset_bOverride_KuroBloomStreakThreshold;
+
+	internal static byte __PropertyMask_bOverride_KuroBloomStreakThreshold;
+
+	internal static int __PropertyOffset_bOverride_TranslucentBloomStreakIntensity;
+
+	internal static byte __PropertyMask_bOverride_TranslucentBloomStreakIntensity;
+
+	internal static int __PropertyOffset_bOverride_TranslucentBloomStreakThreshold;
+
+	internal static byte __PropertyMask_bOverride_TranslucentBloomStreakThreshold;
+
+	internal static int __PropertyOffset_bOverride_KuroBloomStreakLength;
+
+	internal static byte __PropertyMask_bOverride_KuroBloomStreakLength;
+
+	internal static int __PropertyOffset_bOverride_KuroBloomStreakMipLevel;
+
+	internal static byte __PropertyMask_bOverride_KuroBloomStreakMipLevel;
+
+	internal static int __PropertyOffset_bOverride_KuroBloomStreakRatio;
+
+	internal static byte __PropertyMask_bOverride_KuroBloomStreakRatio;
+
+	internal static int __PropertyOffset_bOverride_KuroBloomStreakOrientation;
+
+	internal static byte __PropertyMask_bOverride_KuroBloomStreakOrientation;
+
+	internal static int __PropertyOffset_bOverride_BlackWhiteFlashIntensity;
+
+	internal static byte __PropertyMask_bOverride_BlackWhiteFlashIntensity;
+
+	internal static int __PropertyOffset_bOverride_BlackWhiteFlashFactor;
+
+	internal static byte __PropertyMask_bOverride_BlackWhiteFlashFactor;
+
+	internal static int __PropertyOffset_bOverride_BlackWhiteFlashThreshold;
+
+	internal static byte __PropertyMask_bOverride_BlackWhiteFlashThreshold;
+
+	internal static int __PropertyOffset_bOverride_BlackWhiteFlashBlackAreaColor;
+
+	internal static byte __PropertyMask_bOverride_BlackWhiteFlashBlackAreaColor;
+
+	internal static int __PropertyOffset_bOverride_BlackWhiteFlashWhiteAreaColor;
+
+	internal static byte __PropertyMask_bOverride_BlackWhiteFlashWhiteAreaColor;
+
+	internal static int __PropertyOffset_bOverride_KuroRadialBlurIntensity;
+
+	internal static byte __PropertyMask_bOverride_KuroRadialBlurIntensity;
+
+	internal static int __PropertyOffset_bOverride_KuroRadialBlurRadius;
+
+	internal static byte __PropertyMask_bOverride_KuroRadialBlurRadius;
+
+	internal static int __PropertyOffset_bOverride_KuroRadialBlurHardness;
+
+	internal static byte __PropertyMask_bOverride_KuroRadialBlurHardness;
+
+	internal static int __PropertyOffset_bOverride_KuroRadialBlurCenter;
+
+	internal static byte __PropertyMask_bOverride_KuroRadialBlurCenter;
+
+	internal static int __PropertyOffset_bOverride_UseClampRadialBlurCenter;
+
+	internal static byte __PropertyMask_bOverride_UseClampRadialBlurCenter;
+
+	internal static int __PropertyOffset_bOverride_KuroRadialBlurPassNumber;
+
+	internal static byte __PropertyMask_bOverride_KuroRadialBlurPassNumber;
+
+	internal static int __PropertyOffset_bOverride_KuroRadialBlurSampleNumber;
+
+	internal static byte __PropertyMask_bOverride_KuroRadialBlurSampleNumber;
+
+	internal static int __PropertyOffset_bOverride_KuroRadialBlurMask;
+
+	internal static byte __PropertyMask_bOverride_KuroRadialBlurMask;
+
+	internal static int __PropertyOffset_bOverride_KuroRadialBlurMaskScale;
+
+	internal static byte __PropertyMask_bOverride_KuroRadialBlurMaskScale;
+
+	internal static int __PropertyOffset_bOverride_KuroRadialBlurMaskOffset;
+
+	internal static byte __PropertyMask_bOverride_KuroRadialBlurMaskOffset;
+
+	internal static int __PropertyOffset_bOverride_ScreenSoftIntensity;
+
+	internal static byte __PropertyMask_bOverride_ScreenSoftIntensity;
+
+	internal static int __PropertyOffset_bOverride_ScreenSoftThreshold;
+
+	internal static byte __PropertyMask_bOverride_ScreenSoftThreshold;
+
+	internal static int __PropertyOffset_bOverride_ScreenSoftDistance;
+
+	internal static byte __PropertyMask_bOverride_ScreenSoftDistance;
+
+	internal static int __PropertyOffset_bOverride_ScreenSoftSkyBloomCompensation;
+
+	internal static byte __PropertyMask_bOverride_ScreenSoftSkyBloomCompensation;
+
+	internal static int __PropertyOffset_bOverride_ScreenSoftRange;
+
+	internal static byte __PropertyMask_bOverride_ScreenSoftRange;
+
+	internal static int __PropertyOffset_bOverride_ScreenSoftOverflowDistance;
+
+	internal static byte __PropertyMask_bOverride_ScreenSoftOverflowDistance;
+
+	internal static int __PropertyOffset_bOverride_ScreenSoftSunExposure;
+
+	internal static byte __PropertyMask_bOverride_ScreenSoftSunExposure;
+
+	internal static int __PropertyOffset_bOverride_ScreenSoftHighQuality;
+
+	internal static byte __PropertyMask_bOverride_ScreenSoftHighQuality;
+
+	internal static int __PropertyOffset_bOverride_MobileScreenSoftIntensity;
+
+	internal static byte __PropertyMask_bOverride_MobileScreenSoftIntensity;
+
+	internal static int __PropertyOffset_bOverride_MobileScreenSoftThreshold;
+
+	internal static byte __PropertyMask_bOverride_MobileScreenSoftThreshold;
+
+	internal static int __PropertyOffset_bOverride_MobileScreenSoftDistance;
+
+	internal static byte __PropertyMask_bOverride_MobileScreenSoftDistance;
+
+	internal static int __PropertyOffset_bOverride_ScreenLeakTexture;
+
+	internal static byte __PropertyMask_bOverride_ScreenLeakTexture;
+
+	internal static int __PropertyOffset_bOverride_ScreenLeakTextureIntensity;
+
+	internal static byte __PropertyMask_bOverride_ScreenLeakTextureIntensity;
+
+	internal static int __PropertyOffset_bOverride_FFTIntensity;
+
+	internal static byte __PropertyMask_bOverride_FFTIntensity;
+
+	internal static int __PropertyOffset_bOverride_FFTThreshold;
+
+	internal static byte __PropertyMask_bOverride_FFTThreshold;
+
+	internal static int __PropertyOffset_bOverride_FFTTexture;
+
+	internal static byte __PropertyMask_bOverride_FFTTexture;
+
+	internal static int __PropertyOffset_bOverride_FFTScatterDispersion;
+
+	internal static byte __PropertyMask_bOverride_FFTScatterDispersion;
+
+	internal static int __PropertyOffset_bOverride_FFTSize;
+
+	internal static byte __PropertyMask_bOverride_FFTSize;
+
+	internal static int __PropertyOffset_bOverride_FFTPreFilterMin;
+
+	internal static byte __PropertyMask_bOverride_FFTPreFilterMin;
+
+	internal static int __PropertyOffset_bOverride_FFTPreFilterMax;
+
+	internal static byte __PropertyMask_bOverride_FFTPreFilterMax;
+
+	internal static int __PropertyOffset_bOverride_FFTPreFilterMult;
+
+	internal static byte __PropertyMask_bOverride_FFTPreFilterMult;
+
+	internal static int __PropertyOffset_bOverride_FFTBufferScale;
+
+	internal static byte __PropertyMask_bOverride_FFTBufferScale;
+
+	internal static int __PropertyOffset_bOverride_FFTDistance;
+
+	internal static byte __PropertyMask_bOverride_FFTDistance;
+
+	internal static int __PropertyOffset_bOverride_FFTHidenSky;
+
+	internal static byte __PropertyMask_bOverride_FFTHidenSky;
+
+	internal static int __PropertyOffset_bOverride_FFTHidenTranslucent;
+
+	internal static byte __PropertyMask_bOverride_FFTHidenTranslucent;
+
+	internal static int __PropertyOffset_bOverride_FFTBeforeTranslucency;
+
+	internal static byte __PropertyMask_bOverride_FFTBeforeTranslucency;
+
+	internal static int __PropertyOffset_bOverride_ToonFFTIntensity;
+
+	internal static byte __PropertyMask_bOverride_ToonFFTIntensity;
+
+	internal static int __PropertyOffset_bOverride_ToonFFTThreshold;
+
+	internal static byte __PropertyMask_bOverride_ToonFFTThreshold;
+
+	internal static int __PropertyOffset_bOverride_ToonFFTTexture;
+
+	internal static byte __PropertyMask_bOverride_ToonFFTTexture;
+
+	internal static int __PropertyOffset_bOverride_ToonFFTScatterDispersion;
+
+	internal static byte __PropertyMask_bOverride_ToonFFTScatterDispersion;
+
+	internal static int __PropertyOffset_bOverride_ToonFFTSize;
+
+	internal static byte __PropertyMask_bOverride_ToonFFTSize;
+
+	internal static int __PropertyOffset_bOverride_SeparateTranslucencyBlurSize;
+
+	internal static byte __PropertyMask_bOverride_SeparateTranslucencyBlurSize;
+
+	internal static int __PropertyOffset_bOverride_LightFadeScale;
+
+	internal static byte __PropertyMask_bOverride_LightFadeScale;
+
+	internal static int __PropertyOffset_bOverride_KuroDataDistortionNoiseIntensity;
+
+	internal static byte __PropertyMask_bOverride_KuroDataDistortionNoiseIntensity;
+
+	internal static int __PropertyOffset_bOverride_KuroDataDistortionNoiseTexture;
+
+	internal static byte __PropertyMask_bOverride_KuroDataDistortionNoiseTexture;
+
+	internal static int __PropertyOffset_bOverride_KuroDataDistortionNoiseTextureUVScaleBias;
+
+	internal static byte __PropertyMask_bOverride_KuroDataDistortionNoiseTextureUVScaleBias;
+
+	internal static int __PropertyOffset_bOverride_KuroDataDistortionNoiseSize;
+
+	internal static byte __PropertyMask_bOverride_KuroDataDistortionNoiseSize;
+
+	internal static int __PropertyOffset_bOverride_KuroDataDistortionNoiseBias;
+
+	internal static byte __PropertyMask_bOverride_KuroDataDistortionNoiseBias;
+
+	internal static int __PropertyOffset_bOverride_KuroDataDistortionSignalIntensity;
+
+	internal static byte __PropertyMask_bOverride_KuroDataDistortionSignalIntensity;
+
+	internal static int __PropertyOffset_bOverride_KuroDataDistortionRandomColorSize;
+
+	internal static byte __PropertyMask_bOverride_KuroDataDistortionRandomColorSize;
+
+	internal static int __PropertyOffset_bOverride_KuroDataDistortionSinWaveParameters;
+
+	internal static byte __PropertyMask_bOverride_KuroDataDistortionSinWaveParameters;
+
+	internal static int __PropertyOffset_bOverride_KuroDataDistortionColorTint;
+
+	internal static byte __PropertyMask_bOverride_KuroDataDistortionColorTint;
+
+	internal static int __PropertyOffset_bOverride_BloomThreshold;
+
+	internal static byte __PropertyMask_bOverride_BloomThreshold;
+
+	internal static int __PropertyOffset_bOverride_Bloom1Tint;
+
+	internal static byte __PropertyMask_bOverride_Bloom1Tint;
+
+	internal static int __PropertyOffset_bOverride_Bloom1Size;
+
+	internal static byte __PropertyMask_bOverride_Bloom1Size;
+
+	internal static int __PropertyOffset_bOverride_Bloom2Size;
+
+	internal static byte __PropertyMask_bOverride_Bloom2Size;
+
+	internal static int __PropertyOffset_bOverride_Bloom2Tint;
+
+	internal static byte __PropertyMask_bOverride_Bloom2Tint;
+
+	internal static int __PropertyOffset_bOverride_Bloom3Tint;
+
+	internal static byte __PropertyMask_bOverride_Bloom3Tint;
+
+	internal static int __PropertyOffset_bOverride_Bloom3Size;
+
+	internal static byte __PropertyMask_bOverride_Bloom3Size;
+
+	internal static int __PropertyOffset_bOverride_Bloom4Tint;
+
+	internal static byte __PropertyMask_bOverride_Bloom4Tint;
+
+	internal static int __PropertyOffset_bOverride_Bloom4Size;
+
+	internal static byte __PropertyMask_bOverride_Bloom4Size;
+
+	internal static int __PropertyOffset_bOverride_Bloom5Tint;
+
+	internal static byte __PropertyMask_bOverride_Bloom5Tint;
+
+	internal static int __PropertyOffset_bOverride_Bloom5Size;
+
+	internal static byte __PropertyMask_bOverride_Bloom5Size;
+
+	internal static int __PropertyOffset_bOverride_Bloom6Tint;
+
+	internal static byte __PropertyMask_bOverride_Bloom6Tint;
+
+	internal static int __PropertyOffset_bOverride_Bloom6Size;
+
+	internal static byte __PropertyMask_bOverride_Bloom6Size;
+
+	internal static int __PropertyOffset_bOverride_BloomSizeScale;
+
+	internal static byte __PropertyMask_bOverride_BloomSizeScale;
+
+	internal static int __PropertyOffset_bOverride_BloomConvolutionPreFilter_DEPRECATED;
+
+	internal static byte __PropertyMask_bOverride_BloomConvolutionPreFilter_DEPRECATED;
+
+	internal static int __PropertyOffset_bOverride_BloomDirtMaskIntensity;
+
+	internal static byte __PropertyMask_bOverride_BloomDirtMaskIntensity;
+
+	internal static int __PropertyOffset_bOverride_BloomDirtMaskTint;
+
+	internal static byte __PropertyMask_bOverride_BloomDirtMaskTint;
+
+	internal static int __PropertyOffset_bOverride_BloomDirtMask;
+
+	internal static byte __PropertyMask_bOverride_BloomDirtMask;
+
+	internal static int __PropertyOffset_bOverride_CameraShutterSpeed;
+
+	internal static byte __PropertyMask_bOverride_CameraShutterSpeed;
+
+	internal static int __PropertyOffset_bOverride_CameraISO;
+
+	internal static byte __PropertyMask_bOverride_CameraISO;
+
+	internal static int __PropertyOffset_bOverride_AutoExposureMethod;
+
+	internal static byte __PropertyMask_bOverride_AutoExposureMethod;
+
+	internal static int __PropertyOffset_bOverride_AutoExposureLowPercent;
+
+	internal static byte __PropertyMask_bOverride_AutoExposureLowPercent;
+
+	internal static int __PropertyOffset_bOverride_AutoExposureHighPercent;
+
+	internal static byte __PropertyMask_bOverride_AutoExposureHighPercent;
+
+	internal static int __PropertyOffset_bOverride_AutoExposureMinBrightness;
+
+	internal static byte __PropertyMask_bOverride_AutoExposureMinBrightness;
+
+	internal static int __PropertyOffset_bOverride_AutoExposureMaxBrightness;
+
+	internal static byte __PropertyMask_bOverride_AutoExposureMaxBrightness;
+
+	internal static int __PropertyOffset_bOverride_AutoExposureCalibrationConstant_DEPRECATED;
+
+	internal static byte __PropertyMask_bOverride_AutoExposureCalibrationConstant_DEPRECATED;
+
+	internal static int __PropertyOffset_bOverride_AutoExposureSpeedUp;
+
+	internal static byte __PropertyMask_bOverride_AutoExposureSpeedUp;
+
+	internal static int __PropertyOffset_bOverride_AutoExposureSpeedDown;
+
+	internal static byte __PropertyMask_bOverride_AutoExposureSpeedDown;
+
+	internal static int __PropertyOffset_bOverride_AutoExposureBias;
+
+	internal static byte __PropertyMask_bOverride_AutoExposureBias;
+
+	internal static int __PropertyOffset_bOverride_AutoExposureBiasCurve;
+
+	internal static byte __PropertyMask_bOverride_AutoExposureBiasCurve;
+
+	internal static int __PropertyOffset_bOverride_AutoExposureMeterMask;
+
+	internal static byte __PropertyMask_bOverride_AutoExposureMeterMask;
+
+	internal static int __PropertyOffset_bOverride_AutoExposureApplyPhysicalCameraExposure;
+
+	internal static byte __PropertyMask_bOverride_AutoExposureApplyPhysicalCameraExposure;
+
+	internal static int __PropertyOffset_bOverride_HistogramLogMin;
+
+	internal static byte __PropertyMask_bOverride_HistogramLogMin;
+
+	internal static int __PropertyOffset_bOverride_HistogramLogMax;
+
+	internal static byte __PropertyMask_bOverride_HistogramLogMax;
+
+	internal static int __PropertyOffset_bOverride_LocalExposureMethod;
+
+	internal static byte __PropertyMask_bOverride_LocalExposureMethod;
+
+	internal static int __PropertyOffset_bOverride_LocalExposureContrastScale_DEPRECATED;
+
+	internal static byte __PropertyMask_bOverride_LocalExposureContrastScale_DEPRECATED;
+
+	internal static int __PropertyOffset_bOverride_LocalExposureHighlightContrastScale;
+
+	internal static byte __PropertyMask_bOverride_LocalExposureHighlightContrastScale;
+
+	internal static int __PropertyOffset_bOverride_LocalExposureShadowContrastScale;
+
+	internal static byte __PropertyMask_bOverride_LocalExposureShadowContrastScale;
+
+	internal static int __PropertyOffset_bOverride_LocalExposureHighlightContrastCurve;
+
+	internal static byte __PropertyMask_bOverride_LocalExposureHighlightContrastCurve;
+
+	internal static int __PropertyOffset_bOverride_LocalExposureShadowContrastCurve;
+
+	internal static byte __PropertyMask_bOverride_LocalExposureShadowContrastCurve;
+
+	internal static int __PropertyOffset_bOverride_LocalExposureHighlightThreshold;
+
+	internal static byte __PropertyMask_bOverride_LocalExposureHighlightThreshold;
+
+	internal static int __PropertyOffset_bOverride_LocalExposureShadowThreshold;
+
+	internal static byte __PropertyMask_bOverride_LocalExposureShadowThreshold;
+
+	internal static int __PropertyOffset_bOverride_LocalExposureDetailStrength;
+
+	internal static byte __PropertyMask_bOverride_LocalExposureDetailStrength;
+
+	internal static int __PropertyOffset_bOverride_LocalExposureBlurredLuminanceBlend;
+
+	internal static byte __PropertyMask_bOverride_LocalExposureBlurredLuminanceBlend;
+
+	internal static int __PropertyOffset_bOverride_LocalExposureBlurredLuminanceKernelSizePercent;
+
+	internal static byte __PropertyMask_bOverride_LocalExposureBlurredLuminanceKernelSizePercent;
+
+	internal static int __PropertyOffset_bOverride_LocalExposureMiddleGreyBias;
+
+	internal static byte __PropertyMask_bOverride_LocalExposureMiddleGreyBias;
+
+	internal static int __PropertyOffset_bOverride_LensFlareIntensity;
+
+	internal static byte __PropertyMask_bOverride_LensFlareIntensity;
+
+	internal static int __PropertyOffset_bOverride_LensFlareTint;
+
+	internal static byte __PropertyMask_bOverride_LensFlareTint;
+
+	internal static int __PropertyOffset_bOverride_LensFlareTints;
+
+	internal static byte __PropertyMask_bOverride_LensFlareTints;
+
+	internal static int __PropertyOffset_bOverride_LensFlareBokehSize;
+
+	internal static byte __PropertyMask_bOverride_LensFlareBokehSize;
+
+	internal static int __PropertyOffset_bOverride_LensFlareBokehShape;
+
+	internal static byte __PropertyMask_bOverride_LensFlareBokehShape;
+
+	internal static int __PropertyOffset_bOverride_LensFlareThreshold;
+
+	internal static byte __PropertyMask_bOverride_LensFlareThreshold;
+
+	internal static int __PropertyOffset_bOverride_LensFlareOnlySun;
+
+	internal static byte __PropertyMask_bOverride_LensFlareOnlySun;
+
+	internal static int __PropertyOffset_bOverride_LensFlareSunRange;
+
+	internal static byte __PropertyMask_bOverride_LensFlareSunRange;
+
+	internal static int __PropertyOffset_bOverride_LensFlareSunPosition;
+
+	internal static byte __PropertyMask_bOverride_LensFlareSunPosition;
+
+	internal static int __PropertyOffset_bOverride_VignetteIntensity;
+
+	internal static byte __PropertyMask_bOverride_VignetteIntensity;
+
+	internal static int __PropertyOffset_bOverride_VignetteHardness;
+
+	internal static byte __PropertyMask_bOverride_VignetteHardness;
+
+	internal static int __PropertyOffset_bOverride_VignetteXScale;
+
+	internal static byte __PropertyMask_bOverride_VignetteXScale;
+
+	internal static int __PropertyOffset_bOverride_VignetteYScale;
+
+	internal static byte __PropertyMask_bOverride_VignetteYScale;
+
+	internal static int __PropertyOffset_bOverride_VignetteXPos;
+
+	internal static byte __PropertyMask_bOverride_VignetteXPos;
+
+	internal static int __PropertyOffset_bOverride_VignetteYPos;
+
+	internal static byte __PropertyMask_bOverride_VignetteYPos;
+
+	internal static int __PropertyOffset_bOverride_VignetteColor;
+
+	internal static byte __PropertyMask_bOverride_VignetteColor;
+
+	internal static int __PropertyOffset_bOverride_VignetteGain;
+
+	internal static byte __PropertyMask_bOverride_VignetteGain;
+
+	internal static int __PropertyOffset_bOverride_EffectVignetteIntensity;
+
+	internal static byte __PropertyMask_bOverride_EffectVignetteIntensity;
+
+	internal static int __PropertyOffset_bOverride_EffectVignetteHardness;
+
+	internal static byte __PropertyMask_bOverride_EffectVignetteHardness;
+
+	internal static int __PropertyOffset_bOverride_EffectVignetteXScale;
+
+	internal static byte __PropertyMask_bOverride_EffectVignetteXScale;
+
+	internal static int __PropertyOffset_bOverride_EffectVignetteYScale;
+
+	internal static byte __PropertyMask_bOverride_EffectVignetteYScale;
+
+	internal static int __PropertyOffset_bOverride_EffectVignetteXPos;
+
+	internal static byte __PropertyMask_bOverride_EffectVignetteXPos;
+
+	internal static int __PropertyOffset_bOverride_EffectVignetteYPos;
+
+	internal static byte __PropertyMask_bOverride_EffectVignetteYPos;
+
+	internal static int __PropertyOffset_bOverride_EffectVignetteColor;
+
+	internal static byte __PropertyMask_bOverride_EffectVignetteColor;
+
+	internal static int __PropertyOffset_bOverride_EffectVignetteGain;
+
+	internal static byte __PropertyMask_bOverride_EffectVignetteGain;
+
+	internal static int __PropertyOffset_bOverride_GrainIntensity;
+
+	internal static byte __PropertyMask_bOverride_GrainIntensity;
+
+	internal static int __PropertyOffset_bOverride_GrainJitter;
+
+	internal static byte __PropertyMask_bOverride_GrainJitter;
+
+	internal static int __PropertyOffset_bOverride_GrainColorful;
+
+	internal static byte __PropertyMask_bOverride_GrainColorful;
+
+	internal static int __PropertyOffset_bOverride_MainCenterMask;
+
+	internal static byte __PropertyMask_bOverride_MainCenterMask;
+
+	internal static int __PropertyOffset_bOverride_MainCenterMaskRadius;
+
+	internal static byte __PropertyMask_bOverride_MainCenterMaskRadius;
+
+	internal static int __PropertyOffset_bOverride_MainCenterMaskHardness;
+
+	internal static byte __PropertyMask_bOverride_MainCenterMaskHardness;
+
+	internal static int __PropertyOffset_bOverride_MainStartDistance;
+
+	internal static byte __PropertyMask_bOverride_MainStartDistance;
+
+	internal static int __PropertyOffset_bOverride_MainCharacterIntensity;
+
+	internal static byte __PropertyMask_bOverride_MainCharacterIntensity;
+
+	internal static int __PropertyOffset_bOverride_VintageColorIntensity;
+
+	internal static byte __PropertyMask_bOverride_VintageColorIntensity;
+
+	internal static int __PropertyOffset_bOverride_VintageColorBlackPoint;
+
+	internal static byte __PropertyMask_bOverride_VintageColorBlackPoint;
+
+	internal static int __PropertyOffset_bOverride_VintageColorWhitePoint;
+
+	internal static byte __PropertyMask_bOverride_VintageColorWhitePoint;
+
+	internal static int __PropertyOffset_bOverride_VHSLinesColorIntensity;
+
+	internal static byte __PropertyMask_bOverride_VHSLinesColorIntensity;
+
+	internal static int __PropertyOffset_bOverride_VHSLinesDistortIntensity;
+
+	internal static byte __PropertyMask_bOverride_VHSLinesDistortIntensity;
+
+	internal static int __PropertyOffset_bOverride_VHSEffectIntensity;
+
+	internal static byte __PropertyMask_bOverride_VHSEffectIntensity;
+
+	internal static int __PropertyOffset_bOverride_VHSSpecklesIntensity;
+
+	internal static byte __PropertyMask_bOverride_VHSSpecklesIntensity;
+
+	internal static int __PropertyOffset_bOverride_VHSSpecklesAmount;
+
+	internal static byte __PropertyMask_bOverride_VHSSpecklesAmount;
+
+	internal static int __PropertyOffset_bOverride_VHSSpecklesSize;
+
+	internal static byte __PropertyMask_bOverride_VHSSpecklesSize;
+
+	internal static int __PropertyOffset_bOverride_CRTDistortion;
+
+	internal static byte __PropertyMask_bOverride_CRTDistortion;
+
+	internal static int __PropertyOffset_bOverride_VintageColorCenterMask;
+
+	internal static byte __PropertyMask_bOverride_VintageColorCenterMask;
+
+	internal static int __PropertyOffset_bOverride_VintageColorStartDistance;
+
+	internal static byte __PropertyMask_bOverride_VintageColorStartDistance;
+
+	internal static int __PropertyOffset_bOverride_VintageColorCharacterIntensity;
+
+	internal static byte __PropertyMask_bOverride_VintageColorCharacterIntensity;
+
+	internal static int __PropertyOffset_bOverride_VHSLinesCenterMask;
+
+	internal static byte __PropertyMask_bOverride_VHSLinesCenterMask;
+
+	internal static int __PropertyOffset_bOverride_VHSLinesStartDistance;
+
+	internal static byte __PropertyMask_bOverride_VHSLinesStartDistance;
+
+	internal static int __PropertyOffset_bOverride_VHSLinesCharacterIntensity;
+
+	internal static byte __PropertyMask_bOverride_VHSLinesCharacterIntensity;
+
+	internal static int __PropertyOffset_bOverride_VHSEffectCenterMask;
+
+	internal static byte __PropertyMask_bOverride_VHSEffectCenterMask;
+
+	internal static int __PropertyOffset_bOverride_VHSEffectStartDistance;
+
+	internal static byte __PropertyMask_bOverride_VHSEffectStartDistance;
+
+	internal static int __PropertyOffset_bOverride_VHSEffectCharacterIntensity;
+
+	internal static byte __PropertyMask_bOverride_VHSEffectCharacterIntensity;
+
+	internal static int __PropertyOffset_bOverride_VHSSpecklesCenterMask;
+
+	internal static byte __PropertyMask_bOverride_VHSSpecklesCenterMask;
+
+	internal static int __PropertyOffset_bOverride_VHSSpecklesStartDistance;
+
+	internal static byte __PropertyMask_bOverride_VHSSpecklesStartDistance;
+
+	internal static int __PropertyOffset_bOverride_VHSSpecklesCharacterIntensity;
+
+	internal static byte __PropertyMask_bOverride_VHSSpecklesCharacterIntensity;
+
+	internal static int __PropertyOffset_bOverride_AmbientOcclusionIntensity;
+
+	internal static byte __PropertyMask_bOverride_AmbientOcclusionIntensity;
+
+	internal static int __PropertyOffset_bOverride_ToonAmbientOcclusionEnabled;
+
+	internal static byte __PropertyMask_bOverride_ToonAmbientOcclusionEnabled;
+
+	internal static int __PropertyOffset_bOverride_ToonAmbientOcclusionRadius;
+
+	internal static byte __PropertyMask_bOverride_ToonAmbientOcclusionRadius;
+
+	internal static int __PropertyOffset_bOverride_ToonAmbientOcclusionIntensity;
+
+	internal static byte __PropertyMask_bOverride_ToonAmbientOcclusionIntensity;
+
+	internal static int __PropertyOffset_bOverride_ToonAmbientOcclusionPower;
+
+	internal static byte __PropertyMask_bOverride_ToonAmbientOcclusionPower;
+
+	internal static int __PropertyOffset_bOverride_ToonAmbientOcclusionColor;
+
+	internal static byte __PropertyMask_bOverride_ToonAmbientOcclusionColor;
+
+	internal static int __PropertyOffset_bOverride_AmbientOcclusionStaticFraction;
+
+	internal static byte __PropertyMask_bOverride_AmbientOcclusionStaticFraction;
+
+	internal static int __PropertyOffset_bOverride_AmbientOcclusionRadius;
+
+	internal static byte __PropertyMask_bOverride_AmbientOcclusionRadius;
+
+	internal static int __PropertyOffset_bOverride_AmbientOcclusionFadeDistance;
+
+	internal static byte __PropertyMask_bOverride_AmbientOcclusionFadeDistance;
+
+	internal static int __PropertyOffset_bOverride_AmbientOcclusionFadeRadius;
+
+	internal static byte __PropertyMask_bOverride_AmbientOcclusionFadeRadius;
+
+	internal static int __PropertyOffset_bOverride_AmbientOcclusionDistance_DEPRECATED;
+
+	internal static byte __PropertyMask_bOverride_AmbientOcclusionDistance_DEPRECATED;
+
+	internal static int __PropertyOffset_bOverride_AmbientOcclusionRadiusInWS;
+
+	internal static byte __PropertyMask_bOverride_AmbientOcclusionRadiusInWS;
+
+	internal static int __PropertyOffset_bOverride_AmbientOcclusionPower;
+
+	internal static byte __PropertyMask_bOverride_AmbientOcclusionPower;
+
+	internal static int __PropertyOffset_bOverride_AmbientOcclusionBias;
+
+	internal static byte __PropertyMask_bOverride_AmbientOcclusionBias;
+
+	internal static int __PropertyOffset_bOverride_AmbientOcclusionQuality;
+
+	internal static byte __PropertyMask_bOverride_AmbientOcclusionQuality;
+
+	internal static int __PropertyOffset_bOverride_AmbientOcclusionMipBlend;
+
+	internal static byte __PropertyMask_bOverride_AmbientOcclusionMipBlend;
+
+	internal static int __PropertyOffset_bOverride_AmbientOcclusionMipScale;
+
+	internal static byte __PropertyMask_bOverride_AmbientOcclusionMipScale;
+
+	internal static int __PropertyOffset_bOverride_AmbientOcclusionMipThreshold;
+
+	internal static byte __PropertyMask_bOverride_AmbientOcclusionMipThreshold;
+
+	internal static int __PropertyOffset_bOverride_AmbientOcclusionTemporalBlendWeight;
+
+	internal static byte __PropertyMask_bOverride_AmbientOcclusionTemporalBlendWeight;
+
+	internal static int __PropertyOffset_bOverride_RayTracingAO;
+
+	internal static byte __PropertyMask_bOverride_RayTracingAO;
+
+	internal static int __PropertyOffset_bOverride_RayTracingAOSamplesPerPixel;
+
+	internal static byte __PropertyMask_bOverride_RayTracingAOSamplesPerPixel;
+
+	internal static int __PropertyOffset_bOverride_RayTracingAOIntensity;
+
+	internal static byte __PropertyMask_bOverride_RayTracingAOIntensity;
+
+	internal static int __PropertyOffset_bOverride_RayTracingAORadius;
+
+	internal static byte __PropertyMask_bOverride_RayTracingAORadius;
+
+	internal static int __PropertyOffset_bOverride_LPVIntensity;
+
+	internal static byte __PropertyMask_bOverride_LPVIntensity;
+
+	internal static int __PropertyOffset_bOverride_LPVDirectionalOcclusionIntensity;
+
+	internal static byte __PropertyMask_bOverride_LPVDirectionalOcclusionIntensity;
+
+	internal static int __PropertyOffset_bOverride_LPVDirectionalOcclusionRadius;
+
+	internal static byte __PropertyMask_bOverride_LPVDirectionalOcclusionRadius;
+
+	internal static int __PropertyOffset_bOverride_LPVDiffuseOcclusionExponent;
+
+	internal static byte __PropertyMask_bOverride_LPVDiffuseOcclusionExponent;
+
+	internal static int __PropertyOffset_bOverride_LPVSpecularOcclusionExponent;
+
+	internal static byte __PropertyMask_bOverride_LPVSpecularOcclusionExponent;
+
+	internal static int __PropertyOffset_bOverride_LPVDiffuseOcclusionIntensity;
+
+	internal static byte __PropertyMask_bOverride_LPVDiffuseOcclusionIntensity;
+
+	internal static int __PropertyOffset_bOverride_LPVSpecularOcclusionIntensity;
+
+	internal static byte __PropertyMask_bOverride_LPVSpecularOcclusionIntensity;
+
+	internal static int __PropertyOffset_bOverride_LPVSize;
+
+	internal static byte __PropertyMask_bOverride_LPVSize;
+
+	internal static int __PropertyOffset_bOverride_LPVSecondaryOcclusionIntensity;
+
+	internal static byte __PropertyMask_bOverride_LPVSecondaryOcclusionIntensity;
+
+	internal static int __PropertyOffset_bOverride_LPVSecondaryBounceIntensity;
+
+	internal static byte __PropertyMask_bOverride_LPVSecondaryBounceIntensity;
+
+	internal static int __PropertyOffset_bOverride_LPVGeometryVolumeBias;
+
+	internal static byte __PropertyMask_bOverride_LPVGeometryVolumeBias;
+
+	internal static int __PropertyOffset_bOverride_LPVVplInjectionBias;
+
+	internal static byte __PropertyMask_bOverride_LPVVplInjectionBias;
+
+	internal static int __PropertyOffset_bOverride_LPVEmissiveInjectionIntensity;
+
+	internal static byte __PropertyMask_bOverride_LPVEmissiveInjectionIntensity;
+
+	internal static int __PropertyOffset_bOverride_LPVFadeRange;
+
+	internal static byte __PropertyMask_bOverride_LPVFadeRange;
+
+	internal static int __PropertyOffset_bOverride_LPVDirectionalOcclusionFadeRange;
+
+	internal static byte __PropertyMask_bOverride_LPVDirectionalOcclusionFadeRange;
+
+	internal static int __PropertyOffset_bOverride_LumenSkylightLeaking;
+
+	internal static byte __PropertyMask_bOverride_LumenSkylightLeaking;
+
+	internal static int __PropertyOffset_bOverride_IndirectLightingColor;
+
+	internal static byte __PropertyMask_bOverride_IndirectLightingColor;
+
+	internal static int __PropertyOffset_bOverride_IndirectLightingIntensity;
+
+	internal static byte __PropertyMask_bOverride_IndirectLightingIntensity;
+
+	internal static int __PropertyOffset_bOverride_ColorGradingIntensity;
+
+	internal static byte __PropertyMask_bOverride_ColorGradingIntensity;
+
+	internal static int __PropertyOffset_bOverride_ColorGradingLUT;
+
+	internal static byte __PropertyMask_bOverride_ColorGradingLUT;
+
+	internal static int __PropertyOffset_bOverride_DepthOfFieldFocalDistance;
+
+	internal static byte __PropertyMask_bOverride_DepthOfFieldFocalDistance;
+
+	internal static int __PropertyOffset_bOverride_DepthOfFieldFstop;
+
+	internal static byte __PropertyMask_bOverride_DepthOfFieldFstop;
+
+	internal static int __PropertyOffset_bOverride_DepthOfFieldMinFstop;
+
+	internal static byte __PropertyMask_bOverride_DepthOfFieldMinFstop;
+
+	internal static int __PropertyOffset_bOverride_DepthOfFieldBladeCount;
+
+	internal static byte __PropertyMask_bOverride_DepthOfFieldBladeCount;
+
+	internal static int __PropertyOffset_bOverride_DepthOfFieldForegroundBlur;
+
+	internal static byte __PropertyMask_bOverride_DepthOfFieldForegroundBlur;
+
+	internal static int __PropertyOffset_bOverride_DepthOfFieldSensorWidth;
+
+	internal static byte __PropertyMask_bOverride_DepthOfFieldSensorWidth;
+
+	internal static int __PropertyOffset_bOverride_DepthOfFieldDepthBlurRadius;
+
+	internal static byte __PropertyMask_bOverride_DepthOfFieldDepthBlurRadius;
+
+	internal static int __PropertyOffset_bOverride_DepthOfFieldDepthBlurAmount;
+
+	internal static byte __PropertyMask_bOverride_DepthOfFieldDepthBlurAmount;
+
+	internal static int __PropertyOffset_bOverride_DepthOfFieldFocalRegion;
+
+	internal static byte __PropertyMask_bOverride_DepthOfFieldFocalRegion;
+
+	internal static int __PropertyOffset_bOverride_DepthOfFieldNearTransitionRegion;
+
+	internal static byte __PropertyMask_bOverride_DepthOfFieldNearTransitionRegion;
+
+	internal static int __PropertyOffset_bOverride_DepthOfFieldFarTransitionRegion;
+
+	internal static byte __PropertyMask_bOverride_DepthOfFieldFarTransitionRegion;
+
+	internal static int __PropertyOffset_bOverride_DepthOfFieldScale;
+
+	internal static byte __PropertyMask_bOverride_DepthOfFieldScale;
+
+	internal static int __PropertyOffset_bOverride_DepthOfFieldNearBlurSize;
+
+	internal static byte __PropertyMask_bOverride_DepthOfFieldNearBlurSize;
+
+	internal static int __PropertyOffset_bOverride_DepthOfFieldFarBlurSize;
+
+	internal static byte __PropertyMask_bOverride_DepthOfFieldFarBlurSize;
+
+	internal static int __PropertyOffset_bOverride_MobileHQGaussian;
+
+	internal static byte __PropertyMask_bOverride_MobileHQGaussian;
+
+	internal static int __PropertyOffset_bOverride_KuroDangerToggle;
+
+	internal static byte __PropertyMask_bOverride_KuroDangerToggle;
+
+	internal static int __PropertyOffset_bOverride_DepthOfFieldOcclusion;
+
+	internal static byte __PropertyMask_bOverride_DepthOfFieldOcclusion;
+
+	internal static int __PropertyOffset_bOverride_DepthOfFieldSkyFocusDistance;
+
+	internal static byte __PropertyMask_bOverride_DepthOfFieldSkyFocusDistance;
+
+	internal static int __PropertyOffset_bOverride_DepthOfFieldVignetteSize;
+
+	internal static byte __PropertyMask_bOverride_DepthOfFieldVignetteSize;
+
+	internal static int __PropertyOffset_bOverride_MotionBlurAmount;
+
+	internal static byte __PropertyMask_bOverride_MotionBlurAmount;
+
+	internal static int __PropertyOffset_bOverride_MotionBlurMax;
+
+	internal static byte __PropertyMask_bOverride_MotionBlurMax;
+
+	internal static int __PropertyOffset_bOverride_MotionBlurTargetFPS;
+
+	internal static byte __PropertyMask_bOverride_MotionBlurTargetFPS;
+
+	internal static int __PropertyOffset_bOverride_MotionBlurPerObjectSize;
+
+	internal static byte __PropertyMask_bOverride_MotionBlurPerObjectSize;
+
+	internal static int __PropertyOffset_bOverride_ScreenPercentage;
+
+	internal static byte __PropertyMask_bOverride_ScreenPercentage;
+
+	internal static int __PropertyOffset_bOverride_MotionBlurCharacterMask;
+
+	internal static byte __PropertyMask_bOverride_MotionBlurCharacterMask;
+
+	internal static int __PropertyOffset_bOverride_WithOutTranslucent;
+
+	internal static byte __PropertyMask_bOverride_WithOutTranslucent;
+
+	internal static int __PropertyOffset_bOverride_StartPosSwitch;
+
+	internal static byte __PropertyMask_bOverride_StartPosSwitch;
+
+	internal static int __PropertyOffset_bOverride_GrayGradationStartPos;
+
+	internal static byte __PropertyMask_bOverride_GrayGradationStartPos;
+
+	internal static int __PropertyOffset_bOverride_GrayGradationDegree;
+
+	internal static byte __PropertyMask_bOverride_GrayGradationDegree;
+
+	internal static int __PropertyOffset_bOverride_GrayLerpWidth;
+
+	internal static byte __PropertyMask_bOverride_GrayLerpWidth;
+
+	internal static int __PropertyOffset_bOverride_GrayRampColor;
+
+	internal static byte __PropertyMask_bOverride_GrayRampColor;
+
+	internal static int __PropertyOffset_bOverride_GrayRampTint;
+
+	internal static byte __PropertyMask_bOverride_GrayRampTint;
+
+	internal static int __PropertyOffset_bOverride_GrayRampBlendWeight;
+
+	internal static byte __PropertyMask_bOverride_GrayRampBlendWeight;
+
+	internal static int __PropertyOffset_bOverride_SNNIntensity;
+
+	internal static byte __PropertyMask_bOverride_SNNIntensity;
+
+	internal static int __PropertyOffset_bOverride_SNNRoughnessContrast;
+
+	internal static byte __PropertyMask_bOverride_SNNRoughnessContrast;
+
+	internal static int __PropertyOffset_bOverride_SNNMetallicThreshold;
+
+	internal static byte __PropertyMask_bOverride_SNNMetallicThreshold;
+
+	internal static int __PropertyOffset_bOverride_SNNDepthFade;
+
+	internal static byte __PropertyMask_bOverride_SNNDepthFade;
+
+	internal static int __PropertyOffset_bOverride_SNNFoliageIntensity;
+
+	internal static byte __PropertyMask_bOverride_SNNFoliageIntensity;
+
+	internal static int __PropertyOffset_bOverride_SNNStructureIntensity;
+
+	internal static byte __PropertyMask_bOverride_SNNStructureIntensity;
+
+	internal static int __PropertyOffset_bOverride_SNNNoiseIntensity;
+
+	internal static byte __PropertyMask_bOverride_SNNNoiseIntensity;
+
+	internal static int __PropertyOffset_bOverride_SNNEnableSharpen;
+
+	internal static byte __PropertyMask_bOverride_SNNEnableSharpen;
+
+	internal static int __PropertyOffset_bOverride_SNNSharpeness;
+
+	internal static byte __PropertyMask_bOverride_SNNSharpeness;
+
+	internal static int __PropertyOffset_bOverride_SNNSharpenDepthFade;
+
+	internal static byte __PropertyMask_bOverride_SNNSharpenDepthFade;
+
+	internal static int __PropertyOffset_bOverride_SSFSIntensity;
+
+	internal static byte __PropertyMask_bOverride_SSFSIntensity;
+
+	internal static int __PropertyOffset_bOverride_SSFSRadius;
+
+	internal static byte __PropertyMask_bOverride_SSFSRadius;
+
+	internal static int __PropertyOffset_bOverride_SSFSLuminanceWeighting;
+
+	internal static byte __PropertyMask_bOverride_SSFSLuminanceWeighting;
+
+	internal static int __PropertyOffset_bOverride_SSFSSkyAtmosphereIntensity;
+
+	internal static byte __PropertyMask_bOverride_SSFSSkyAtmosphereIntensity;
+
+	internal static int __PropertyOffset_bOverride_SSFSVolumetricFogILSIntensity;
+
+	internal static byte __PropertyMask_bOverride_SSFSVolumetricFogILSIntensity;
+
+	internal static int __PropertyOffset_bOverride_SSFSKuroVolumetricLightILSIntensity;
+
+	internal static byte __PropertyMask_bOverride_SSFSKuroVolumetricLightILSIntensity;
+
+	internal static int __PropertyOffset_bOverride_SSFSStartDistance;
+
+	internal static byte __PropertyMask_bOverride_SSFSStartDistance;
+
+	internal static int __PropertyOffset_bOverride_SSFSMaxDepth;
+
+	internal static byte __PropertyMask_bOverride_SSFSMaxDepth;
+
+	internal static int __PropertyOffset_bOverride_EnableMobileSSFS;
+
+	internal static byte __PropertyMask_bOverride_EnableMobileSSFS;
+
+	internal static int __PropertyOffset_bOverride_MobileSSFSFogDensity;
+
+	internal static byte __PropertyMask_bOverride_MobileSSFSFogDensity;
+
+	internal static int __PropertyOffset_bOverride_MobileSSFSIntensity;
+
+	internal static byte __PropertyMask_bOverride_MobileSSFSIntensity;
+
+	internal static int __PropertyOffset_bOverride_MobileSSFSRadius;
+
+	internal static byte __PropertyMask_bOverride_MobileSSFSRadius;
+
+	internal static int __PropertyOffset_bOverride_MobileSSFSStartDistance;
+
+	internal static byte __PropertyMask_bOverride_MobileSSFSStartDistance;
+
+	internal static int __PropertyOffset_bOverride_KuroSharpenRadius;
+
+	internal static byte __PropertyMask_bOverride_KuroSharpenRadius;
+
+	internal static int __PropertyOffset_bOverride_KuroSharpenAmount;
+
+	internal static byte __PropertyMask_bOverride_KuroSharpenAmount;
+
+	internal static int __PropertyOffset_bOverride_KuroLaplacianAmount;
+
+	internal static byte __PropertyMask_bOverride_KuroLaplacianAmount;
+
+	internal static int __PropertyOffset_bOverride_KuroSharpenIntensity;
+
+	internal static byte __PropertyMask_bOverride_KuroSharpenIntensity;
+
+	internal static int __PropertyOffset_bOverride_KuroToonSharpenIntensity;
+
+	internal static byte __PropertyMask_bOverride_KuroToonSharpenIntensity;
+
+	internal static int __PropertyOffset_bOverride_KuroSharpenDistance;
+
+	internal static byte __PropertyMask_bOverride_KuroSharpenDistance;
+
+	internal static int __PropertyOffset_bOverride_TyndallScaLightIntensity;
+
+	internal static byte __PropertyMask_bOverride_TyndallScaLightIntensity;
+
+	internal static int __PropertyOffset_bOverride_TyndallDarkIntensity;
+
+	internal static byte __PropertyMask_bOverride_TyndallDarkIntensity;
+
+	internal static int __PropertyOffset_bOverride_TyndallScaLightLength;
+
+	internal static byte __PropertyMask_bOverride_TyndallScaLightLength;
+
+	internal static int __PropertyOffset_bOverride_TyndallScaLightColor;
+
+	internal static byte __PropertyMask_bOverride_TyndallScaLightColor;
+
+	internal static int __PropertyOffset_bOverride_TyndallScaLightFade;
+
+	internal static byte __PropertyMask_bOverride_TyndallScaLightFade;
+
+	internal static int __PropertyOffset_bOverride_TyndallScaLightMode;
+
+	internal static byte __PropertyMask_bOverride_TyndallScaLightMode;
+
+	internal static int __PropertyOffset_bOverride_TyndallScaNearFade;
+
+	internal static byte __PropertyMask_bOverride_TyndallScaNearFade;
+
+	internal static int __PropertyOffset_bOverride_TyndallScaDarkFadeDepth;
+
+	internal static byte __PropertyMask_bOverride_TyndallScaDarkFadeDepth;
+
+	internal static int __PropertyOffset_bOverride_TyndallScaMaxDepth;
+
+	internal static byte __PropertyMask_bOverride_TyndallScaMaxDepth;
+
+	internal static int __PropertyOffset_bOverride_EnableCustomPosition;
+
+	internal static byte __PropertyMask_bOverride_EnableCustomPosition;
+
+	internal static int __PropertyOffset_bOverride_TyndallCustomPosition;
+
+	internal static byte __PropertyMask_bOverride_TyndallCustomPosition;
+
+	internal static int __PropertyOffset_bOverride_KuroVolumetricLightEnable;
+
+	internal static byte __PropertyMask_bOverride_KuroVolumetricLightEnable;
+
+	internal static int __PropertyOffset_bOverride_KuroVolumetricLightIntensity;
+
+	internal static byte __PropertyMask_bOverride_KuroVolumetricLightIntensity;
+
+	internal static int __PropertyOffset_bOverride_KuroVolumetricLightColor;
+
+	internal static byte __PropertyMask_bOverride_KuroVolumetricLightColor;
+
+	internal static int __PropertyOffset_bOverride_KuroVolumetricLightPhaseG;
+
+	internal static byte __PropertyMask_bOverride_KuroVolumetricLightPhaseG;
+
+	internal static int __PropertyOffset_bOverride_KuroVolumetricLightMaxDistance;
+
+	internal static byte __PropertyMask_bOverride_KuroVolumetricLightMaxDistance;
+
+	internal static int __PropertyOffset_bOverride_KuroVolumetricLightBlurRadius;
+
+	internal static byte __PropertyMask_bOverride_KuroVolumetricLightBlurRadius;
+
+	internal static int __PropertyOffset_bOverride_KuroVolumetricLightUseColorMask;
+
+	internal static byte __PropertyMask_bOverride_KuroVolumetricLightUseColorMask;
+
+	internal static int __PropertyOffset_bOverride_KuroVolumetricLightColorMaskIntensity;
+
+	internal static byte __PropertyMask_bOverride_KuroVolumetricLightColorMaskIntensity;
+
+	internal static int __PropertyOffset_bOverride_ScreenSpaceReflectionIntensity;
+
+	internal static byte __PropertyMask_bOverride_ScreenSpaceReflectionIntensity;
+
+	internal static int __PropertyOffset_bOverride_ScreenSpaceReflectionQuality;
+
+	internal static byte __PropertyMask_bOverride_ScreenSpaceReflectionQuality;
+
+	internal static int __PropertyOffset_bOverride_ScreenSpaceReflectionMaxRoughness;
+
+	internal static byte __PropertyMask_bOverride_ScreenSpaceReflectionMaxRoughness;
+
+	internal static int __PropertyOffset_bOverride_KuroTonemapA;
+
+	internal static byte __PropertyMask_bOverride_KuroTonemapA;
+
+	internal static int __PropertyOffset_bOverride_KuroTonemapB;
+
+	internal static byte __PropertyMask_bOverride_KuroTonemapB;
+
+	internal static int __PropertyOffset_bOverride_KuroTonemapC;
+
+	internal static byte __PropertyMask_bOverride_KuroTonemapC;
+
+	internal static int __PropertyOffset_bOverride_KuroTonemapD;
+
+	internal static byte __PropertyMask_bOverride_KuroTonemapD;
+
+	internal static int __PropertyOffset_bOverride_KuroTonemapE;
+
+	internal static byte __PropertyMask_bOverride_KuroTonemapE;
+
+	internal static int __PropertyOffset_bOverride_KuroTonemapF;
+
+	internal static byte __PropertyMask_bOverride_KuroTonemapF;
+
+	internal static int __PropertyOffset_bOverride_UseCharacterMask;
+
+	internal static byte __PropertyMask_bOverride_UseCharacterMask;
+
+	internal static int __PropertyOffset_bOverride_ScreenSpaceReflectionRoughnessScale;
+
+	internal static byte __PropertyMask_bOverride_ScreenSpaceReflectionRoughnessScale;
+
+	internal static int __PropertyOffset_bOverride_ReflectionsType;
+
+	internal static byte __PropertyMask_bOverride_ReflectionsType;
+
+	internal static int __PropertyOffset_bOverride_RayTracingReflectionsMaxRoughness;
+
+	internal static byte __PropertyMask_bOverride_RayTracingReflectionsMaxRoughness;
+
+	internal static int __PropertyOffset_bOverride_RayTracingReflectionsMaxBounces;
+
+	internal static byte __PropertyMask_bOverride_RayTracingReflectionsMaxBounces;
+
+	internal static int __PropertyOffset_bOverride_RayTracingReflectionsSamplesPerPixel;
+
+	internal static byte __PropertyMask_bOverride_RayTracingReflectionsSamplesPerPixel;
+
+	internal static int __PropertyOffset_bOverride_RayTracingReflectionsShadows;
+
+	internal static byte __PropertyMask_bOverride_RayTracingReflectionsShadows;
+
+	internal static int __PropertyOffset_bOverride_RayTracingReflectionsTranslucency;
+
+	internal static byte __PropertyMask_bOverride_RayTracingReflectionsTranslucency;
+
+	internal static int __PropertyOffset_bOverride_TranslucencyType;
+
+	internal static byte __PropertyMask_bOverride_TranslucencyType;
+
+	internal static int __PropertyOffset_bOverride_RayTracingTranslucencyMaxRoughness;
+
+	internal static byte __PropertyMask_bOverride_RayTracingTranslucencyMaxRoughness;
+
+	internal static int __PropertyOffset_bOverride_RayTracingTranslucencyRefractionRays;
+
+	internal static byte __PropertyMask_bOverride_RayTracingTranslucencyRefractionRays;
+
+	internal static int __PropertyOffset_bOverride_RayTracingTranslucencySamplesPerPixel;
+
+	internal static byte __PropertyMask_bOverride_RayTracingTranslucencySamplesPerPixel;
+
+	internal static int __PropertyOffset_bOverride_RayTracingTranslucencyShadows;
+
+	internal static byte __PropertyMask_bOverride_RayTracingTranslucencyShadows;
+
+	internal static int __PropertyOffset_bOverride_RayTracingTranslucencyRefraction;
+
+	internal static byte __PropertyMask_bOverride_RayTracingTranslucencyRefraction;
+
+	internal static int __PropertyOffset_bOverride_RayTracingGI;
+
+	internal static byte __PropertyMask_bOverride_RayTracingGI;
+
+	internal static int __PropertyOffset_bOverride_RayTracingGIMaxBounces;
+
+	internal static byte __PropertyMask_bOverride_RayTracingGIMaxBounces;
+
+	internal static int __PropertyOffset_bOverride_RayTracingGISamplesPerPixel;
+
+	internal static byte __PropertyMask_bOverride_RayTracingGISamplesPerPixel;
+
+	internal static int __PropertyOffset_bOverride_PathTracingMaxBounces;
+
+	internal static byte __PropertyMask_bOverride_PathTracingMaxBounces;
+
+	internal static int __PropertyOffset_bOverride_PathTracingSamplesPerPixel;
+
+	internal static byte __PropertyMask_bOverride_PathTracingSamplesPerPixel;
+
+	internal static int __PropertyOffset_bKuroDangerToggle;
+
+	internal static byte __PropertyMask_bKuroDangerToggle;
+
+	internal static int __PropertyOffset_bMobileHQGaussian;
+
+	internal static byte __PropertyMask_bMobileHQGaussian;
+
+	internal static int __PropertyOffset_bOverride_KuroCharacterLUTSplitEnable;
+
+	internal static byte __PropertyMask_bOverride_KuroCharacterLUTSplitEnable;
+
+	internal static int __PropertyOffset_bOverride_KuroCharacterColorGradingLUT;
+
+	internal static byte __PropertyMask_bOverride_KuroCharacterColorGradingLUT;
+
+	internal static int __PropertyOffset_bOverride_KuroCharacterColorGradingLUTLerpIntensity;
+
+	internal static byte __PropertyMask_bOverride_KuroCharacterColorGradingLUTLerpIntensity;
+
+	internal static int __PropertyOffset_bOverride_KuroColorGradingTextureLUTInterpolationEnable;
+
+	internal static byte __PropertyMask_bOverride_KuroColorGradingTextureLUTInterpolationEnable;
+
+	internal static int __PropertyOffset_KuroTonemapA;
+
+	internal static int __PropertyOffset_KuroTonemapB;
+
+	internal static int __PropertyOffset_KuroTonemapC;
+
+	internal static int __PropertyOffset_KuroTonemapD;
+
+	internal static int __PropertyOffset_KuroTonemapE;
+
+	internal static int __PropertyOffset_KuroTonemapF;
+
+	internal static int __PropertyOffset_UseCharacterMask;
+
+	internal static int __PropertyOffset_WhiteTemp;
+
+	internal static int __PropertyOffset_WhiteTint;
+
+	internal static int __PropertyOffset_ColorSaturation;
+
+	internal static int __PropertyOffset_ColorContrast;
+
+	internal static int __PropertyOffset_ColorGamma;
+
+	internal static int __PropertyOffset_ColorGain;
+
+	internal static int __PropertyOffset_ColorOffset;
+
+	internal static int __PropertyOffset_ColorSaturationClient;
+
+	internal static int __PropertyOffset_ColorContrastClient;
+
+	internal static int __PropertyOffset_ColorSaturationShadows;
+
+	internal static int __PropertyOffset_ColorContrastShadows;
+
+	internal static int __PropertyOffset_ColorGammaShadows;
+
+	internal static int __PropertyOffset_ColorGainShadows;
+
+	internal static int __PropertyOffset_ColorOffsetShadows;
+
+	internal static int __PropertyOffset_ColorSaturationMidtones;
+
+	internal static int __PropertyOffset_ColorContrastMidtones;
+
+	internal static int __PropertyOffset_ColorGammaMidtones;
+
+	internal static int __PropertyOffset_ColorGainMidtones;
+
+	internal static int __PropertyOffset_ColorOffsetMidtones;
+
+	internal static int __PropertyOffset_ColorSaturationHighlights;
+
+	internal static int __PropertyOffset_ColorContrastHighlights;
+
+	internal static int __PropertyOffset_ColorGammaHighlights;
+
+	internal static int __PropertyOffset_ColorGainHighlights;
+
+	internal static int __PropertyOffset_ColorOffsetHighlights;
+
+	internal static int __PropertyOffset_ColorCorrectionHighlightsMin;
+
+	internal static int __PropertyOffset_ColorCorrectionShadowsMax;
+
+	internal static int __PropertyOffset_BlueCorrection;
+
+	internal static int __PropertyOffset_ExpandGamut;
+
+	internal static int __PropertyOffset_ToneCurveAmount;
+
+	internal static int __PropertyOffset_FilmSlope;
+
+	internal static int __PropertyOffset_FilmToe;
+
+	internal static int __PropertyOffset_FilmShoulder;
+
+	internal static int __PropertyOffset_FilmBlackClip;
+
+	internal static int __PropertyOffset_FilmWhiteClip;
+
+	internal static int __PropertyOffset_FilmWhitePoint;
+
+	internal static int __PropertyOffset_FilmShadowTint;
+
+	internal static int __PropertyOffset_FilmShadowTintBlend;
+
+	internal static int __PropertyOffset_FilmShadowTintAmount;
+
+	internal static int __PropertyOffset_FilmSaturation;
+
+	internal static int __PropertyOffset_FilmChannelMixerRed;
+
+	internal static int __PropertyOffset_FilmChannelMixerGreen;
+
+	internal static int __PropertyOffset_FilmChannelMixerBlue;
+
+	internal static int __PropertyOffset_FilmContrast;
+
+	internal static int __PropertyOffset_FilmToeAmount;
+
+	internal static int __PropertyOffset_FilmHealAmount;
+
+	internal static int __PropertyOffset_FilmDynamicRange;
+
+	internal static int __PropertyOffset_SceneColorTint;
+
+	internal static int __PropertyOffset_DecalSaturation;
+
+	internal static int __PropertyOffset_DecalOpacity;
+
+	internal static int __PropertyOffset_TranslucentColorTint;
+
+	internal static int __PropertyOffset_SceneColorDesaturate;
+
+	internal static int __PropertyOffset_SceneObjectSaturation;
+
+	internal static int __PropertyOffset_SceneColorClear;
+
+	internal static int __PropertyOffset_SceneColorClearColor;
+
+	internal static int __PropertyOffset_SceneColorClearCenter;
+
+	internal static int __PropertyOffset_SceneColorClearRadius;
+
+	internal static int __PropertyOffset_SceneColorClearFadeDistance;
+
+	internal static int __PropertyOffset_TranslucentColorDesaturate;
+
+	internal static int __PropertyOffset_FightTranslucentNoDesaturate;
+
+	internal static int __PropertyOffset_SceneTranslucentColorTint;
+
+	internal static int __PropertyOffset_SceneEmissiveTint;
+
+	internal static int __PropertyOffset_SceneTranslucentColorDesaturate;
+
+	internal static int __PropertyOffset_SeparateTranslucencyBlurSize;
+
+	internal static int __PropertyOffset_EnableSPD;
+
+	internal static byte __PropertyMask_EnableSPD;
+
+	internal static int __PropertyOffset_SceneFringeIntensity;
+
+	internal static int __PropertyOffset_ChromaticAberrationStartOffset;
+
+	internal static int __PropertyOffset_BaoChromaticAberrationIntensity;
+
+	internal static int __PropertyOffset_BaoChromaticAberrationMaskCenter;
+
+	internal static int __PropertyOffset_BaoChromaticAberrationYScale;
+
+	internal static int __PropertyOffset_BaoChromaticAberrationYPan;
+
+	internal static int __PropertyOffset_KuroFoliageMaterialAO;
+
+	internal static int __PropertyOffset_KuroFoliageScreenSpaceAO;
+
+	internal static int __PropertyOffset_UseFixCharacterRim;
+
+	internal static byte __PropertyMask_UseFixCharacterRim;
+
+	internal static int __PropertyOffset_FixCharacterRimAngleV;
+
+	internal static int __PropertyOffset_FixCharacterRimAngleH;
+
+	internal static int __PropertyOffset_UseCustomRim;
+
+	internal static byte __PropertyMask_UseCustomRim;
+
+	internal static int __PropertyOffset_CustomRimColor_Stencil1;
+
+	internal static int __PropertyOffset_FixCharacterRimAngleV_Stencil1;
+
+	internal static int __PropertyOffset_FixCharacterRimAngleH_Stencil1;
+
+	internal static int __PropertyOffset_CustomRimColor_Stencil2;
+
+	internal static int __PropertyOffset_FixCharacterRimAngleV_Stencil2;
+
+	internal static int __PropertyOffset_FixCharacterRimAngleH_Stencil2;
+
+	internal static int __PropertyOffset_CustomRimColor_Stencil3;
+
+	internal static int __PropertyOffset_FixCharacterRimAngleV_Stencil3;
+
+	internal static int __PropertyOffset_FixCharacterRimAngleH_Stencil3;
+
+	internal static int __PropertyOffset_KuroBloomIntensity;
+
+	internal static int __PropertyOffset_KuroBloomThreshold;
+
+	internal static int __PropertyOffset_EnableSplitCharBloom;
+
+	internal static byte __PropertyMask_EnableSplitCharBloom;
+
+	internal static int __PropertyOffset_KuroCharacterBloomIntensity;
+
+	internal static int __PropertyOffset_KuroCharacterBloomThreshold;
+
+	internal static int __PropertyOffset_EnableExtraCharBloomOffset;
+
+	internal static byte __PropertyMask_EnableExtraCharBloomOffset;
+
+	internal static int __PropertyOffset_KuroExtraCharacterBloomIntensityOffset;
+
+	internal static int __PropertyOffset_KuroExtraCharacterBloomThresholdOffset;
+
+	internal static int __PropertyOffset_SunDirBloomIntensity;
+
+	internal static int __PropertyOffset_KuroBloomCombineParameter;
+
+	internal static int __PropertyOffset_KuroBloomStreakIntensity;
+
+	internal static int __PropertyOffset_KuroBloomStreakThreshold;
+
+	internal static int __PropertyOffset_TranslucentBloomStreakIntensity;
+
+	internal static int __PropertyOffset_TranslucentBloomStreakThreshold;
+
+	internal static int __PropertyOffset_KuroBloomStreakLength;
+
+	internal static int __PropertyOffset_KuroBloomStreakMipLevel;
+
+	internal static int __PropertyOffset_KuroBloomStreakRatio;
+
+	internal static int __PropertyOffset_KuroBloomStreakOrientation;
+
+	internal static int __PropertyOffset_BlackWhiteFlashIntensity;
+
+	internal static int __PropertyOffset_BlackWhiteFlashFactor;
+
+	internal static int __PropertyOffset_BlackWhiteFlashThreshold;
+
+	internal static int __PropertyOffset_BlackWhiteFlashBlackAreaColor;
+
+	internal static int __PropertyOffset_BlackWhiteFlashWhiteAreaColor;
+
+	internal static int __PropertyOffset_KuroRadialBlurIntensity;
+
+	internal static int __PropertyOffset_KuroRadialBlurCenter;
+
+	internal static int __PropertyOffset_UseClampRadialBlurCenter;
+
+	internal static int __PropertyOffset_KuroRadialBlurRadius;
+
+	internal static int __PropertyOffset_KuroRadialBlurHardness;
+
+	internal static int __PropertyOffset_KuroRadialBlurPassNumber;
+
+	internal static int __PropertyOffset_KuroRadialBlurSampleNumber;
+
+	internal static int __PropertyOffset_KuroRadialBlurMask;
+
+	internal static int __PropertyOffset_KuroRadialBlurMaskScale;
+
+	internal static int __PropertyOffset_KuroRadialBlurMaskOffset;
+
+	internal static int __PropertyOffset_ScreenSoftIntensity;
+
+	internal static int __PropertyOffset_ScreenSoftThreshold;
+
+	internal static int __PropertyOffset_ScreenSoftDistance;
+
+	internal static int __PropertyOffset_ScreenSoftSkyBloomCompensation;
+
+	internal static int __PropertyOffset_ScreenSoftRange;
+
+	internal static int __PropertyOffset_ScreenSoftOverflowDistance;
+
+	internal static int __PropertyOffset_ScreenSoftSunExposure;
+
+	internal static int __PropertyOffset_ScreenSoftHighQuality;
+
+	internal static int __PropertyOffset_MobileScreenSoftIntensity;
+
+	internal static int __PropertyOffset_MobileScreenSoftThreshold;
+
+	internal static int __PropertyOffset_MobileScreenSoftDistance;
+
+	internal static int __PropertyOffset_ScreenLeakTexture;
+
+	internal static int __PropertyOffset_ScreenLeakTextureIntensity;
+
+	internal static int __PropertyOffset_FFTIntensity;
+
+	internal static int __PropertyOffset_FFTThreshold;
+
+	internal static int __PropertyOffset_FFTTexture;
+
+	internal static int __PropertyOffset_FFTScatterDispersion;
+
+	internal static int __PropertyOffset_FFTSize;
+
+	internal static int __PropertyOffset_FFTPreFilterMin;
+
+	internal static int __PropertyOffset_FFTPreFilterMax;
+
+	internal static int __PropertyOffset_FFTPreFilterMult;
+
+	internal static int __PropertyOffset_FFTBufferScale;
+
+	internal static int __PropertyOffset_FFTDistance;
+
+	internal static int __PropertyOffset_FFTHidenSky;
+
+	internal static byte __PropertyMask_FFTHidenSky;
+
+	internal static int __PropertyOffset_FFTHidenTranslucent;
+
+	internal static byte __PropertyMask_FFTHidenTranslucent;
+
+	internal static int __PropertyOffset_FFTBeforeTranslucency;
+
+	internal static byte __PropertyMask_FFTBeforeTranslucency;
+
+	internal static int __PropertyOffset_ToonFFTIntensity;
+
+	internal static int __PropertyOffset_ToonFFTThreshold;
+
+	internal static int __PropertyOffset_ToonFFTTexture;
+
+	internal static int __PropertyOffset_ToonFFTScatterDispersion;
+
+	internal static int __PropertyOffset_ToonFFTSize;
+
+	internal static int __PropertyOffset_LightFadeScale;
+
+	internal static int __PropertyOffset_KuroDataDistortionNoiseIntensity;
+
+	internal static int __PropertyOffset_KuroDataDistortionNoiseTexture;
+
+	internal static int __PropertyOffset_KuroDataDistortionNoiseTextureUVScaleBias;
+
+	internal static int __PropertyOffset_KuroDataDistortionNoiseSize;
+
+	internal static int __PropertyOffset_KuroDataDistortionNoiseBias;
+
+	internal static int __PropertyOffset_KuroDataDistortionSignalIntensity;
+
+	internal static int __PropertyOffset_KuroDataDistortionRandomColorSize;
+
+	internal static int __PropertyOffset_KuroDataDistortionSinWaveParameters;
+
+	internal static int __PropertyOffset_KuroDataDistortionColorTint;
+
+	internal static int __PropertyOffset_BloomIntensity;
+
+	internal static int __PropertyOffset_BloomThreshold;
+
+	internal static int __PropertyOffset_BloomSizeScale;
+
+	internal static int __PropertyOffset_Bloom1Size;
+
+	internal static int __PropertyOffset_Bloom2Size;
+
+	internal static int __PropertyOffset_Bloom3Size;
+
+	internal static int __PropertyOffset_Bloom4Size;
+
+	internal static int __PropertyOffset_Bloom5Size;
+
+	internal static int __PropertyOffset_Bloom6Size;
+
+	internal static int __PropertyOffset_Bloom1Tint;
+
+	internal static int __PropertyOffset_Bloom2Tint;
+
+	internal static int __PropertyOffset_Bloom3Tint;
+
+	internal static int __PropertyOffset_Bloom4Tint;
+
+	internal static int __PropertyOffset_Bloom5Tint;
+
+	internal static int __PropertyOffset_Bloom6Tint;
+
+	internal static int __PropertyOffset_BloomDirtMask;
+
+	internal static int __PropertyOffset_BloomDirtMaskIntensity;
+
+	internal static int __PropertyOffset_BloomDirtMaskTint;
+
+	internal static int __PropertyOffset_bMegaLights;
+
+	internal static byte __PropertyMask_bMegaLights;
+
+	internal static int __PropertyOffset_AmbientCubemapTint;
+
+	internal static int __PropertyOffset_AmbientCubemapIntensity;
+
+	internal static int __PropertyOffset_AmbientCubemap;
+
+	internal static int __PropertyOffset_CameraShutterSpeed;
+
+	internal static int __PropertyOffset_CameraISO;
+
+	internal static int __PropertyOffset_DepthOfFieldFstop;
+
+	internal static int __PropertyOffset_DepthOfFieldMinFstop;
+
+	internal static int __PropertyOffset_DepthOfFieldBladeCount;
+
+	internal static int __PropertyOffset_bUseForegroundBlur;
+
+	internal static byte __PropertyMask_bUseForegroundBlur;
+
+	internal static int __PropertyOffset_AutoExposureBias;
+
+	internal static int __PropertyOffset_AutoExposureBiasBackup;
+
+	internal static int __PropertyOffset_bOverride_AutoExposureBiasBackup;
+
+	internal static byte __PropertyMask_bOverride_AutoExposureBiasBackup;
+
+	internal static int __PropertyOffset_AutoExposureApplyPhysicalCameraExposure;
+
+	internal static byte __PropertyMask_AutoExposureApplyPhysicalCameraExposure;
+
+	internal static int __PropertyOffset_AutoExposureBiasCurve;
+
+	internal static int __PropertyOffset_AutoExposureMeterMask;
+
+	internal static int __PropertyOffset_AutoExposureLowPercent;
+
+	internal static int __PropertyOffset_AutoExposureHighPercent;
+
+	internal static int __PropertyOffset_AutoExposureMinBrightness;
+
+	internal static int __PropertyOffset_AutoExposureMaxBrightness;
+
+	internal static int __PropertyOffset_AutoExposureSpeedUp;
+
+	internal static int __PropertyOffset_AutoExposureSpeedDown;
+
+	internal static int __PropertyOffset_HistogramLogMin;
+
+	internal static int __PropertyOffset_HistogramLogMax;
+
+	internal static int __PropertyOffset_LocalExposureContrastScale_DEPRECATED;
+
+	internal static int __PropertyOffset_LocalExposureHighlightContrastScale;
+
+	internal static int __PropertyOffset_LocalExposureShadowContrastScale;
+
+	internal static int __PropertyOffset_LocalExposureHighlightContrastCurve;
+
+	internal static int __PropertyOffset_LocalExposureShadowContrastCurve;
+
+	internal static int __PropertyOffset_LocalExposureHighlightThreshold;
+
+	internal static int __PropertyOffset_LocalExposureShadowThreshold;
+
+	internal static int __PropertyOffset_LocalExposureDetailStrength;
+
+	internal static int __PropertyOffset_LocalExposureBlurredLuminanceBlend;
+
+	internal static int __PropertyOffset_LocalExposureBlurredLuminanceKernelSizePercent;
+
+	internal static int __PropertyOffset_LocalExposureMiddleGreyBias;
+
+	internal static int __PropertyOffset_AutoExposureCalibrationConstant_DEPRECATED;
+
+	internal static int __PropertyOffset_LensFlareIntensity;
+
+	internal static int __PropertyOffset_LensFlareTint;
+
+	internal static int __PropertyOffset_LensFlareBokehSize;
+
+	internal static int __PropertyOffset_LensFlareThreshold;
+
+	internal static int __PropertyOffset_LensFlareBokehShape;
+
+	internal static int __PropertyOffset_LensFlareTints;
+
+	private TArray<FLinearColor>? _LensFlareTints;
+
+	internal static int __PropertyOffset_LensFlareOnlySun;
+
+	internal static byte __PropertyMask_LensFlareOnlySun;
+
+	internal static int __PropertyOffset_LensFlareSunRange;
+
+	internal static int __PropertyOffset_LensFlareSunPosition;
+
+	internal static int __PropertyOffset_VignetteIntensity;
+
+	internal static int __PropertyOffset_VignetteHardness;
+
+	internal static int __PropertyOffset_VignetteXScale;
+
+	internal static int __PropertyOffset_VignetteYScale;
+
+	internal static int __PropertyOffset_VignetteXPos;
+
+	internal static int __PropertyOffset_VignetteYPos;
+
+	internal static int __PropertyOffset_VignetteColor;
+
+	internal static int __PropertyOffset_VignetteGain;
+
+	internal static int __PropertyOffset_EffectVignetteIntensity;
+
+	internal static int __PropertyOffset_EffectVignetteHardness;
+
+	internal static int __PropertyOffset_EffectVignetteXScale;
+
+	internal static int __PropertyOffset_EffectVignetteYScale;
+
+	internal static int __PropertyOffset_EffectVignetteXPos;
+
+	internal static int __PropertyOffset_EffectVignetteYPos;
+
+	internal static int __PropertyOffset_EffectVignetteColor;
+
+	internal static int __PropertyOffset_EffectVignetteGain;
+
+	internal static int __PropertyOffset_GrainJitter;
+
+	internal static int __PropertyOffset_GrainIntensity;
+
+	internal static int __PropertyOffset_GrainColorful;
+
+	internal static int __PropertyOffset_MainCenterMask;
+
+	internal static int __PropertyOffset_MainCenterMaskRadius;
+
+	internal static int __PropertyOffset_MainCenterMaskHardness;
+
+	internal static int __PropertyOffset_MainStartDistance;
+
+	internal static int __PropertyOffset_MainCharacterIntensity;
+
+	internal static int __PropertyOffset_VintageColorIntensity;
+
+	internal static int __PropertyOffset_VintageColorBlackPoint;
+
+	internal static int __PropertyOffset_VintageColorWhitePoint;
+
+	internal static int __PropertyOffset_VHSLinesColorIntensity;
+
+	internal static int __PropertyOffset_VHSLinesDistortIntensity;
+
+	internal static int __PropertyOffset_VHSEffectIntensity;
+
+	internal static int __PropertyOffset_VHSSpecklesIntensity;
+
+	internal static int __PropertyOffset_VHSSpecklesAmount;
+
+	internal static int __PropertyOffset_VHSSpecklesSize;
+
+	internal static int __PropertyOffset_CRTDistortion;
+
+	internal static int __PropertyOffset_VintageColorCenterMask;
+
+	internal static int __PropertyOffset_VintageColorStartDistance;
+
+	internal static int __PropertyOffset_VintageColorCharacterIntensity;
+
+	internal static int __PropertyOffset_VHSLinesCenterMask;
+
+	internal static int __PropertyOffset_VHSLinesStartDistance;
+
+	internal static int __PropertyOffset_VHSLinesCharacterIntensity;
+
+	internal static int __PropertyOffset_VHSEffectCenterMask;
+
+	internal static int __PropertyOffset_VHSEffectStartDistance;
+
+	internal static int __PropertyOffset_VHSEffectCharacterIntensity;
+
+	internal static int __PropertyOffset_VHSSpecklesCenterMask;
+
+	internal static int __PropertyOffset_VHSSpecklesStartDistance;
+
+	internal static int __PropertyOffset_VHSSpecklesCharacterIntensity;
+
+	internal static int __PropertyOffset_AmbientOcclusionIntensity;
+
+	internal static int __PropertyOffset_ToonAmbientOcclusionEnabled;
+
+	internal static byte __PropertyMask_ToonAmbientOcclusionEnabled;
+
+	internal static int __PropertyOffset_ToonAmbientOcclusionRadius;
+
+	internal static int __PropertyOffset_ToonAmbientOcclusionIntensity;
+
+	internal static int __PropertyOffset_ToonAmbientOcclusionPower;
+
+	internal static int __PropertyOffset_ToonAmbientOcclusionColor;
+
+	internal static int __PropertyOffset_AmbientOcclusionStaticFraction;
+
+	internal static int __PropertyOffset_AmbientOcclusionRadius;
+
+	internal static int __PropertyOffset_AmbientOcclusionRadiusInWS;
+
+	internal static byte __PropertyMask_AmbientOcclusionRadiusInWS;
+
+	internal static int __PropertyOffset_AmbientOcclusionFadeDistance;
+
+	internal static int __PropertyOffset_AmbientOcclusionFadeRadius;
+
+	internal static int __PropertyOffset_AmbientOcclusionDistance_DEPRECATED;
+
+	internal static int __PropertyOffset_AmbientOcclusionPower;
+
+	internal static int __PropertyOffset_AmbientOcclusionBias;
+
+	internal static int __PropertyOffset_AmbientOcclusionQuality;
+
+	internal static int __PropertyOffset_AmbientOcclusionMipBlend;
+
+	internal static int __PropertyOffset_AmbientOcclusionMipScale;
+
+	internal static int __PropertyOffset_AmbientOcclusionMipThreshold;
+
+	internal static int __PropertyOffset_AmbientOcclusionTemporalBlendWeight;
+
+	internal static int __PropertyOffset_RayTracingAO;
+
+	internal static byte __PropertyMask_RayTracingAO;
+
+	internal static int __PropertyOffset_RayTracingAOSamplesPerPixel;
+
+	internal static int __PropertyOffset_RayTracingAOIntensity;
+
+	internal static int __PropertyOffset_RayTracingAORadius;
+
+	internal static int __PropertyOffset_LumenSkylightLeaking;
+
+	internal static int __PropertyOffset_IndirectLightingColor;
+
+	internal static int __PropertyOffset_IndirectLightingIntensity;
+
+	internal static int __PropertyOffset_RayTracingGIMaxBounces;
+
+	internal static int __PropertyOffset_RayTracingGISamplesPerPixel;
+
+	internal static int __PropertyOffset_ColorGradingIntensity;
+
+	internal static int __PropertyOffset_ColorGradingLUT;
+
+	internal static int __PropertyOffset_DepthOfFieldSensorWidth;
+
+	internal static int __PropertyOffset_DepthOfFieldFocalDistance;
+
+	internal static int __PropertyOffset_DepthOfFieldDepthBlurAmount;
+
+	internal static int __PropertyOffset_DepthOfFieldDepthBlurRadius;
+
+	internal static int __PropertyOffset_DepthOfFieldFocalRegion;
+
+	internal static int __PropertyOffset_DepthOfFieldNearTransitionRegion;
+
+	internal static int __PropertyOffset_DepthOfFieldFarTransitionRegion;
+
+	internal static int __PropertyOffset_DepthOfFieldScale;
+
+	internal static int __PropertyOffset_DepthOfFieldNearBlurSize;
+
+	internal static int __PropertyOffset_DepthOfFieldFarBlurSize;
+
+	internal static int __PropertyOffset_DepthOfFieldOcclusion;
+
+	internal static int __PropertyOffset_DepthOfFieldSkyFocusDistance;
+
+	internal static int __PropertyOffset_DepthOfFieldVignetteSize;
+
+	internal static int __PropertyOffset_MotionBlurAmount;
+
+	internal static int __PropertyOffset_MotionBlurMax;
+
+	internal static int __PropertyOffset_MotionBlurTargetFPS;
+
+	internal static int __PropertyOffset_MotionBlurPerObjectSize;
+
+	internal static int __PropertyOffset_bMotionBlurCharacterMask;
+
+	internal static int __PropertyOffset_LPVIntensity;
+
+	internal static int __PropertyOffset_LPVVplInjectionBias;
+
+	internal static int __PropertyOffset_LPVSize;
+
+	internal static int __PropertyOffset_LPVSecondaryOcclusionIntensity;
+
+	internal static int __PropertyOffset_LPVSecondaryBounceIntensity;
+
+	internal static int __PropertyOffset_LPVGeometryVolumeBias;
+
+	internal static int __PropertyOffset_LPVEmissiveInjectionIntensity;
+
+	internal static int __PropertyOffset_LPVDirectionalOcclusionIntensity;
+
+	internal static int __PropertyOffset_LPVDirectionalOcclusionRadius;
+
+	internal static int __PropertyOffset_LPVDiffuseOcclusionExponent;
+
+	internal static int __PropertyOffset_LPVSpecularOcclusionExponent;
+
+	internal static int __PropertyOffset_LPVDiffuseOcclusionIntensity;
+
+	internal static int __PropertyOffset_LPVSpecularOcclusionIntensity;
+
+	internal static int __PropertyOffset_ScreenSpaceReflectionIntensity;
+
+	internal static int __PropertyOffset_ScreenSpaceReflectionQuality;
+
+	internal static int __PropertyOffset_ScreenSpaceReflectionMaxRoughness;
+
+	internal static int __PropertyOffset_RayTracingReflectionsMaxRoughness;
+
+	internal static int __PropertyOffset_RayTracingReflectionsMaxBounces;
+
+	internal static int __PropertyOffset_RayTracingReflectionsSamplesPerPixel;
+
+	internal static int __PropertyOffset_RayTracingReflectionsTranslucency;
+
+	internal static byte __PropertyMask_RayTracingReflectionsTranslucency;
+
+	internal static int __PropertyOffset_RayTracingTranslucencyMaxRoughness;
+
+	internal static int __PropertyOffset_RayTracingTranslucencyRefractionRays;
+
+	internal static int __PropertyOffset_RayTracingTranslucencySamplesPerPixel;
+
+	internal static int __PropertyOffset_RayTracingTranslucencyRefraction;
+
+	internal static byte __PropertyMask_RayTracingTranslucencyRefraction;
+
+	internal static int __PropertyOffset_PathTracingMaxBounces;
+
+	internal static int __PropertyOffset_PathTracingSamplesPerPixel;
+
+	internal static int __PropertyOffset_LPVFadeRange;
+
+	internal static int __PropertyOffset_LPVDirectionalOcclusionFadeRange;
+
+	internal static int __PropertyOffset_ScreenPercentage;
+
+	internal static int __PropertyOffset_WithOutTranslucent;
+
+	internal static int __PropertyOffset_StartPosSwitch;
+
+	internal static int __PropertyOffset_GrayGradationStartPos;
+
+	internal static int __PropertyOffset_GrayGradationDegree;
+
+	internal static int __PropertyOffset_GrayLerpWidth;
+
+	internal static int __PropertyOffset_GrayRampColor;
+
+	internal static int __PropertyOffset_GrayRampTint;
+
+	internal static int __PropertyOffset_GrayRampBlendWeight;
+
+	internal static int __PropertyOffset_SNNIntensity;
+
+	internal static int __PropertyOffset_SNNRoughnessContrast;
+
+	internal static int __PropertyOffset_SNNMetallicThreshold;
+
+	internal static int __PropertyOffset_SNNDepthFade;
+
+	internal static int __PropertyOffset_SNNFoliageIntensity;
+
+	internal static int __PropertyOffset_SNNStructureIntensity;
+
+	internal static int __PropertyOffset_SNNNoiseIntensity;
+
+	internal static int __PropertyOffset_SNNEnableSharpen;
+
+	internal static int __PropertyOffset_SNNSharpeness;
+
+	internal static int __PropertyOffset_SNNSharpenDepthFade;
+
+	internal static int __PropertyOffset_SSFSIntensity;
+
+	internal static int __PropertyOffset_SSFSRadius;
+
+	internal static int __PropertyOffset_SSFSLuminanceWeighting;
+
+	internal static int __PropertyOffset_SSFSSkyAtmosphereIntensity;
+
+	internal static int __PropertyOffset_SSFSVolumetricFogILSIntensity;
+
+	internal static int __PropertyOffset_SSFSKuroVolumetricLightILSIntensity;
+
+	internal static int __PropertyOffset_SSFSStartDistance;
+
+	internal static int __PropertyOffset_SSFSMaxDepth;
+
+	internal static int __PropertyOffset_EnableMobileSSFS;
+
+	internal static byte __PropertyMask_EnableMobileSSFS;
+
+	internal static int __PropertyOffset_MobileSSFSFogDensity;
+
+	internal static int __PropertyOffset_MobileSSFSIntensity;
+
+	internal static int __PropertyOffset_MobileSSFSRadius;
+
+	internal static int __PropertyOffset_MobileSSFSStartDistance;
+
+	internal static int __PropertyOffset_KuroSharpenRadius;
+
+	internal static int __PropertyOffset_KuroSharpenAmount;
+
+	internal static int __PropertyOffset_KuroLaplacianAmount;
+
+	internal static int __PropertyOffset_KuroSharpenIntensity;
+
+	internal static int __PropertyOffset_KuroToonSharpenIntensity;
+
+	internal static int __PropertyOffset_KuroSharpenDistance;
+
+	internal static int __PropertyOffset_TyndallScaLightIntensity;
+
+	internal static int __PropertyOffset_TyndallDarkIntensity;
+
+	internal static int __PropertyOffset_TyndallScaLightLength;
+
+	internal static int __PropertyOffset_TyndallScaLightColor;
+
+	internal static int __PropertyOffset_TyndallScaLightFade;
+
+	internal static int __PropertyOffset_TyndallScaLightMode;
+
+	internal static int __PropertyOffset_TyndallScaNearFade;
+
+	internal static int __PropertyOffset_TyndallScaDarkFadeDepth;
+
+	internal static int __PropertyOffset_TyndallScaMaxDepth;
+
+	internal static int __PropertyOffset_EnableCustomPosition;
+
+	internal static int __PropertyOffset_TyndallCustomPosition;
+
+	internal static int __PropertyOffset_KuroVolumetricLightEnable;
+
+	internal static int __PropertyOffset_KuroVolumetricLightIntensity;
+
+	internal static int __PropertyOffset_KuroVolumetricLightColor;
+
+	internal static int __PropertyOffset_KuroVolumetricLightPhaseG;
+
+	internal static int __PropertyOffset_KuroVolumetricLightMaxDistance;
+
+	internal static int __PropertyOffset_KuroVolumetricLightBlurRadius;
+
+	internal static int __PropertyOffset_KuroVolumetricLightUseColorMask;
+
+	internal static int __PropertyOffset_KuroVolumetricLightColorMaskIntensity;
+
+	internal static int __PropertyOffset_KuroCharacterLUTSplitEnable;
+
+	internal static int __PropertyOffset_KuroCharacterColorGradingLUT;
+
+	internal static int __PropertyOffset_KuroCharacterColorGradingLUTLerpIntensity;
+
+	internal static int __PropertyOffset_KuroColorGradingTextureLUTInterpolationEnable;
+
+	public unsafe bool bOverride_WhiteTemp
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_WhiteTemp) & __PropertyMask_bOverride_WhiteTemp) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_WhiteTemp) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_WhiteTemp) & ~__PropertyMask_bOverride_WhiteTemp) | (value ? __PropertyMask_bOverride_WhiteTemp : 0));
+		}
+	}
+
+	public unsafe bool bOverride_WhiteTint
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_WhiteTint) & __PropertyMask_bOverride_WhiteTint) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_WhiteTint) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_WhiteTint) & ~__PropertyMask_bOverride_WhiteTint) | (value ? __PropertyMask_bOverride_WhiteTint : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ColorSaturation
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorSaturation) & __PropertyMask_bOverride_ColorSaturation) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ColorSaturation) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorSaturation) & ~__PropertyMask_bOverride_ColorSaturation) | (value ? __PropertyMask_bOverride_ColorSaturation : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ColorContrast
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorContrast) & __PropertyMask_bOverride_ColorContrast) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ColorContrast) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorContrast) & ~__PropertyMask_bOverride_ColorContrast) | (value ? __PropertyMask_bOverride_ColorContrast : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ColorGamma
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorGamma) & __PropertyMask_bOverride_ColorGamma) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ColorGamma) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorGamma) & ~__PropertyMask_bOverride_ColorGamma) | (value ? __PropertyMask_bOverride_ColorGamma : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ColorGain
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorGain) & __PropertyMask_bOverride_ColorGain) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ColorGain) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorGain) & ~__PropertyMask_bOverride_ColorGain) | (value ? __PropertyMask_bOverride_ColorGain : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ColorOffset
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorOffset) & __PropertyMask_bOverride_ColorOffset) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ColorOffset) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorOffset) & ~__PropertyMask_bOverride_ColorOffset) | (value ? __PropertyMask_bOverride_ColorOffset : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ColorSaturationShadows
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorSaturationShadows) & __PropertyMask_bOverride_ColorSaturationShadows) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ColorSaturationShadows) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorSaturationShadows) & ~__PropertyMask_bOverride_ColorSaturationShadows) | (value ? __PropertyMask_bOverride_ColorSaturationShadows : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ColorContrastShadows
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorContrastShadows) & __PropertyMask_bOverride_ColorContrastShadows) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ColorContrastShadows) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorContrastShadows) & ~__PropertyMask_bOverride_ColorContrastShadows) | (value ? __PropertyMask_bOverride_ColorContrastShadows : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ColorGammaShadows
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorGammaShadows) & __PropertyMask_bOverride_ColorGammaShadows) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ColorGammaShadows) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorGammaShadows) & ~__PropertyMask_bOverride_ColorGammaShadows) | (value ? __PropertyMask_bOverride_ColorGammaShadows : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ColorGainShadows
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorGainShadows) & __PropertyMask_bOverride_ColorGainShadows) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ColorGainShadows) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorGainShadows) & ~__PropertyMask_bOverride_ColorGainShadows) | (value ? __PropertyMask_bOverride_ColorGainShadows : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ColorOffsetShadows
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorOffsetShadows) & __PropertyMask_bOverride_ColorOffsetShadows) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ColorOffsetShadows) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorOffsetShadows) & ~__PropertyMask_bOverride_ColorOffsetShadows) | (value ? __PropertyMask_bOverride_ColorOffsetShadows : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ColorSaturationMidtones
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorSaturationMidtones) & __PropertyMask_bOverride_ColorSaturationMidtones) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ColorSaturationMidtones) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorSaturationMidtones) & ~__PropertyMask_bOverride_ColorSaturationMidtones) | (value ? __PropertyMask_bOverride_ColorSaturationMidtones : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ColorContrastMidtones
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorContrastMidtones) & __PropertyMask_bOverride_ColorContrastMidtones) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ColorContrastMidtones) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorContrastMidtones) & ~__PropertyMask_bOverride_ColorContrastMidtones) | (value ? __PropertyMask_bOverride_ColorContrastMidtones : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ColorGammaMidtones
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorGammaMidtones) & __PropertyMask_bOverride_ColorGammaMidtones) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ColorGammaMidtones) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorGammaMidtones) & ~__PropertyMask_bOverride_ColorGammaMidtones) | (value ? __PropertyMask_bOverride_ColorGammaMidtones : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ColorGainMidtones
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorGainMidtones) & __PropertyMask_bOverride_ColorGainMidtones) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ColorGainMidtones) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorGainMidtones) & ~__PropertyMask_bOverride_ColorGainMidtones) | (value ? __PropertyMask_bOverride_ColorGainMidtones : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ColorOffsetMidtones
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorOffsetMidtones) & __PropertyMask_bOverride_ColorOffsetMidtones) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ColorOffsetMidtones) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorOffsetMidtones) & ~__PropertyMask_bOverride_ColorOffsetMidtones) | (value ? __PropertyMask_bOverride_ColorOffsetMidtones : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ColorSaturationHighlights
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorSaturationHighlights) & __PropertyMask_bOverride_ColorSaturationHighlights) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ColorSaturationHighlights) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorSaturationHighlights) & ~__PropertyMask_bOverride_ColorSaturationHighlights) | (value ? __PropertyMask_bOverride_ColorSaturationHighlights : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ColorContrastHighlights
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorContrastHighlights) & __PropertyMask_bOverride_ColorContrastHighlights) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ColorContrastHighlights) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorContrastHighlights) & ~__PropertyMask_bOverride_ColorContrastHighlights) | (value ? __PropertyMask_bOverride_ColorContrastHighlights : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ColorGammaHighlights
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorGammaHighlights) & __PropertyMask_bOverride_ColorGammaHighlights) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ColorGammaHighlights) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorGammaHighlights) & ~__PropertyMask_bOverride_ColorGammaHighlights) | (value ? __PropertyMask_bOverride_ColorGammaHighlights : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ColorGainHighlights
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorGainHighlights) & __PropertyMask_bOverride_ColorGainHighlights) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ColorGainHighlights) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorGainHighlights) & ~__PropertyMask_bOverride_ColorGainHighlights) | (value ? __PropertyMask_bOverride_ColorGainHighlights : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ColorOffsetHighlights
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorOffsetHighlights) & __PropertyMask_bOverride_ColorOffsetHighlights) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ColorOffsetHighlights) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorOffsetHighlights) & ~__PropertyMask_bOverride_ColorOffsetHighlights) | (value ? __PropertyMask_bOverride_ColorOffsetHighlights : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ColorCorrectionShadowsMax
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorCorrectionShadowsMax) & __PropertyMask_bOverride_ColorCorrectionShadowsMax) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ColorCorrectionShadowsMax) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorCorrectionShadowsMax) & ~__PropertyMask_bOverride_ColorCorrectionShadowsMax) | (value ? __PropertyMask_bOverride_ColorCorrectionShadowsMax : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ColorCorrectionHighlightsMin
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorCorrectionHighlightsMin) & __PropertyMask_bOverride_ColorCorrectionHighlightsMin) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ColorCorrectionHighlightsMin) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorCorrectionHighlightsMin) & ~__PropertyMask_bOverride_ColorCorrectionHighlightsMin) | (value ? __PropertyMask_bOverride_ColorCorrectionHighlightsMin : 0));
+		}
+	}
+
+	public unsafe bool bOverride_BlueCorrection
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_BlueCorrection) & __PropertyMask_bOverride_BlueCorrection) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_BlueCorrection) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_BlueCorrection) & ~__PropertyMask_bOverride_BlueCorrection) | (value ? __PropertyMask_bOverride_BlueCorrection : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ExpandGamut
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ExpandGamut) & __PropertyMask_bOverride_ExpandGamut) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ExpandGamut) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ExpandGamut) & ~__PropertyMask_bOverride_ExpandGamut) | (value ? __PropertyMask_bOverride_ExpandGamut : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ToneCurveAmount
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ToneCurveAmount) & __PropertyMask_bOverride_ToneCurveAmount) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ToneCurveAmount) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ToneCurveAmount) & ~__PropertyMask_bOverride_ToneCurveAmount) | (value ? __PropertyMask_bOverride_ToneCurveAmount : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FilmWhitePoint
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FilmWhitePoint) & __PropertyMask_bOverride_FilmWhitePoint) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FilmWhitePoint) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FilmWhitePoint) & ~__PropertyMask_bOverride_FilmWhitePoint) | (value ? __PropertyMask_bOverride_FilmWhitePoint : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FilmSaturation
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FilmSaturation) & __PropertyMask_bOverride_FilmSaturation) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FilmSaturation) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FilmSaturation) & ~__PropertyMask_bOverride_FilmSaturation) | (value ? __PropertyMask_bOverride_FilmSaturation : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FilmChannelMixerRed
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FilmChannelMixerRed) & __PropertyMask_bOverride_FilmChannelMixerRed) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FilmChannelMixerRed) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FilmChannelMixerRed) & ~__PropertyMask_bOverride_FilmChannelMixerRed) | (value ? __PropertyMask_bOverride_FilmChannelMixerRed : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FilmChannelMixerGreen
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FilmChannelMixerGreen) & __PropertyMask_bOverride_FilmChannelMixerGreen) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FilmChannelMixerGreen) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FilmChannelMixerGreen) & ~__PropertyMask_bOverride_FilmChannelMixerGreen) | (value ? __PropertyMask_bOverride_FilmChannelMixerGreen : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FilmChannelMixerBlue
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FilmChannelMixerBlue) & __PropertyMask_bOverride_FilmChannelMixerBlue) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FilmChannelMixerBlue) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FilmChannelMixerBlue) & ~__PropertyMask_bOverride_FilmChannelMixerBlue) | (value ? __PropertyMask_bOverride_FilmChannelMixerBlue : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FilmContrast
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FilmContrast) & __PropertyMask_bOverride_FilmContrast) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FilmContrast) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FilmContrast) & ~__PropertyMask_bOverride_FilmContrast) | (value ? __PropertyMask_bOverride_FilmContrast : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FilmDynamicRange
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FilmDynamicRange) & __PropertyMask_bOverride_FilmDynamicRange) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FilmDynamicRange) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FilmDynamicRange) & ~__PropertyMask_bOverride_FilmDynamicRange) | (value ? __PropertyMask_bOverride_FilmDynamicRange : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FilmHealAmount
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FilmHealAmount) & __PropertyMask_bOverride_FilmHealAmount) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FilmHealAmount) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FilmHealAmount) & ~__PropertyMask_bOverride_FilmHealAmount) | (value ? __PropertyMask_bOverride_FilmHealAmount : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FilmToeAmount
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FilmToeAmount) & __PropertyMask_bOverride_FilmToeAmount) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FilmToeAmount) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FilmToeAmount) & ~__PropertyMask_bOverride_FilmToeAmount) | (value ? __PropertyMask_bOverride_FilmToeAmount : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FilmShadowTint
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FilmShadowTint) & __PropertyMask_bOverride_FilmShadowTint) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FilmShadowTint) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FilmShadowTint) & ~__PropertyMask_bOverride_FilmShadowTint) | (value ? __PropertyMask_bOverride_FilmShadowTint : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FilmShadowTintBlend
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FilmShadowTintBlend) & __PropertyMask_bOverride_FilmShadowTintBlend) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FilmShadowTintBlend) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FilmShadowTintBlend) & ~__PropertyMask_bOverride_FilmShadowTintBlend) | (value ? __PropertyMask_bOverride_FilmShadowTintBlend : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FilmShadowTintAmount
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FilmShadowTintAmount) & __PropertyMask_bOverride_FilmShadowTintAmount) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FilmShadowTintAmount) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FilmShadowTintAmount) & ~__PropertyMask_bOverride_FilmShadowTintAmount) | (value ? __PropertyMask_bOverride_FilmShadowTintAmount : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FilmSlope
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FilmSlope) & __PropertyMask_bOverride_FilmSlope) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FilmSlope) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FilmSlope) & ~__PropertyMask_bOverride_FilmSlope) | (value ? __PropertyMask_bOverride_FilmSlope : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FilmToe
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FilmToe) & __PropertyMask_bOverride_FilmToe) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FilmToe) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FilmToe) & ~__PropertyMask_bOverride_FilmToe) | (value ? __PropertyMask_bOverride_FilmToe : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FilmShoulder
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FilmShoulder) & __PropertyMask_bOverride_FilmShoulder) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FilmShoulder) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FilmShoulder) & ~__PropertyMask_bOverride_FilmShoulder) | (value ? __PropertyMask_bOverride_FilmShoulder : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FilmBlackClip
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FilmBlackClip) & __PropertyMask_bOverride_FilmBlackClip) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FilmBlackClip) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FilmBlackClip) & ~__PropertyMask_bOverride_FilmBlackClip) | (value ? __PropertyMask_bOverride_FilmBlackClip : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FilmWhiteClip
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FilmWhiteClip) & __PropertyMask_bOverride_FilmWhiteClip) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FilmWhiteClip) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FilmWhiteClip) & ~__PropertyMask_bOverride_FilmWhiteClip) | (value ? __PropertyMask_bOverride_FilmWhiteClip : 0));
+		}
+	}
+
+	public unsafe bool bOverride_SceneColorTint
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_SceneColorTint) & __PropertyMask_bOverride_SceneColorTint) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_SceneColorTint) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_SceneColorTint) & ~__PropertyMask_bOverride_SceneColorTint) | (value ? __PropertyMask_bOverride_SceneColorTint : 0));
+		}
+	}
+
+	public unsafe bool bOverride_DecalSaturation
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_DecalSaturation) & __PropertyMask_bOverride_DecalSaturation) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_DecalSaturation) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_DecalSaturation) & ~__PropertyMask_bOverride_DecalSaturation) | (value ? __PropertyMask_bOverride_DecalSaturation : 0));
+		}
+	}
+
+	public unsafe bool bOverride_DecalOpacity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_DecalOpacity) & __PropertyMask_bOverride_DecalOpacity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_DecalOpacity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_DecalOpacity) & ~__PropertyMask_bOverride_DecalOpacity) | (value ? __PropertyMask_bOverride_DecalOpacity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_TranslucentColorTint
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_TranslucentColorTint) & __PropertyMask_bOverride_TranslucentColorTint) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_TranslucentColorTint) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_TranslucentColorTint) & ~__PropertyMask_bOverride_TranslucentColorTint) | (value ? __PropertyMask_bOverride_TranslucentColorTint : 0));
+		}
+	}
+
+	public unsafe bool bOverride_SceneColorDesaturate
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_SceneColorDesaturate) & __PropertyMask_bOverride_SceneColorDesaturate) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_SceneColorDesaturate) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_SceneColorDesaturate) & ~__PropertyMask_bOverride_SceneColorDesaturate) | (value ? __PropertyMask_bOverride_SceneColorDesaturate : 0));
+		}
+	}
+
+	public unsafe bool bOverride_SceneObjectSaturation
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_SceneObjectSaturation) & __PropertyMask_bOverride_SceneObjectSaturation) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_SceneObjectSaturation) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_SceneObjectSaturation) & ~__PropertyMask_bOverride_SceneObjectSaturation) | (value ? __PropertyMask_bOverride_SceneObjectSaturation : 0));
+		}
+	}
+
+	public unsafe bool bOverride_SceneColorClear
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_SceneColorClear) & __PropertyMask_bOverride_SceneColorClear) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_SceneColorClear) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_SceneColorClear) & ~__PropertyMask_bOverride_SceneColorClear) | (value ? __PropertyMask_bOverride_SceneColorClear : 0));
+		}
+	}
+
+	public unsafe bool bOverride_SceneColorClearColor
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_SceneColorClearColor) & __PropertyMask_bOverride_SceneColorClearColor) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_SceneColorClearColor) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_SceneColorClearColor) & ~__PropertyMask_bOverride_SceneColorClearColor) | (value ? __PropertyMask_bOverride_SceneColorClearColor : 0));
+		}
+	}
+
+	public unsafe bool bOverride_SceneColorClearCenter
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_SceneColorClearCenter) & __PropertyMask_bOverride_SceneColorClearCenter) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_SceneColorClearCenter) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_SceneColorClearCenter) & ~__PropertyMask_bOverride_SceneColorClearCenter) | (value ? __PropertyMask_bOverride_SceneColorClearCenter : 0));
+		}
+	}
+
+	public unsafe bool bOverride_SceneColorClearRadius
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_SceneColorClearRadius) & __PropertyMask_bOverride_SceneColorClearRadius) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_SceneColorClearRadius) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_SceneColorClearRadius) & ~__PropertyMask_bOverride_SceneColorClearRadius) | (value ? __PropertyMask_bOverride_SceneColorClearRadius : 0));
+		}
+	}
+
+	public unsafe bool bOverride_SceneColorClearFadeDistance
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_SceneColorClearFadeDistance) & __PropertyMask_bOverride_SceneColorClearFadeDistance) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_SceneColorClearFadeDistance) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_SceneColorClearFadeDistance) & ~__PropertyMask_bOverride_SceneColorClearFadeDistance) | (value ? __PropertyMask_bOverride_SceneColorClearFadeDistance : 0));
+		}
+	}
+
+	public unsafe bool bOverride_TranslucentColorDesaturate
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_TranslucentColorDesaturate) & __PropertyMask_bOverride_TranslucentColorDesaturate) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_TranslucentColorDesaturate) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_TranslucentColorDesaturate) & ~__PropertyMask_bOverride_TranslucentColorDesaturate) | (value ? __PropertyMask_bOverride_TranslucentColorDesaturate : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FightTranslucentNoDesaturate
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FightTranslucentNoDesaturate) & __PropertyMask_bOverride_FightTranslucentNoDesaturate) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FightTranslucentNoDesaturate) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FightTranslucentNoDesaturate) & ~__PropertyMask_bOverride_FightTranslucentNoDesaturate) | (value ? __PropertyMask_bOverride_FightTranslucentNoDesaturate : 0));
+		}
+	}
+
+	public unsafe bool bOverride_SceneTranslucentColorTint
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_SceneTranslucentColorTint) & __PropertyMask_bOverride_SceneTranslucentColorTint) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_SceneTranslucentColorTint) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_SceneTranslucentColorTint) & ~__PropertyMask_bOverride_SceneTranslucentColorTint) | (value ? __PropertyMask_bOverride_SceneTranslucentColorTint : 0));
+		}
+	}
+
+	public unsafe bool bOverride_SceneEmissiveTint
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_SceneEmissiveTint) & __PropertyMask_bOverride_SceneEmissiveTint) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_SceneEmissiveTint) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_SceneEmissiveTint) & ~__PropertyMask_bOverride_SceneEmissiveTint) | (value ? __PropertyMask_bOverride_SceneEmissiveTint : 0));
+		}
+	}
+
+	public unsafe bool bOverride_SceneTranslucentColorDesaturate
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_SceneTranslucentColorDesaturate) & __PropertyMask_bOverride_SceneTranslucentColorDesaturate) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_SceneTranslucentColorDesaturate) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_SceneTranslucentColorDesaturate) & ~__PropertyMask_bOverride_SceneTranslucentColorDesaturate) | (value ? __PropertyMask_bOverride_SceneTranslucentColorDesaturate : 0));
+		}
+	}
+
+	public unsafe bool bOverride_EnableSPD
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_EnableSPD) & __PropertyMask_bOverride_EnableSPD) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_EnableSPD) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_EnableSPD) & ~__PropertyMask_bOverride_EnableSPD) | (value ? __PropertyMask_bOverride_EnableSPD : 0));
+		}
+	}
+
+	public unsafe bool bOverride_SceneFringeIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_SceneFringeIntensity) & __PropertyMask_bOverride_SceneFringeIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_SceneFringeIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_SceneFringeIntensity) & ~__PropertyMask_bOverride_SceneFringeIntensity) | (value ? __PropertyMask_bOverride_SceneFringeIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ChromaticAberrationStartOffset
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ChromaticAberrationStartOffset) & __PropertyMask_bOverride_ChromaticAberrationStartOffset) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ChromaticAberrationStartOffset) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ChromaticAberrationStartOffset) & ~__PropertyMask_bOverride_ChromaticAberrationStartOffset) | (value ? __PropertyMask_bOverride_ChromaticAberrationStartOffset : 0));
+		}
+	}
+
+	public unsafe bool bOverride_BaoChromaticAberrationIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_BaoChromaticAberrationIntensity) & __PropertyMask_bOverride_BaoChromaticAberrationIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_BaoChromaticAberrationIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_BaoChromaticAberrationIntensity) & ~__PropertyMask_bOverride_BaoChromaticAberrationIntensity) | (value ? __PropertyMask_bOverride_BaoChromaticAberrationIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_BaoChromaticAberrationMaskCenter
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_BaoChromaticAberrationMaskCenter) & __PropertyMask_bOverride_BaoChromaticAberrationMaskCenter) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_BaoChromaticAberrationMaskCenter) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_BaoChromaticAberrationMaskCenter) & ~__PropertyMask_bOverride_BaoChromaticAberrationMaskCenter) | (value ? __PropertyMask_bOverride_BaoChromaticAberrationMaskCenter : 0));
+		}
+	}
+
+	public unsafe bool bOverride_BaoChromaticAberrationYScale
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_BaoChromaticAberrationYScale) & __PropertyMask_bOverride_BaoChromaticAberrationYScale) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_BaoChromaticAberrationYScale) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_BaoChromaticAberrationYScale) & ~__PropertyMask_bOverride_BaoChromaticAberrationYScale) | (value ? __PropertyMask_bOverride_BaoChromaticAberrationYScale : 0));
+		}
+	}
+
+	public unsafe bool bOverride_BaoChromaticAberrationYPan
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_BaoChromaticAberrationYPan) & __PropertyMask_bOverride_BaoChromaticAberrationYPan) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_BaoChromaticAberrationYPan) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_BaoChromaticAberrationYPan) & ~__PropertyMask_bOverride_BaoChromaticAberrationYPan) | (value ? __PropertyMask_bOverride_BaoChromaticAberrationYPan : 0));
+		}
+	}
+
+	public unsafe bool bOverride_bMegaLights
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_bMegaLights) & __PropertyMask_bOverride_bMegaLights) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_bMegaLights) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_bMegaLights) & ~__PropertyMask_bOverride_bMegaLights) | (value ? __PropertyMask_bOverride_bMegaLights : 0));
+		}
+	}
+
+	public unsafe bool bOverride_AmbientCubemapTint
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_AmbientCubemapTint) & __PropertyMask_bOverride_AmbientCubemapTint) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_AmbientCubemapTint) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_AmbientCubemapTint) & ~__PropertyMask_bOverride_AmbientCubemapTint) | (value ? __PropertyMask_bOverride_AmbientCubemapTint : 0));
+		}
+	}
+
+	public unsafe bool bOverride_AmbientCubemapIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_AmbientCubemapIntensity) & __PropertyMask_bOverride_AmbientCubemapIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_AmbientCubemapIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_AmbientCubemapIntensity) & ~__PropertyMask_bOverride_AmbientCubemapIntensity) | (value ? __PropertyMask_bOverride_AmbientCubemapIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_BloomMethod
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_BloomMethod) & __PropertyMask_bOverride_BloomMethod) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_BloomMethod) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_BloomMethod) & ~__PropertyMask_bOverride_BloomMethod) | (value ? __PropertyMask_bOverride_BloomMethod : 0));
+		}
+	}
+
+	public unsafe bool bOverride_BloomIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_BloomIntensity) & __PropertyMask_bOverride_BloomIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_BloomIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_BloomIntensity) & ~__PropertyMask_bOverride_BloomIntensity) | (value ? __PropertyMask_bOverride_BloomIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroFoliageMaterialAO
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroFoliageMaterialAO) & __PropertyMask_bOverride_KuroFoliageMaterialAO) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroFoliageMaterialAO) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroFoliageMaterialAO) & ~__PropertyMask_bOverride_KuroFoliageMaterialAO) | (value ? __PropertyMask_bOverride_KuroFoliageMaterialAO : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroFoliageScreenSpaceAO
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroFoliageScreenSpaceAO) & __PropertyMask_bOverride_KuroFoliageScreenSpaceAO) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroFoliageScreenSpaceAO) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroFoliageScreenSpaceAO) & ~__PropertyMask_bOverride_KuroFoliageScreenSpaceAO) | (value ? __PropertyMask_bOverride_KuroFoliageScreenSpaceAO : 0));
+		}
+	}
+
+	public unsafe bool bOverride_UseFixCharacterRim
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_UseFixCharacterRim) & __PropertyMask_bOverride_UseFixCharacterRim) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_UseFixCharacterRim) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_UseFixCharacterRim) & ~__PropertyMask_bOverride_UseFixCharacterRim) | (value ? __PropertyMask_bOverride_UseFixCharacterRim : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FixCharacterRimAngleV
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FixCharacterRimAngleV) & __PropertyMask_bOverride_FixCharacterRimAngleV) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FixCharacterRimAngleV) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FixCharacterRimAngleV) & ~__PropertyMask_bOverride_FixCharacterRimAngleV) | (value ? __PropertyMask_bOverride_FixCharacterRimAngleV : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FixCharacterRimAngleH
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FixCharacterRimAngleH) & __PropertyMask_bOverride_FixCharacterRimAngleH) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FixCharacterRimAngleH) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FixCharacterRimAngleH) & ~__PropertyMask_bOverride_FixCharacterRimAngleH) | (value ? __PropertyMask_bOverride_FixCharacterRimAngleH : 0));
+		}
+	}
+
+	public unsafe bool bOverride_UseCustomRim
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_UseCustomRim) & __PropertyMask_bOverride_UseCustomRim) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_UseCustomRim) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_UseCustomRim) & ~__PropertyMask_bOverride_UseCustomRim) | (value ? __PropertyMask_bOverride_UseCustomRim : 0));
+		}
+	}
+
+	public unsafe bool bOverride_CustomRimColor_Stencil1
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_CustomRimColor_Stencil1) & __PropertyMask_bOverride_CustomRimColor_Stencil1) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_CustomRimColor_Stencil1) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_CustomRimColor_Stencil1) & ~__PropertyMask_bOverride_CustomRimColor_Stencil1) | (value ? __PropertyMask_bOverride_CustomRimColor_Stencil1 : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FixCharacterRimAngleV_Stencil1
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FixCharacterRimAngleV_Stencil1) & __PropertyMask_bOverride_FixCharacterRimAngleV_Stencil1) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FixCharacterRimAngleV_Stencil1) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FixCharacterRimAngleV_Stencil1) & ~__PropertyMask_bOverride_FixCharacterRimAngleV_Stencil1) | (value ? __PropertyMask_bOverride_FixCharacterRimAngleV_Stencil1 : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FixCharacterRimAngleH_Stencil1
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FixCharacterRimAngleH_Stencil1) & __PropertyMask_bOverride_FixCharacterRimAngleH_Stencil1) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FixCharacterRimAngleH_Stencil1) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FixCharacterRimAngleH_Stencil1) & ~__PropertyMask_bOverride_FixCharacterRimAngleH_Stencil1) | (value ? __PropertyMask_bOverride_FixCharacterRimAngleH_Stencil1 : 0));
+		}
+	}
+
+	public unsafe bool bOverride_CustomRimColor_Stencil2
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_CustomRimColor_Stencil2) & __PropertyMask_bOverride_CustomRimColor_Stencil2) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_CustomRimColor_Stencil2) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_CustomRimColor_Stencil2) & ~__PropertyMask_bOverride_CustomRimColor_Stencil2) | (value ? __PropertyMask_bOverride_CustomRimColor_Stencil2 : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FixCharacterRimAngleV_Stencil2
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FixCharacterRimAngleV_Stencil2) & __PropertyMask_bOverride_FixCharacterRimAngleV_Stencil2) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FixCharacterRimAngleV_Stencil2) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FixCharacterRimAngleV_Stencil2) & ~__PropertyMask_bOverride_FixCharacterRimAngleV_Stencil2) | (value ? __PropertyMask_bOverride_FixCharacterRimAngleV_Stencil2 : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FixCharacterRimAngleH_Stencil2
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FixCharacterRimAngleH_Stencil2) & __PropertyMask_bOverride_FixCharacterRimAngleH_Stencil2) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FixCharacterRimAngleH_Stencil2) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FixCharacterRimAngleH_Stencil2) & ~__PropertyMask_bOverride_FixCharacterRimAngleH_Stencil2) | (value ? __PropertyMask_bOverride_FixCharacterRimAngleH_Stencil2 : 0));
+		}
+	}
+
+	public unsafe bool bOverride_CustomRimColor_Stencil3
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_CustomRimColor_Stencil3) & __PropertyMask_bOverride_CustomRimColor_Stencil3) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_CustomRimColor_Stencil3) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_CustomRimColor_Stencil3) & ~__PropertyMask_bOverride_CustomRimColor_Stencil3) | (value ? __PropertyMask_bOverride_CustomRimColor_Stencil3 : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FixCharacterRimAngleV_Stencil3
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FixCharacterRimAngleV_Stencil3) & __PropertyMask_bOverride_FixCharacterRimAngleV_Stencil3) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FixCharacterRimAngleV_Stencil3) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FixCharacterRimAngleV_Stencil3) & ~__PropertyMask_bOverride_FixCharacterRimAngleV_Stencil3) | (value ? __PropertyMask_bOverride_FixCharacterRimAngleV_Stencil3 : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FixCharacterRimAngleH_Stencil3
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FixCharacterRimAngleH_Stencil3) & __PropertyMask_bOverride_FixCharacterRimAngleH_Stencil3) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FixCharacterRimAngleH_Stencil3) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FixCharacterRimAngleH_Stencil3) & ~__PropertyMask_bOverride_FixCharacterRimAngleH_Stencil3) | (value ? __PropertyMask_bOverride_FixCharacterRimAngleH_Stencil3 : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroBloomIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroBloomIntensity) & __PropertyMask_bOverride_KuroBloomIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroBloomIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroBloomIntensity) & ~__PropertyMask_bOverride_KuroBloomIntensity) | (value ? __PropertyMask_bOverride_KuroBloomIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroBloomThreshold
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroBloomThreshold) & __PropertyMask_bOverride_KuroBloomThreshold) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroBloomThreshold) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroBloomThreshold) & ~__PropertyMask_bOverride_KuroBloomThreshold) | (value ? __PropertyMask_bOverride_KuroBloomThreshold : 0));
+		}
+	}
+
+	public unsafe bool bOverride_EnableSplitCharBloom
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_EnableSplitCharBloom) & __PropertyMask_bOverride_EnableSplitCharBloom) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_EnableSplitCharBloom) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_EnableSplitCharBloom) & ~__PropertyMask_bOverride_EnableSplitCharBloom) | (value ? __PropertyMask_bOverride_EnableSplitCharBloom : 0));
+		}
+	}
+
+	public unsafe bool bOverride_EnableExtraCharBloomOffset
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_EnableExtraCharBloomOffset) & __PropertyMask_bOverride_EnableExtraCharBloomOffset) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_EnableExtraCharBloomOffset) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_EnableExtraCharBloomOffset) & ~__PropertyMask_bOverride_EnableExtraCharBloomOffset) | (value ? __PropertyMask_bOverride_EnableExtraCharBloomOffset : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroCharacterBloomIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroCharacterBloomIntensity) & __PropertyMask_bOverride_KuroCharacterBloomIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroCharacterBloomIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroCharacterBloomIntensity) & ~__PropertyMask_bOverride_KuroCharacterBloomIntensity) | (value ? __PropertyMask_bOverride_KuroCharacterBloomIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroCharacterBloomThreshold
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroCharacterBloomThreshold) & __PropertyMask_bOverride_KuroCharacterBloomThreshold) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroCharacterBloomThreshold) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroCharacterBloomThreshold) & ~__PropertyMask_bOverride_KuroCharacterBloomThreshold) | (value ? __PropertyMask_bOverride_KuroCharacterBloomThreshold : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroExtraCharacterBloomIntensityOffset
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroExtraCharacterBloomIntensityOffset) & __PropertyMask_bOverride_KuroExtraCharacterBloomIntensityOffset) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroExtraCharacterBloomIntensityOffset) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroExtraCharacterBloomIntensityOffset) & ~__PropertyMask_bOverride_KuroExtraCharacterBloomIntensityOffset) | (value ? __PropertyMask_bOverride_KuroExtraCharacterBloomIntensityOffset : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroExtraCharacterBloomThresholdOffset
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroExtraCharacterBloomThresholdOffset) & __PropertyMask_bOverride_KuroExtraCharacterBloomThresholdOffset) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroExtraCharacterBloomThresholdOffset) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroExtraCharacterBloomThresholdOffset) & ~__PropertyMask_bOverride_KuroExtraCharacterBloomThresholdOffset) | (value ? __PropertyMask_bOverride_KuroExtraCharacterBloomThresholdOffset : 0));
+		}
+	}
+
+	public unsafe bool bOverride_SunDirBloomIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_SunDirBloomIntensity) & __PropertyMask_bOverride_SunDirBloomIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_SunDirBloomIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_SunDirBloomIntensity) & ~__PropertyMask_bOverride_SunDirBloomIntensity) | (value ? __PropertyMask_bOverride_SunDirBloomIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroBloomCombineParameter
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroBloomCombineParameter) & __PropertyMask_bOverride_KuroBloomCombineParameter) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroBloomCombineParameter) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroBloomCombineParameter) & ~__PropertyMask_bOverride_KuroBloomCombineParameter) | (value ? __PropertyMask_bOverride_KuroBloomCombineParameter : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroBloomStreakIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroBloomStreakIntensity) & __PropertyMask_bOverride_KuroBloomStreakIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroBloomStreakIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroBloomStreakIntensity) & ~__PropertyMask_bOverride_KuroBloomStreakIntensity) | (value ? __PropertyMask_bOverride_KuroBloomStreakIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroBloomStreakThreshold
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroBloomStreakThreshold) & __PropertyMask_bOverride_KuroBloomStreakThreshold) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroBloomStreakThreshold) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroBloomStreakThreshold) & ~__PropertyMask_bOverride_KuroBloomStreakThreshold) | (value ? __PropertyMask_bOverride_KuroBloomStreakThreshold : 0));
+		}
+	}
+
+	public unsafe bool bOverride_TranslucentBloomStreakIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_TranslucentBloomStreakIntensity) & __PropertyMask_bOverride_TranslucentBloomStreakIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_TranslucentBloomStreakIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_TranslucentBloomStreakIntensity) & ~__PropertyMask_bOverride_TranslucentBloomStreakIntensity) | (value ? __PropertyMask_bOverride_TranslucentBloomStreakIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_TranslucentBloomStreakThreshold
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_TranslucentBloomStreakThreshold) & __PropertyMask_bOverride_TranslucentBloomStreakThreshold) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_TranslucentBloomStreakThreshold) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_TranslucentBloomStreakThreshold) & ~__PropertyMask_bOverride_TranslucentBloomStreakThreshold) | (value ? __PropertyMask_bOverride_TranslucentBloomStreakThreshold : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroBloomStreakLength
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroBloomStreakLength) & __PropertyMask_bOverride_KuroBloomStreakLength) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroBloomStreakLength) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroBloomStreakLength) & ~__PropertyMask_bOverride_KuroBloomStreakLength) | (value ? __PropertyMask_bOverride_KuroBloomStreakLength : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroBloomStreakMipLevel
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroBloomStreakMipLevel) & __PropertyMask_bOverride_KuroBloomStreakMipLevel) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroBloomStreakMipLevel) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroBloomStreakMipLevel) & ~__PropertyMask_bOverride_KuroBloomStreakMipLevel) | (value ? __PropertyMask_bOverride_KuroBloomStreakMipLevel : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroBloomStreakRatio
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroBloomStreakRatio) & __PropertyMask_bOverride_KuroBloomStreakRatio) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroBloomStreakRatio) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroBloomStreakRatio) & ~__PropertyMask_bOverride_KuroBloomStreakRatio) | (value ? __PropertyMask_bOverride_KuroBloomStreakRatio : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroBloomStreakOrientation
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroBloomStreakOrientation) & __PropertyMask_bOverride_KuroBloomStreakOrientation) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroBloomStreakOrientation) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroBloomStreakOrientation) & ~__PropertyMask_bOverride_KuroBloomStreakOrientation) | (value ? __PropertyMask_bOverride_KuroBloomStreakOrientation : 0));
+		}
+	}
+
+	public unsafe bool bOverride_BlackWhiteFlashIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_BlackWhiteFlashIntensity) & __PropertyMask_bOverride_BlackWhiteFlashIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_BlackWhiteFlashIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_BlackWhiteFlashIntensity) & ~__PropertyMask_bOverride_BlackWhiteFlashIntensity) | (value ? __PropertyMask_bOverride_BlackWhiteFlashIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_BlackWhiteFlashFactor
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_BlackWhiteFlashFactor) & __PropertyMask_bOverride_BlackWhiteFlashFactor) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_BlackWhiteFlashFactor) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_BlackWhiteFlashFactor) & ~__PropertyMask_bOverride_BlackWhiteFlashFactor) | (value ? __PropertyMask_bOverride_BlackWhiteFlashFactor : 0));
+		}
+	}
+
+	public unsafe bool bOverride_BlackWhiteFlashThreshold
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_BlackWhiteFlashThreshold) & __PropertyMask_bOverride_BlackWhiteFlashThreshold) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_BlackWhiteFlashThreshold) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_BlackWhiteFlashThreshold) & ~__PropertyMask_bOverride_BlackWhiteFlashThreshold) | (value ? __PropertyMask_bOverride_BlackWhiteFlashThreshold : 0));
+		}
+	}
+
+	public unsafe bool bOverride_BlackWhiteFlashBlackAreaColor
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_BlackWhiteFlashBlackAreaColor) & __PropertyMask_bOverride_BlackWhiteFlashBlackAreaColor) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_BlackWhiteFlashBlackAreaColor) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_BlackWhiteFlashBlackAreaColor) & ~__PropertyMask_bOverride_BlackWhiteFlashBlackAreaColor) | (value ? __PropertyMask_bOverride_BlackWhiteFlashBlackAreaColor : 0));
+		}
+	}
+
+	public unsafe bool bOverride_BlackWhiteFlashWhiteAreaColor
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_BlackWhiteFlashWhiteAreaColor) & __PropertyMask_bOverride_BlackWhiteFlashWhiteAreaColor) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_BlackWhiteFlashWhiteAreaColor) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_BlackWhiteFlashWhiteAreaColor) & ~__PropertyMask_bOverride_BlackWhiteFlashWhiteAreaColor) | (value ? __PropertyMask_bOverride_BlackWhiteFlashWhiteAreaColor : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroRadialBlurIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroRadialBlurIntensity) & __PropertyMask_bOverride_KuroRadialBlurIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroRadialBlurIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroRadialBlurIntensity) & ~__PropertyMask_bOverride_KuroRadialBlurIntensity) | (value ? __PropertyMask_bOverride_KuroRadialBlurIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroRadialBlurRadius
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroRadialBlurRadius) & __PropertyMask_bOverride_KuroRadialBlurRadius) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroRadialBlurRadius) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroRadialBlurRadius) & ~__PropertyMask_bOverride_KuroRadialBlurRadius) | (value ? __PropertyMask_bOverride_KuroRadialBlurRadius : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroRadialBlurHardness
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroRadialBlurHardness) & __PropertyMask_bOverride_KuroRadialBlurHardness) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroRadialBlurHardness) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroRadialBlurHardness) & ~__PropertyMask_bOverride_KuroRadialBlurHardness) | (value ? __PropertyMask_bOverride_KuroRadialBlurHardness : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroRadialBlurCenter
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroRadialBlurCenter) & __PropertyMask_bOverride_KuroRadialBlurCenter) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroRadialBlurCenter) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroRadialBlurCenter) & ~__PropertyMask_bOverride_KuroRadialBlurCenter) | (value ? __PropertyMask_bOverride_KuroRadialBlurCenter : 0));
+		}
+	}
+
+	public unsafe bool bOverride_UseClampRadialBlurCenter
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_UseClampRadialBlurCenter) & __PropertyMask_bOverride_UseClampRadialBlurCenter) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_UseClampRadialBlurCenter) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_UseClampRadialBlurCenter) & ~__PropertyMask_bOverride_UseClampRadialBlurCenter) | (value ? __PropertyMask_bOverride_UseClampRadialBlurCenter : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroRadialBlurPassNumber
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroRadialBlurPassNumber) & __PropertyMask_bOverride_KuroRadialBlurPassNumber) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroRadialBlurPassNumber) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroRadialBlurPassNumber) & ~__PropertyMask_bOverride_KuroRadialBlurPassNumber) | (value ? __PropertyMask_bOverride_KuroRadialBlurPassNumber : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroRadialBlurSampleNumber
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroRadialBlurSampleNumber) & __PropertyMask_bOverride_KuroRadialBlurSampleNumber) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroRadialBlurSampleNumber) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroRadialBlurSampleNumber) & ~__PropertyMask_bOverride_KuroRadialBlurSampleNumber) | (value ? __PropertyMask_bOverride_KuroRadialBlurSampleNumber : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroRadialBlurMask
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroRadialBlurMask) & __PropertyMask_bOverride_KuroRadialBlurMask) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroRadialBlurMask) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroRadialBlurMask) & ~__PropertyMask_bOverride_KuroRadialBlurMask) | (value ? __PropertyMask_bOverride_KuroRadialBlurMask : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroRadialBlurMaskScale
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroRadialBlurMaskScale) & __PropertyMask_bOverride_KuroRadialBlurMaskScale) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroRadialBlurMaskScale) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroRadialBlurMaskScale) & ~__PropertyMask_bOverride_KuroRadialBlurMaskScale) | (value ? __PropertyMask_bOverride_KuroRadialBlurMaskScale : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroRadialBlurMaskOffset
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroRadialBlurMaskOffset) & __PropertyMask_bOverride_KuroRadialBlurMaskOffset) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroRadialBlurMaskOffset) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroRadialBlurMaskOffset) & ~__PropertyMask_bOverride_KuroRadialBlurMaskOffset) | (value ? __PropertyMask_bOverride_KuroRadialBlurMaskOffset : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ScreenSoftIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ScreenSoftIntensity) & __PropertyMask_bOverride_ScreenSoftIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ScreenSoftIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ScreenSoftIntensity) & ~__PropertyMask_bOverride_ScreenSoftIntensity) | (value ? __PropertyMask_bOverride_ScreenSoftIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ScreenSoftThreshold
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ScreenSoftThreshold) & __PropertyMask_bOverride_ScreenSoftThreshold) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ScreenSoftThreshold) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ScreenSoftThreshold) & ~__PropertyMask_bOverride_ScreenSoftThreshold) | (value ? __PropertyMask_bOverride_ScreenSoftThreshold : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ScreenSoftDistance
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ScreenSoftDistance) & __PropertyMask_bOverride_ScreenSoftDistance) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ScreenSoftDistance) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ScreenSoftDistance) & ~__PropertyMask_bOverride_ScreenSoftDistance) | (value ? __PropertyMask_bOverride_ScreenSoftDistance : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ScreenSoftSkyBloomCompensation
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ScreenSoftSkyBloomCompensation) & __PropertyMask_bOverride_ScreenSoftSkyBloomCompensation) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ScreenSoftSkyBloomCompensation) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ScreenSoftSkyBloomCompensation) & ~__PropertyMask_bOverride_ScreenSoftSkyBloomCompensation) | (value ? __PropertyMask_bOverride_ScreenSoftSkyBloomCompensation : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ScreenSoftRange
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ScreenSoftRange) & __PropertyMask_bOverride_ScreenSoftRange) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ScreenSoftRange) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ScreenSoftRange) & ~__PropertyMask_bOverride_ScreenSoftRange) | (value ? __PropertyMask_bOverride_ScreenSoftRange : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ScreenSoftOverflowDistance
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ScreenSoftOverflowDistance) & __PropertyMask_bOverride_ScreenSoftOverflowDistance) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ScreenSoftOverflowDistance) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ScreenSoftOverflowDistance) & ~__PropertyMask_bOverride_ScreenSoftOverflowDistance) | (value ? __PropertyMask_bOverride_ScreenSoftOverflowDistance : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ScreenSoftSunExposure
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ScreenSoftSunExposure) & __PropertyMask_bOverride_ScreenSoftSunExposure) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ScreenSoftSunExposure) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ScreenSoftSunExposure) & ~__PropertyMask_bOverride_ScreenSoftSunExposure) | (value ? __PropertyMask_bOverride_ScreenSoftSunExposure : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ScreenSoftHighQuality
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ScreenSoftHighQuality) & __PropertyMask_bOverride_ScreenSoftHighQuality) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ScreenSoftHighQuality) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ScreenSoftHighQuality) & ~__PropertyMask_bOverride_ScreenSoftHighQuality) | (value ? __PropertyMask_bOverride_ScreenSoftHighQuality : 0));
+		}
+	}
+
+	public unsafe bool bOverride_MobileScreenSoftIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_MobileScreenSoftIntensity) & __PropertyMask_bOverride_MobileScreenSoftIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_MobileScreenSoftIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_MobileScreenSoftIntensity) & ~__PropertyMask_bOverride_MobileScreenSoftIntensity) | (value ? __PropertyMask_bOverride_MobileScreenSoftIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_MobileScreenSoftThreshold
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_MobileScreenSoftThreshold) & __PropertyMask_bOverride_MobileScreenSoftThreshold) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_MobileScreenSoftThreshold) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_MobileScreenSoftThreshold) & ~__PropertyMask_bOverride_MobileScreenSoftThreshold) | (value ? __PropertyMask_bOverride_MobileScreenSoftThreshold : 0));
+		}
+	}
+
+	public unsafe bool bOverride_MobileScreenSoftDistance
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_MobileScreenSoftDistance) & __PropertyMask_bOverride_MobileScreenSoftDistance) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_MobileScreenSoftDistance) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_MobileScreenSoftDistance) & ~__PropertyMask_bOverride_MobileScreenSoftDistance) | (value ? __PropertyMask_bOverride_MobileScreenSoftDistance : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ScreenLeakTexture
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ScreenLeakTexture) & __PropertyMask_bOverride_ScreenLeakTexture) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ScreenLeakTexture) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ScreenLeakTexture) & ~__PropertyMask_bOverride_ScreenLeakTexture) | (value ? __PropertyMask_bOverride_ScreenLeakTexture : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ScreenLeakTextureIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ScreenLeakTextureIntensity) & __PropertyMask_bOverride_ScreenLeakTextureIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ScreenLeakTextureIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ScreenLeakTextureIntensity) & ~__PropertyMask_bOverride_ScreenLeakTextureIntensity) | (value ? __PropertyMask_bOverride_ScreenLeakTextureIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FFTIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FFTIntensity) & __PropertyMask_bOverride_FFTIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FFTIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FFTIntensity) & ~__PropertyMask_bOverride_FFTIntensity) | (value ? __PropertyMask_bOverride_FFTIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FFTThreshold
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FFTThreshold) & __PropertyMask_bOverride_FFTThreshold) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FFTThreshold) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FFTThreshold) & ~__PropertyMask_bOverride_FFTThreshold) | (value ? __PropertyMask_bOverride_FFTThreshold : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FFTTexture
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FFTTexture) & __PropertyMask_bOverride_FFTTexture) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FFTTexture) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FFTTexture) & ~__PropertyMask_bOverride_FFTTexture) | (value ? __PropertyMask_bOverride_FFTTexture : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FFTScatterDispersion
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FFTScatterDispersion) & __PropertyMask_bOverride_FFTScatterDispersion) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FFTScatterDispersion) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FFTScatterDispersion) & ~__PropertyMask_bOverride_FFTScatterDispersion) | (value ? __PropertyMask_bOverride_FFTScatterDispersion : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FFTSize
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FFTSize) & __PropertyMask_bOverride_FFTSize) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FFTSize) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FFTSize) & ~__PropertyMask_bOverride_FFTSize) | (value ? __PropertyMask_bOverride_FFTSize : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FFTPreFilterMin
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FFTPreFilterMin) & __PropertyMask_bOverride_FFTPreFilterMin) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FFTPreFilterMin) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FFTPreFilterMin) & ~__PropertyMask_bOverride_FFTPreFilterMin) | (value ? __PropertyMask_bOverride_FFTPreFilterMin : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FFTPreFilterMax
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FFTPreFilterMax) & __PropertyMask_bOverride_FFTPreFilterMax) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FFTPreFilterMax) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FFTPreFilterMax) & ~__PropertyMask_bOverride_FFTPreFilterMax) | (value ? __PropertyMask_bOverride_FFTPreFilterMax : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FFTPreFilterMult
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FFTPreFilterMult) & __PropertyMask_bOverride_FFTPreFilterMult) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FFTPreFilterMult) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FFTPreFilterMult) & ~__PropertyMask_bOverride_FFTPreFilterMult) | (value ? __PropertyMask_bOverride_FFTPreFilterMult : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FFTBufferScale
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FFTBufferScale) & __PropertyMask_bOverride_FFTBufferScale) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FFTBufferScale) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FFTBufferScale) & ~__PropertyMask_bOverride_FFTBufferScale) | (value ? __PropertyMask_bOverride_FFTBufferScale : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FFTDistance
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FFTDistance) & __PropertyMask_bOverride_FFTDistance) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FFTDistance) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FFTDistance) & ~__PropertyMask_bOverride_FFTDistance) | (value ? __PropertyMask_bOverride_FFTDistance : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FFTHidenSky
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FFTHidenSky) & __PropertyMask_bOverride_FFTHidenSky) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FFTHidenSky) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FFTHidenSky) & ~__PropertyMask_bOverride_FFTHidenSky) | (value ? __PropertyMask_bOverride_FFTHidenSky : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FFTHidenTranslucent
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FFTHidenTranslucent) & __PropertyMask_bOverride_FFTHidenTranslucent) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FFTHidenTranslucent) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FFTHidenTranslucent) & ~__PropertyMask_bOverride_FFTHidenTranslucent) | (value ? __PropertyMask_bOverride_FFTHidenTranslucent : 0));
+		}
+	}
+
+	public unsafe bool bOverride_FFTBeforeTranslucency
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_FFTBeforeTranslucency) & __PropertyMask_bOverride_FFTBeforeTranslucency) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_FFTBeforeTranslucency) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_FFTBeforeTranslucency) & ~__PropertyMask_bOverride_FFTBeforeTranslucency) | (value ? __PropertyMask_bOverride_FFTBeforeTranslucency : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ToonFFTIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ToonFFTIntensity) & __PropertyMask_bOverride_ToonFFTIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ToonFFTIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ToonFFTIntensity) & ~__PropertyMask_bOverride_ToonFFTIntensity) | (value ? __PropertyMask_bOverride_ToonFFTIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ToonFFTThreshold
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ToonFFTThreshold) & __PropertyMask_bOverride_ToonFFTThreshold) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ToonFFTThreshold) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ToonFFTThreshold) & ~__PropertyMask_bOverride_ToonFFTThreshold) | (value ? __PropertyMask_bOverride_ToonFFTThreshold : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ToonFFTTexture
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ToonFFTTexture) & __PropertyMask_bOverride_ToonFFTTexture) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ToonFFTTexture) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ToonFFTTexture) & ~__PropertyMask_bOverride_ToonFFTTexture) | (value ? __PropertyMask_bOverride_ToonFFTTexture : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ToonFFTScatterDispersion
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ToonFFTScatterDispersion) & __PropertyMask_bOverride_ToonFFTScatterDispersion) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ToonFFTScatterDispersion) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ToonFFTScatterDispersion) & ~__PropertyMask_bOverride_ToonFFTScatterDispersion) | (value ? __PropertyMask_bOverride_ToonFFTScatterDispersion : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ToonFFTSize
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ToonFFTSize) & __PropertyMask_bOverride_ToonFFTSize) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ToonFFTSize) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ToonFFTSize) & ~__PropertyMask_bOverride_ToonFFTSize) | (value ? __PropertyMask_bOverride_ToonFFTSize : 0));
+		}
+	}
+
+	public unsafe bool bOverride_SeparateTranslucencyBlurSize
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_SeparateTranslucencyBlurSize) & __PropertyMask_bOverride_SeparateTranslucencyBlurSize) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_SeparateTranslucencyBlurSize) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_SeparateTranslucencyBlurSize) & ~__PropertyMask_bOverride_SeparateTranslucencyBlurSize) | (value ? __PropertyMask_bOverride_SeparateTranslucencyBlurSize : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LightFadeScale
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LightFadeScale) & __PropertyMask_bOverride_LightFadeScale) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LightFadeScale) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LightFadeScale) & ~__PropertyMask_bOverride_LightFadeScale) | (value ? __PropertyMask_bOverride_LightFadeScale : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroDataDistortionNoiseIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroDataDistortionNoiseIntensity) & __PropertyMask_bOverride_KuroDataDistortionNoiseIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroDataDistortionNoiseIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroDataDistortionNoiseIntensity) & ~__PropertyMask_bOverride_KuroDataDistortionNoiseIntensity) | (value ? __PropertyMask_bOverride_KuroDataDistortionNoiseIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroDataDistortionNoiseTexture
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroDataDistortionNoiseTexture) & __PropertyMask_bOverride_KuroDataDistortionNoiseTexture) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroDataDistortionNoiseTexture) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroDataDistortionNoiseTexture) & ~__PropertyMask_bOverride_KuroDataDistortionNoiseTexture) | (value ? __PropertyMask_bOverride_KuroDataDistortionNoiseTexture : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroDataDistortionNoiseTextureUVScaleBias
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroDataDistortionNoiseTextureUVScaleBias) & __PropertyMask_bOverride_KuroDataDistortionNoiseTextureUVScaleBias) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroDataDistortionNoiseTextureUVScaleBias) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroDataDistortionNoiseTextureUVScaleBias) & ~__PropertyMask_bOverride_KuroDataDistortionNoiseTextureUVScaleBias) | (value ? __PropertyMask_bOverride_KuroDataDistortionNoiseTextureUVScaleBias : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroDataDistortionNoiseSize
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroDataDistortionNoiseSize) & __PropertyMask_bOverride_KuroDataDistortionNoiseSize) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroDataDistortionNoiseSize) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroDataDistortionNoiseSize) & ~__PropertyMask_bOverride_KuroDataDistortionNoiseSize) | (value ? __PropertyMask_bOverride_KuroDataDistortionNoiseSize : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroDataDistortionNoiseBias
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroDataDistortionNoiseBias) & __PropertyMask_bOverride_KuroDataDistortionNoiseBias) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroDataDistortionNoiseBias) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroDataDistortionNoiseBias) & ~__PropertyMask_bOverride_KuroDataDistortionNoiseBias) | (value ? __PropertyMask_bOverride_KuroDataDistortionNoiseBias : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroDataDistortionSignalIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroDataDistortionSignalIntensity) & __PropertyMask_bOverride_KuroDataDistortionSignalIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroDataDistortionSignalIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroDataDistortionSignalIntensity) & ~__PropertyMask_bOverride_KuroDataDistortionSignalIntensity) | (value ? __PropertyMask_bOverride_KuroDataDistortionSignalIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroDataDistortionRandomColorSize
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroDataDistortionRandomColorSize) & __PropertyMask_bOverride_KuroDataDistortionRandomColorSize) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroDataDistortionRandomColorSize) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroDataDistortionRandomColorSize) & ~__PropertyMask_bOverride_KuroDataDistortionRandomColorSize) | (value ? __PropertyMask_bOverride_KuroDataDistortionRandomColorSize : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroDataDistortionSinWaveParameters
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroDataDistortionSinWaveParameters) & __PropertyMask_bOverride_KuroDataDistortionSinWaveParameters) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroDataDistortionSinWaveParameters) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroDataDistortionSinWaveParameters) & ~__PropertyMask_bOverride_KuroDataDistortionSinWaveParameters) | (value ? __PropertyMask_bOverride_KuroDataDistortionSinWaveParameters : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroDataDistortionColorTint
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroDataDistortionColorTint) & __PropertyMask_bOverride_KuroDataDistortionColorTint) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroDataDistortionColorTint) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroDataDistortionColorTint) & ~__PropertyMask_bOverride_KuroDataDistortionColorTint) | (value ? __PropertyMask_bOverride_KuroDataDistortionColorTint : 0));
+		}
+	}
+
+	public unsafe bool bOverride_BloomThreshold
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_BloomThreshold) & __PropertyMask_bOverride_BloomThreshold) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_BloomThreshold) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_BloomThreshold) & ~__PropertyMask_bOverride_BloomThreshold) | (value ? __PropertyMask_bOverride_BloomThreshold : 0));
+		}
+	}
+
+	public unsafe bool bOverride_Bloom1Tint
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_Bloom1Tint) & __PropertyMask_bOverride_Bloom1Tint) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_Bloom1Tint) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_Bloom1Tint) & ~__PropertyMask_bOverride_Bloom1Tint) | (value ? __PropertyMask_bOverride_Bloom1Tint : 0));
+		}
+	}
+
+	public unsafe bool bOverride_Bloom1Size
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_Bloom1Size) & __PropertyMask_bOverride_Bloom1Size) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_Bloom1Size) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_Bloom1Size) & ~__PropertyMask_bOverride_Bloom1Size) | (value ? __PropertyMask_bOverride_Bloom1Size : 0));
+		}
+	}
+
+	public unsafe bool bOverride_Bloom2Size
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_Bloom2Size) & __PropertyMask_bOverride_Bloom2Size) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_Bloom2Size) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_Bloom2Size) & ~__PropertyMask_bOverride_Bloom2Size) | (value ? __PropertyMask_bOverride_Bloom2Size : 0));
+		}
+	}
+
+	public unsafe bool bOverride_Bloom2Tint
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_Bloom2Tint) & __PropertyMask_bOverride_Bloom2Tint) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_Bloom2Tint) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_Bloom2Tint) & ~__PropertyMask_bOverride_Bloom2Tint) | (value ? __PropertyMask_bOverride_Bloom2Tint : 0));
+		}
+	}
+
+	public unsafe bool bOverride_Bloom3Tint
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_Bloom3Tint) & __PropertyMask_bOverride_Bloom3Tint) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_Bloom3Tint) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_Bloom3Tint) & ~__PropertyMask_bOverride_Bloom3Tint) | (value ? __PropertyMask_bOverride_Bloom3Tint : 0));
+		}
+	}
+
+	public unsafe bool bOverride_Bloom3Size
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_Bloom3Size) & __PropertyMask_bOverride_Bloom3Size) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_Bloom3Size) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_Bloom3Size) & ~__PropertyMask_bOverride_Bloom3Size) | (value ? __PropertyMask_bOverride_Bloom3Size : 0));
+		}
+	}
+
+	public unsafe bool bOverride_Bloom4Tint
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_Bloom4Tint) & __PropertyMask_bOverride_Bloom4Tint) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_Bloom4Tint) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_Bloom4Tint) & ~__PropertyMask_bOverride_Bloom4Tint) | (value ? __PropertyMask_bOverride_Bloom4Tint : 0));
+		}
+	}
+
+	public unsafe bool bOverride_Bloom4Size
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_Bloom4Size) & __PropertyMask_bOverride_Bloom4Size) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_Bloom4Size) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_Bloom4Size) & ~__PropertyMask_bOverride_Bloom4Size) | (value ? __PropertyMask_bOverride_Bloom4Size : 0));
+		}
+	}
+
+	public unsafe bool bOverride_Bloom5Tint
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_Bloom5Tint) & __PropertyMask_bOverride_Bloom5Tint) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_Bloom5Tint) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_Bloom5Tint) & ~__PropertyMask_bOverride_Bloom5Tint) | (value ? __PropertyMask_bOverride_Bloom5Tint : 0));
+		}
+	}
+
+	public unsafe bool bOverride_Bloom5Size
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_Bloom5Size) & __PropertyMask_bOverride_Bloom5Size) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_Bloom5Size) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_Bloom5Size) & ~__PropertyMask_bOverride_Bloom5Size) | (value ? __PropertyMask_bOverride_Bloom5Size : 0));
+		}
+	}
+
+	public unsafe bool bOverride_Bloom6Tint
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_Bloom6Tint) & __PropertyMask_bOverride_Bloom6Tint) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_Bloom6Tint) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_Bloom6Tint) & ~__PropertyMask_bOverride_Bloom6Tint) | (value ? __PropertyMask_bOverride_Bloom6Tint : 0));
+		}
+	}
+
+	public unsafe bool bOverride_Bloom6Size
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_Bloom6Size) & __PropertyMask_bOverride_Bloom6Size) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_Bloom6Size) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_Bloom6Size) & ~__PropertyMask_bOverride_Bloom6Size) | (value ? __PropertyMask_bOverride_Bloom6Size : 0));
+		}
+	}
+
+	public unsafe bool bOverride_BloomSizeScale
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_BloomSizeScale) & __PropertyMask_bOverride_BloomSizeScale) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_BloomSizeScale) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_BloomSizeScale) & ~__PropertyMask_bOverride_BloomSizeScale) | (value ? __PropertyMask_bOverride_BloomSizeScale : 0));
+		}
+	}
+
+	public unsafe bool bOverride_BloomConvolutionPreFilter_DEPRECATED
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_BloomConvolutionPreFilter_DEPRECATED) & __PropertyMask_bOverride_BloomConvolutionPreFilter_DEPRECATED) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_BloomConvolutionPreFilter_DEPRECATED) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_BloomConvolutionPreFilter_DEPRECATED) & ~__PropertyMask_bOverride_BloomConvolutionPreFilter_DEPRECATED) | (value ? __PropertyMask_bOverride_BloomConvolutionPreFilter_DEPRECATED : 0));
+		}
+	}
+
+	public unsafe bool bOverride_BloomDirtMaskIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_BloomDirtMaskIntensity) & __PropertyMask_bOverride_BloomDirtMaskIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_BloomDirtMaskIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_BloomDirtMaskIntensity) & ~__PropertyMask_bOverride_BloomDirtMaskIntensity) | (value ? __PropertyMask_bOverride_BloomDirtMaskIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_BloomDirtMaskTint
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_BloomDirtMaskTint) & __PropertyMask_bOverride_BloomDirtMaskTint) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_BloomDirtMaskTint) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_BloomDirtMaskTint) & ~__PropertyMask_bOverride_BloomDirtMaskTint) | (value ? __PropertyMask_bOverride_BloomDirtMaskTint : 0));
+		}
+	}
+
+	public unsafe bool bOverride_BloomDirtMask
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_BloomDirtMask) & __PropertyMask_bOverride_BloomDirtMask) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_BloomDirtMask) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_BloomDirtMask) & ~__PropertyMask_bOverride_BloomDirtMask) | (value ? __PropertyMask_bOverride_BloomDirtMask : 0));
+		}
+	}
+
+	public unsafe bool bOverride_CameraShutterSpeed
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_CameraShutterSpeed) & __PropertyMask_bOverride_CameraShutterSpeed) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_CameraShutterSpeed) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_CameraShutterSpeed) & ~__PropertyMask_bOverride_CameraShutterSpeed) | (value ? __PropertyMask_bOverride_CameraShutterSpeed : 0));
+		}
+	}
+
+	public unsafe bool bOverride_CameraISO
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_CameraISO) & __PropertyMask_bOverride_CameraISO) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_CameraISO) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_CameraISO) & ~__PropertyMask_bOverride_CameraISO) | (value ? __PropertyMask_bOverride_CameraISO : 0));
+		}
+	}
+
+	public unsafe bool bOverride_AutoExposureMethod
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_AutoExposureMethod) & __PropertyMask_bOverride_AutoExposureMethod) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_AutoExposureMethod) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_AutoExposureMethod) & ~__PropertyMask_bOverride_AutoExposureMethod) | (value ? __PropertyMask_bOverride_AutoExposureMethod : 0));
+		}
+	}
+
+	public unsafe bool bOverride_AutoExposureLowPercent
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_AutoExposureLowPercent) & __PropertyMask_bOverride_AutoExposureLowPercent) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_AutoExposureLowPercent) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_AutoExposureLowPercent) & ~__PropertyMask_bOverride_AutoExposureLowPercent) | (value ? __PropertyMask_bOverride_AutoExposureLowPercent : 0));
+		}
+	}
+
+	public unsafe bool bOverride_AutoExposureHighPercent
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_AutoExposureHighPercent) & __PropertyMask_bOverride_AutoExposureHighPercent) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_AutoExposureHighPercent) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_AutoExposureHighPercent) & ~__PropertyMask_bOverride_AutoExposureHighPercent) | (value ? __PropertyMask_bOverride_AutoExposureHighPercent : 0));
+		}
+	}
+
+	public unsafe bool bOverride_AutoExposureMinBrightness
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_AutoExposureMinBrightness) & __PropertyMask_bOverride_AutoExposureMinBrightness) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_AutoExposureMinBrightness) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_AutoExposureMinBrightness) & ~__PropertyMask_bOverride_AutoExposureMinBrightness) | (value ? __PropertyMask_bOverride_AutoExposureMinBrightness : 0));
+		}
+	}
+
+	public unsafe bool bOverride_AutoExposureMaxBrightness
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_AutoExposureMaxBrightness) & __PropertyMask_bOverride_AutoExposureMaxBrightness) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_AutoExposureMaxBrightness) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_AutoExposureMaxBrightness) & ~__PropertyMask_bOverride_AutoExposureMaxBrightness) | (value ? __PropertyMask_bOverride_AutoExposureMaxBrightness : 0));
+		}
+	}
+
+	public unsafe bool bOverride_AutoExposureCalibrationConstant_DEPRECATED
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_AutoExposureCalibrationConstant_DEPRECATED) & __PropertyMask_bOverride_AutoExposureCalibrationConstant_DEPRECATED) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_AutoExposureCalibrationConstant_DEPRECATED) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_AutoExposureCalibrationConstant_DEPRECATED) & ~__PropertyMask_bOverride_AutoExposureCalibrationConstant_DEPRECATED) | (value ? __PropertyMask_bOverride_AutoExposureCalibrationConstant_DEPRECATED : 0));
+		}
+	}
+
+	public unsafe bool bOverride_AutoExposureSpeedUp
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_AutoExposureSpeedUp) & __PropertyMask_bOverride_AutoExposureSpeedUp) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_AutoExposureSpeedUp) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_AutoExposureSpeedUp) & ~__PropertyMask_bOverride_AutoExposureSpeedUp) | (value ? __PropertyMask_bOverride_AutoExposureSpeedUp : 0));
+		}
+	}
+
+	public unsafe bool bOverride_AutoExposureSpeedDown
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_AutoExposureSpeedDown) & __PropertyMask_bOverride_AutoExposureSpeedDown) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_AutoExposureSpeedDown) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_AutoExposureSpeedDown) & ~__PropertyMask_bOverride_AutoExposureSpeedDown) | (value ? __PropertyMask_bOverride_AutoExposureSpeedDown : 0));
+		}
+	}
+
+	public unsafe bool bOverride_AutoExposureBias
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_AutoExposureBias) & __PropertyMask_bOverride_AutoExposureBias) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_AutoExposureBias) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_AutoExposureBias) & ~__PropertyMask_bOverride_AutoExposureBias) | (value ? __PropertyMask_bOverride_AutoExposureBias : 0));
+		}
+	}
+
+	public unsafe bool bOverride_AutoExposureBiasCurve
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_AutoExposureBiasCurve) & __PropertyMask_bOverride_AutoExposureBiasCurve) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_AutoExposureBiasCurve) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_AutoExposureBiasCurve) & ~__PropertyMask_bOverride_AutoExposureBiasCurve) | (value ? __PropertyMask_bOverride_AutoExposureBiasCurve : 0));
+		}
+	}
+
+	public unsafe bool bOverride_AutoExposureMeterMask
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_AutoExposureMeterMask) & __PropertyMask_bOverride_AutoExposureMeterMask) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_AutoExposureMeterMask) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_AutoExposureMeterMask) & ~__PropertyMask_bOverride_AutoExposureMeterMask) | (value ? __PropertyMask_bOverride_AutoExposureMeterMask : 0));
+		}
+	}
+
+	public unsafe bool bOverride_AutoExposureApplyPhysicalCameraExposure
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_AutoExposureApplyPhysicalCameraExposure) & __PropertyMask_bOverride_AutoExposureApplyPhysicalCameraExposure) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_AutoExposureApplyPhysicalCameraExposure) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_AutoExposureApplyPhysicalCameraExposure) & ~__PropertyMask_bOverride_AutoExposureApplyPhysicalCameraExposure) | (value ? __PropertyMask_bOverride_AutoExposureApplyPhysicalCameraExposure : 0));
+		}
+	}
+
+	public unsafe bool bOverride_HistogramLogMin
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_HistogramLogMin) & __PropertyMask_bOverride_HistogramLogMin) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_HistogramLogMin) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_HistogramLogMin) & ~__PropertyMask_bOverride_HistogramLogMin) | (value ? __PropertyMask_bOverride_HistogramLogMin : 0));
+		}
+	}
+
+	public unsafe bool bOverride_HistogramLogMax
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_HistogramLogMax) & __PropertyMask_bOverride_HistogramLogMax) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_HistogramLogMax) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_HistogramLogMax) & ~__PropertyMask_bOverride_HistogramLogMax) | (value ? __PropertyMask_bOverride_HistogramLogMax : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LocalExposureMethod
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LocalExposureMethod) & __PropertyMask_bOverride_LocalExposureMethod) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LocalExposureMethod) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LocalExposureMethod) & ~__PropertyMask_bOverride_LocalExposureMethod) | (value ? __PropertyMask_bOverride_LocalExposureMethod : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LocalExposureContrastScale_DEPRECATED
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LocalExposureContrastScale_DEPRECATED) & __PropertyMask_bOverride_LocalExposureContrastScale_DEPRECATED) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LocalExposureContrastScale_DEPRECATED) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LocalExposureContrastScale_DEPRECATED) & ~__PropertyMask_bOverride_LocalExposureContrastScale_DEPRECATED) | (value ? __PropertyMask_bOverride_LocalExposureContrastScale_DEPRECATED : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LocalExposureHighlightContrastScale
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LocalExposureHighlightContrastScale) & __PropertyMask_bOverride_LocalExposureHighlightContrastScale) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LocalExposureHighlightContrastScale) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LocalExposureHighlightContrastScale) & ~__PropertyMask_bOverride_LocalExposureHighlightContrastScale) | (value ? __PropertyMask_bOverride_LocalExposureHighlightContrastScale : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LocalExposureShadowContrastScale
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LocalExposureShadowContrastScale) & __PropertyMask_bOverride_LocalExposureShadowContrastScale) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LocalExposureShadowContrastScale) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LocalExposureShadowContrastScale) & ~__PropertyMask_bOverride_LocalExposureShadowContrastScale) | (value ? __PropertyMask_bOverride_LocalExposureShadowContrastScale : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LocalExposureHighlightContrastCurve
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LocalExposureHighlightContrastCurve) & __PropertyMask_bOverride_LocalExposureHighlightContrastCurve) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LocalExposureHighlightContrastCurve) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LocalExposureHighlightContrastCurve) & ~__PropertyMask_bOverride_LocalExposureHighlightContrastCurve) | (value ? __PropertyMask_bOverride_LocalExposureHighlightContrastCurve : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LocalExposureShadowContrastCurve
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LocalExposureShadowContrastCurve) & __PropertyMask_bOverride_LocalExposureShadowContrastCurve) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LocalExposureShadowContrastCurve) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LocalExposureShadowContrastCurve) & ~__PropertyMask_bOverride_LocalExposureShadowContrastCurve) | (value ? __PropertyMask_bOverride_LocalExposureShadowContrastCurve : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LocalExposureHighlightThreshold
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LocalExposureHighlightThreshold) & __PropertyMask_bOverride_LocalExposureHighlightThreshold) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LocalExposureHighlightThreshold) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LocalExposureHighlightThreshold) & ~__PropertyMask_bOverride_LocalExposureHighlightThreshold) | (value ? __PropertyMask_bOverride_LocalExposureHighlightThreshold : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LocalExposureShadowThreshold
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LocalExposureShadowThreshold) & __PropertyMask_bOverride_LocalExposureShadowThreshold) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LocalExposureShadowThreshold) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LocalExposureShadowThreshold) & ~__PropertyMask_bOverride_LocalExposureShadowThreshold) | (value ? __PropertyMask_bOverride_LocalExposureShadowThreshold : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LocalExposureDetailStrength
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LocalExposureDetailStrength) & __PropertyMask_bOverride_LocalExposureDetailStrength) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LocalExposureDetailStrength) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LocalExposureDetailStrength) & ~__PropertyMask_bOverride_LocalExposureDetailStrength) | (value ? __PropertyMask_bOverride_LocalExposureDetailStrength : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LocalExposureBlurredLuminanceBlend
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LocalExposureBlurredLuminanceBlend) & __PropertyMask_bOverride_LocalExposureBlurredLuminanceBlend) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LocalExposureBlurredLuminanceBlend) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LocalExposureBlurredLuminanceBlend) & ~__PropertyMask_bOverride_LocalExposureBlurredLuminanceBlend) | (value ? __PropertyMask_bOverride_LocalExposureBlurredLuminanceBlend : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LocalExposureBlurredLuminanceKernelSizePercent
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LocalExposureBlurredLuminanceKernelSizePercent) & __PropertyMask_bOverride_LocalExposureBlurredLuminanceKernelSizePercent) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LocalExposureBlurredLuminanceKernelSizePercent) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LocalExposureBlurredLuminanceKernelSizePercent) & ~__PropertyMask_bOverride_LocalExposureBlurredLuminanceKernelSizePercent) | (value ? __PropertyMask_bOverride_LocalExposureBlurredLuminanceKernelSizePercent : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LocalExposureMiddleGreyBias
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LocalExposureMiddleGreyBias) & __PropertyMask_bOverride_LocalExposureMiddleGreyBias) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LocalExposureMiddleGreyBias) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LocalExposureMiddleGreyBias) & ~__PropertyMask_bOverride_LocalExposureMiddleGreyBias) | (value ? __PropertyMask_bOverride_LocalExposureMiddleGreyBias : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LensFlareIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LensFlareIntensity) & __PropertyMask_bOverride_LensFlareIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LensFlareIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LensFlareIntensity) & ~__PropertyMask_bOverride_LensFlareIntensity) | (value ? __PropertyMask_bOverride_LensFlareIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LensFlareTint
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LensFlareTint) & __PropertyMask_bOverride_LensFlareTint) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LensFlareTint) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LensFlareTint) & ~__PropertyMask_bOverride_LensFlareTint) | (value ? __PropertyMask_bOverride_LensFlareTint : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LensFlareTints
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LensFlareTints) & __PropertyMask_bOverride_LensFlareTints) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LensFlareTints) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LensFlareTints) & ~__PropertyMask_bOverride_LensFlareTints) | (value ? __PropertyMask_bOverride_LensFlareTints : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LensFlareBokehSize
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LensFlareBokehSize) & __PropertyMask_bOverride_LensFlareBokehSize) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LensFlareBokehSize) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LensFlareBokehSize) & ~__PropertyMask_bOverride_LensFlareBokehSize) | (value ? __PropertyMask_bOverride_LensFlareBokehSize : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LensFlareBokehShape
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LensFlareBokehShape) & __PropertyMask_bOverride_LensFlareBokehShape) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LensFlareBokehShape) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LensFlareBokehShape) & ~__PropertyMask_bOverride_LensFlareBokehShape) | (value ? __PropertyMask_bOverride_LensFlareBokehShape : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LensFlareThreshold
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LensFlareThreshold) & __PropertyMask_bOverride_LensFlareThreshold) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LensFlareThreshold) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LensFlareThreshold) & ~__PropertyMask_bOverride_LensFlareThreshold) | (value ? __PropertyMask_bOverride_LensFlareThreshold : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LensFlareOnlySun
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LensFlareOnlySun) & __PropertyMask_bOverride_LensFlareOnlySun) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LensFlareOnlySun) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LensFlareOnlySun) & ~__PropertyMask_bOverride_LensFlareOnlySun) | (value ? __PropertyMask_bOverride_LensFlareOnlySun : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LensFlareSunRange
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LensFlareSunRange) & __PropertyMask_bOverride_LensFlareSunRange) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LensFlareSunRange) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LensFlareSunRange) & ~__PropertyMask_bOverride_LensFlareSunRange) | (value ? __PropertyMask_bOverride_LensFlareSunRange : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LensFlareSunPosition
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LensFlareSunPosition) & __PropertyMask_bOverride_LensFlareSunPosition) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LensFlareSunPosition) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LensFlareSunPosition) & ~__PropertyMask_bOverride_LensFlareSunPosition) | (value ? __PropertyMask_bOverride_LensFlareSunPosition : 0));
+		}
+	}
+
+	public unsafe bool bOverride_VignetteIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_VignetteIntensity) & __PropertyMask_bOverride_VignetteIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_VignetteIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_VignetteIntensity) & ~__PropertyMask_bOverride_VignetteIntensity) | (value ? __PropertyMask_bOverride_VignetteIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_VignetteHardness
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_VignetteHardness) & __PropertyMask_bOverride_VignetteHardness) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_VignetteHardness) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_VignetteHardness) & ~__PropertyMask_bOverride_VignetteHardness) | (value ? __PropertyMask_bOverride_VignetteHardness : 0));
+		}
+	}
+
+	public unsafe bool bOverride_VignetteXScale
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_VignetteXScale) & __PropertyMask_bOverride_VignetteXScale) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_VignetteXScale) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_VignetteXScale) & ~__PropertyMask_bOverride_VignetteXScale) | (value ? __PropertyMask_bOverride_VignetteXScale : 0));
+		}
+	}
+
+	public unsafe bool bOverride_VignetteYScale
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_VignetteYScale) & __PropertyMask_bOverride_VignetteYScale) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_VignetteYScale) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_VignetteYScale) & ~__PropertyMask_bOverride_VignetteYScale) | (value ? __PropertyMask_bOverride_VignetteYScale : 0));
+		}
+	}
+
+	public unsafe bool bOverride_VignetteXPos
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_VignetteXPos) & __PropertyMask_bOverride_VignetteXPos) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_VignetteXPos) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_VignetteXPos) & ~__PropertyMask_bOverride_VignetteXPos) | (value ? __PropertyMask_bOverride_VignetteXPos : 0));
+		}
+	}
+
+	public unsafe bool bOverride_VignetteYPos
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_VignetteYPos) & __PropertyMask_bOverride_VignetteYPos) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_VignetteYPos) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_VignetteYPos) & ~__PropertyMask_bOverride_VignetteYPos) | (value ? __PropertyMask_bOverride_VignetteYPos : 0));
+		}
+	}
+
+	public unsafe bool bOverride_VignetteColor
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_VignetteColor) & __PropertyMask_bOverride_VignetteColor) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_VignetteColor) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_VignetteColor) & ~__PropertyMask_bOverride_VignetteColor) | (value ? __PropertyMask_bOverride_VignetteColor : 0));
+		}
+	}
+
+	public unsafe bool bOverride_VignetteGain
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_VignetteGain) & __PropertyMask_bOverride_VignetteGain) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_VignetteGain) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_VignetteGain) & ~__PropertyMask_bOverride_VignetteGain) | (value ? __PropertyMask_bOverride_VignetteGain : 0));
+		}
+	}
+
+	public unsafe bool bOverride_EffectVignetteIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_EffectVignetteIntensity) & __PropertyMask_bOverride_EffectVignetteIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_EffectVignetteIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_EffectVignetteIntensity) & ~__PropertyMask_bOverride_EffectVignetteIntensity) | (value ? __PropertyMask_bOverride_EffectVignetteIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_EffectVignetteHardness
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_EffectVignetteHardness) & __PropertyMask_bOverride_EffectVignetteHardness) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_EffectVignetteHardness) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_EffectVignetteHardness) & ~__PropertyMask_bOverride_EffectVignetteHardness) | (value ? __PropertyMask_bOverride_EffectVignetteHardness : 0));
+		}
+	}
+
+	public unsafe bool bOverride_EffectVignetteXScale
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_EffectVignetteXScale) & __PropertyMask_bOverride_EffectVignetteXScale) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_EffectVignetteXScale) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_EffectVignetteXScale) & ~__PropertyMask_bOverride_EffectVignetteXScale) | (value ? __PropertyMask_bOverride_EffectVignetteXScale : 0));
+		}
+	}
+
+	public unsafe bool bOverride_EffectVignetteYScale
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_EffectVignetteYScale) & __PropertyMask_bOverride_EffectVignetteYScale) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_EffectVignetteYScale) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_EffectVignetteYScale) & ~__PropertyMask_bOverride_EffectVignetteYScale) | (value ? __PropertyMask_bOverride_EffectVignetteYScale : 0));
+		}
+	}
+
+	public unsafe bool bOverride_EffectVignetteXPos
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_EffectVignetteXPos) & __PropertyMask_bOverride_EffectVignetteXPos) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_EffectVignetteXPos) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_EffectVignetteXPos) & ~__PropertyMask_bOverride_EffectVignetteXPos) | (value ? __PropertyMask_bOverride_EffectVignetteXPos : 0));
+		}
+	}
+
+	public unsafe bool bOverride_EffectVignetteYPos
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_EffectVignetteYPos) & __PropertyMask_bOverride_EffectVignetteYPos) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_EffectVignetteYPos) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_EffectVignetteYPos) & ~__PropertyMask_bOverride_EffectVignetteYPos) | (value ? __PropertyMask_bOverride_EffectVignetteYPos : 0));
+		}
+	}
+
+	public unsafe bool bOverride_EffectVignetteColor
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_EffectVignetteColor) & __PropertyMask_bOverride_EffectVignetteColor) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_EffectVignetteColor) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_EffectVignetteColor) & ~__PropertyMask_bOverride_EffectVignetteColor) | (value ? __PropertyMask_bOverride_EffectVignetteColor : 0));
+		}
+	}
+
+	public unsafe bool bOverride_EffectVignetteGain
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_EffectVignetteGain) & __PropertyMask_bOverride_EffectVignetteGain) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_EffectVignetteGain) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_EffectVignetteGain) & ~__PropertyMask_bOverride_EffectVignetteGain) | (value ? __PropertyMask_bOverride_EffectVignetteGain : 0));
+		}
+	}
+
+	public unsafe bool bOverride_GrainIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_GrainIntensity) & __PropertyMask_bOverride_GrainIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_GrainIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_GrainIntensity) & ~__PropertyMask_bOverride_GrainIntensity) | (value ? __PropertyMask_bOverride_GrainIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_GrainJitter
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_GrainJitter) & __PropertyMask_bOverride_GrainJitter) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_GrainJitter) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_GrainJitter) & ~__PropertyMask_bOverride_GrainJitter) | (value ? __PropertyMask_bOverride_GrainJitter : 0));
+		}
+	}
+
+	public unsafe bool bOverride_GrainColorful
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_GrainColorful) & __PropertyMask_bOverride_GrainColorful) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_GrainColorful) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_GrainColorful) & ~__PropertyMask_bOverride_GrainColorful) | (value ? __PropertyMask_bOverride_GrainColorful : 0));
+		}
+	}
+
+	public unsafe bool bOverride_MainCenterMask
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_MainCenterMask) & __PropertyMask_bOverride_MainCenterMask) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_MainCenterMask) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_MainCenterMask) & ~__PropertyMask_bOverride_MainCenterMask) | (value ? __PropertyMask_bOverride_MainCenterMask : 0));
+		}
+	}
+
+	public unsafe bool bOverride_MainCenterMaskRadius
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_MainCenterMaskRadius) & __PropertyMask_bOverride_MainCenterMaskRadius) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_MainCenterMaskRadius) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_MainCenterMaskRadius) & ~__PropertyMask_bOverride_MainCenterMaskRadius) | (value ? __PropertyMask_bOverride_MainCenterMaskRadius : 0));
+		}
+	}
+
+	public unsafe bool bOverride_MainCenterMaskHardness
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_MainCenterMaskHardness) & __PropertyMask_bOverride_MainCenterMaskHardness) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_MainCenterMaskHardness) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_MainCenterMaskHardness) & ~__PropertyMask_bOverride_MainCenterMaskHardness) | (value ? __PropertyMask_bOverride_MainCenterMaskHardness : 0));
+		}
+	}
+
+	public unsafe bool bOverride_MainStartDistance
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_MainStartDistance) & __PropertyMask_bOverride_MainStartDistance) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_MainStartDistance) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_MainStartDistance) & ~__PropertyMask_bOverride_MainStartDistance) | (value ? __PropertyMask_bOverride_MainStartDistance : 0));
+		}
+	}
+
+	public unsafe bool bOverride_MainCharacterIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_MainCharacterIntensity) & __PropertyMask_bOverride_MainCharacterIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_MainCharacterIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_MainCharacterIntensity) & ~__PropertyMask_bOverride_MainCharacterIntensity) | (value ? __PropertyMask_bOverride_MainCharacterIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_VintageColorIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_VintageColorIntensity) & __PropertyMask_bOverride_VintageColorIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_VintageColorIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_VintageColorIntensity) & ~__PropertyMask_bOverride_VintageColorIntensity) | (value ? __PropertyMask_bOverride_VintageColorIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_VintageColorBlackPoint
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_VintageColorBlackPoint) & __PropertyMask_bOverride_VintageColorBlackPoint) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_VintageColorBlackPoint) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_VintageColorBlackPoint) & ~__PropertyMask_bOverride_VintageColorBlackPoint) | (value ? __PropertyMask_bOverride_VintageColorBlackPoint : 0));
+		}
+	}
+
+	public unsafe bool bOverride_VintageColorWhitePoint
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_VintageColorWhitePoint) & __PropertyMask_bOverride_VintageColorWhitePoint) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_VintageColorWhitePoint) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_VintageColorWhitePoint) & ~__PropertyMask_bOverride_VintageColorWhitePoint) | (value ? __PropertyMask_bOverride_VintageColorWhitePoint : 0));
+		}
+	}
+
+	public unsafe bool bOverride_VHSLinesColorIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_VHSLinesColorIntensity) & __PropertyMask_bOverride_VHSLinesColorIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_VHSLinesColorIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_VHSLinesColorIntensity) & ~__PropertyMask_bOverride_VHSLinesColorIntensity) | (value ? __PropertyMask_bOverride_VHSLinesColorIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_VHSLinesDistortIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_VHSLinesDistortIntensity) & __PropertyMask_bOverride_VHSLinesDistortIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_VHSLinesDistortIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_VHSLinesDistortIntensity) & ~__PropertyMask_bOverride_VHSLinesDistortIntensity) | (value ? __PropertyMask_bOverride_VHSLinesDistortIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_VHSEffectIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_VHSEffectIntensity) & __PropertyMask_bOverride_VHSEffectIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_VHSEffectIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_VHSEffectIntensity) & ~__PropertyMask_bOverride_VHSEffectIntensity) | (value ? __PropertyMask_bOverride_VHSEffectIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_VHSSpecklesIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_VHSSpecklesIntensity) & __PropertyMask_bOverride_VHSSpecklesIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_VHSSpecklesIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_VHSSpecklesIntensity) & ~__PropertyMask_bOverride_VHSSpecklesIntensity) | (value ? __PropertyMask_bOverride_VHSSpecklesIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_VHSSpecklesAmount
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_VHSSpecklesAmount) & __PropertyMask_bOverride_VHSSpecklesAmount) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_VHSSpecklesAmount) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_VHSSpecklesAmount) & ~__PropertyMask_bOverride_VHSSpecklesAmount) | (value ? __PropertyMask_bOverride_VHSSpecklesAmount : 0));
+		}
+	}
+
+	public unsafe bool bOverride_VHSSpecklesSize
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_VHSSpecklesSize) & __PropertyMask_bOverride_VHSSpecklesSize) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_VHSSpecklesSize) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_VHSSpecklesSize) & ~__PropertyMask_bOverride_VHSSpecklesSize) | (value ? __PropertyMask_bOverride_VHSSpecklesSize : 0));
+		}
+	}
+
+	public unsafe bool bOverride_CRTDistortion
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_CRTDistortion) & __PropertyMask_bOverride_CRTDistortion) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_CRTDistortion) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_CRTDistortion) & ~__PropertyMask_bOverride_CRTDistortion) | (value ? __PropertyMask_bOverride_CRTDistortion : 0));
+		}
+	}
+
+	public unsafe bool bOverride_VintageColorCenterMask
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_VintageColorCenterMask) & __PropertyMask_bOverride_VintageColorCenterMask) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_VintageColorCenterMask) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_VintageColorCenterMask) & ~__PropertyMask_bOverride_VintageColorCenterMask) | (value ? __PropertyMask_bOverride_VintageColorCenterMask : 0));
+		}
+	}
+
+	public unsafe bool bOverride_VintageColorStartDistance
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_VintageColorStartDistance) & __PropertyMask_bOverride_VintageColorStartDistance) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_VintageColorStartDistance) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_VintageColorStartDistance) & ~__PropertyMask_bOverride_VintageColorStartDistance) | (value ? __PropertyMask_bOverride_VintageColorStartDistance : 0));
+		}
+	}
+
+	public unsafe bool bOverride_VintageColorCharacterIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_VintageColorCharacterIntensity) & __PropertyMask_bOverride_VintageColorCharacterIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_VintageColorCharacterIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_VintageColorCharacterIntensity) & ~__PropertyMask_bOverride_VintageColorCharacterIntensity) | (value ? __PropertyMask_bOverride_VintageColorCharacterIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_VHSLinesCenterMask
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_VHSLinesCenterMask) & __PropertyMask_bOverride_VHSLinesCenterMask) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_VHSLinesCenterMask) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_VHSLinesCenterMask) & ~__PropertyMask_bOverride_VHSLinesCenterMask) | (value ? __PropertyMask_bOverride_VHSLinesCenterMask : 0));
+		}
+	}
+
+	public unsafe bool bOverride_VHSLinesStartDistance
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_VHSLinesStartDistance) & __PropertyMask_bOverride_VHSLinesStartDistance) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_VHSLinesStartDistance) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_VHSLinesStartDistance) & ~__PropertyMask_bOverride_VHSLinesStartDistance) | (value ? __PropertyMask_bOverride_VHSLinesStartDistance : 0));
+		}
+	}
+
+	public unsafe bool bOverride_VHSLinesCharacterIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_VHSLinesCharacterIntensity) & __PropertyMask_bOverride_VHSLinesCharacterIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_VHSLinesCharacterIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_VHSLinesCharacterIntensity) & ~__PropertyMask_bOverride_VHSLinesCharacterIntensity) | (value ? __PropertyMask_bOverride_VHSLinesCharacterIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_VHSEffectCenterMask
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_VHSEffectCenterMask) & __PropertyMask_bOverride_VHSEffectCenterMask) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_VHSEffectCenterMask) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_VHSEffectCenterMask) & ~__PropertyMask_bOverride_VHSEffectCenterMask) | (value ? __PropertyMask_bOverride_VHSEffectCenterMask : 0));
+		}
+	}
+
+	public unsafe bool bOverride_VHSEffectStartDistance
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_VHSEffectStartDistance) & __PropertyMask_bOverride_VHSEffectStartDistance) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_VHSEffectStartDistance) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_VHSEffectStartDistance) & ~__PropertyMask_bOverride_VHSEffectStartDistance) | (value ? __PropertyMask_bOverride_VHSEffectStartDistance : 0));
+		}
+	}
+
+	public unsafe bool bOverride_VHSEffectCharacterIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_VHSEffectCharacterIntensity) & __PropertyMask_bOverride_VHSEffectCharacterIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_VHSEffectCharacterIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_VHSEffectCharacterIntensity) & ~__PropertyMask_bOverride_VHSEffectCharacterIntensity) | (value ? __PropertyMask_bOverride_VHSEffectCharacterIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_VHSSpecklesCenterMask
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_VHSSpecklesCenterMask) & __PropertyMask_bOverride_VHSSpecklesCenterMask) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_VHSSpecklesCenterMask) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_VHSSpecklesCenterMask) & ~__PropertyMask_bOverride_VHSSpecklesCenterMask) | (value ? __PropertyMask_bOverride_VHSSpecklesCenterMask : 0));
+		}
+	}
+
+	public unsafe bool bOverride_VHSSpecklesStartDistance
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_VHSSpecklesStartDistance) & __PropertyMask_bOverride_VHSSpecklesStartDistance) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_VHSSpecklesStartDistance) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_VHSSpecklesStartDistance) & ~__PropertyMask_bOverride_VHSSpecklesStartDistance) | (value ? __PropertyMask_bOverride_VHSSpecklesStartDistance : 0));
+		}
+	}
+
+	public unsafe bool bOverride_VHSSpecklesCharacterIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_VHSSpecklesCharacterIntensity) & __PropertyMask_bOverride_VHSSpecklesCharacterIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_VHSSpecklesCharacterIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_VHSSpecklesCharacterIntensity) & ~__PropertyMask_bOverride_VHSSpecklesCharacterIntensity) | (value ? __PropertyMask_bOverride_VHSSpecklesCharacterIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_AmbientOcclusionIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_AmbientOcclusionIntensity) & __PropertyMask_bOverride_AmbientOcclusionIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_AmbientOcclusionIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_AmbientOcclusionIntensity) & ~__PropertyMask_bOverride_AmbientOcclusionIntensity) | (value ? __PropertyMask_bOverride_AmbientOcclusionIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ToonAmbientOcclusionEnabled
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ToonAmbientOcclusionEnabled) & __PropertyMask_bOverride_ToonAmbientOcclusionEnabled) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ToonAmbientOcclusionEnabled) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ToonAmbientOcclusionEnabled) & ~__PropertyMask_bOverride_ToonAmbientOcclusionEnabled) | (value ? __PropertyMask_bOverride_ToonAmbientOcclusionEnabled : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ToonAmbientOcclusionRadius
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ToonAmbientOcclusionRadius) & __PropertyMask_bOverride_ToonAmbientOcclusionRadius) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ToonAmbientOcclusionRadius) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ToonAmbientOcclusionRadius) & ~__PropertyMask_bOverride_ToonAmbientOcclusionRadius) | (value ? __PropertyMask_bOverride_ToonAmbientOcclusionRadius : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ToonAmbientOcclusionIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ToonAmbientOcclusionIntensity) & __PropertyMask_bOverride_ToonAmbientOcclusionIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ToonAmbientOcclusionIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ToonAmbientOcclusionIntensity) & ~__PropertyMask_bOverride_ToonAmbientOcclusionIntensity) | (value ? __PropertyMask_bOverride_ToonAmbientOcclusionIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ToonAmbientOcclusionPower
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ToonAmbientOcclusionPower) & __PropertyMask_bOverride_ToonAmbientOcclusionPower) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ToonAmbientOcclusionPower) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ToonAmbientOcclusionPower) & ~__PropertyMask_bOverride_ToonAmbientOcclusionPower) | (value ? __PropertyMask_bOverride_ToonAmbientOcclusionPower : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ToonAmbientOcclusionColor
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ToonAmbientOcclusionColor) & __PropertyMask_bOverride_ToonAmbientOcclusionColor) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ToonAmbientOcclusionColor) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ToonAmbientOcclusionColor) & ~__PropertyMask_bOverride_ToonAmbientOcclusionColor) | (value ? __PropertyMask_bOverride_ToonAmbientOcclusionColor : 0));
+		}
+	}
+
+	public unsafe bool bOverride_AmbientOcclusionStaticFraction
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_AmbientOcclusionStaticFraction) & __PropertyMask_bOverride_AmbientOcclusionStaticFraction) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_AmbientOcclusionStaticFraction) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_AmbientOcclusionStaticFraction) & ~__PropertyMask_bOverride_AmbientOcclusionStaticFraction) | (value ? __PropertyMask_bOverride_AmbientOcclusionStaticFraction : 0));
+		}
+	}
+
+	public unsafe bool bOverride_AmbientOcclusionRadius
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_AmbientOcclusionRadius) & __PropertyMask_bOverride_AmbientOcclusionRadius) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_AmbientOcclusionRadius) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_AmbientOcclusionRadius) & ~__PropertyMask_bOverride_AmbientOcclusionRadius) | (value ? __PropertyMask_bOverride_AmbientOcclusionRadius : 0));
+		}
+	}
+
+	public unsafe bool bOverride_AmbientOcclusionFadeDistance
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_AmbientOcclusionFadeDistance) & __PropertyMask_bOverride_AmbientOcclusionFadeDistance) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_AmbientOcclusionFadeDistance) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_AmbientOcclusionFadeDistance) & ~__PropertyMask_bOverride_AmbientOcclusionFadeDistance) | (value ? __PropertyMask_bOverride_AmbientOcclusionFadeDistance : 0));
+		}
+	}
+
+	public unsafe bool bOverride_AmbientOcclusionFadeRadius
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_AmbientOcclusionFadeRadius) & __PropertyMask_bOverride_AmbientOcclusionFadeRadius) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_AmbientOcclusionFadeRadius) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_AmbientOcclusionFadeRadius) & ~__PropertyMask_bOverride_AmbientOcclusionFadeRadius) | (value ? __PropertyMask_bOverride_AmbientOcclusionFadeRadius : 0));
+		}
+	}
+
+	public unsafe bool bOverride_AmbientOcclusionDistance_DEPRECATED
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_AmbientOcclusionDistance_DEPRECATED) & __PropertyMask_bOverride_AmbientOcclusionDistance_DEPRECATED) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_AmbientOcclusionDistance_DEPRECATED) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_AmbientOcclusionDistance_DEPRECATED) & ~__PropertyMask_bOverride_AmbientOcclusionDistance_DEPRECATED) | (value ? __PropertyMask_bOverride_AmbientOcclusionDistance_DEPRECATED : 0));
+		}
+	}
+
+	public unsafe bool bOverride_AmbientOcclusionRadiusInWS
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_AmbientOcclusionRadiusInWS) & __PropertyMask_bOverride_AmbientOcclusionRadiusInWS) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_AmbientOcclusionRadiusInWS) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_AmbientOcclusionRadiusInWS) & ~__PropertyMask_bOverride_AmbientOcclusionRadiusInWS) | (value ? __PropertyMask_bOverride_AmbientOcclusionRadiusInWS : 0));
+		}
+	}
+
+	public unsafe bool bOverride_AmbientOcclusionPower
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_AmbientOcclusionPower) & __PropertyMask_bOverride_AmbientOcclusionPower) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_AmbientOcclusionPower) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_AmbientOcclusionPower) & ~__PropertyMask_bOverride_AmbientOcclusionPower) | (value ? __PropertyMask_bOverride_AmbientOcclusionPower : 0));
+		}
+	}
+
+	public unsafe bool bOverride_AmbientOcclusionBias
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_AmbientOcclusionBias) & __PropertyMask_bOverride_AmbientOcclusionBias) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_AmbientOcclusionBias) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_AmbientOcclusionBias) & ~__PropertyMask_bOverride_AmbientOcclusionBias) | (value ? __PropertyMask_bOverride_AmbientOcclusionBias : 0));
+		}
+	}
+
+	public unsafe bool bOverride_AmbientOcclusionQuality
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_AmbientOcclusionQuality) & __PropertyMask_bOverride_AmbientOcclusionQuality) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_AmbientOcclusionQuality) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_AmbientOcclusionQuality) & ~__PropertyMask_bOverride_AmbientOcclusionQuality) | (value ? __PropertyMask_bOverride_AmbientOcclusionQuality : 0));
+		}
+	}
+
+	public unsafe bool bOverride_AmbientOcclusionMipBlend
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_AmbientOcclusionMipBlend) & __PropertyMask_bOverride_AmbientOcclusionMipBlend) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_AmbientOcclusionMipBlend) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_AmbientOcclusionMipBlend) & ~__PropertyMask_bOverride_AmbientOcclusionMipBlend) | (value ? __PropertyMask_bOverride_AmbientOcclusionMipBlend : 0));
+		}
+	}
+
+	public unsafe bool bOverride_AmbientOcclusionMipScale
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_AmbientOcclusionMipScale) & __PropertyMask_bOverride_AmbientOcclusionMipScale) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_AmbientOcclusionMipScale) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_AmbientOcclusionMipScale) & ~__PropertyMask_bOverride_AmbientOcclusionMipScale) | (value ? __PropertyMask_bOverride_AmbientOcclusionMipScale : 0));
+		}
+	}
+
+	public unsafe bool bOverride_AmbientOcclusionMipThreshold
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_AmbientOcclusionMipThreshold) & __PropertyMask_bOverride_AmbientOcclusionMipThreshold) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_AmbientOcclusionMipThreshold) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_AmbientOcclusionMipThreshold) & ~__PropertyMask_bOverride_AmbientOcclusionMipThreshold) | (value ? __PropertyMask_bOverride_AmbientOcclusionMipThreshold : 0));
+		}
+	}
+
+	public unsafe bool bOverride_AmbientOcclusionTemporalBlendWeight
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_AmbientOcclusionTemporalBlendWeight) & __PropertyMask_bOverride_AmbientOcclusionTemporalBlendWeight) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_AmbientOcclusionTemporalBlendWeight) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_AmbientOcclusionTemporalBlendWeight) & ~__PropertyMask_bOverride_AmbientOcclusionTemporalBlendWeight) | (value ? __PropertyMask_bOverride_AmbientOcclusionTemporalBlendWeight : 0));
+		}
+	}
+
+	public unsafe bool bOverride_RayTracingAO
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_RayTracingAO) & __PropertyMask_bOverride_RayTracingAO) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_RayTracingAO) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_RayTracingAO) & ~__PropertyMask_bOverride_RayTracingAO) | (value ? __PropertyMask_bOverride_RayTracingAO : 0));
+		}
+	}
+
+	public unsafe bool bOverride_RayTracingAOSamplesPerPixel
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_RayTracingAOSamplesPerPixel) & __PropertyMask_bOverride_RayTracingAOSamplesPerPixel) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_RayTracingAOSamplesPerPixel) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_RayTracingAOSamplesPerPixel) & ~__PropertyMask_bOverride_RayTracingAOSamplesPerPixel) | (value ? __PropertyMask_bOverride_RayTracingAOSamplesPerPixel : 0));
+		}
+	}
+
+	public unsafe bool bOverride_RayTracingAOIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_RayTracingAOIntensity) & __PropertyMask_bOverride_RayTracingAOIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_RayTracingAOIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_RayTracingAOIntensity) & ~__PropertyMask_bOverride_RayTracingAOIntensity) | (value ? __PropertyMask_bOverride_RayTracingAOIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_RayTracingAORadius
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_RayTracingAORadius) & __PropertyMask_bOverride_RayTracingAORadius) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_RayTracingAORadius) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_RayTracingAORadius) & ~__PropertyMask_bOverride_RayTracingAORadius) | (value ? __PropertyMask_bOverride_RayTracingAORadius : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LPVIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LPVIntensity) & __PropertyMask_bOverride_LPVIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LPVIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LPVIntensity) & ~__PropertyMask_bOverride_LPVIntensity) | (value ? __PropertyMask_bOverride_LPVIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LPVDirectionalOcclusionIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LPVDirectionalOcclusionIntensity) & __PropertyMask_bOverride_LPVDirectionalOcclusionIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LPVDirectionalOcclusionIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LPVDirectionalOcclusionIntensity) & ~__PropertyMask_bOverride_LPVDirectionalOcclusionIntensity) | (value ? __PropertyMask_bOverride_LPVDirectionalOcclusionIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LPVDirectionalOcclusionRadius
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LPVDirectionalOcclusionRadius) & __PropertyMask_bOverride_LPVDirectionalOcclusionRadius) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LPVDirectionalOcclusionRadius) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LPVDirectionalOcclusionRadius) & ~__PropertyMask_bOverride_LPVDirectionalOcclusionRadius) | (value ? __PropertyMask_bOverride_LPVDirectionalOcclusionRadius : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LPVDiffuseOcclusionExponent
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LPVDiffuseOcclusionExponent) & __PropertyMask_bOverride_LPVDiffuseOcclusionExponent) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LPVDiffuseOcclusionExponent) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LPVDiffuseOcclusionExponent) & ~__PropertyMask_bOverride_LPVDiffuseOcclusionExponent) | (value ? __PropertyMask_bOverride_LPVDiffuseOcclusionExponent : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LPVSpecularOcclusionExponent
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LPVSpecularOcclusionExponent) & __PropertyMask_bOverride_LPVSpecularOcclusionExponent) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LPVSpecularOcclusionExponent) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LPVSpecularOcclusionExponent) & ~__PropertyMask_bOverride_LPVSpecularOcclusionExponent) | (value ? __PropertyMask_bOverride_LPVSpecularOcclusionExponent : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LPVDiffuseOcclusionIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LPVDiffuseOcclusionIntensity) & __PropertyMask_bOverride_LPVDiffuseOcclusionIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LPVDiffuseOcclusionIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LPVDiffuseOcclusionIntensity) & ~__PropertyMask_bOverride_LPVDiffuseOcclusionIntensity) | (value ? __PropertyMask_bOverride_LPVDiffuseOcclusionIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LPVSpecularOcclusionIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LPVSpecularOcclusionIntensity) & __PropertyMask_bOverride_LPVSpecularOcclusionIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LPVSpecularOcclusionIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LPVSpecularOcclusionIntensity) & ~__PropertyMask_bOverride_LPVSpecularOcclusionIntensity) | (value ? __PropertyMask_bOverride_LPVSpecularOcclusionIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LPVSize
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LPVSize) & __PropertyMask_bOverride_LPVSize) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LPVSize) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LPVSize) & ~__PropertyMask_bOverride_LPVSize) | (value ? __PropertyMask_bOverride_LPVSize : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LPVSecondaryOcclusionIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LPVSecondaryOcclusionIntensity) & __PropertyMask_bOverride_LPVSecondaryOcclusionIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LPVSecondaryOcclusionIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LPVSecondaryOcclusionIntensity) & ~__PropertyMask_bOverride_LPVSecondaryOcclusionIntensity) | (value ? __PropertyMask_bOverride_LPVSecondaryOcclusionIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LPVSecondaryBounceIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LPVSecondaryBounceIntensity) & __PropertyMask_bOverride_LPVSecondaryBounceIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LPVSecondaryBounceIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LPVSecondaryBounceIntensity) & ~__PropertyMask_bOverride_LPVSecondaryBounceIntensity) | (value ? __PropertyMask_bOverride_LPVSecondaryBounceIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LPVGeometryVolumeBias
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LPVGeometryVolumeBias) & __PropertyMask_bOverride_LPVGeometryVolumeBias) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LPVGeometryVolumeBias) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LPVGeometryVolumeBias) & ~__PropertyMask_bOverride_LPVGeometryVolumeBias) | (value ? __PropertyMask_bOverride_LPVGeometryVolumeBias : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LPVVplInjectionBias
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LPVVplInjectionBias) & __PropertyMask_bOverride_LPVVplInjectionBias) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LPVVplInjectionBias) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LPVVplInjectionBias) & ~__PropertyMask_bOverride_LPVVplInjectionBias) | (value ? __PropertyMask_bOverride_LPVVplInjectionBias : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LPVEmissiveInjectionIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LPVEmissiveInjectionIntensity) & __PropertyMask_bOverride_LPVEmissiveInjectionIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LPVEmissiveInjectionIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LPVEmissiveInjectionIntensity) & ~__PropertyMask_bOverride_LPVEmissiveInjectionIntensity) | (value ? __PropertyMask_bOverride_LPVEmissiveInjectionIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LPVFadeRange
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LPVFadeRange) & __PropertyMask_bOverride_LPVFadeRange) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LPVFadeRange) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LPVFadeRange) & ~__PropertyMask_bOverride_LPVFadeRange) | (value ? __PropertyMask_bOverride_LPVFadeRange : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LPVDirectionalOcclusionFadeRange
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LPVDirectionalOcclusionFadeRange) & __PropertyMask_bOverride_LPVDirectionalOcclusionFadeRange) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LPVDirectionalOcclusionFadeRange) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LPVDirectionalOcclusionFadeRange) & ~__PropertyMask_bOverride_LPVDirectionalOcclusionFadeRange) | (value ? __PropertyMask_bOverride_LPVDirectionalOcclusionFadeRange : 0));
+		}
+	}
+
+	public unsafe bool bOverride_LumenSkylightLeaking
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_LumenSkylightLeaking) & __PropertyMask_bOverride_LumenSkylightLeaking) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_LumenSkylightLeaking) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_LumenSkylightLeaking) & ~__PropertyMask_bOverride_LumenSkylightLeaking) | (value ? __PropertyMask_bOverride_LumenSkylightLeaking : 0));
+		}
+	}
+
+	public unsafe bool bOverride_IndirectLightingColor
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_IndirectLightingColor) & __PropertyMask_bOverride_IndirectLightingColor) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_IndirectLightingColor) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_IndirectLightingColor) & ~__PropertyMask_bOverride_IndirectLightingColor) | (value ? __PropertyMask_bOverride_IndirectLightingColor : 0));
+		}
+	}
+
+	public unsafe bool bOverride_IndirectLightingIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_IndirectLightingIntensity) & __PropertyMask_bOverride_IndirectLightingIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_IndirectLightingIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_IndirectLightingIntensity) & ~__PropertyMask_bOverride_IndirectLightingIntensity) | (value ? __PropertyMask_bOverride_IndirectLightingIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ColorGradingIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorGradingIntensity) & __PropertyMask_bOverride_ColorGradingIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ColorGradingIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorGradingIntensity) & ~__PropertyMask_bOverride_ColorGradingIntensity) | (value ? __PropertyMask_bOverride_ColorGradingIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ColorGradingLUT
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorGradingLUT) & __PropertyMask_bOverride_ColorGradingLUT) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ColorGradingLUT) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ColorGradingLUT) & ~__PropertyMask_bOverride_ColorGradingLUT) | (value ? __PropertyMask_bOverride_ColorGradingLUT : 0));
+		}
+	}
+
+	public unsafe bool bOverride_DepthOfFieldFocalDistance
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_DepthOfFieldFocalDistance) & __PropertyMask_bOverride_DepthOfFieldFocalDistance) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_DepthOfFieldFocalDistance) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_DepthOfFieldFocalDistance) & ~__PropertyMask_bOverride_DepthOfFieldFocalDistance) | (value ? __PropertyMask_bOverride_DepthOfFieldFocalDistance : 0));
+		}
+	}
+
+	public unsafe bool bOverride_DepthOfFieldFstop
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_DepthOfFieldFstop) & __PropertyMask_bOverride_DepthOfFieldFstop) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_DepthOfFieldFstop) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_DepthOfFieldFstop) & ~__PropertyMask_bOverride_DepthOfFieldFstop) | (value ? __PropertyMask_bOverride_DepthOfFieldFstop : 0));
+		}
+	}
+
+	public unsafe bool bOverride_DepthOfFieldMinFstop
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_DepthOfFieldMinFstop) & __PropertyMask_bOverride_DepthOfFieldMinFstop) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_DepthOfFieldMinFstop) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_DepthOfFieldMinFstop) & ~__PropertyMask_bOverride_DepthOfFieldMinFstop) | (value ? __PropertyMask_bOverride_DepthOfFieldMinFstop : 0));
+		}
+	}
+
+	public unsafe bool bOverride_DepthOfFieldBladeCount
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_DepthOfFieldBladeCount) & __PropertyMask_bOverride_DepthOfFieldBladeCount) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_DepthOfFieldBladeCount) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_DepthOfFieldBladeCount) & ~__PropertyMask_bOverride_DepthOfFieldBladeCount) | (value ? __PropertyMask_bOverride_DepthOfFieldBladeCount : 0));
+		}
+	}
+
+	public unsafe bool bOverride_DepthOfFieldForegroundBlur
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_DepthOfFieldForegroundBlur) & __PropertyMask_bOverride_DepthOfFieldForegroundBlur) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_DepthOfFieldForegroundBlur) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_DepthOfFieldForegroundBlur) & ~__PropertyMask_bOverride_DepthOfFieldForegroundBlur) | (value ? __PropertyMask_bOverride_DepthOfFieldForegroundBlur : 0));
+		}
+	}
+
+	public unsafe bool bOverride_DepthOfFieldSensorWidth
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_DepthOfFieldSensorWidth) & __PropertyMask_bOverride_DepthOfFieldSensorWidth) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_DepthOfFieldSensorWidth) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_DepthOfFieldSensorWidth) & ~__PropertyMask_bOverride_DepthOfFieldSensorWidth) | (value ? __PropertyMask_bOverride_DepthOfFieldSensorWidth : 0));
+		}
+	}
+
+	public unsafe bool bOverride_DepthOfFieldDepthBlurRadius
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_DepthOfFieldDepthBlurRadius) & __PropertyMask_bOverride_DepthOfFieldDepthBlurRadius) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_DepthOfFieldDepthBlurRadius) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_DepthOfFieldDepthBlurRadius) & ~__PropertyMask_bOverride_DepthOfFieldDepthBlurRadius) | (value ? __PropertyMask_bOverride_DepthOfFieldDepthBlurRadius : 0));
+		}
+	}
+
+	public unsafe bool bOverride_DepthOfFieldDepthBlurAmount
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_DepthOfFieldDepthBlurAmount) & __PropertyMask_bOverride_DepthOfFieldDepthBlurAmount) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_DepthOfFieldDepthBlurAmount) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_DepthOfFieldDepthBlurAmount) & ~__PropertyMask_bOverride_DepthOfFieldDepthBlurAmount) | (value ? __PropertyMask_bOverride_DepthOfFieldDepthBlurAmount : 0));
+		}
+	}
+
+	public unsafe bool bOverride_DepthOfFieldFocalRegion
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_DepthOfFieldFocalRegion) & __PropertyMask_bOverride_DepthOfFieldFocalRegion) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_DepthOfFieldFocalRegion) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_DepthOfFieldFocalRegion) & ~__PropertyMask_bOverride_DepthOfFieldFocalRegion) | (value ? __PropertyMask_bOverride_DepthOfFieldFocalRegion : 0));
+		}
+	}
+
+	public unsafe bool bOverride_DepthOfFieldNearTransitionRegion
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_DepthOfFieldNearTransitionRegion) & __PropertyMask_bOverride_DepthOfFieldNearTransitionRegion) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_DepthOfFieldNearTransitionRegion) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_DepthOfFieldNearTransitionRegion) & ~__PropertyMask_bOverride_DepthOfFieldNearTransitionRegion) | (value ? __PropertyMask_bOverride_DepthOfFieldNearTransitionRegion : 0));
+		}
+	}
+
+	public unsafe bool bOverride_DepthOfFieldFarTransitionRegion
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_DepthOfFieldFarTransitionRegion) & __PropertyMask_bOverride_DepthOfFieldFarTransitionRegion) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_DepthOfFieldFarTransitionRegion) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_DepthOfFieldFarTransitionRegion) & ~__PropertyMask_bOverride_DepthOfFieldFarTransitionRegion) | (value ? __PropertyMask_bOverride_DepthOfFieldFarTransitionRegion : 0));
+		}
+	}
+
+	public unsafe bool bOverride_DepthOfFieldScale
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_DepthOfFieldScale) & __PropertyMask_bOverride_DepthOfFieldScale) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_DepthOfFieldScale) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_DepthOfFieldScale) & ~__PropertyMask_bOverride_DepthOfFieldScale) | (value ? __PropertyMask_bOverride_DepthOfFieldScale : 0));
+		}
+	}
+
+	public unsafe bool bOverride_DepthOfFieldNearBlurSize
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_DepthOfFieldNearBlurSize) & __PropertyMask_bOverride_DepthOfFieldNearBlurSize) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_DepthOfFieldNearBlurSize) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_DepthOfFieldNearBlurSize) & ~__PropertyMask_bOverride_DepthOfFieldNearBlurSize) | (value ? __PropertyMask_bOverride_DepthOfFieldNearBlurSize : 0));
+		}
+	}
+
+	public unsafe bool bOverride_DepthOfFieldFarBlurSize
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_DepthOfFieldFarBlurSize) & __PropertyMask_bOverride_DepthOfFieldFarBlurSize) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_DepthOfFieldFarBlurSize) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_DepthOfFieldFarBlurSize) & ~__PropertyMask_bOverride_DepthOfFieldFarBlurSize) | (value ? __PropertyMask_bOverride_DepthOfFieldFarBlurSize : 0));
+		}
+	}
+
+	public unsafe bool bOverride_MobileHQGaussian
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_MobileHQGaussian) & __PropertyMask_bOverride_MobileHQGaussian) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_MobileHQGaussian) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_MobileHQGaussian) & ~__PropertyMask_bOverride_MobileHQGaussian) | (value ? __PropertyMask_bOverride_MobileHQGaussian : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroDangerToggle
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroDangerToggle) & __PropertyMask_bOverride_KuroDangerToggle) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroDangerToggle) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroDangerToggle) & ~__PropertyMask_bOverride_KuroDangerToggle) | (value ? __PropertyMask_bOverride_KuroDangerToggle : 0));
+		}
+	}
+
+	public unsafe bool bOverride_DepthOfFieldOcclusion
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_DepthOfFieldOcclusion) & __PropertyMask_bOverride_DepthOfFieldOcclusion) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_DepthOfFieldOcclusion) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_DepthOfFieldOcclusion) & ~__PropertyMask_bOverride_DepthOfFieldOcclusion) | (value ? __PropertyMask_bOverride_DepthOfFieldOcclusion : 0));
+		}
+	}
+
+	public unsafe bool bOverride_DepthOfFieldSkyFocusDistance
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_DepthOfFieldSkyFocusDistance) & __PropertyMask_bOverride_DepthOfFieldSkyFocusDistance) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_DepthOfFieldSkyFocusDistance) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_DepthOfFieldSkyFocusDistance) & ~__PropertyMask_bOverride_DepthOfFieldSkyFocusDistance) | (value ? __PropertyMask_bOverride_DepthOfFieldSkyFocusDistance : 0));
+		}
+	}
+
+	public unsafe bool bOverride_DepthOfFieldVignetteSize
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_DepthOfFieldVignetteSize) & __PropertyMask_bOverride_DepthOfFieldVignetteSize) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_DepthOfFieldVignetteSize) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_DepthOfFieldVignetteSize) & ~__PropertyMask_bOverride_DepthOfFieldVignetteSize) | (value ? __PropertyMask_bOverride_DepthOfFieldVignetteSize : 0));
+		}
+	}
+
+	public unsafe bool bOverride_MotionBlurAmount
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_MotionBlurAmount) & __PropertyMask_bOverride_MotionBlurAmount) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_MotionBlurAmount) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_MotionBlurAmount) & ~__PropertyMask_bOverride_MotionBlurAmount) | (value ? __PropertyMask_bOverride_MotionBlurAmount : 0));
+		}
+	}
+
+	public unsafe bool bOverride_MotionBlurMax
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_MotionBlurMax) & __PropertyMask_bOverride_MotionBlurMax) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_MotionBlurMax) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_MotionBlurMax) & ~__PropertyMask_bOverride_MotionBlurMax) | (value ? __PropertyMask_bOverride_MotionBlurMax : 0));
+		}
+	}
+
+	public unsafe bool bOverride_MotionBlurTargetFPS
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_MotionBlurTargetFPS) & __PropertyMask_bOverride_MotionBlurTargetFPS) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_MotionBlurTargetFPS) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_MotionBlurTargetFPS) & ~__PropertyMask_bOverride_MotionBlurTargetFPS) | (value ? __PropertyMask_bOverride_MotionBlurTargetFPS : 0));
+		}
+	}
+
+	public unsafe bool bOverride_MotionBlurPerObjectSize
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_MotionBlurPerObjectSize) & __PropertyMask_bOverride_MotionBlurPerObjectSize) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_MotionBlurPerObjectSize) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_MotionBlurPerObjectSize) & ~__PropertyMask_bOverride_MotionBlurPerObjectSize) | (value ? __PropertyMask_bOverride_MotionBlurPerObjectSize : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ScreenPercentage
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ScreenPercentage) & __PropertyMask_bOverride_ScreenPercentage) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ScreenPercentage) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ScreenPercentage) & ~__PropertyMask_bOverride_ScreenPercentage) | (value ? __PropertyMask_bOverride_ScreenPercentage : 0));
+		}
+	}
+
+	public unsafe bool bOverride_MotionBlurCharacterMask
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_MotionBlurCharacterMask) & __PropertyMask_bOverride_MotionBlurCharacterMask) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_MotionBlurCharacterMask) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_MotionBlurCharacterMask) & ~__PropertyMask_bOverride_MotionBlurCharacterMask) | (value ? __PropertyMask_bOverride_MotionBlurCharacterMask : 0));
+		}
+	}
+
+	public unsafe bool bOverride_WithOutTranslucent
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_WithOutTranslucent) & __PropertyMask_bOverride_WithOutTranslucent) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_WithOutTranslucent) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_WithOutTranslucent) & ~__PropertyMask_bOverride_WithOutTranslucent) | (value ? __PropertyMask_bOverride_WithOutTranslucent : 0));
+		}
+	}
+
+	public unsafe bool bOverride_StartPosSwitch
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_StartPosSwitch) & __PropertyMask_bOverride_StartPosSwitch) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_StartPosSwitch) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_StartPosSwitch) & ~__PropertyMask_bOverride_StartPosSwitch) | (value ? __PropertyMask_bOverride_StartPosSwitch : 0));
+		}
+	}
+
+	public unsafe bool bOverride_GrayGradationStartPos
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_GrayGradationStartPos) & __PropertyMask_bOverride_GrayGradationStartPos) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_GrayGradationStartPos) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_GrayGradationStartPos) & ~__PropertyMask_bOverride_GrayGradationStartPos) | (value ? __PropertyMask_bOverride_GrayGradationStartPos : 0));
+		}
+	}
+
+	public unsafe bool bOverride_GrayGradationDegree
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_GrayGradationDegree) & __PropertyMask_bOverride_GrayGradationDegree) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_GrayGradationDegree) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_GrayGradationDegree) & ~__PropertyMask_bOverride_GrayGradationDegree) | (value ? __PropertyMask_bOverride_GrayGradationDegree : 0));
+		}
+	}
+
+	public unsafe bool bOverride_GrayLerpWidth
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_GrayLerpWidth) & __PropertyMask_bOverride_GrayLerpWidth) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_GrayLerpWidth) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_GrayLerpWidth) & ~__PropertyMask_bOverride_GrayLerpWidth) | (value ? __PropertyMask_bOverride_GrayLerpWidth : 0));
+		}
+	}
+
+	public unsafe bool bOverride_GrayRampColor
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_GrayRampColor) & __PropertyMask_bOverride_GrayRampColor) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_GrayRampColor) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_GrayRampColor) & ~__PropertyMask_bOverride_GrayRampColor) | (value ? __PropertyMask_bOverride_GrayRampColor : 0));
+		}
+	}
+
+	public unsafe bool bOverride_GrayRampTint
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_GrayRampTint) & __PropertyMask_bOverride_GrayRampTint) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_GrayRampTint) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_GrayRampTint) & ~__PropertyMask_bOverride_GrayRampTint) | (value ? __PropertyMask_bOverride_GrayRampTint : 0));
+		}
+	}
+
+	public unsafe bool bOverride_GrayRampBlendWeight
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_GrayRampBlendWeight) & __PropertyMask_bOverride_GrayRampBlendWeight) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_GrayRampBlendWeight) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_GrayRampBlendWeight) & ~__PropertyMask_bOverride_GrayRampBlendWeight) | (value ? __PropertyMask_bOverride_GrayRampBlendWeight : 0));
+		}
+	}
+
+	public unsafe bool bOverride_SNNIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_SNNIntensity) & __PropertyMask_bOverride_SNNIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_SNNIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_SNNIntensity) & ~__PropertyMask_bOverride_SNNIntensity) | (value ? __PropertyMask_bOverride_SNNIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_SNNRoughnessContrast
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_SNNRoughnessContrast) & __PropertyMask_bOverride_SNNRoughnessContrast) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_SNNRoughnessContrast) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_SNNRoughnessContrast) & ~__PropertyMask_bOverride_SNNRoughnessContrast) | (value ? __PropertyMask_bOverride_SNNRoughnessContrast : 0));
+		}
+	}
+
+	public unsafe bool bOverride_SNNMetallicThreshold
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_SNNMetallicThreshold) & __PropertyMask_bOverride_SNNMetallicThreshold) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_SNNMetallicThreshold) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_SNNMetallicThreshold) & ~__PropertyMask_bOverride_SNNMetallicThreshold) | (value ? __PropertyMask_bOverride_SNNMetallicThreshold : 0));
+		}
+	}
+
+	public unsafe bool bOverride_SNNDepthFade
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_SNNDepthFade) & __PropertyMask_bOverride_SNNDepthFade) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_SNNDepthFade) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_SNNDepthFade) & ~__PropertyMask_bOverride_SNNDepthFade) | (value ? __PropertyMask_bOverride_SNNDepthFade : 0));
+		}
+	}
+
+	public unsafe bool bOverride_SNNFoliageIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_SNNFoliageIntensity) & __PropertyMask_bOverride_SNNFoliageIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_SNNFoliageIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_SNNFoliageIntensity) & ~__PropertyMask_bOverride_SNNFoliageIntensity) | (value ? __PropertyMask_bOverride_SNNFoliageIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_SNNStructureIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_SNNStructureIntensity) & __PropertyMask_bOverride_SNNStructureIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_SNNStructureIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_SNNStructureIntensity) & ~__PropertyMask_bOverride_SNNStructureIntensity) | (value ? __PropertyMask_bOverride_SNNStructureIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_SNNNoiseIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_SNNNoiseIntensity) & __PropertyMask_bOverride_SNNNoiseIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_SNNNoiseIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_SNNNoiseIntensity) & ~__PropertyMask_bOverride_SNNNoiseIntensity) | (value ? __PropertyMask_bOverride_SNNNoiseIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_SNNEnableSharpen
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_SNNEnableSharpen) & __PropertyMask_bOverride_SNNEnableSharpen) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_SNNEnableSharpen) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_SNNEnableSharpen) & ~__PropertyMask_bOverride_SNNEnableSharpen) | (value ? __PropertyMask_bOverride_SNNEnableSharpen : 0));
+		}
+	}
+
+	public unsafe bool bOverride_SNNSharpeness
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_SNNSharpeness) & __PropertyMask_bOverride_SNNSharpeness) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_SNNSharpeness) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_SNNSharpeness) & ~__PropertyMask_bOverride_SNNSharpeness) | (value ? __PropertyMask_bOverride_SNNSharpeness : 0));
+		}
+	}
+
+	public unsafe bool bOverride_SNNSharpenDepthFade
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_SNNSharpenDepthFade) & __PropertyMask_bOverride_SNNSharpenDepthFade) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_SNNSharpenDepthFade) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_SNNSharpenDepthFade) & ~__PropertyMask_bOverride_SNNSharpenDepthFade) | (value ? __PropertyMask_bOverride_SNNSharpenDepthFade : 0));
+		}
+	}
+
+	public unsafe bool bOverride_SSFSIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_SSFSIntensity) & __PropertyMask_bOverride_SSFSIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_SSFSIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_SSFSIntensity) & ~__PropertyMask_bOverride_SSFSIntensity) | (value ? __PropertyMask_bOverride_SSFSIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_SSFSRadius
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_SSFSRadius) & __PropertyMask_bOverride_SSFSRadius) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_SSFSRadius) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_SSFSRadius) & ~__PropertyMask_bOverride_SSFSRadius) | (value ? __PropertyMask_bOverride_SSFSRadius : 0));
+		}
+	}
+
+	public unsafe bool bOverride_SSFSLuminanceWeighting
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_SSFSLuminanceWeighting) & __PropertyMask_bOverride_SSFSLuminanceWeighting) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_SSFSLuminanceWeighting) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_SSFSLuminanceWeighting) & ~__PropertyMask_bOverride_SSFSLuminanceWeighting) | (value ? __PropertyMask_bOverride_SSFSLuminanceWeighting : 0));
+		}
+	}
+
+	public unsafe bool bOverride_SSFSSkyAtmosphereIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_SSFSSkyAtmosphereIntensity) & __PropertyMask_bOverride_SSFSSkyAtmosphereIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_SSFSSkyAtmosphereIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_SSFSSkyAtmosphereIntensity) & ~__PropertyMask_bOverride_SSFSSkyAtmosphereIntensity) | (value ? __PropertyMask_bOverride_SSFSSkyAtmosphereIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_SSFSVolumetricFogILSIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_SSFSVolumetricFogILSIntensity) & __PropertyMask_bOverride_SSFSVolumetricFogILSIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_SSFSVolumetricFogILSIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_SSFSVolumetricFogILSIntensity) & ~__PropertyMask_bOverride_SSFSVolumetricFogILSIntensity) | (value ? __PropertyMask_bOverride_SSFSVolumetricFogILSIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_SSFSKuroVolumetricLightILSIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_SSFSKuroVolumetricLightILSIntensity) & __PropertyMask_bOverride_SSFSKuroVolumetricLightILSIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_SSFSKuroVolumetricLightILSIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_SSFSKuroVolumetricLightILSIntensity) & ~__PropertyMask_bOverride_SSFSKuroVolumetricLightILSIntensity) | (value ? __PropertyMask_bOverride_SSFSKuroVolumetricLightILSIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_SSFSStartDistance
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_SSFSStartDistance) & __PropertyMask_bOverride_SSFSStartDistance) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_SSFSStartDistance) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_SSFSStartDistance) & ~__PropertyMask_bOverride_SSFSStartDistance) | (value ? __PropertyMask_bOverride_SSFSStartDistance : 0));
+		}
+	}
+
+	public unsafe bool bOverride_SSFSMaxDepth
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_SSFSMaxDepth) & __PropertyMask_bOverride_SSFSMaxDepth) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_SSFSMaxDepth) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_SSFSMaxDepth) & ~__PropertyMask_bOverride_SSFSMaxDepth) | (value ? __PropertyMask_bOverride_SSFSMaxDepth : 0));
+		}
+	}
+
+	public unsafe bool bOverride_EnableMobileSSFS
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_EnableMobileSSFS) & __PropertyMask_bOverride_EnableMobileSSFS) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_EnableMobileSSFS) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_EnableMobileSSFS) & ~__PropertyMask_bOverride_EnableMobileSSFS) | (value ? __PropertyMask_bOverride_EnableMobileSSFS : 0));
+		}
+	}
+
+	public unsafe bool bOverride_MobileSSFSFogDensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_MobileSSFSFogDensity) & __PropertyMask_bOverride_MobileSSFSFogDensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_MobileSSFSFogDensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_MobileSSFSFogDensity) & ~__PropertyMask_bOverride_MobileSSFSFogDensity) | (value ? __PropertyMask_bOverride_MobileSSFSFogDensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_MobileSSFSIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_MobileSSFSIntensity) & __PropertyMask_bOverride_MobileSSFSIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_MobileSSFSIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_MobileSSFSIntensity) & ~__PropertyMask_bOverride_MobileSSFSIntensity) | (value ? __PropertyMask_bOverride_MobileSSFSIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_MobileSSFSRadius
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_MobileSSFSRadius) & __PropertyMask_bOverride_MobileSSFSRadius) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_MobileSSFSRadius) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_MobileSSFSRadius) & ~__PropertyMask_bOverride_MobileSSFSRadius) | (value ? __PropertyMask_bOverride_MobileSSFSRadius : 0));
+		}
+	}
+
+	public unsafe bool bOverride_MobileSSFSStartDistance
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_MobileSSFSStartDistance) & __PropertyMask_bOverride_MobileSSFSStartDistance) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_MobileSSFSStartDistance) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_MobileSSFSStartDistance) & ~__PropertyMask_bOverride_MobileSSFSStartDistance) | (value ? __PropertyMask_bOverride_MobileSSFSStartDistance : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroSharpenRadius
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroSharpenRadius) & __PropertyMask_bOverride_KuroSharpenRadius) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroSharpenRadius) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroSharpenRadius) & ~__PropertyMask_bOverride_KuroSharpenRadius) | (value ? __PropertyMask_bOverride_KuroSharpenRadius : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroSharpenAmount
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroSharpenAmount) & __PropertyMask_bOverride_KuroSharpenAmount) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroSharpenAmount) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroSharpenAmount) & ~__PropertyMask_bOverride_KuroSharpenAmount) | (value ? __PropertyMask_bOverride_KuroSharpenAmount : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroLaplacianAmount
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroLaplacianAmount) & __PropertyMask_bOverride_KuroLaplacianAmount) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroLaplacianAmount) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroLaplacianAmount) & ~__PropertyMask_bOverride_KuroLaplacianAmount) | (value ? __PropertyMask_bOverride_KuroLaplacianAmount : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroSharpenIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroSharpenIntensity) & __PropertyMask_bOverride_KuroSharpenIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroSharpenIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroSharpenIntensity) & ~__PropertyMask_bOverride_KuroSharpenIntensity) | (value ? __PropertyMask_bOverride_KuroSharpenIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroToonSharpenIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroToonSharpenIntensity) & __PropertyMask_bOverride_KuroToonSharpenIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroToonSharpenIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroToonSharpenIntensity) & ~__PropertyMask_bOverride_KuroToonSharpenIntensity) | (value ? __PropertyMask_bOverride_KuroToonSharpenIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroSharpenDistance
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroSharpenDistance) & __PropertyMask_bOverride_KuroSharpenDistance) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroSharpenDistance) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroSharpenDistance) & ~__PropertyMask_bOverride_KuroSharpenDistance) | (value ? __PropertyMask_bOverride_KuroSharpenDistance : 0));
+		}
+	}
+
+	public unsafe bool bOverride_TyndallScaLightIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_TyndallScaLightIntensity) & __PropertyMask_bOverride_TyndallScaLightIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_TyndallScaLightIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_TyndallScaLightIntensity) & ~__PropertyMask_bOverride_TyndallScaLightIntensity) | (value ? __PropertyMask_bOverride_TyndallScaLightIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_TyndallDarkIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_TyndallDarkIntensity) & __PropertyMask_bOverride_TyndallDarkIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_TyndallDarkIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_TyndallDarkIntensity) & ~__PropertyMask_bOverride_TyndallDarkIntensity) | (value ? __PropertyMask_bOverride_TyndallDarkIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_TyndallScaLightLength
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_TyndallScaLightLength) & __PropertyMask_bOverride_TyndallScaLightLength) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_TyndallScaLightLength) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_TyndallScaLightLength) & ~__PropertyMask_bOverride_TyndallScaLightLength) | (value ? __PropertyMask_bOverride_TyndallScaLightLength : 0));
+		}
+	}
+
+	public unsafe bool bOverride_TyndallScaLightColor
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_TyndallScaLightColor) & __PropertyMask_bOverride_TyndallScaLightColor) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_TyndallScaLightColor) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_TyndallScaLightColor) & ~__PropertyMask_bOverride_TyndallScaLightColor) | (value ? __PropertyMask_bOverride_TyndallScaLightColor : 0));
+		}
+	}
+
+	public unsafe bool bOverride_TyndallScaLightFade
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_TyndallScaLightFade) & __PropertyMask_bOverride_TyndallScaLightFade) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_TyndallScaLightFade) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_TyndallScaLightFade) & ~__PropertyMask_bOverride_TyndallScaLightFade) | (value ? __PropertyMask_bOverride_TyndallScaLightFade : 0));
+		}
+	}
+
+	public unsafe bool bOverride_TyndallScaLightMode
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_TyndallScaLightMode) & __PropertyMask_bOverride_TyndallScaLightMode) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_TyndallScaLightMode) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_TyndallScaLightMode) & ~__PropertyMask_bOverride_TyndallScaLightMode) | (value ? __PropertyMask_bOverride_TyndallScaLightMode : 0));
+		}
+	}
+
+	public unsafe bool bOverride_TyndallScaNearFade
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_TyndallScaNearFade) & __PropertyMask_bOverride_TyndallScaNearFade) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_TyndallScaNearFade) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_TyndallScaNearFade) & ~__PropertyMask_bOverride_TyndallScaNearFade) | (value ? __PropertyMask_bOverride_TyndallScaNearFade : 0));
+		}
+	}
+
+	public unsafe bool bOverride_TyndallScaDarkFadeDepth
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_TyndallScaDarkFadeDepth) & __PropertyMask_bOverride_TyndallScaDarkFadeDepth) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_TyndallScaDarkFadeDepth) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_TyndallScaDarkFadeDepth) & ~__PropertyMask_bOverride_TyndallScaDarkFadeDepth) | (value ? __PropertyMask_bOverride_TyndallScaDarkFadeDepth : 0));
+		}
+	}
+
+	public unsafe bool bOverride_TyndallScaMaxDepth
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_TyndallScaMaxDepth) & __PropertyMask_bOverride_TyndallScaMaxDepth) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_TyndallScaMaxDepth) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_TyndallScaMaxDepth) & ~__PropertyMask_bOverride_TyndallScaMaxDepth) | (value ? __PropertyMask_bOverride_TyndallScaMaxDepth : 0));
+		}
+	}
+
+	public unsafe bool bOverride_EnableCustomPosition
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_EnableCustomPosition) & __PropertyMask_bOverride_EnableCustomPosition) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_EnableCustomPosition) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_EnableCustomPosition) & ~__PropertyMask_bOverride_EnableCustomPosition) | (value ? __PropertyMask_bOverride_EnableCustomPosition : 0));
+		}
+	}
+
+	public unsafe bool bOverride_TyndallCustomPosition
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_TyndallCustomPosition) & __PropertyMask_bOverride_TyndallCustomPosition) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_TyndallCustomPosition) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_TyndallCustomPosition) & ~__PropertyMask_bOverride_TyndallCustomPosition) | (value ? __PropertyMask_bOverride_TyndallCustomPosition : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroVolumetricLightEnable
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroVolumetricLightEnable) & __PropertyMask_bOverride_KuroVolumetricLightEnable) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroVolumetricLightEnable) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroVolumetricLightEnable) & ~__PropertyMask_bOverride_KuroVolumetricLightEnable) | (value ? __PropertyMask_bOverride_KuroVolumetricLightEnable : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroVolumetricLightIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroVolumetricLightIntensity) & __PropertyMask_bOverride_KuroVolumetricLightIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroVolumetricLightIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroVolumetricLightIntensity) & ~__PropertyMask_bOverride_KuroVolumetricLightIntensity) | (value ? __PropertyMask_bOverride_KuroVolumetricLightIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroVolumetricLightColor
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroVolumetricLightColor) & __PropertyMask_bOverride_KuroVolumetricLightColor) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroVolumetricLightColor) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroVolumetricLightColor) & ~__PropertyMask_bOverride_KuroVolumetricLightColor) | (value ? __PropertyMask_bOverride_KuroVolumetricLightColor : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroVolumetricLightPhaseG
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroVolumetricLightPhaseG) & __PropertyMask_bOverride_KuroVolumetricLightPhaseG) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroVolumetricLightPhaseG) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroVolumetricLightPhaseG) & ~__PropertyMask_bOverride_KuroVolumetricLightPhaseG) | (value ? __PropertyMask_bOverride_KuroVolumetricLightPhaseG : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroVolumetricLightMaxDistance
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroVolumetricLightMaxDistance) & __PropertyMask_bOverride_KuroVolumetricLightMaxDistance) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroVolumetricLightMaxDistance) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroVolumetricLightMaxDistance) & ~__PropertyMask_bOverride_KuroVolumetricLightMaxDistance) | (value ? __PropertyMask_bOverride_KuroVolumetricLightMaxDistance : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroVolumetricLightBlurRadius
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroVolumetricLightBlurRadius) & __PropertyMask_bOverride_KuroVolumetricLightBlurRadius) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroVolumetricLightBlurRadius) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroVolumetricLightBlurRadius) & ~__PropertyMask_bOverride_KuroVolumetricLightBlurRadius) | (value ? __PropertyMask_bOverride_KuroVolumetricLightBlurRadius : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroVolumetricLightUseColorMask
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroVolumetricLightUseColorMask) & __PropertyMask_bOverride_KuroVolumetricLightUseColorMask) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroVolumetricLightUseColorMask) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroVolumetricLightUseColorMask) & ~__PropertyMask_bOverride_KuroVolumetricLightUseColorMask) | (value ? __PropertyMask_bOverride_KuroVolumetricLightUseColorMask : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroVolumetricLightColorMaskIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroVolumetricLightColorMaskIntensity) & __PropertyMask_bOverride_KuroVolumetricLightColorMaskIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroVolumetricLightColorMaskIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroVolumetricLightColorMaskIntensity) & ~__PropertyMask_bOverride_KuroVolumetricLightColorMaskIntensity) | (value ? __PropertyMask_bOverride_KuroVolumetricLightColorMaskIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ScreenSpaceReflectionIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ScreenSpaceReflectionIntensity) & __PropertyMask_bOverride_ScreenSpaceReflectionIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ScreenSpaceReflectionIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ScreenSpaceReflectionIntensity) & ~__PropertyMask_bOverride_ScreenSpaceReflectionIntensity) | (value ? __PropertyMask_bOverride_ScreenSpaceReflectionIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ScreenSpaceReflectionQuality
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ScreenSpaceReflectionQuality) & __PropertyMask_bOverride_ScreenSpaceReflectionQuality) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ScreenSpaceReflectionQuality) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ScreenSpaceReflectionQuality) & ~__PropertyMask_bOverride_ScreenSpaceReflectionQuality) | (value ? __PropertyMask_bOverride_ScreenSpaceReflectionQuality : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ScreenSpaceReflectionMaxRoughness
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ScreenSpaceReflectionMaxRoughness) & __PropertyMask_bOverride_ScreenSpaceReflectionMaxRoughness) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ScreenSpaceReflectionMaxRoughness) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ScreenSpaceReflectionMaxRoughness) & ~__PropertyMask_bOverride_ScreenSpaceReflectionMaxRoughness) | (value ? __PropertyMask_bOverride_ScreenSpaceReflectionMaxRoughness : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroTonemapA
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroTonemapA) & __PropertyMask_bOverride_KuroTonemapA) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroTonemapA) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroTonemapA) & ~__PropertyMask_bOverride_KuroTonemapA) | (value ? __PropertyMask_bOverride_KuroTonemapA : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroTonemapB
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroTonemapB) & __PropertyMask_bOverride_KuroTonemapB) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroTonemapB) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroTonemapB) & ~__PropertyMask_bOverride_KuroTonemapB) | (value ? __PropertyMask_bOverride_KuroTonemapB : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroTonemapC
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroTonemapC) & __PropertyMask_bOverride_KuroTonemapC) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroTonemapC) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroTonemapC) & ~__PropertyMask_bOverride_KuroTonemapC) | (value ? __PropertyMask_bOverride_KuroTonemapC : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroTonemapD
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroTonemapD) & __PropertyMask_bOverride_KuroTonemapD) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroTonemapD) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroTonemapD) & ~__PropertyMask_bOverride_KuroTonemapD) | (value ? __PropertyMask_bOverride_KuroTonemapD : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroTonemapE
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroTonemapE) & __PropertyMask_bOverride_KuroTonemapE) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroTonemapE) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroTonemapE) & ~__PropertyMask_bOverride_KuroTonemapE) | (value ? __PropertyMask_bOverride_KuroTonemapE : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroTonemapF
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroTonemapF) & __PropertyMask_bOverride_KuroTonemapF) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroTonemapF) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroTonemapF) & ~__PropertyMask_bOverride_KuroTonemapF) | (value ? __PropertyMask_bOverride_KuroTonemapF : 0));
+		}
+	}
+
+	public unsafe bool bOverride_UseCharacterMask
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_UseCharacterMask) & __PropertyMask_bOverride_UseCharacterMask) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_UseCharacterMask) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_UseCharacterMask) & ~__PropertyMask_bOverride_UseCharacterMask) | (value ? __PropertyMask_bOverride_UseCharacterMask : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ScreenSpaceReflectionRoughnessScale
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ScreenSpaceReflectionRoughnessScale) & __PropertyMask_bOverride_ScreenSpaceReflectionRoughnessScale) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ScreenSpaceReflectionRoughnessScale) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ScreenSpaceReflectionRoughnessScale) & ~__PropertyMask_bOverride_ScreenSpaceReflectionRoughnessScale) | (value ? __PropertyMask_bOverride_ScreenSpaceReflectionRoughnessScale : 0));
+		}
+	}
+
+	public unsafe bool bOverride_ReflectionsType
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_ReflectionsType) & __PropertyMask_bOverride_ReflectionsType) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ReflectionsType) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ReflectionsType) & ~__PropertyMask_bOverride_ReflectionsType) | (value ? __PropertyMask_bOverride_ReflectionsType : 0));
+		}
+	}
+
+	public unsafe bool bOverride_RayTracingReflectionsMaxRoughness
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_RayTracingReflectionsMaxRoughness) & __PropertyMask_bOverride_RayTracingReflectionsMaxRoughness) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_RayTracingReflectionsMaxRoughness) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_RayTracingReflectionsMaxRoughness) & ~__PropertyMask_bOverride_RayTracingReflectionsMaxRoughness) | (value ? __PropertyMask_bOverride_RayTracingReflectionsMaxRoughness : 0));
+		}
+	}
+
+	public unsafe bool bOverride_RayTracingReflectionsMaxBounces
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_RayTracingReflectionsMaxBounces) & __PropertyMask_bOverride_RayTracingReflectionsMaxBounces) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_RayTracingReflectionsMaxBounces) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_RayTracingReflectionsMaxBounces) & ~__PropertyMask_bOverride_RayTracingReflectionsMaxBounces) | (value ? __PropertyMask_bOverride_RayTracingReflectionsMaxBounces : 0));
+		}
+	}
+
+	public unsafe bool bOverride_RayTracingReflectionsSamplesPerPixel
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_RayTracingReflectionsSamplesPerPixel) & __PropertyMask_bOverride_RayTracingReflectionsSamplesPerPixel) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_RayTracingReflectionsSamplesPerPixel) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_RayTracingReflectionsSamplesPerPixel) & ~__PropertyMask_bOverride_RayTracingReflectionsSamplesPerPixel) | (value ? __PropertyMask_bOverride_RayTracingReflectionsSamplesPerPixel : 0));
+		}
+	}
+
+	public unsafe bool bOverride_RayTracingReflectionsShadows
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_RayTracingReflectionsShadows) & __PropertyMask_bOverride_RayTracingReflectionsShadows) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_RayTracingReflectionsShadows) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_RayTracingReflectionsShadows) & ~__PropertyMask_bOverride_RayTracingReflectionsShadows) | (value ? __PropertyMask_bOverride_RayTracingReflectionsShadows : 0));
+		}
+	}
+
+	public unsafe bool bOverride_RayTracingReflectionsTranslucency
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_RayTracingReflectionsTranslucency) & __PropertyMask_bOverride_RayTracingReflectionsTranslucency) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_RayTracingReflectionsTranslucency) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_RayTracingReflectionsTranslucency) & ~__PropertyMask_bOverride_RayTracingReflectionsTranslucency) | (value ? __PropertyMask_bOverride_RayTracingReflectionsTranslucency : 0));
+		}
+	}
+
+	public unsafe bool bOverride_TranslucencyType
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_TranslucencyType) & __PropertyMask_bOverride_TranslucencyType) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_TranslucencyType) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_TranslucencyType) & ~__PropertyMask_bOverride_TranslucencyType) | (value ? __PropertyMask_bOverride_TranslucencyType : 0));
+		}
+	}
+
+	public unsafe bool bOverride_RayTracingTranslucencyMaxRoughness
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_RayTracingTranslucencyMaxRoughness) & __PropertyMask_bOverride_RayTracingTranslucencyMaxRoughness) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_RayTracingTranslucencyMaxRoughness) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_RayTracingTranslucencyMaxRoughness) & ~__PropertyMask_bOverride_RayTracingTranslucencyMaxRoughness) | (value ? __PropertyMask_bOverride_RayTracingTranslucencyMaxRoughness : 0));
+		}
+	}
+
+	public unsafe bool bOverride_RayTracingTranslucencyRefractionRays
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_RayTracingTranslucencyRefractionRays) & __PropertyMask_bOverride_RayTracingTranslucencyRefractionRays) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_RayTracingTranslucencyRefractionRays) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_RayTracingTranslucencyRefractionRays) & ~__PropertyMask_bOverride_RayTracingTranslucencyRefractionRays) | (value ? __PropertyMask_bOverride_RayTracingTranslucencyRefractionRays : 0));
+		}
+	}
+
+	public unsafe bool bOverride_RayTracingTranslucencySamplesPerPixel
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_RayTracingTranslucencySamplesPerPixel) & __PropertyMask_bOverride_RayTracingTranslucencySamplesPerPixel) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_RayTracingTranslucencySamplesPerPixel) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_RayTracingTranslucencySamplesPerPixel) & ~__PropertyMask_bOverride_RayTracingTranslucencySamplesPerPixel) | (value ? __PropertyMask_bOverride_RayTracingTranslucencySamplesPerPixel : 0));
+		}
+	}
+
+	public unsafe bool bOverride_RayTracingTranslucencyShadows
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_RayTracingTranslucencyShadows) & __PropertyMask_bOverride_RayTracingTranslucencyShadows) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_RayTracingTranslucencyShadows) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_RayTracingTranslucencyShadows) & ~__PropertyMask_bOverride_RayTracingTranslucencyShadows) | (value ? __PropertyMask_bOverride_RayTracingTranslucencyShadows : 0));
+		}
+	}
+
+	public unsafe bool bOverride_RayTracingTranslucencyRefraction
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_RayTracingTranslucencyRefraction) & __PropertyMask_bOverride_RayTracingTranslucencyRefraction) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_RayTracingTranslucencyRefraction) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_RayTracingTranslucencyRefraction) & ~__PropertyMask_bOverride_RayTracingTranslucencyRefraction) | (value ? __PropertyMask_bOverride_RayTracingTranslucencyRefraction : 0));
+		}
+	}
+
+	public unsafe bool bOverride_RayTracingGI
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_RayTracingGI) & __PropertyMask_bOverride_RayTracingGI) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_RayTracingGI) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_RayTracingGI) & ~__PropertyMask_bOverride_RayTracingGI) | (value ? __PropertyMask_bOverride_RayTracingGI : 0));
+		}
+	}
+
+	public unsafe bool bOverride_RayTracingGIMaxBounces
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_RayTracingGIMaxBounces) & __PropertyMask_bOverride_RayTracingGIMaxBounces) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_RayTracingGIMaxBounces) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_RayTracingGIMaxBounces) & ~__PropertyMask_bOverride_RayTracingGIMaxBounces) | (value ? __PropertyMask_bOverride_RayTracingGIMaxBounces : 0));
+		}
+	}
+
+	public unsafe bool bOverride_RayTracingGISamplesPerPixel
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_RayTracingGISamplesPerPixel) & __PropertyMask_bOverride_RayTracingGISamplesPerPixel) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_RayTracingGISamplesPerPixel) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_RayTracingGISamplesPerPixel) & ~__PropertyMask_bOverride_RayTracingGISamplesPerPixel) | (value ? __PropertyMask_bOverride_RayTracingGISamplesPerPixel : 0));
+		}
+	}
+
+	public unsafe bool bOverride_PathTracingMaxBounces
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_PathTracingMaxBounces) & __PropertyMask_bOverride_PathTracingMaxBounces) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_PathTracingMaxBounces) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_PathTracingMaxBounces) & ~__PropertyMask_bOverride_PathTracingMaxBounces) | (value ? __PropertyMask_bOverride_PathTracingMaxBounces : 0));
+		}
+	}
+
+	public unsafe bool bOverride_PathTracingSamplesPerPixel
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_PathTracingSamplesPerPixel) & __PropertyMask_bOverride_PathTracingSamplesPerPixel) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_PathTracingSamplesPerPixel) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_PathTracingSamplesPerPixel) & ~__PropertyMask_bOverride_PathTracingSamplesPerPixel) | (value ? __PropertyMask_bOverride_PathTracingSamplesPerPixel : 0));
+		}
+	}
+
+	public unsafe bool bKuroDangerToggle
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bKuroDangerToggle) & __PropertyMask_bKuroDangerToggle) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bKuroDangerToggle) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bKuroDangerToggle) & ~__PropertyMask_bKuroDangerToggle) | (value ? __PropertyMask_bKuroDangerToggle : 0));
+		}
+	}
+
+	public unsafe bool bMobileHQGaussian
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bMobileHQGaussian) & __PropertyMask_bMobileHQGaussian) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bMobileHQGaussian) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bMobileHQGaussian) & ~__PropertyMask_bMobileHQGaussian) | (value ? __PropertyMask_bMobileHQGaussian : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroCharacterLUTSplitEnable
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroCharacterLUTSplitEnable) & __PropertyMask_bOverride_KuroCharacterLUTSplitEnable) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroCharacterLUTSplitEnable) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroCharacterLUTSplitEnable) & ~__PropertyMask_bOverride_KuroCharacterLUTSplitEnable) | (value ? __PropertyMask_bOverride_KuroCharacterLUTSplitEnable : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroCharacterColorGradingLUT
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroCharacterColorGradingLUT) & __PropertyMask_bOverride_KuroCharacterColorGradingLUT) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroCharacterColorGradingLUT) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroCharacterColorGradingLUT) & ~__PropertyMask_bOverride_KuroCharacterColorGradingLUT) | (value ? __PropertyMask_bOverride_KuroCharacterColorGradingLUT : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroCharacterColorGradingLUTLerpIntensity
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroCharacterColorGradingLUTLerpIntensity) & __PropertyMask_bOverride_KuroCharacterColorGradingLUTLerpIntensity) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroCharacterColorGradingLUTLerpIntensity) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroCharacterColorGradingLUTLerpIntensity) & ~__PropertyMask_bOverride_KuroCharacterColorGradingLUTLerpIntensity) | (value ? __PropertyMask_bOverride_KuroCharacterColorGradingLUTLerpIntensity : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroColorGradingTextureLUTInterpolationEnable
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroColorGradingTextureLUTInterpolationEnable) & __PropertyMask_bOverride_KuroColorGradingTextureLUTInterpolationEnable) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroColorGradingTextureLUTInterpolationEnable) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroColorGradingTextureLUTInterpolationEnable) & ~__PropertyMask_bOverride_KuroColorGradingTextureLUTInterpolationEnable) | (value ? __PropertyMask_bOverride_KuroColorGradingTextureLUTInterpolationEnable : 0));
+		}
+	}
+
+	public unsafe float KuroTonemapA
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroTonemapA);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroTonemapA) = value;
+		}
+	}
+
+	public unsafe float KuroTonemapB
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroTonemapB);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroTonemapB) = value;
+		}
+	}
+
+	public unsafe float KuroTonemapC
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroTonemapC);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroTonemapC) = value;
+		}
+	}
+
+	public unsafe float KuroTonemapD
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroTonemapD);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroTonemapD) = value;
+		}
+	}
+
+	public unsafe float KuroTonemapE
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroTonemapE);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroTonemapE) = value;
+		}
+	}
+
+	public unsafe float KuroTonemapF
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroTonemapF);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroTonemapF) = value;
+		}
+	}
+
+	public unsafe bool UseCharacterMask
+	{
+		get
+		{
+			return *(bool*)(NativePtr + __PropertyOffset_UseCharacterMask);
+		}
+		set
+		{
+			*(bool*)(NativePtr + __PropertyOffset_UseCharacterMask) = value;
+		}
+	}
+
+	public unsafe float WhiteTemp
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_WhiteTemp);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_WhiteTemp) = value;
+		}
+	}
+
+	public unsafe float WhiteTint
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_WhiteTint);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_WhiteTint) = value;
+		}
+	}
+
+	public unsafe FVector4 ColorSaturation
+	{
+		get
+		{
+			return *(FVector4*)(NativePtr + __PropertyOffset_ColorSaturation);
+		}
+		set
+		{
+			*(FVector4*)(NativePtr + __PropertyOffset_ColorSaturation) = value;
+		}
+	}
+
+	public unsafe FVector4 ColorContrast
+	{
+		get
+		{
+			return *(FVector4*)(NativePtr + __PropertyOffset_ColorContrast);
+		}
+		set
+		{
+			*(FVector4*)(NativePtr + __PropertyOffset_ColorContrast) = value;
+		}
+	}
+
+	public unsafe FVector4 ColorGamma
+	{
+		get
+		{
+			return *(FVector4*)(NativePtr + __PropertyOffset_ColorGamma);
+		}
+		set
+		{
+			*(FVector4*)(NativePtr + __PropertyOffset_ColorGamma) = value;
+		}
+	}
+
+	public unsafe FVector4 ColorGain
+	{
+		get
+		{
+			return *(FVector4*)(NativePtr + __PropertyOffset_ColorGain);
+		}
+		set
+		{
+			*(FVector4*)(NativePtr + __PropertyOffset_ColorGain) = value;
+		}
+	}
+
+	public unsafe FVector4 ColorOffset
+	{
+		get
+		{
+			return *(FVector4*)(NativePtr + __PropertyOffset_ColorOffset);
+		}
+		set
+		{
+			*(FVector4*)(NativePtr + __PropertyOffset_ColorOffset) = value;
+		}
+	}
+
+	public unsafe FVector4 ColorSaturationClient
+	{
+		get
+		{
+			return *(FVector4*)(NativePtr + __PropertyOffset_ColorSaturationClient);
+		}
+		set
+		{
+			*(FVector4*)(NativePtr + __PropertyOffset_ColorSaturationClient) = value;
+		}
+	}
+
+	public unsafe FVector4 ColorContrastClient
+	{
+		get
+		{
+			return *(FVector4*)(NativePtr + __PropertyOffset_ColorContrastClient);
+		}
+		set
+		{
+			*(FVector4*)(NativePtr + __PropertyOffset_ColorContrastClient) = value;
+		}
+	}
+
+	public unsafe FVector4 ColorSaturationShadows
+	{
+		get
+		{
+			return *(FVector4*)(NativePtr + __PropertyOffset_ColorSaturationShadows);
+		}
+		set
+		{
+			*(FVector4*)(NativePtr + __PropertyOffset_ColorSaturationShadows) = value;
+		}
+	}
+
+	public unsafe FVector4 ColorContrastShadows
+	{
+		get
+		{
+			return *(FVector4*)(NativePtr + __PropertyOffset_ColorContrastShadows);
+		}
+		set
+		{
+			*(FVector4*)(NativePtr + __PropertyOffset_ColorContrastShadows) = value;
+		}
+	}
+
+	public unsafe FVector4 ColorGammaShadows
+	{
+		get
+		{
+			return *(FVector4*)(NativePtr + __PropertyOffset_ColorGammaShadows);
+		}
+		set
+		{
+			*(FVector4*)(NativePtr + __PropertyOffset_ColorGammaShadows) = value;
+		}
+	}
+
+	public unsafe FVector4 ColorGainShadows
+	{
+		get
+		{
+			return *(FVector4*)(NativePtr + __PropertyOffset_ColorGainShadows);
+		}
+		set
+		{
+			*(FVector4*)(NativePtr + __PropertyOffset_ColorGainShadows) = value;
+		}
+	}
+
+	public unsafe FVector4 ColorOffsetShadows
+	{
+		get
+		{
+			return *(FVector4*)(NativePtr + __PropertyOffset_ColorOffsetShadows);
+		}
+		set
+		{
+			*(FVector4*)(NativePtr + __PropertyOffset_ColorOffsetShadows) = value;
+		}
+	}
+
+	public unsafe FVector4 ColorSaturationMidtones
+	{
+		get
+		{
+			return *(FVector4*)(NativePtr + __PropertyOffset_ColorSaturationMidtones);
+		}
+		set
+		{
+			*(FVector4*)(NativePtr + __PropertyOffset_ColorSaturationMidtones) = value;
+		}
+	}
+
+	public unsafe FVector4 ColorContrastMidtones
+	{
+		get
+		{
+			return *(FVector4*)(NativePtr + __PropertyOffset_ColorContrastMidtones);
+		}
+		set
+		{
+			*(FVector4*)(NativePtr + __PropertyOffset_ColorContrastMidtones) = value;
+		}
+	}
+
+	public unsafe FVector4 ColorGammaMidtones
+	{
+		get
+		{
+			return *(FVector4*)(NativePtr + __PropertyOffset_ColorGammaMidtones);
+		}
+		set
+		{
+			*(FVector4*)(NativePtr + __PropertyOffset_ColorGammaMidtones) = value;
+		}
+	}
+
+	public unsafe FVector4 ColorGainMidtones
+	{
+		get
+		{
+			return *(FVector4*)(NativePtr + __PropertyOffset_ColorGainMidtones);
+		}
+		set
+		{
+			*(FVector4*)(NativePtr + __PropertyOffset_ColorGainMidtones) = value;
+		}
+	}
+
+	public unsafe FVector4 ColorOffsetMidtones
+	{
+		get
+		{
+			return *(FVector4*)(NativePtr + __PropertyOffset_ColorOffsetMidtones);
+		}
+		set
+		{
+			*(FVector4*)(NativePtr + __PropertyOffset_ColorOffsetMidtones) = value;
+		}
+	}
+
+	public unsafe FVector4 ColorSaturationHighlights
+	{
+		get
+		{
+			return *(FVector4*)(NativePtr + __PropertyOffset_ColorSaturationHighlights);
+		}
+		set
+		{
+			*(FVector4*)(NativePtr + __PropertyOffset_ColorSaturationHighlights) = value;
+		}
+	}
+
+	public unsafe FVector4 ColorContrastHighlights
+	{
+		get
+		{
+			return *(FVector4*)(NativePtr + __PropertyOffset_ColorContrastHighlights);
+		}
+		set
+		{
+			*(FVector4*)(NativePtr + __PropertyOffset_ColorContrastHighlights) = value;
+		}
+	}
+
+	public unsafe FVector4 ColorGammaHighlights
+	{
+		get
+		{
+			return *(FVector4*)(NativePtr + __PropertyOffset_ColorGammaHighlights);
+		}
+		set
+		{
+			*(FVector4*)(NativePtr + __PropertyOffset_ColorGammaHighlights) = value;
+		}
+	}
+
+	public unsafe FVector4 ColorGainHighlights
+	{
+		get
+		{
+			return *(FVector4*)(NativePtr + __PropertyOffset_ColorGainHighlights);
+		}
+		set
+		{
+			*(FVector4*)(NativePtr + __PropertyOffset_ColorGainHighlights) = value;
+		}
+	}
+
+	public unsafe FVector4 ColorOffsetHighlights
+	{
+		get
+		{
+			return *(FVector4*)(NativePtr + __PropertyOffset_ColorOffsetHighlights);
+		}
+		set
+		{
+			*(FVector4*)(NativePtr + __PropertyOffset_ColorOffsetHighlights) = value;
+		}
+	}
+
+	public unsafe float ColorCorrectionHighlightsMin
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_ColorCorrectionHighlightsMin);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_ColorCorrectionHighlightsMin) = value;
+		}
+	}
+
+	public unsafe float ColorCorrectionShadowsMax
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_ColorCorrectionShadowsMax);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_ColorCorrectionShadowsMax) = value;
+		}
+	}
+
+	public unsafe float BlueCorrection
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_BlueCorrection);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_BlueCorrection) = value;
+		}
+	}
+
+	public unsafe float ExpandGamut
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_ExpandGamut);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_ExpandGamut) = value;
+		}
+	}
+
+	public unsafe float ToneCurveAmount
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_ToneCurveAmount);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_ToneCurveAmount) = value;
+		}
+	}
+
+	public unsafe float FilmSlope
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_FilmSlope);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_FilmSlope) = value;
+		}
+	}
+
+	public unsafe float FilmToe
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_FilmToe);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_FilmToe) = value;
+		}
+	}
+
+	public unsafe float FilmShoulder
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_FilmShoulder);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_FilmShoulder) = value;
+		}
+	}
+
+	public unsafe float FilmBlackClip
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_FilmBlackClip);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_FilmBlackClip) = value;
+		}
+	}
+
+	public unsafe float FilmWhiteClip
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_FilmWhiteClip);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_FilmWhiteClip) = value;
+		}
+	}
+
+	public unsafe FLinearColor FilmWhitePoint
+	{
+		get
+		{
+			return *(FLinearColor*)(NativePtr + __PropertyOffset_FilmWhitePoint);
+		}
+		set
+		{
+			*(FLinearColor*)(NativePtr + __PropertyOffset_FilmWhitePoint) = value;
+		}
+	}
+
+	public unsafe FLinearColor FilmShadowTint
+	{
+		get
+		{
+			return *(FLinearColor*)(NativePtr + __PropertyOffset_FilmShadowTint);
+		}
+		set
+		{
+			*(FLinearColor*)(NativePtr + __PropertyOffset_FilmShadowTint) = value;
+		}
+	}
+
+	public unsafe float FilmShadowTintBlend
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_FilmShadowTintBlend);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_FilmShadowTintBlend) = value;
+		}
+	}
+
+	public unsafe float FilmShadowTintAmount
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_FilmShadowTintAmount);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_FilmShadowTintAmount) = value;
+		}
+	}
+
+	public unsafe float FilmSaturation
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_FilmSaturation);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_FilmSaturation) = value;
+		}
+	}
+
+	public unsafe FLinearColor FilmChannelMixerRed
+	{
+		get
+		{
+			return *(FLinearColor*)(NativePtr + __PropertyOffset_FilmChannelMixerRed);
+		}
+		set
+		{
+			*(FLinearColor*)(NativePtr + __PropertyOffset_FilmChannelMixerRed) = value;
+		}
+	}
+
+	public unsafe FLinearColor FilmChannelMixerGreen
+	{
+		get
+		{
+			return *(FLinearColor*)(NativePtr + __PropertyOffset_FilmChannelMixerGreen);
+		}
+		set
+		{
+			*(FLinearColor*)(NativePtr + __PropertyOffset_FilmChannelMixerGreen) = value;
+		}
+	}
+
+	public unsafe FLinearColor FilmChannelMixerBlue
+	{
+		get
+		{
+			return *(FLinearColor*)(NativePtr + __PropertyOffset_FilmChannelMixerBlue);
+		}
+		set
+		{
+			*(FLinearColor*)(NativePtr + __PropertyOffset_FilmChannelMixerBlue) = value;
+		}
+	}
+
+	public unsafe float FilmContrast
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_FilmContrast);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_FilmContrast) = value;
+		}
+	}
+
+	public unsafe float FilmToeAmount
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_FilmToeAmount);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_FilmToeAmount) = value;
+		}
+	}
+
+	public unsafe float FilmHealAmount
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_FilmHealAmount);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_FilmHealAmount) = value;
+		}
+	}
+
+	public unsafe float FilmDynamicRange
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_FilmDynamicRange);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_FilmDynamicRange) = value;
+		}
+	}
+
+	public unsafe FLinearColor SceneColorTint
+	{
+		get
+		{
+			return *(FLinearColor*)(NativePtr + __PropertyOffset_SceneColorTint);
+		}
+		set
+		{
+			*(FLinearColor*)(NativePtr + __PropertyOffset_SceneColorTint) = value;
+		}
+	}
+
+	public unsafe float DecalSaturation
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_DecalSaturation);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_DecalSaturation) = value;
+		}
+	}
+
+	public unsafe float DecalOpacity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_DecalOpacity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_DecalOpacity) = value;
+		}
+	}
+
+	public unsafe FLinearColor TranslucentColorTint
+	{
+		get
+		{
+			return *(FLinearColor*)(NativePtr + __PropertyOffset_TranslucentColorTint);
+		}
+		set
+		{
+			*(FLinearColor*)(NativePtr + __PropertyOffset_TranslucentColorTint) = value;
+		}
+	}
+
+	public unsafe float SceneColorDesaturate
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_SceneColorDesaturate);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_SceneColorDesaturate) = value;
+		}
+	}
+
+	public unsafe float SceneObjectSaturation
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_SceneObjectSaturation);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_SceneObjectSaturation) = value;
+		}
+	}
+
+	public unsafe float SceneColorClear
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_SceneColorClear);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_SceneColorClear) = value;
+		}
+	}
+
+	public unsafe FLinearColor SceneColorClearColor
+	{
+		get
+		{
+			return *(FLinearColor*)(NativePtr + __PropertyOffset_SceneColorClearColor);
+		}
+		set
+		{
+			*(FLinearColor*)(NativePtr + __PropertyOffset_SceneColorClearColor) = value;
+		}
+	}
+
+	public unsafe FVector SceneColorClearCenter
+	{
+		get
+		{
+			return *(FVector*)(NativePtr + __PropertyOffset_SceneColorClearCenter);
+		}
+		set
+		{
+			*(FVector*)(NativePtr + __PropertyOffset_SceneColorClearCenter) = value;
+		}
+	}
+
+	public unsafe float SceneColorClearRadius
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_SceneColorClearRadius);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_SceneColorClearRadius) = value;
+		}
+	}
+
+	public unsafe float SceneColorClearFadeDistance
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_SceneColorClearFadeDistance);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_SceneColorClearFadeDistance) = value;
+		}
+	}
+
+	public unsafe float TranslucentColorDesaturate
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_TranslucentColorDesaturate);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_TranslucentColorDesaturate) = value;
+		}
+	}
+
+	public unsafe bool FightTranslucentNoDesaturate
+	{
+		get
+		{
+			return *(bool*)(NativePtr + __PropertyOffset_FightTranslucentNoDesaturate);
+		}
+		set
+		{
+			*(bool*)(NativePtr + __PropertyOffset_FightTranslucentNoDesaturate) = value;
+		}
+	}
+
+	public unsafe FLinearColor SceneTranslucentColorTint
+	{
+		get
+		{
+			return *(FLinearColor*)(NativePtr + __PropertyOffset_SceneTranslucentColorTint);
+		}
+		set
+		{
+			*(FLinearColor*)(NativePtr + __PropertyOffset_SceneTranslucentColorTint) = value;
+		}
+	}
+
+	public unsafe FLinearColor SceneEmissiveTint
+	{
+		get
+		{
+			return *(FLinearColor*)(NativePtr + __PropertyOffset_SceneEmissiveTint);
+		}
+		set
+		{
+			*(FLinearColor*)(NativePtr + __PropertyOffset_SceneEmissiveTint) = value;
+		}
+	}
+
+	public unsafe float SceneTranslucentColorDesaturate
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_SceneTranslucentColorDesaturate);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_SceneTranslucentColorDesaturate) = value;
+		}
+	}
+
+	public unsafe float SeparateTranslucencyBlurSize
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_SeparateTranslucencyBlurSize);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_SeparateTranslucencyBlurSize) = value;
+		}
+	}
+
+	public unsafe bool EnableSPD
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_EnableSPD) & __PropertyMask_EnableSPD) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_EnableSPD) = (byte)((*(byte*)(NativePtr + __PropertyOffset_EnableSPD) & ~__PropertyMask_EnableSPD) | (value ? __PropertyMask_EnableSPD : 0));
+		}
+	}
+
+	public unsafe float SceneFringeIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_SceneFringeIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_SceneFringeIntensity) = value;
+		}
+	}
+
+	public unsafe float ChromaticAberrationStartOffset
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_ChromaticAberrationStartOffset);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_ChromaticAberrationStartOffset) = value;
+		}
+	}
+
+	public unsafe float BaoChromaticAberrationIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_BaoChromaticAberrationIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_BaoChromaticAberrationIntensity) = value;
+		}
+	}
+
+	public unsafe float BaoChromaticAberrationMaskCenter
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_BaoChromaticAberrationMaskCenter);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_BaoChromaticAberrationMaskCenter) = value;
+		}
+	}
+
+	public unsafe float BaoChromaticAberrationYScale
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_BaoChromaticAberrationYScale);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_BaoChromaticAberrationYScale) = value;
+		}
+	}
+
+	public unsafe float BaoChromaticAberrationYPan
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_BaoChromaticAberrationYPan);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_BaoChromaticAberrationYPan) = value;
+		}
+	}
+
+	public unsafe float KuroFoliageMaterialAO
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroFoliageMaterialAO);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroFoliageMaterialAO) = value;
+		}
+	}
+
+	public unsafe float KuroFoliageScreenSpaceAO
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroFoliageScreenSpaceAO);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroFoliageScreenSpaceAO) = value;
+		}
+	}
+
+	public unsafe bool UseFixCharacterRim
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_UseFixCharacterRim) & __PropertyMask_UseFixCharacterRim) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_UseFixCharacterRim) = (byte)((*(byte*)(NativePtr + __PropertyOffset_UseFixCharacterRim) & ~__PropertyMask_UseFixCharacterRim) | (value ? __PropertyMask_UseFixCharacterRim : 0));
+		}
+	}
+
+	public unsafe float FixCharacterRimAngleV
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_FixCharacterRimAngleV);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_FixCharacterRimAngleV) = value;
+		}
+	}
+
+	public unsafe float FixCharacterRimAngleH
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_FixCharacterRimAngleH);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_FixCharacterRimAngleH) = value;
+		}
+	}
+
+	public unsafe bool UseCustomRim
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_UseCustomRim) & __PropertyMask_UseCustomRim) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_UseCustomRim) = (byte)((*(byte*)(NativePtr + __PropertyOffset_UseCustomRim) & ~__PropertyMask_UseCustomRim) | (value ? __PropertyMask_UseCustomRim : 0));
+		}
+	}
+
+	public unsafe FLinearColor CustomRimColor_Stencil1
+	{
+		get
+		{
+			return *(FLinearColor*)(NativePtr + __PropertyOffset_CustomRimColor_Stencil1);
+		}
+		set
+		{
+			*(FLinearColor*)(NativePtr + __PropertyOffset_CustomRimColor_Stencil1) = value;
+		}
+	}
+
+	public unsafe float FixCharacterRimAngleV_Stencil1
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_FixCharacterRimAngleV_Stencil1);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_FixCharacterRimAngleV_Stencil1) = value;
+		}
+	}
+
+	public unsafe float FixCharacterRimAngleH_Stencil1
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_FixCharacterRimAngleH_Stencil1);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_FixCharacterRimAngleH_Stencil1) = value;
+		}
+	}
+
+	public unsafe FLinearColor CustomRimColor_Stencil2
+	{
+		get
+		{
+			return *(FLinearColor*)(NativePtr + __PropertyOffset_CustomRimColor_Stencil2);
+		}
+		set
+		{
+			*(FLinearColor*)(NativePtr + __PropertyOffset_CustomRimColor_Stencil2) = value;
+		}
+	}
+
+	public unsafe float FixCharacterRimAngleV_Stencil2
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_FixCharacterRimAngleV_Stencil2);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_FixCharacterRimAngleV_Stencil2) = value;
+		}
+	}
+
+	public unsafe float FixCharacterRimAngleH_Stencil2
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_FixCharacterRimAngleH_Stencil2);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_FixCharacterRimAngleH_Stencil2) = value;
+		}
+	}
+
+	public unsafe FLinearColor CustomRimColor_Stencil3
+	{
+		get
+		{
+			return *(FLinearColor*)(NativePtr + __PropertyOffset_CustomRimColor_Stencil3);
+		}
+		set
+		{
+			*(FLinearColor*)(NativePtr + __PropertyOffset_CustomRimColor_Stencil3) = value;
+		}
+	}
+
+	public unsafe float FixCharacterRimAngleV_Stencil3
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_FixCharacterRimAngleV_Stencil3);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_FixCharacterRimAngleV_Stencil3) = value;
+		}
+	}
+
+	public unsafe float FixCharacterRimAngleH_Stencil3
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_FixCharacterRimAngleH_Stencil3);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_FixCharacterRimAngleH_Stencil3) = value;
+		}
+	}
+
+	public unsafe float KuroBloomIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroBloomIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroBloomIntensity) = value;
+		}
+	}
+
+	public unsafe float KuroBloomThreshold
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroBloomThreshold);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroBloomThreshold) = value;
+		}
+	}
+
+	public unsafe bool EnableSplitCharBloom
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_EnableSplitCharBloom) & __PropertyMask_EnableSplitCharBloom) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_EnableSplitCharBloom) = (byte)((*(byte*)(NativePtr + __PropertyOffset_EnableSplitCharBloom) & ~__PropertyMask_EnableSplitCharBloom) | (value ? __PropertyMask_EnableSplitCharBloom : 0));
+		}
+	}
+
+	public unsafe float KuroCharacterBloomIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroCharacterBloomIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroCharacterBloomIntensity) = value;
+		}
+	}
+
+	public unsafe float KuroCharacterBloomThreshold
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroCharacterBloomThreshold);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroCharacterBloomThreshold) = value;
+		}
+	}
+
+	public unsafe bool EnableExtraCharBloomOffset
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_EnableExtraCharBloomOffset) & __PropertyMask_EnableExtraCharBloomOffset) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_EnableExtraCharBloomOffset) = (byte)((*(byte*)(NativePtr + __PropertyOffset_EnableExtraCharBloomOffset) & ~__PropertyMask_EnableExtraCharBloomOffset) | (value ? __PropertyMask_EnableExtraCharBloomOffset : 0));
+		}
+	}
+
+	public unsafe float KuroExtraCharacterBloomIntensityOffset
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroExtraCharacterBloomIntensityOffset);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroExtraCharacterBloomIntensityOffset) = value;
+		}
+	}
+
+	public unsafe float KuroExtraCharacterBloomThresholdOffset
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroExtraCharacterBloomThresholdOffset);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroExtraCharacterBloomThresholdOffset) = value;
+		}
+	}
+
+	public unsafe float SunDirBloomIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_SunDirBloomIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_SunDirBloomIntensity) = value;
+		}
+	}
+
+	public unsafe FVector4 KuroBloomCombineParameter
+	{
+		get
+		{
+			return *(FVector4*)(NativePtr + __PropertyOffset_KuroBloomCombineParameter);
+		}
+		set
+		{
+			*(FVector4*)(NativePtr + __PropertyOffset_KuroBloomCombineParameter) = value;
+		}
+	}
+
+	public unsafe float KuroBloomStreakIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroBloomStreakIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroBloomStreakIntensity) = value;
+		}
+	}
+
+	public unsafe float KuroBloomStreakThreshold
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroBloomStreakThreshold);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroBloomStreakThreshold) = value;
+		}
+	}
+
+	public unsafe float TranslucentBloomStreakIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_TranslucentBloomStreakIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_TranslucentBloomStreakIntensity) = value;
+		}
+	}
+
+	public unsafe float TranslucentBloomStreakThreshold
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_TranslucentBloomStreakThreshold);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_TranslucentBloomStreakThreshold) = value;
+		}
+	}
+
+	public unsafe float KuroBloomStreakLength
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroBloomStreakLength);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroBloomStreakLength) = value;
+		}
+	}
+
+	public unsafe float KuroBloomStreakMipLevel
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroBloomStreakMipLevel);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroBloomStreakMipLevel) = value;
+		}
+	}
+
+	public unsafe float KuroBloomStreakRatio
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroBloomStreakRatio);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroBloomStreakRatio) = value;
+		}
+	}
+
+	public unsafe float KuroBloomStreakOrientation
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroBloomStreakOrientation);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroBloomStreakOrientation) = value;
+		}
+	}
+
+	public unsafe float BlackWhiteFlashIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_BlackWhiteFlashIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_BlackWhiteFlashIntensity) = value;
+		}
+	}
+
+	public unsafe float BlackWhiteFlashFactor
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_BlackWhiteFlashFactor);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_BlackWhiteFlashFactor) = value;
+		}
+	}
+
+	public unsafe float BlackWhiteFlashThreshold
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_BlackWhiteFlashThreshold);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_BlackWhiteFlashThreshold) = value;
+		}
+	}
+
+	public unsafe FLinearColor BlackWhiteFlashBlackAreaColor
+	{
+		get
+		{
+			return *(FLinearColor*)(NativePtr + __PropertyOffset_BlackWhiteFlashBlackAreaColor);
+		}
+		set
+		{
+			*(FLinearColor*)(NativePtr + __PropertyOffset_BlackWhiteFlashBlackAreaColor) = value;
+		}
+	}
+
+	public unsafe FLinearColor BlackWhiteFlashWhiteAreaColor
+	{
+		get
+		{
+			return *(FLinearColor*)(NativePtr + __PropertyOffset_BlackWhiteFlashWhiteAreaColor);
+		}
+		set
+		{
+			*(FLinearColor*)(NativePtr + __PropertyOffset_BlackWhiteFlashWhiteAreaColor) = value;
+		}
+	}
+
+	public unsafe float KuroRadialBlurIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroRadialBlurIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroRadialBlurIntensity) = value;
+		}
+	}
+
+	public unsafe FVector2D KuroRadialBlurCenter
+	{
+		get
+		{
+			return *(FVector2D*)(NativePtr + __PropertyOffset_KuroRadialBlurCenter);
+		}
+		set
+		{
+			*(FVector2D*)(NativePtr + __PropertyOffset_KuroRadialBlurCenter) = value;
+		}
+	}
+
+	public unsafe bool UseClampRadialBlurCenter
+	{
+		get
+		{
+			return *(bool*)(NativePtr + __PropertyOffset_UseClampRadialBlurCenter);
+		}
+		set
+		{
+			*(bool*)(NativePtr + __PropertyOffset_UseClampRadialBlurCenter) = value;
+		}
+	}
+
+	public unsafe float KuroRadialBlurRadius
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroRadialBlurRadius);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroRadialBlurRadius) = value;
+		}
+	}
+
+	public unsafe float KuroRadialBlurHardness
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroRadialBlurHardness);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroRadialBlurHardness) = value;
+		}
+	}
+
+	public unsafe int KuroRadialBlurPassNumber
+	{
+		get
+		{
+			return *(int*)(NativePtr + __PropertyOffset_KuroRadialBlurPassNumber);
+		}
+		set
+		{
+			*(int*)(NativePtr + __PropertyOffset_KuroRadialBlurPassNumber) = value;
+		}
+	}
+
+	public unsafe int KuroRadialBlurSampleNumber
+	{
+		get
+		{
+			return *(int*)(NativePtr + __PropertyOffset_KuroRadialBlurSampleNumber);
+		}
+		set
+		{
+			*(int*)(NativePtr + __PropertyOffset_KuroRadialBlurSampleNumber) = value;
+		}
+	}
+
+	public unsafe UTexture? KuroRadialBlurMask
+	{
+		get
+		{
+			return BuiltinUtils.ObjectPropertyGetter<UTexture>((void**)(NativePtr + __PropertyOffset_KuroRadialBlurMask));
+		}
+		set
+		{
+			BuiltinUtils.ObjectPropertySetter((void**)(NativePtr + __PropertyOffset_KuroRadialBlurMask), value);
+		}
+	}
+
+	public unsafe FVector2D KuroRadialBlurMaskScale
+	{
+		get
+		{
+			return *(FVector2D*)(NativePtr + __PropertyOffset_KuroRadialBlurMaskScale);
+		}
+		set
+		{
+			*(FVector2D*)(NativePtr + __PropertyOffset_KuroRadialBlurMaskScale) = value;
+		}
+	}
+
+	public unsafe FVector2D KuroRadialBlurMaskOffset
+	{
+		get
+		{
+			return *(FVector2D*)(NativePtr + __PropertyOffset_KuroRadialBlurMaskOffset);
+		}
+		set
+		{
+			*(FVector2D*)(NativePtr + __PropertyOffset_KuroRadialBlurMaskOffset) = value;
+		}
+	}
+
+	public unsafe float ScreenSoftIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_ScreenSoftIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_ScreenSoftIntensity) = value;
+		}
+	}
+
+	public unsafe float ScreenSoftThreshold
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_ScreenSoftThreshold);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_ScreenSoftThreshold) = value;
+		}
+	}
+
+	public unsafe float ScreenSoftDistance
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_ScreenSoftDistance);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_ScreenSoftDistance) = value;
+		}
+	}
+
+	public unsafe float ScreenSoftSkyBloomCompensation
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_ScreenSoftSkyBloomCompensation);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_ScreenSoftSkyBloomCompensation) = value;
+		}
+	}
+
+	public unsafe float ScreenSoftRange
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_ScreenSoftRange);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_ScreenSoftRange) = value;
+		}
+	}
+
+	public unsafe float ScreenSoftOverflowDistance
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_ScreenSoftOverflowDistance);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_ScreenSoftOverflowDistance) = value;
+		}
+	}
+
+	public unsafe float ScreenSoftSunExposure
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_ScreenSoftSunExposure);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_ScreenSoftSunExposure) = value;
+		}
+	}
+
+	public unsafe int ScreenSoftHighQuality
+	{
+		get
+		{
+			return *(int*)(NativePtr + __PropertyOffset_ScreenSoftHighQuality);
+		}
+		set
+		{
+			*(int*)(NativePtr + __PropertyOffset_ScreenSoftHighQuality) = value;
+		}
+	}
+
+	public unsafe float MobileScreenSoftIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_MobileScreenSoftIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_MobileScreenSoftIntensity) = value;
+		}
+	}
+
+	public unsafe float MobileScreenSoftThreshold
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_MobileScreenSoftThreshold);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_MobileScreenSoftThreshold) = value;
+		}
+	}
+
+	public unsafe float MobileScreenSoftDistance
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_MobileScreenSoftDistance);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_MobileScreenSoftDistance) = value;
+		}
+	}
+
+	public unsafe UTexture? ScreenLeakTexture
+	{
+		get
+		{
+			return BuiltinUtils.ObjectPropertyGetter<UTexture>((void**)(NativePtr + __PropertyOffset_ScreenLeakTexture));
+		}
+		set
+		{
+			BuiltinUtils.ObjectPropertySetter((void**)(NativePtr + __PropertyOffset_ScreenLeakTexture), value);
+		}
+	}
+
+	public unsafe float ScreenLeakTextureIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_ScreenLeakTextureIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_ScreenLeakTextureIntensity) = value;
+		}
+	}
+
+	public unsafe float FFTIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_FFTIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_FFTIntensity) = value;
+		}
+	}
+
+	public unsafe float FFTThreshold
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_FFTThreshold);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_FFTThreshold) = value;
+		}
+	}
+
+	public unsafe UTexture2D? FFTTexture
+	{
+		get
+		{
+			return BuiltinUtils.ObjectPropertyGetter<UTexture2D>((void**)(NativePtr + __PropertyOffset_FFTTexture));
+		}
+		set
+		{
+			BuiltinUtils.ObjectPropertySetter((void**)(NativePtr + __PropertyOffset_FFTTexture), value);
+		}
+	}
+
+	public unsafe float FFTScatterDispersion
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_FFTScatterDispersion);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_FFTScatterDispersion) = value;
+		}
+	}
+
+	public unsafe float FFTSize
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_FFTSize);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_FFTSize) = value;
+		}
+	}
+
+	public unsafe float FFTPreFilterMin
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_FFTPreFilterMin);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_FFTPreFilterMin) = value;
+		}
+	}
+
+	public unsafe float FFTPreFilterMax
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_FFTPreFilterMax);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_FFTPreFilterMax) = value;
+		}
+	}
+
+	public unsafe float FFTPreFilterMult
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_FFTPreFilterMult);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_FFTPreFilterMult) = value;
+		}
+	}
+
+	public unsafe float FFTBufferScale
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_FFTBufferScale);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_FFTBufferScale) = value;
+		}
+	}
+
+	public unsafe float FFTDistance
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_FFTDistance);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_FFTDistance) = value;
+		}
+	}
+
+	public unsafe bool FFTHidenSky
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_FFTHidenSky) & __PropertyMask_FFTHidenSky) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_FFTHidenSky) = (byte)((*(byte*)(NativePtr + __PropertyOffset_FFTHidenSky) & ~__PropertyMask_FFTHidenSky) | (value ? __PropertyMask_FFTHidenSky : 0));
+		}
+	}
+
+	public unsafe bool FFTHidenTranslucent
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_FFTHidenTranslucent) & __PropertyMask_FFTHidenTranslucent) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_FFTHidenTranslucent) = (byte)((*(byte*)(NativePtr + __PropertyOffset_FFTHidenTranslucent) & ~__PropertyMask_FFTHidenTranslucent) | (value ? __PropertyMask_FFTHidenTranslucent : 0));
+		}
+	}
+
+	public unsafe bool FFTBeforeTranslucency
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_FFTBeforeTranslucency) & __PropertyMask_FFTBeforeTranslucency) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_FFTBeforeTranslucency) = (byte)((*(byte*)(NativePtr + __PropertyOffset_FFTBeforeTranslucency) & ~__PropertyMask_FFTBeforeTranslucency) | (value ? __PropertyMask_FFTBeforeTranslucency : 0));
+		}
+	}
+
+	public unsafe float ToonFFTIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_ToonFFTIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_ToonFFTIntensity) = value;
+		}
+	}
+
+	public unsafe float ToonFFTThreshold
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_ToonFFTThreshold);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_ToonFFTThreshold) = value;
+		}
+	}
+
+	public unsafe UTexture2D? ToonFFTTexture
+	{
+		get
+		{
+			return BuiltinUtils.ObjectPropertyGetter<UTexture2D>((void**)(NativePtr + __PropertyOffset_ToonFFTTexture));
+		}
+		set
+		{
+			BuiltinUtils.ObjectPropertySetter((void**)(NativePtr + __PropertyOffset_ToonFFTTexture), value);
+		}
+	}
+
+	public unsafe float ToonFFTScatterDispersion
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_ToonFFTScatterDispersion);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_ToonFFTScatterDispersion) = value;
+		}
+	}
+
+	public unsafe float ToonFFTSize
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_ToonFFTSize);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_ToonFFTSize) = value;
+		}
+	}
+
+	public unsafe float LightFadeScale
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_LightFadeScale);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_LightFadeScale) = value;
+		}
+	}
+
+	public unsafe float KuroDataDistortionNoiseIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroDataDistortionNoiseIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroDataDistortionNoiseIntensity) = value;
+		}
+	}
+
+	public unsafe UTexture? KuroDataDistortionNoiseTexture
+	{
+		get
+		{
+			return BuiltinUtils.ObjectPropertyGetter<UTexture>((void**)(NativePtr + __PropertyOffset_KuroDataDistortionNoiseTexture));
+		}
+		set
+		{
+			BuiltinUtils.ObjectPropertySetter((void**)(NativePtr + __PropertyOffset_KuroDataDistortionNoiseTexture), value);
+		}
+	}
+
+	public unsafe FVector4 KuroDataDistortionNoiseTextureUVScaleBias
+	{
+		get
+		{
+			return *(FVector4*)(NativePtr + __PropertyOffset_KuroDataDistortionNoiseTextureUVScaleBias);
+		}
+		set
+		{
+			*(FVector4*)(NativePtr + __PropertyOffset_KuroDataDistortionNoiseTextureUVScaleBias) = value;
+		}
+	}
+
+	public unsafe float KuroDataDistortionNoiseSize
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroDataDistortionNoiseSize);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroDataDistortionNoiseSize) = value;
+		}
+	}
+
+	public unsafe FVector2D KuroDataDistortionNoiseBias
+	{
+		get
+		{
+			return *(FVector2D*)(NativePtr + __PropertyOffset_KuroDataDistortionNoiseBias);
+		}
+		set
+		{
+			*(FVector2D*)(NativePtr + __PropertyOffset_KuroDataDistortionNoiseBias) = value;
+		}
+	}
+
+	public unsafe float KuroDataDistortionSignalIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroDataDistortionSignalIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroDataDistortionSignalIntensity) = value;
+		}
+	}
+
+	public unsafe float KuroDataDistortionRandomColorSize
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroDataDistortionRandomColorSize);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroDataDistortionRandomColorSize) = value;
+		}
+	}
+
+	public unsafe FVector4 KuroDataDistortionSinWaveParameters
+	{
+		get
+		{
+			return *(FVector4*)(NativePtr + __PropertyOffset_KuroDataDistortionSinWaveParameters);
+		}
+		set
+		{
+			*(FVector4*)(NativePtr + __PropertyOffset_KuroDataDistortionSinWaveParameters) = value;
+		}
+	}
+
+	public unsafe FLinearColor KuroDataDistortionColorTint
+	{
+		get
+		{
+			return *(FLinearColor*)(NativePtr + __PropertyOffset_KuroDataDistortionColorTint);
+		}
+		set
+		{
+			*(FLinearColor*)(NativePtr + __PropertyOffset_KuroDataDistortionColorTint) = value;
+		}
+	}
+
+	public unsafe float BloomIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_BloomIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_BloomIntensity) = value;
+		}
+	}
+
+	public unsafe float BloomThreshold
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_BloomThreshold);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_BloomThreshold) = value;
+		}
+	}
+
+	public unsafe float BloomSizeScale
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_BloomSizeScale);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_BloomSizeScale) = value;
+		}
+	}
+
+	public unsafe float Bloom1Size
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_Bloom1Size);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_Bloom1Size) = value;
+		}
+	}
+
+	public unsafe float Bloom2Size
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_Bloom2Size);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_Bloom2Size) = value;
+		}
+	}
+
+	public unsafe float Bloom3Size
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_Bloom3Size);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_Bloom3Size) = value;
+		}
+	}
+
+	public unsafe float Bloom4Size
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_Bloom4Size);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_Bloom4Size) = value;
+		}
+	}
+
+	public unsafe float Bloom5Size
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_Bloom5Size);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_Bloom5Size) = value;
+		}
+	}
+
+	public unsafe float Bloom6Size
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_Bloom6Size);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_Bloom6Size) = value;
+		}
+	}
+
+	public unsafe FLinearColor Bloom1Tint
+	{
+		get
+		{
+			return *(FLinearColor*)(NativePtr + __PropertyOffset_Bloom1Tint);
+		}
+		set
+		{
+			*(FLinearColor*)(NativePtr + __PropertyOffset_Bloom1Tint) = value;
+		}
+	}
+
+	public unsafe FLinearColor Bloom2Tint
+	{
+		get
+		{
+			return *(FLinearColor*)(NativePtr + __PropertyOffset_Bloom2Tint);
+		}
+		set
+		{
+			*(FLinearColor*)(NativePtr + __PropertyOffset_Bloom2Tint) = value;
+		}
+	}
+
+	public unsafe FLinearColor Bloom3Tint
+	{
+		get
+		{
+			return *(FLinearColor*)(NativePtr + __PropertyOffset_Bloom3Tint);
+		}
+		set
+		{
+			*(FLinearColor*)(NativePtr + __PropertyOffset_Bloom3Tint) = value;
+		}
+	}
+
+	public unsafe FLinearColor Bloom4Tint
+	{
+		get
+		{
+			return *(FLinearColor*)(NativePtr + __PropertyOffset_Bloom4Tint);
+		}
+		set
+		{
+			*(FLinearColor*)(NativePtr + __PropertyOffset_Bloom4Tint) = value;
+		}
+	}
+
+	public unsafe FLinearColor Bloom5Tint
+	{
+		get
+		{
+			return *(FLinearColor*)(NativePtr + __PropertyOffset_Bloom5Tint);
+		}
+		set
+		{
+			*(FLinearColor*)(NativePtr + __PropertyOffset_Bloom5Tint) = value;
+		}
+	}
+
+	public unsafe FLinearColor Bloom6Tint
+	{
+		get
+		{
+			return *(FLinearColor*)(NativePtr + __PropertyOffset_Bloom6Tint);
+		}
+		set
+		{
+			*(FLinearColor*)(NativePtr + __PropertyOffset_Bloom6Tint) = value;
+		}
+	}
+
+	public unsafe UTexture? BloomDirtMask
+	{
+		get
+		{
+			return BuiltinUtils.ObjectPropertyGetter<UTexture>((void**)(NativePtr + __PropertyOffset_BloomDirtMask));
+		}
+		set
+		{
+			BuiltinUtils.ObjectPropertySetter((void**)(NativePtr + __PropertyOffset_BloomDirtMask), value);
+		}
+	}
+
+	public unsafe float BloomDirtMaskIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_BloomDirtMaskIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_BloomDirtMaskIntensity) = value;
+		}
+	}
+
+	public unsafe FLinearColor BloomDirtMaskTint
+	{
+		get
+		{
+			return *(FLinearColor*)(NativePtr + __PropertyOffset_BloomDirtMaskTint);
+		}
+		set
+		{
+			*(FLinearColor*)(NativePtr + __PropertyOffset_BloomDirtMaskTint) = value;
+		}
+	}
+
+	public unsafe bool bMegaLights
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bMegaLights) & __PropertyMask_bMegaLights) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bMegaLights) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bMegaLights) & ~__PropertyMask_bMegaLights) | (value ? __PropertyMask_bMegaLights : 0));
+		}
+	}
+
+	public unsafe FLinearColor AmbientCubemapTint
+	{
+		get
+		{
+			return *(FLinearColor*)(NativePtr + __PropertyOffset_AmbientCubemapTint);
+		}
+		set
+		{
+			*(FLinearColor*)(NativePtr + __PropertyOffset_AmbientCubemapTint) = value;
+		}
+	}
+
+	public unsafe float AmbientCubemapIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_AmbientCubemapIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_AmbientCubemapIntensity) = value;
+		}
+	}
+
+	public unsafe UTextureCube? AmbientCubemap
+	{
+		get
+		{
+			return BuiltinUtils.ObjectPropertyGetter<UTextureCube>((void**)(NativePtr + __PropertyOffset_AmbientCubemap));
+		}
+		set
+		{
+			BuiltinUtils.ObjectPropertySetter((void**)(NativePtr + __PropertyOffset_AmbientCubemap), value);
+		}
+	}
+
+	public unsafe float CameraShutterSpeed
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_CameraShutterSpeed);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_CameraShutterSpeed) = value;
+		}
+	}
+
+	public unsafe float CameraISO
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_CameraISO);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_CameraISO) = value;
+		}
+	}
+
+	public unsafe float DepthOfFieldFstop
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_DepthOfFieldFstop);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_DepthOfFieldFstop) = value;
+		}
+	}
+
+	public unsafe float DepthOfFieldMinFstop
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_DepthOfFieldMinFstop);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_DepthOfFieldMinFstop) = value;
+		}
+	}
+
+	public unsafe int DepthOfFieldBladeCount
+	{
+		get
+		{
+			return *(int*)(NativePtr + __PropertyOffset_DepthOfFieldBladeCount);
+		}
+		set
+		{
+			*(int*)(NativePtr + __PropertyOffset_DepthOfFieldBladeCount) = value;
+		}
+	}
+
+	public unsafe bool bUseForegroundBlur
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bUseForegroundBlur) & __PropertyMask_bUseForegroundBlur) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bUseForegroundBlur) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bUseForegroundBlur) & ~__PropertyMask_bUseForegroundBlur) | (value ? __PropertyMask_bUseForegroundBlur : 0));
+		}
+	}
+
+	public unsafe float AutoExposureBias
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_AutoExposureBias);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_AutoExposureBias) = value;
+		}
+	}
+
+	public unsafe float AutoExposureBiasBackup
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_AutoExposureBiasBackup);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_AutoExposureBiasBackup) = value;
+		}
+	}
+
+	public unsafe bool bOverride_AutoExposureBiasBackup
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_AutoExposureBiasBackup) & __PropertyMask_bOverride_AutoExposureBiasBackup) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_AutoExposureBiasBackup) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_AutoExposureBiasBackup) & ~__PropertyMask_bOverride_AutoExposureBiasBackup) | (value ? __PropertyMask_bOverride_AutoExposureBiasBackup : 0));
+		}
+	}
+
+	public unsafe bool AutoExposureApplyPhysicalCameraExposure
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_AutoExposureApplyPhysicalCameraExposure) & __PropertyMask_AutoExposureApplyPhysicalCameraExposure) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_AutoExposureApplyPhysicalCameraExposure) = (byte)((*(byte*)(NativePtr + __PropertyOffset_AutoExposureApplyPhysicalCameraExposure) & ~__PropertyMask_AutoExposureApplyPhysicalCameraExposure) | (value ? __PropertyMask_AutoExposureApplyPhysicalCameraExposure : 0));
+		}
+	}
+
+	public unsafe UCurveFloat? AutoExposureBiasCurve
+	{
+		get
+		{
+			return BuiltinUtils.ObjectPropertyGetter<UCurveFloat>((void**)(NativePtr + __PropertyOffset_AutoExposureBiasCurve));
+		}
+		set
+		{
+			BuiltinUtils.ObjectPropertySetter((void**)(NativePtr + __PropertyOffset_AutoExposureBiasCurve), value);
+		}
+	}
+
+	public unsafe UTexture? AutoExposureMeterMask
+	{
+		get
+		{
+			return BuiltinUtils.ObjectPropertyGetter<UTexture>((void**)(NativePtr + __PropertyOffset_AutoExposureMeterMask));
+		}
+		set
+		{
+			BuiltinUtils.ObjectPropertySetter((void**)(NativePtr + __PropertyOffset_AutoExposureMeterMask), value);
+		}
+	}
+
+	public unsafe float AutoExposureLowPercent
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_AutoExposureLowPercent);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_AutoExposureLowPercent) = value;
+		}
+	}
+
+	public unsafe float AutoExposureHighPercent
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_AutoExposureHighPercent);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_AutoExposureHighPercent) = value;
+		}
+	}
+
+	public unsafe float AutoExposureMinBrightness
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_AutoExposureMinBrightness);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_AutoExposureMinBrightness) = value;
+		}
+	}
+
+	public unsafe float AutoExposureMaxBrightness
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_AutoExposureMaxBrightness);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_AutoExposureMaxBrightness) = value;
+		}
+	}
+
+	public unsafe float AutoExposureSpeedUp
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_AutoExposureSpeedUp);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_AutoExposureSpeedUp) = value;
+		}
+	}
+
+	public unsafe float AutoExposureSpeedDown
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_AutoExposureSpeedDown);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_AutoExposureSpeedDown) = value;
+		}
+	}
+
+	public unsafe float HistogramLogMin
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_HistogramLogMin);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_HistogramLogMin) = value;
+		}
+	}
+
+	public unsafe float HistogramLogMax
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_HistogramLogMax);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_HistogramLogMax) = value;
+		}
+	}
+
+	public unsafe float LocalExposureContrastScale_DEPRECATED
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_LocalExposureContrastScale_DEPRECATED);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_LocalExposureContrastScale_DEPRECATED) = value;
+		}
+	}
+
+	public unsafe float LocalExposureHighlightContrastScale
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_LocalExposureHighlightContrastScale);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_LocalExposureHighlightContrastScale) = value;
+		}
+	}
+
+	public unsafe float LocalExposureShadowContrastScale
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_LocalExposureShadowContrastScale);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_LocalExposureShadowContrastScale) = value;
+		}
+	}
+
+	public unsafe UCurveFloat? LocalExposureHighlightContrastCurve
+	{
+		get
+		{
+			return BuiltinUtils.ObjectPropertyGetter<UCurveFloat>((void**)(NativePtr + __PropertyOffset_LocalExposureHighlightContrastCurve));
+		}
+		set
+		{
+			BuiltinUtils.ObjectPropertySetter((void**)(NativePtr + __PropertyOffset_LocalExposureHighlightContrastCurve), value);
+		}
+	}
+
+	public unsafe UCurveFloat? LocalExposureShadowContrastCurve
+	{
+		get
+		{
+			return BuiltinUtils.ObjectPropertyGetter<UCurveFloat>((void**)(NativePtr + __PropertyOffset_LocalExposureShadowContrastCurve));
+		}
+		set
+		{
+			BuiltinUtils.ObjectPropertySetter((void**)(NativePtr + __PropertyOffset_LocalExposureShadowContrastCurve), value);
+		}
+	}
+
+	public unsafe float LocalExposureHighlightThreshold
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_LocalExposureHighlightThreshold);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_LocalExposureHighlightThreshold) = value;
+		}
+	}
+
+	public unsafe float LocalExposureShadowThreshold
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_LocalExposureShadowThreshold);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_LocalExposureShadowThreshold) = value;
+		}
+	}
+
+	public unsafe float LocalExposureDetailStrength
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_LocalExposureDetailStrength);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_LocalExposureDetailStrength) = value;
+		}
+	}
+
+	public unsafe float LocalExposureBlurredLuminanceBlend
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_LocalExposureBlurredLuminanceBlend);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_LocalExposureBlurredLuminanceBlend) = value;
+		}
+	}
+
+	public unsafe float LocalExposureBlurredLuminanceKernelSizePercent
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_LocalExposureBlurredLuminanceKernelSizePercent);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_LocalExposureBlurredLuminanceKernelSizePercent) = value;
+		}
+	}
+
+	public unsafe float LocalExposureMiddleGreyBias
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_LocalExposureMiddleGreyBias);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_LocalExposureMiddleGreyBias) = value;
+		}
+	}
+
+	public unsafe float AutoExposureCalibrationConstant_DEPRECATED
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_AutoExposureCalibrationConstant_DEPRECATED);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_AutoExposureCalibrationConstant_DEPRECATED) = value;
+		}
+	}
+
+	public unsafe float LensFlareIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_LensFlareIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_LensFlareIntensity) = value;
+		}
+	}
+
+	public unsafe FLinearColor LensFlareTint
+	{
+		get
+		{
+			return *(FLinearColor*)(NativePtr + __PropertyOffset_LensFlareTint);
+		}
+		set
+		{
+			*(FLinearColor*)(NativePtr + __PropertyOffset_LensFlareTint) = value;
+		}
+	}
+
+	public unsafe float LensFlareBokehSize
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_LensFlareBokehSize);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_LensFlareBokehSize) = value;
+		}
+	}
+
+	public unsafe float LensFlareThreshold
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_LensFlareThreshold);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_LensFlareThreshold) = value;
+		}
+	}
+
+	public unsafe UTexture? LensFlareBokehShape
+	{
+		get
+		{
+			return BuiltinUtils.ObjectPropertyGetter<UTexture>((void**)(NativePtr + __PropertyOffset_LensFlareBokehShape));
+		}
+		set
+		{
+			BuiltinUtils.ObjectPropertySetter((void**)(NativePtr + __PropertyOffset_LensFlareBokehShape), value);
+		}
+	}
+
+	public TArray<FLinearColor> LensFlareTints
+	{
+		get
+		{
+			FastCheckIsValid();
+			return _LensFlareTints ?? (_LensFlareTints = new TArray<FLinearColor>(NativePtr + __PropertyOffset_LensFlareTints, MemoryOwner ?? this));
+		}
+		set
+		{
+			LensFlareTints.CopyAssign(value);
+		}
+	}
+
+	public unsafe bool LensFlareOnlySun
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_LensFlareOnlySun) & __PropertyMask_LensFlareOnlySun) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_LensFlareOnlySun) = (byte)((*(byte*)(NativePtr + __PropertyOffset_LensFlareOnlySun) & ~__PropertyMask_LensFlareOnlySun) | (value ? __PropertyMask_LensFlareOnlySun : 0));
+		}
+	}
+
+	public unsafe float LensFlareSunRange
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_LensFlareSunRange);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_LensFlareSunRange) = value;
+		}
+	}
+
+	public unsafe FVector4 LensFlareSunPosition
+	{
+		get
+		{
+			return *(FVector4*)(NativePtr + __PropertyOffset_LensFlareSunPosition);
+		}
+		set
+		{
+			*(FVector4*)(NativePtr + __PropertyOffset_LensFlareSunPosition) = value;
+		}
+	}
+
+	public unsafe float VignetteIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_VignetteIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_VignetteIntensity) = value;
+		}
+	}
+
+	public unsafe float VignetteHardness
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_VignetteHardness);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_VignetteHardness) = value;
+		}
+	}
+
+	public unsafe float VignetteXScale
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_VignetteXScale);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_VignetteXScale) = value;
+		}
+	}
+
+	public unsafe float VignetteYScale
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_VignetteYScale);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_VignetteYScale) = value;
+		}
+	}
+
+	public unsafe float VignetteXPos
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_VignetteXPos);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_VignetteXPos) = value;
+		}
+	}
+
+	public unsafe float VignetteYPos
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_VignetteYPos);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_VignetteYPos) = value;
+		}
+	}
+
+	public unsafe FLinearColor VignetteColor
+	{
+		get
+		{
+			return *(FLinearColor*)(NativePtr + __PropertyOffset_VignetteColor);
+		}
+		set
+		{
+			*(FLinearColor*)(NativePtr + __PropertyOffset_VignetteColor) = value;
+		}
+	}
+
+	public unsafe float VignetteGain
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_VignetteGain);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_VignetteGain) = value;
+		}
+	}
+
+	public unsafe float EffectVignetteIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_EffectVignetteIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_EffectVignetteIntensity) = value;
+		}
+	}
+
+	public unsafe float EffectVignetteHardness
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_EffectVignetteHardness);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_EffectVignetteHardness) = value;
+		}
+	}
+
+	public unsafe float EffectVignetteXScale
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_EffectVignetteXScale);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_EffectVignetteXScale) = value;
+		}
+	}
+
+	public unsafe float EffectVignetteYScale
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_EffectVignetteYScale);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_EffectVignetteYScale) = value;
+		}
+	}
+
+	public unsafe float EffectVignetteXPos
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_EffectVignetteXPos);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_EffectVignetteXPos) = value;
+		}
+	}
+
+	public unsafe float EffectVignetteYPos
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_EffectVignetteYPos);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_EffectVignetteYPos) = value;
+		}
+	}
+
+	public unsafe FLinearColor EffectVignetteColor
+	{
+		get
+		{
+			return *(FLinearColor*)(NativePtr + __PropertyOffset_EffectVignetteColor);
+		}
+		set
+		{
+			*(FLinearColor*)(NativePtr + __PropertyOffset_EffectVignetteColor) = value;
+		}
+	}
+
+	public unsafe float EffectVignetteGain
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_EffectVignetteGain);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_EffectVignetteGain) = value;
+		}
+	}
+
+	public unsafe float GrainJitter
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_GrainJitter);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_GrainJitter) = value;
+		}
+	}
+
+	public unsafe float GrainIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_GrainIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_GrainIntensity) = value;
+		}
+	}
+
+	public unsafe float GrainColorful
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_GrainColorful);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_GrainColorful) = value;
+		}
+	}
+
+	public unsafe float MainCenterMask
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_MainCenterMask);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_MainCenterMask) = value;
+		}
+	}
+
+	public unsafe float MainCenterMaskRadius
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_MainCenterMaskRadius);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_MainCenterMaskRadius) = value;
+		}
+	}
+
+	public unsafe float MainCenterMaskHardness
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_MainCenterMaskHardness);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_MainCenterMaskHardness) = value;
+		}
+	}
+
+	public unsafe float MainStartDistance
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_MainStartDistance);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_MainStartDistance) = value;
+		}
+	}
+
+	public unsafe float MainCharacterIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_MainCharacterIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_MainCharacterIntensity) = value;
+		}
+	}
+
+	public unsafe float VintageColorIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_VintageColorIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_VintageColorIntensity) = value;
+		}
+	}
+
+	public unsafe float VintageColorBlackPoint
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_VintageColorBlackPoint);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_VintageColorBlackPoint) = value;
+		}
+	}
+
+	public unsafe float VintageColorWhitePoint
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_VintageColorWhitePoint);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_VintageColorWhitePoint) = value;
+		}
+	}
+
+	public unsafe float VHSLinesColorIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_VHSLinesColorIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_VHSLinesColorIntensity) = value;
+		}
+	}
+
+	public unsafe float VHSLinesDistortIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_VHSLinesDistortIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_VHSLinesDistortIntensity) = value;
+		}
+	}
+
+	public unsafe float VHSEffectIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_VHSEffectIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_VHSEffectIntensity) = value;
+		}
+	}
+
+	public unsafe float VHSSpecklesIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_VHSSpecklesIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_VHSSpecklesIntensity) = value;
+		}
+	}
+
+	public unsafe float VHSSpecklesAmount
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_VHSSpecklesAmount);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_VHSSpecklesAmount) = value;
+		}
+	}
+
+	public unsafe float VHSSpecklesSize
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_VHSSpecklesSize);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_VHSSpecklesSize) = value;
+		}
+	}
+
+	public unsafe float CRTDistortion
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_CRTDistortion);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_CRTDistortion) = value;
+		}
+	}
+
+	public unsafe float VintageColorCenterMask
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_VintageColorCenterMask);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_VintageColorCenterMask) = value;
+		}
+	}
+
+	public unsafe float VintageColorStartDistance
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_VintageColorStartDistance);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_VintageColorStartDistance) = value;
+		}
+	}
+
+	public unsafe float VintageColorCharacterIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_VintageColorCharacterIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_VintageColorCharacterIntensity) = value;
+		}
+	}
+
+	public unsafe float VHSLinesCenterMask
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_VHSLinesCenterMask);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_VHSLinesCenterMask) = value;
+		}
+	}
+
+	public unsafe float VHSLinesStartDistance
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_VHSLinesStartDistance);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_VHSLinesStartDistance) = value;
+		}
+	}
+
+	public unsafe float VHSLinesCharacterIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_VHSLinesCharacterIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_VHSLinesCharacterIntensity) = value;
+		}
+	}
+
+	public unsafe float VHSEffectCenterMask
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_VHSEffectCenterMask);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_VHSEffectCenterMask) = value;
+		}
+	}
+
+	public unsafe float VHSEffectStartDistance
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_VHSEffectStartDistance);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_VHSEffectStartDistance) = value;
+		}
+	}
+
+	public unsafe float VHSEffectCharacterIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_VHSEffectCharacterIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_VHSEffectCharacterIntensity) = value;
+		}
+	}
+
+	public unsafe float VHSSpecklesCenterMask
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_VHSSpecklesCenterMask);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_VHSSpecklesCenterMask) = value;
+		}
+	}
+
+	public unsafe float VHSSpecklesStartDistance
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_VHSSpecklesStartDistance);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_VHSSpecklesStartDistance) = value;
+		}
+	}
+
+	public unsafe float VHSSpecklesCharacterIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_VHSSpecklesCharacterIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_VHSSpecklesCharacterIntensity) = value;
+		}
+	}
+
+	public unsafe float AmbientOcclusionIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_AmbientOcclusionIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_AmbientOcclusionIntensity) = value;
+		}
+	}
+
+	public unsafe bool ToonAmbientOcclusionEnabled
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_ToonAmbientOcclusionEnabled) & __PropertyMask_ToonAmbientOcclusionEnabled) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_ToonAmbientOcclusionEnabled) = (byte)((*(byte*)(NativePtr + __PropertyOffset_ToonAmbientOcclusionEnabled) & ~__PropertyMask_ToonAmbientOcclusionEnabled) | (value ? __PropertyMask_ToonAmbientOcclusionEnabled : 0));
+		}
+	}
+
+	public unsafe float ToonAmbientOcclusionRadius
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_ToonAmbientOcclusionRadius);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_ToonAmbientOcclusionRadius) = value;
+		}
+	}
+
+	public unsafe float ToonAmbientOcclusionIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_ToonAmbientOcclusionIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_ToonAmbientOcclusionIntensity) = value;
+		}
+	}
+
+	public unsafe float ToonAmbientOcclusionPower
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_ToonAmbientOcclusionPower);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_ToonAmbientOcclusionPower) = value;
+		}
+	}
+
+	public unsafe FLinearColor ToonAmbientOcclusionColor
+	{
+		get
+		{
+			return *(FLinearColor*)(NativePtr + __PropertyOffset_ToonAmbientOcclusionColor);
+		}
+		set
+		{
+			*(FLinearColor*)(NativePtr + __PropertyOffset_ToonAmbientOcclusionColor) = value;
+		}
+	}
+
+	public unsafe float AmbientOcclusionStaticFraction
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_AmbientOcclusionStaticFraction);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_AmbientOcclusionStaticFraction) = value;
+		}
+	}
+
+	public unsafe float AmbientOcclusionRadius
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_AmbientOcclusionRadius);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_AmbientOcclusionRadius) = value;
+		}
+	}
+
+	public unsafe bool AmbientOcclusionRadiusInWS
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_AmbientOcclusionRadiusInWS) & __PropertyMask_AmbientOcclusionRadiusInWS) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_AmbientOcclusionRadiusInWS) = (byte)((*(byte*)(NativePtr + __PropertyOffset_AmbientOcclusionRadiusInWS) & ~__PropertyMask_AmbientOcclusionRadiusInWS) | (value ? __PropertyMask_AmbientOcclusionRadiusInWS : 0));
+		}
+	}
+
+	public unsafe float AmbientOcclusionFadeDistance
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_AmbientOcclusionFadeDistance);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_AmbientOcclusionFadeDistance) = value;
+		}
+	}
+
+	public unsafe float AmbientOcclusionFadeRadius
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_AmbientOcclusionFadeRadius);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_AmbientOcclusionFadeRadius) = value;
+		}
+	}
+
+	public unsafe float AmbientOcclusionDistance_DEPRECATED
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_AmbientOcclusionDistance_DEPRECATED);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_AmbientOcclusionDistance_DEPRECATED) = value;
+		}
+	}
+
+	public unsafe float AmbientOcclusionPower
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_AmbientOcclusionPower);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_AmbientOcclusionPower) = value;
+		}
+	}
+
+	public unsafe float AmbientOcclusionBias
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_AmbientOcclusionBias);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_AmbientOcclusionBias) = value;
+		}
+	}
+
+	public unsafe float AmbientOcclusionQuality
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_AmbientOcclusionQuality);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_AmbientOcclusionQuality) = value;
+		}
+	}
+
+	public unsafe float AmbientOcclusionMipBlend
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_AmbientOcclusionMipBlend);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_AmbientOcclusionMipBlend) = value;
+		}
+	}
+
+	public unsafe float AmbientOcclusionMipScale
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_AmbientOcclusionMipScale);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_AmbientOcclusionMipScale) = value;
+		}
+	}
+
+	public unsafe float AmbientOcclusionMipThreshold
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_AmbientOcclusionMipThreshold);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_AmbientOcclusionMipThreshold) = value;
+		}
+	}
+
+	public unsafe float AmbientOcclusionTemporalBlendWeight
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_AmbientOcclusionTemporalBlendWeight);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_AmbientOcclusionTemporalBlendWeight) = value;
+		}
+	}
+
+	public unsafe bool RayTracingAO
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_RayTracingAO) & __PropertyMask_RayTracingAO) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_RayTracingAO) = (byte)((*(byte*)(NativePtr + __PropertyOffset_RayTracingAO) & ~__PropertyMask_RayTracingAO) | (value ? __PropertyMask_RayTracingAO : 0));
+		}
+	}
+
+	public unsafe int RayTracingAOSamplesPerPixel
+	{
+		get
+		{
+			return *(int*)(NativePtr + __PropertyOffset_RayTracingAOSamplesPerPixel);
+		}
+		set
+		{
+			*(int*)(NativePtr + __PropertyOffset_RayTracingAOSamplesPerPixel) = value;
+		}
+	}
+
+	public unsafe float RayTracingAOIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_RayTracingAOIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_RayTracingAOIntensity) = value;
+		}
+	}
+
+	public unsafe float RayTracingAORadius
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_RayTracingAORadius);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_RayTracingAORadius) = value;
+		}
+	}
+
+	public unsafe float LumenSkylightLeaking
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_LumenSkylightLeaking);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_LumenSkylightLeaking) = value;
+		}
+	}
+
+	public unsafe FLinearColor IndirectLightingColor
+	{
+		get
+		{
+			return *(FLinearColor*)(NativePtr + __PropertyOffset_IndirectLightingColor);
+		}
+		set
+		{
+			*(FLinearColor*)(NativePtr + __PropertyOffset_IndirectLightingColor) = value;
+		}
+	}
+
+	public unsafe float IndirectLightingIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_IndirectLightingIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_IndirectLightingIntensity) = value;
+		}
+	}
+
+	public unsafe int RayTracingGIMaxBounces
+	{
+		get
+		{
+			return *(int*)(NativePtr + __PropertyOffset_RayTracingGIMaxBounces);
+		}
+		set
+		{
+			*(int*)(NativePtr + __PropertyOffset_RayTracingGIMaxBounces) = value;
+		}
+	}
+
+	public unsafe int RayTracingGISamplesPerPixel
+	{
+		get
+		{
+			return *(int*)(NativePtr + __PropertyOffset_RayTracingGISamplesPerPixel);
+		}
+		set
+		{
+			*(int*)(NativePtr + __PropertyOffset_RayTracingGISamplesPerPixel) = value;
+		}
+	}
+
+	public unsafe float ColorGradingIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_ColorGradingIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_ColorGradingIntensity) = value;
+		}
+	}
+
+	public unsafe UTexture? ColorGradingLUT
+	{
+		get
+		{
+			return BuiltinUtils.ObjectPropertyGetter<UTexture>((void**)(NativePtr + __PropertyOffset_ColorGradingLUT));
+		}
+		set
+		{
+			BuiltinUtils.ObjectPropertySetter((void**)(NativePtr + __PropertyOffset_ColorGradingLUT), value);
+		}
+	}
+
+	public unsafe float DepthOfFieldSensorWidth
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_DepthOfFieldSensorWidth);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_DepthOfFieldSensorWidth) = value;
+		}
+	}
+
+	public unsafe float DepthOfFieldFocalDistance
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_DepthOfFieldFocalDistance);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_DepthOfFieldFocalDistance) = value;
+		}
+	}
+
+	public unsafe float DepthOfFieldDepthBlurAmount
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_DepthOfFieldDepthBlurAmount);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_DepthOfFieldDepthBlurAmount) = value;
+		}
+	}
+
+	public unsafe float DepthOfFieldDepthBlurRadius
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_DepthOfFieldDepthBlurRadius);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_DepthOfFieldDepthBlurRadius) = value;
+		}
+	}
+
+	public unsafe float DepthOfFieldFocalRegion
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_DepthOfFieldFocalRegion);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_DepthOfFieldFocalRegion) = value;
+		}
+	}
+
+	public unsafe float DepthOfFieldNearTransitionRegion
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_DepthOfFieldNearTransitionRegion);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_DepthOfFieldNearTransitionRegion) = value;
+		}
+	}
+
+	public unsafe float DepthOfFieldFarTransitionRegion
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_DepthOfFieldFarTransitionRegion);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_DepthOfFieldFarTransitionRegion) = value;
+		}
+	}
+
+	public unsafe float DepthOfFieldScale
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_DepthOfFieldScale);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_DepthOfFieldScale) = value;
+		}
+	}
+
+	public unsafe float DepthOfFieldNearBlurSize
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_DepthOfFieldNearBlurSize);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_DepthOfFieldNearBlurSize) = value;
+		}
+	}
+
+	public unsafe float DepthOfFieldFarBlurSize
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_DepthOfFieldFarBlurSize);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_DepthOfFieldFarBlurSize) = value;
+		}
+	}
+
+	public unsafe float DepthOfFieldOcclusion
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_DepthOfFieldOcclusion);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_DepthOfFieldOcclusion) = value;
+		}
+	}
+
+	public unsafe float DepthOfFieldSkyFocusDistance
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_DepthOfFieldSkyFocusDistance);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_DepthOfFieldSkyFocusDistance) = value;
+		}
+	}
+
+	public unsafe float DepthOfFieldVignetteSize
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_DepthOfFieldVignetteSize);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_DepthOfFieldVignetteSize) = value;
+		}
+	}
+
+	public unsafe float MotionBlurAmount
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_MotionBlurAmount);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_MotionBlurAmount) = value;
+		}
+	}
+
+	public unsafe float MotionBlurMax
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_MotionBlurMax);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_MotionBlurMax) = value;
+		}
+	}
+
+	public unsafe int MotionBlurTargetFPS
+	{
+		get
+		{
+			return *(int*)(NativePtr + __PropertyOffset_MotionBlurTargetFPS);
+		}
+		set
+		{
+			*(int*)(NativePtr + __PropertyOffset_MotionBlurTargetFPS) = value;
+		}
+	}
+
+	public unsafe float MotionBlurPerObjectSize
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_MotionBlurPerObjectSize);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_MotionBlurPerObjectSize) = value;
+		}
+	}
+
+	public unsafe bool bMotionBlurCharacterMask
+	{
+		get
+		{
+			return *(bool*)(NativePtr + __PropertyOffset_bMotionBlurCharacterMask);
+		}
+		set
+		{
+			*(bool*)(NativePtr + __PropertyOffset_bMotionBlurCharacterMask) = value;
+		}
+	}
+
+	public unsafe float LPVIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_LPVIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_LPVIntensity) = value;
+		}
+	}
+
+	public unsafe float LPVVplInjectionBias
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_LPVVplInjectionBias);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_LPVVplInjectionBias) = value;
+		}
+	}
+
+	public unsafe float LPVSize
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_LPVSize);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_LPVSize) = value;
+		}
+	}
+
+	public unsafe float LPVSecondaryOcclusionIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_LPVSecondaryOcclusionIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_LPVSecondaryOcclusionIntensity) = value;
+		}
+	}
+
+	public unsafe float LPVSecondaryBounceIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_LPVSecondaryBounceIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_LPVSecondaryBounceIntensity) = value;
+		}
+	}
+
+	public unsafe float LPVGeometryVolumeBias
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_LPVGeometryVolumeBias);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_LPVGeometryVolumeBias) = value;
+		}
+	}
+
+	public unsafe float LPVEmissiveInjectionIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_LPVEmissiveInjectionIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_LPVEmissiveInjectionIntensity) = value;
+		}
+	}
+
+	public unsafe float LPVDirectionalOcclusionIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_LPVDirectionalOcclusionIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_LPVDirectionalOcclusionIntensity) = value;
+		}
+	}
+
+	public unsafe float LPVDirectionalOcclusionRadius
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_LPVDirectionalOcclusionRadius);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_LPVDirectionalOcclusionRadius) = value;
+		}
+	}
+
+	public unsafe float LPVDiffuseOcclusionExponent
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_LPVDiffuseOcclusionExponent);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_LPVDiffuseOcclusionExponent) = value;
+		}
+	}
+
+	public unsafe float LPVSpecularOcclusionExponent
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_LPVSpecularOcclusionExponent);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_LPVSpecularOcclusionExponent) = value;
+		}
+	}
+
+	public unsafe float LPVDiffuseOcclusionIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_LPVDiffuseOcclusionIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_LPVDiffuseOcclusionIntensity) = value;
+		}
+	}
+
+	public unsafe float LPVSpecularOcclusionIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_LPVSpecularOcclusionIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_LPVSpecularOcclusionIntensity) = value;
+		}
+	}
+
+	public unsafe float ScreenSpaceReflectionIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_ScreenSpaceReflectionIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_ScreenSpaceReflectionIntensity) = value;
+		}
+	}
+
+	public unsafe float ScreenSpaceReflectionQuality
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_ScreenSpaceReflectionQuality);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_ScreenSpaceReflectionQuality) = value;
+		}
+	}
+
+	public unsafe float ScreenSpaceReflectionMaxRoughness
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_ScreenSpaceReflectionMaxRoughness);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_ScreenSpaceReflectionMaxRoughness) = value;
+		}
+	}
+
+	public unsafe float RayTracingReflectionsMaxRoughness
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_RayTracingReflectionsMaxRoughness);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_RayTracingReflectionsMaxRoughness) = value;
+		}
+	}
+
+	public unsafe int RayTracingReflectionsMaxBounces
+	{
+		get
+		{
+			return *(int*)(NativePtr + __PropertyOffset_RayTracingReflectionsMaxBounces);
+		}
+		set
+		{
+			*(int*)(NativePtr + __PropertyOffset_RayTracingReflectionsMaxBounces) = value;
+		}
+	}
+
+	public unsafe int RayTracingReflectionsSamplesPerPixel
+	{
+		get
+		{
+			return *(int*)(NativePtr + __PropertyOffset_RayTracingReflectionsSamplesPerPixel);
+		}
+		set
+		{
+			*(int*)(NativePtr + __PropertyOffset_RayTracingReflectionsSamplesPerPixel) = value;
+		}
+	}
+
+	public unsafe bool RayTracingReflectionsTranslucency
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_RayTracingReflectionsTranslucency) & __PropertyMask_RayTracingReflectionsTranslucency) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_RayTracingReflectionsTranslucency) = (byte)((*(byte*)(NativePtr + __PropertyOffset_RayTracingReflectionsTranslucency) & ~__PropertyMask_RayTracingReflectionsTranslucency) | (value ? __PropertyMask_RayTracingReflectionsTranslucency : 0));
+		}
+	}
+
+	public unsafe float RayTracingTranslucencyMaxRoughness
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_RayTracingTranslucencyMaxRoughness);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_RayTracingTranslucencyMaxRoughness) = value;
+		}
+	}
+
+	public unsafe int RayTracingTranslucencyRefractionRays
+	{
+		get
+		{
+			return *(int*)(NativePtr + __PropertyOffset_RayTracingTranslucencyRefractionRays);
+		}
+		set
+		{
+			*(int*)(NativePtr + __PropertyOffset_RayTracingTranslucencyRefractionRays) = value;
+		}
+	}
+
+	public unsafe int RayTracingTranslucencySamplesPerPixel
+	{
+		get
+		{
+			return *(int*)(NativePtr + __PropertyOffset_RayTracingTranslucencySamplesPerPixel);
+		}
+		set
+		{
+			*(int*)(NativePtr + __PropertyOffset_RayTracingTranslucencySamplesPerPixel) = value;
+		}
+	}
+
+	public unsafe bool RayTracingTranslucencyRefraction
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_RayTracingTranslucencyRefraction) & __PropertyMask_RayTracingTranslucencyRefraction) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_RayTracingTranslucencyRefraction) = (byte)((*(byte*)(NativePtr + __PropertyOffset_RayTracingTranslucencyRefraction) & ~__PropertyMask_RayTracingTranslucencyRefraction) | (value ? __PropertyMask_RayTracingTranslucencyRefraction : 0));
+		}
+	}
+
+	public unsafe int PathTracingMaxBounces
+	{
+		get
+		{
+			return *(int*)(NativePtr + __PropertyOffset_PathTracingMaxBounces);
+		}
+		set
+		{
+			*(int*)(NativePtr + __PropertyOffset_PathTracingMaxBounces) = value;
+		}
+	}
+
+	public unsafe int PathTracingSamplesPerPixel
+	{
+		get
+		{
+			return *(int*)(NativePtr + __PropertyOffset_PathTracingSamplesPerPixel);
+		}
+		set
+		{
+			*(int*)(NativePtr + __PropertyOffset_PathTracingSamplesPerPixel) = value;
+		}
+	}
+
+	public unsafe float LPVFadeRange
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_LPVFadeRange);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_LPVFadeRange) = value;
+		}
+	}
+
+	public unsafe float LPVDirectionalOcclusionFadeRange
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_LPVDirectionalOcclusionFadeRange);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_LPVDirectionalOcclusionFadeRange) = value;
+		}
+	}
+
+	public unsafe float ScreenPercentage
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_ScreenPercentage);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_ScreenPercentage) = value;
+		}
+	}
+
+	public unsafe bool WithOutTranslucent
+	{
+		get
+		{
+			return *(bool*)(NativePtr + __PropertyOffset_WithOutTranslucent);
+		}
+		set
+		{
+			*(bool*)(NativePtr + __PropertyOffset_WithOutTranslucent) = value;
+		}
+	}
+
+	public unsafe bool StartPosSwitch
+	{
+		get
+		{
+			return *(bool*)(NativePtr + __PropertyOffset_StartPosSwitch);
+		}
+		set
+		{
+			*(bool*)(NativePtr + __PropertyOffset_StartPosSwitch) = value;
+		}
+	}
+
+	public unsafe FVector4 GrayGradationStartPos
+	{
+		get
+		{
+			return *(FVector4*)(NativePtr + __PropertyOffset_GrayGradationStartPos);
+		}
+		set
+		{
+			*(FVector4*)(NativePtr + __PropertyOffset_GrayGradationStartPos) = value;
+		}
+	}
+
+	public unsafe float GrayGradationDegree
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_GrayGradationDegree);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_GrayGradationDegree) = value;
+		}
+	}
+
+	public unsafe float GrayLerpWidth
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_GrayLerpWidth);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_GrayLerpWidth) = value;
+		}
+	}
+
+	public unsafe UTexture2D? GrayRampColor
+	{
+		get
+		{
+			return BuiltinUtils.ObjectPropertyGetter<UTexture2D>((void**)(NativePtr + __PropertyOffset_GrayRampColor));
+		}
+		set
+		{
+			BuiltinUtils.ObjectPropertySetter((void**)(NativePtr + __PropertyOffset_GrayRampColor), value);
+		}
+	}
+
+	public unsafe FLinearColor GrayRampTint
+	{
+		get
+		{
+			return *(FLinearColor*)(NativePtr + __PropertyOffset_GrayRampTint);
+		}
+		set
+		{
+			*(FLinearColor*)(NativePtr + __PropertyOffset_GrayRampTint) = value;
+		}
+	}
+
+	public unsafe float GrayRampBlendWeight
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_GrayRampBlendWeight);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_GrayRampBlendWeight) = value;
+		}
+	}
+
+	public unsafe int SNNIntensity
+	{
+		get
+		{
+			return *(int*)(NativePtr + __PropertyOffset_SNNIntensity);
+		}
+		set
+		{
+			*(int*)(NativePtr + __PropertyOffset_SNNIntensity) = value;
+		}
+	}
+
+	public unsafe float SNNRoughnessContrast
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_SNNRoughnessContrast);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_SNNRoughnessContrast) = value;
+		}
+	}
+
+	public unsafe float SNNMetallicThreshold
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_SNNMetallicThreshold);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_SNNMetallicThreshold) = value;
+		}
+	}
+
+	public unsafe float SNNDepthFade
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_SNNDepthFade);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_SNNDepthFade) = value;
+		}
+	}
+
+	public unsafe float SNNFoliageIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_SNNFoliageIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_SNNFoliageIntensity) = value;
+		}
+	}
+
+	public unsafe float SNNStructureIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_SNNStructureIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_SNNStructureIntensity) = value;
+		}
+	}
+
+	public unsafe float SNNNoiseIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_SNNNoiseIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_SNNNoiseIntensity) = value;
+		}
+	}
+
+	public unsafe bool SNNEnableSharpen
+	{
+		get
+		{
+			return *(bool*)(NativePtr + __PropertyOffset_SNNEnableSharpen);
+		}
+		set
+		{
+			*(bool*)(NativePtr + __PropertyOffset_SNNEnableSharpen) = value;
+		}
+	}
+
+	public unsafe float SNNSharpeness
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_SNNSharpeness);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_SNNSharpeness) = value;
+		}
+	}
+
+	public unsafe float SNNSharpenDepthFade
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_SNNSharpenDepthFade);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_SNNSharpenDepthFade) = value;
+		}
+	}
+
+	public unsafe float SSFSIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_SSFSIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_SSFSIntensity) = value;
+		}
+	}
+
+	public unsafe float SSFSRadius
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_SSFSRadius);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_SSFSRadius) = value;
+		}
+	}
+
+	public unsafe bool SSFSLuminanceWeighting
+	{
+		get
+		{
+			return *(bool*)(NativePtr + __PropertyOffset_SSFSLuminanceWeighting);
+		}
+		set
+		{
+			*(bool*)(NativePtr + __PropertyOffset_SSFSLuminanceWeighting) = value;
+		}
+	}
+
+	public unsafe float SSFSSkyAtmosphereIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_SSFSSkyAtmosphereIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_SSFSSkyAtmosphereIntensity) = value;
+		}
+	}
+
+	public unsafe float SSFSVolumetricFogILSIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_SSFSVolumetricFogILSIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_SSFSVolumetricFogILSIntensity) = value;
+		}
+	}
+
+	public unsafe float SSFSKuroVolumetricLightILSIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_SSFSKuroVolumetricLightILSIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_SSFSKuroVolumetricLightILSIntensity) = value;
+		}
+	}
+
+	public unsafe float SSFSStartDistance
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_SSFSStartDistance);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_SSFSStartDistance) = value;
+		}
+	}
+
+	public unsafe float SSFSMaxDepth
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_SSFSMaxDepth);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_SSFSMaxDepth) = value;
+		}
+	}
+
+	public unsafe bool EnableMobileSSFS
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_EnableMobileSSFS) & __PropertyMask_EnableMobileSSFS) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_EnableMobileSSFS) = (byte)((*(byte*)(NativePtr + __PropertyOffset_EnableMobileSSFS) & ~__PropertyMask_EnableMobileSSFS) | (value ? __PropertyMask_EnableMobileSSFS : 0));
+		}
+	}
+
+	public unsafe float MobileSSFSFogDensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_MobileSSFSFogDensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_MobileSSFSFogDensity) = value;
+		}
+	}
+
+	public unsafe float MobileSSFSIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_MobileSSFSIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_MobileSSFSIntensity) = value;
+		}
+	}
+
+	public unsafe float MobileSSFSRadius
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_MobileSSFSRadius);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_MobileSSFSRadius) = value;
+		}
+	}
+
+	public unsafe float MobileSSFSStartDistance
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_MobileSSFSStartDistance);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_MobileSSFSStartDistance) = value;
+		}
+	}
+
+	public unsafe float KuroSharpenRadius
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroSharpenRadius);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroSharpenRadius) = value;
+		}
+	}
+
+	public unsafe float KuroSharpenAmount
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroSharpenAmount);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroSharpenAmount) = value;
+		}
+	}
+
+	public unsafe float KuroLaplacianAmount
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroLaplacianAmount);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroLaplacianAmount) = value;
+		}
+	}
+
+	public unsafe float KuroSharpenIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroSharpenIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroSharpenIntensity) = value;
+		}
+	}
+
+	public unsafe float KuroToonSharpenIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroToonSharpenIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroToonSharpenIntensity) = value;
+		}
+	}
+
+	public unsafe float KuroSharpenDistance
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroSharpenDistance);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroSharpenDistance) = value;
+		}
+	}
+
+	public unsafe float TyndallScaLightIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_TyndallScaLightIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_TyndallScaLightIntensity) = value;
+		}
+	}
+
+	public unsafe float TyndallDarkIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_TyndallDarkIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_TyndallDarkIntensity) = value;
+		}
+	}
+
+	public unsafe float TyndallScaLightLength
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_TyndallScaLightLength);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_TyndallScaLightLength) = value;
+		}
+	}
+
+	public unsafe FLinearColor TyndallScaLightColor
+	{
+		get
+		{
+			return *(FLinearColor*)(NativePtr + __PropertyOffset_TyndallScaLightColor);
+		}
+		set
+		{
+			*(FLinearColor*)(NativePtr + __PropertyOffset_TyndallScaLightColor) = value;
+		}
+	}
+
+	public unsafe float TyndallScaLightFade
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_TyndallScaLightFade);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_TyndallScaLightFade) = value;
+		}
+	}
+
+	public unsafe bool TyndallScaLightMode
+	{
+		get
+		{
+			return *(bool*)(NativePtr + __PropertyOffset_TyndallScaLightMode);
+		}
+		set
+		{
+			*(bool*)(NativePtr + __PropertyOffset_TyndallScaLightMode) = value;
+		}
+	}
+
+	public unsafe float TyndallScaNearFade
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_TyndallScaNearFade);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_TyndallScaNearFade) = value;
+		}
+	}
+
+	public unsafe float TyndallScaDarkFadeDepth
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_TyndallScaDarkFadeDepth);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_TyndallScaDarkFadeDepth) = value;
+		}
+	}
+
+	public unsafe float TyndallScaMaxDepth
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_TyndallScaMaxDepth);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_TyndallScaMaxDepth) = value;
+		}
+	}
+
+	public unsafe bool EnableCustomPosition
+	{
+		get
+		{
+			return *(bool*)(NativePtr + __PropertyOffset_EnableCustomPosition);
+		}
+		set
+		{
+			*(bool*)(NativePtr + __PropertyOffset_EnableCustomPosition) = value;
+		}
+	}
+
+	public unsafe FVector TyndallCustomPosition
+	{
+		get
+		{
+			return *(FVector*)(NativePtr + __PropertyOffset_TyndallCustomPosition);
+		}
+		set
+		{
+			*(FVector*)(NativePtr + __PropertyOffset_TyndallCustomPosition) = value;
+		}
+	}
+
+	public unsafe bool KuroVolumetricLightEnable
+	{
+		get
+		{
+			return *(bool*)(NativePtr + __PropertyOffset_KuroVolumetricLightEnable);
+		}
+		set
+		{
+			*(bool*)(NativePtr + __PropertyOffset_KuroVolumetricLightEnable) = value;
+		}
+	}
+
+	public unsafe float KuroVolumetricLightIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroVolumetricLightIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroVolumetricLightIntensity) = value;
+		}
+	}
+
+	public unsafe FLinearColor KuroVolumetricLightColor
+	{
+		get
+		{
+			return *(FLinearColor*)(NativePtr + __PropertyOffset_KuroVolumetricLightColor);
+		}
+		set
+		{
+			*(FLinearColor*)(NativePtr + __PropertyOffset_KuroVolumetricLightColor) = value;
+		}
+	}
+
+	public unsafe float KuroVolumetricLightPhaseG
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroVolumetricLightPhaseG);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroVolumetricLightPhaseG) = value;
+		}
+	}
+
+	public unsafe float KuroVolumetricLightMaxDistance
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroVolumetricLightMaxDistance);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroVolumetricLightMaxDistance) = value;
+		}
+	}
+
+	public unsafe int KuroVolumetricLightBlurRadius
+	{
+		get
+		{
+			return *(int*)(NativePtr + __PropertyOffset_KuroVolumetricLightBlurRadius);
+		}
+		set
+		{
+			*(int*)(NativePtr + __PropertyOffset_KuroVolumetricLightBlurRadius) = value;
+		}
+	}
+
+	public unsafe bool KuroVolumetricLightUseColorMask
+	{
+		get
+		{
+			return *(bool*)(NativePtr + __PropertyOffset_KuroVolumetricLightUseColorMask);
+		}
+		set
+		{
+			*(bool*)(NativePtr + __PropertyOffset_KuroVolumetricLightUseColorMask) = value;
+		}
+	}
+
+	public unsafe float KuroVolumetricLightColorMaskIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroVolumetricLightColorMaskIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroVolumetricLightColorMaskIntensity) = value;
+		}
+	}
+
+	public unsafe bool KuroCharacterLUTSplitEnable
+	{
+		get
+		{
+			return *(bool*)(NativePtr + __PropertyOffset_KuroCharacterLUTSplitEnable);
+		}
+		set
+		{
+			*(bool*)(NativePtr + __PropertyOffset_KuroCharacterLUTSplitEnable) = value;
+		}
+	}
+
+	public unsafe UTexture? KuroCharacterColorGradingLUT
+	{
+		get
+		{
+			return BuiltinUtils.ObjectPropertyGetter<UTexture>((void**)(NativePtr + __PropertyOffset_KuroCharacterColorGradingLUT));
+		}
+		set
+		{
+			BuiltinUtils.ObjectPropertySetter((void**)(NativePtr + __PropertyOffset_KuroCharacterColorGradingLUT), value);
+		}
+	}
+
+	public unsafe float KuroCharacterColorGradingLUTLerpIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroCharacterColorGradingLUTLerpIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroCharacterColorGradingLUTLerpIntensity) = value;
+		}
+	}
+
+	public unsafe bool KuroColorGradingTextureLUTInterpolationEnable
+	{
+		get
+		{
+			return *(bool*)(NativePtr + __PropertyOffset_KuroColorGradingTextureLUTInterpolationEnable);
+		}
+		set
+		{
+			*(bool*)(NativePtr + __PropertyOffset_KuroColorGradingTextureLUTInterpolationEnable) = value;
+		}
+	}
+
+	public static UScriptStructStackOnlyPtr StaticStruct()
+	{
+		return (_ScriptStructPtr != 0) ? _ScriptStructPtr : UObjectGlobals.StaticLoadScriptStruct("/Script/Engine.PostProcessSettings", ref _ScriptStructPtr);
+	}
+
+	public FPostProcessSettings()
+	{
+	}
+
+	protected override nint GetUStructPtr()
+	{
+		return (nint)StaticStruct();
+	}
+
+	public FPostProcessSettings(nint NativePtr, UnrealObject? MemoryOwner)
+		: base(NativePtr, MemoryOwner)
+	{
+	}
+
+	public FPostProcessSettings(nint NativePtr, bool bWithMoveAssign, bool bWithCopyAssignIfCannotMove)
+		: base(NativePtr, bWithMoveAssign, bWithCopyAssignIfCannotMove)
+	{
+	}
+
+	public static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
+	{
+		return new FPostProcessSettings(Pointer, bWithMoveAssign: false, bWithCopyAssignIfCannotMove: true);
+	}
+
+	public static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
+	{
+		return new FPostProcessSettings(Pointer, MemoryOwner);
+	}
+}

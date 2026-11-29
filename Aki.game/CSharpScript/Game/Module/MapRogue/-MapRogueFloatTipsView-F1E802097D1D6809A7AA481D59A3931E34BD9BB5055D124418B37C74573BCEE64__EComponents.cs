@@ -1,0 +1,6 @@
+namespace CSharpScript.Game.Module.MapRogue;
+
+internal enum _003CMapRogueFloatTipsView_003EF1E802097D1D6809A7AA481D59A3931E34BD9BB5055D124418B37C74573BCEE64__EComponents
+{
+	TxtTips
+}

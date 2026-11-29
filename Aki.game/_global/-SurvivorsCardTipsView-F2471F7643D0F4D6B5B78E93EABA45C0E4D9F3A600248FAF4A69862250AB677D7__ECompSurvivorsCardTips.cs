@@ -1,0 +1,5 @@
+internal enum _003CSurvivorsCardTipsView_003EF2471F7643D0F4D6B5B78E93EABA45C0E4D9F3A600248FAF4A69862250AB677D7__ECompSurvivorsCardTips
+{
+	BtnClose,
+	CardItem
+}

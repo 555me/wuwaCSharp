@@ -1,0 +1,3 @@
+namespace CSharpScript.Game.Module.SolarSchool;
+
+internal sealed record SolarSchoolRewardTipItemInstance(SolarSchoolRewardTipItemBase Item, SolarSchoolRewardTipItemTypeState TypeState);

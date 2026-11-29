@@ -1,0 +1,6 @@
+internal enum _003CWheelTowerResultScoreList_003EFCC689F25D36E0EFC9D1FB75300E0E0C817F61A801491B8369BCDD36D280D83A6__EWheelTowerScoreInfoItemComponent
+{
+	Desc,
+	ScoreItemRoot,
+	Score
+}

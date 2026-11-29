@@ -1,0 +1,28 @@
+public enum ESortDataType
+{
+	Role = 1,
+	Weapon = 2,
+	ItemData = 3,
+	Phantom = 4,
+	Cook = 5,
+	Reagent = 6,
+	Structure = 7,
+	Purification = 8,
+	Forging = 9,
+	Calabash = 10,
+	AssemblyGrid = 11,
+	VisionFetter = 12,
+	AdventureGuide = 13,
+	ComposeExchange = 14,
+	Attribute = 15,
+	FishingItem = 16,
+	DangoAbyssPlugin = 17,
+	MonsterHandBook = 18,
+	WeaponHandBook = 19,
+	WeaponSkinHandBook = 20,
+	DiceGameAssembly = 28,
+	PinballFormation = 21,
+	PinballWeapon = 22,
+	PinballRoleSelect = 23,
+	PinballWeaponEquip = 24
+}

@@ -1,0 +1,1 @@
+public delegate void THandBookToggleFunction(HandBookCommonItemData handBookCommonItemData, ItemGridBase handBookCommonItem);

@@ -1,0 +1,7 @@
+namespace CSharpScript.Game.Module.Activity.ActivityContent.TotalTopUp;
+
+internal enum _003CTotalTopUpPreviewView_003EF3B5F97F273604DC6517C203335867E42E944B4A95D16B389026F90969483BE47__ENode
+{
+	ItemCaption,
+	ItemContentRoot
+}

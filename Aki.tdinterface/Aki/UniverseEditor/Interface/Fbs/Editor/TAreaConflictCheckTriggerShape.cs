@@ -1,0 +1,9 @@
+namespace Aki.UniverseEditor.Interface.Fbs.Editor;
+
+public enum TAreaConflictCheckTriggerShape : byte
+{
+	NONE,
+	Aki_UniverseEditor_Interface_Fbs_Shape_IBoxTriggerShape,
+	Aki_UniverseEditor_Interface_Fbs_Shape_ICylinderTriggerShape,
+	Aki_UniverseEditor_Interface_Fbs_Shape_ISphereTriggerShape
+}

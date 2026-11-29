@@ -1,0 +1,88 @@
+using System;
+using Aki.Protocol;
+using Aki.Protocol.Ai;
+using Aki.Protocol.Debug;
+using CSharpScript.Game.Module.Battle;
+using CSharpScript.Game.Module.CombatMessage;
+using CSharpScript.Game.NewWorld.Character.Common.Component;
+using CSharpScript.Game.NewWorld.Common.Component;
+
+public class DecoratorManager
+{
+	public static bool Init()
+	{
+		CombatNet.Listen<AiInformationNotify>((Action<Entity?, AiInformationNotify, CombatCommon?>)AiController.AiInformationNotify, (ENotifyMessageId)26203, true, false);
+		CombatNet.Listen<AiBlackboardCdNotify>((Action<Entity?, AiBlackboardCdNotify, CombatCommon?>)AiController.AiInformationS, (ENotifyMessageId)28914, true, false);
+		CombatNet.Listen<NewLinkNotify>((Action<Entity?, NewLinkNotify, CombatCommon?>)BattleLinkController.OnNewLinkStateNotify, (ENotifyMessageId)21627, false, false);
+		CombatNet.Listen<EntityIsVisibleNotify>((Action<Entity?, EntityIsVisibleNotify, CombatCommon?>)CombatMessageController.EntityIsVisibleNotify, (ENotifyMessageId)27968, true, true);
+		CombatNet.Listen<ActorVisibleNotify>((Action<Entity?, ActorVisibleNotify, CombatCommon?>)CombatMessageController.ActorIsVisibleNotify, (ENotifyMessageId)20128, true, true);
+		CombatNet.Listen<EntityLoadCompleteNotify>((Action<Entity?, EntityLoadCompleteNotify, CombatCommon?>)CombatMessageController.EntityLoadCompleteNotify, (ENotifyMessageId)20341, false, false);
+		CombatNet.Listen<PlayerRebackSceneNotify>((Action<Entity?, PlayerRebackSceneNotify, CombatCommon?>)CombatMessageController.PlayerRebackSceneNotify, (ENotifyMessageId)17252, false, false);
+		CombatNet.Listen<MaterialNotify>((Action<Entity?, MaterialNotify, CombatCommon?>)CombatMessageController.MaterialNotify, (ENotifyMessageId)29044, true, true);
+		CombatNet.Listen<EntityStaticHookMoveNotify>((Action<Entity?, EntityStaticHookMoveNotify, CombatCommon?>)RoleSceneInteractController.OnHookMoveNotify, (ENotifyMessageId)16063, false, false);
+		CombatNet.Listen<UseSkillNotify>((Action<Entity?, UseSkillNotify, CombatCommon?>)SkillMessageController.UseSkillNotify, (ENotifyMessageId)24210, true, true);
+		CombatNet.Listen<SkillNotify>((Action<Entity?, SkillNotify, CombatCommon?>)SkillMessageController.SkillNotify, (ENotifyMessageId)23681, true, true);
+		CombatNet.Listen<EndSkillNotify>((Action<Entity?, EndSkillNotify, CombatCommon?>)SkillMessageController.EndSkillNotify, (ENotifyMessageId)18793, true, true);
+		CombatNet.Listen<DamageShowNotify>((Action<Entity?, DamageShowNotify, CombatCommon?>)DamageUiController.DamageShowNotify, (ENotifyMessageId)26369, false, false);
+		CombatNet.Listen<AiTakeControlNotify>((Action<Entity?, AiTakeControlNotify, CombatCommon?>)SceneTeamController.AiTakeControlNotify, (ENotifyMessageId)22932, true, true);
+		CombatNet.Listen<CreateBulletNotify>((Action<Entity?, CreateBulletNotify, CombatCommon?>)BulletController.CreateBulletNotify, (ENotifyMessageId)29936, true, false);
+		CombatNet.Listen<DestroyBulletNotify>((Action<Entity?, DestroyBulletNotify, CombatCommon?>)BulletController.DestroyBulletNotify, (ENotifyMessageId)18246, true, false);
+		CombatNet.Listen<ModifyBulletParamsNotify>((Action<Entity?, ModifyBulletParamsNotify, CombatCommon?>)BulletController.ModifyBulletParamsNotify, (ENotifyMessageId)25407, true, false);
+		CombatNet.Listen<ApplyGameplayEffectNotify>((Action<Entity?, ApplyGameplayEffectNotify, CombatCommon?>)BaseBuffComponent.BroadcastAddBuffNotify, (ENotifyMessageId)20471, false, false);
+		CombatNet.Listen<ApplyBuffFailedNotify>((Action<Entity?, ApplyBuffFailedNotify, CombatCommon?>)BaseBuffComponent.BroadcastAddBuffFailedNotify, (ENotifyMessageId)22414, false, false);
+		CombatNet.Listen<BuffStackCountNotify>((Action<Entity?, BuffStackCountNotify, CombatCommon?>)BaseBuffComponent.BroadcastBuffStackChangedNotify, (ENotifyMessageId)29022, false, false);
+		CombatNet.Listen<RemoveGameplayEffectNotify>((Action<Entity?, RemoveGameplayEffectNotify, CombatCommon?>)BaseBuffComponent.BroadcastRemoveBuffNotify, (ENotifyMessageId)19056, false, false);
+		CombatNet.Listen<BuffDurationNotify>((Action<Entity?, BuffDurationNotify, CombatCommon?>)BaseBuffComponent.BuffDurationNotify, (ENotifyMessageId)22479, false, false);
+		CombatNet.Listen<ApplyBuffS2cRequestNotify>((Action<Entity?, ApplyBuffS2cRequestNotify, CombatCommon?>)BaseBuffComponent.OrderAddBuffS2cNotify, (ENotifyMessageId)15053, false, true);
+		CombatNet.Listen<RemoveBuffS2cRequestNotify>((Action<Entity?, RemoveBuffS2cRequestNotify, CombatCommon?>)BaseBuffComponent.OrderRemoveBuffS2cNotify, (ENotifyMessageId)25549, false, false);
+		CombatNet.Listen<RemoveBuffByIdS2cRequestNotify>((Action<Entity?, RemoveBuffByIdS2cRequestNotify, CombatCommon?>)BaseBuffComponent.OrderRemoveBuffByIdS2cNotify, (ENotifyMessageId)21537, false, false);
+		CombatNet.Listen<RemoveBuffByServerIdS2cRequestNotify>((Action<Entity?, RemoveBuffByServerIdS2cRequestNotify, CombatCommon?>)BaseBuffComponent.OrderRemoveBuffByServerIdNotify, (ENotifyMessageId)29745, false, false);
+		CombatNet.Listen<OrderApplyBuffNotify>((Action<Entity?, OrderApplyBuffNotify, CombatCommon?>)BaseBuffComponent.OrderAddBuffNotify, (ENotifyMessageId)25587, false, false);
+		CombatNet.Listen<OrderRemoveBuffNotify>((Action<Entity?, OrderRemoveBuffNotify, CombatCommon?>)BaseBuffComponent.OrderRemoveBuffNotify, (ENotifyMessageId)28617, false, false);
+		CombatNet.Listen<OrderRemoveBuffByTagsNotify>((Action<Entity?, OrderRemoveBuffByTagsNotify, CombatCommon?>)BaseBuffComponent.OrderRemoveBuffByTagsNotify, (ENotifyMessageId)15046, false, false);
+		CombatNet.Listen<ActivateBuffNotify>((Action<Entity?, ActivateBuffNotify, CombatCommon?>)BaseBuffComponent.BroadcastActivateBuffNotify, (ENotifyMessageId)19074, false, false);
+		CombatNet.Listen<TransformBuffStackNotify>((Action<Entity?, TransformBuffStackNotify, CombatCommon?>)BaseBuffComponent.BroadcastTransformBuffStackNotify, (ENotifyMessageId)16493, false, false);
+		CombatNet.Listen<DamageExecuteNotify>((Action<Entity?, DamageExecuteNotify, CombatCommon?>)BaseDamageComponent.OnDamageExecuteNotify, (ENotifyMessageId)18014, false, false);
+		CombatNet.Listen<GameplayCueNotify>((Action<Entity?, GameplayCueNotify, CombatCommon?>)BaseGameplayCueComponent.GameplayCueNotify, (ENotifyMessageId)26433, true, false);
+		CombatNet.Listen<AttributeChangedNotify>((Action<Entity?, AttributeChangedNotify, CombatCommon?>)CharacterAttributeComponent.AttributeChangedNotify, (ENotifyMessageId)18279, true, false);
+		CombatNet.Listen<RecoverPropChangedNotify>((Action<Entity?, RecoverPropChangedNotify, CombatCommon?>)CharacterAttributeComponent.RecoverPropChangedNotify, (ENotifyMessageId)25450, true, false);
+		CombatNet.Listen<DamageRecordNotify>((Action<Entity?, DamageRecordNotify, CombatCommon?>)CharacterGasDebugComponent.OnDamageRecordNotify, (ENotifyMessageId)23189, true, false);
+		CombatNet.Listen<PassiveSkillAddNotify>((Action<Entity?, PassiveSkillAddNotify, CombatCommon?>)CharacterPassiveSkillComponent.PassiveSkillAddNotify, (ENotifyMessageId)22793, false, false);
+		CombatNet.Listen<PassiveSkillRemoveNotify>((Action<Entity?, PassiveSkillRemoveNotify, CombatCommon?>)CharacterPassiveSkillComponent.PassiveSkillRemoveNotify, (ENotifyMessageId)21178, false, false);
+		CombatNet.Listen<PlayerBattleStateChangeNotify>((Action<Entity?, PlayerBattleStateChangeNotify, CombatCommon?>)CharacterUnifiedStateComponent.OnPlayerBattleStateChangeNotify, (ENotifyMessageId)22990, false, false);
+		CombatNet.Listen<HitNotify>((Action<Entity?, HitNotify, CombatCommon?>)BaseHitComponent.HitNotify, (ENotifyMessageId)24355, true, false);
+		CombatNet.Listen<AiHateNotify>((Action<Entity?, AiHateNotify, CombatCommon?>)CharacterAiComponent.AiHateNotify, (ENotifyMessageId)18435, true, false);
+		CombatNet.Listen<BoneVisibleChangeNotify>((Action<Entity?, BoneVisibleChangeNotify, CombatCommon?>)CharacterAnimationComponent.BoneVisibleChangeNotify, (ENotifyMessageId)15346, true, false);
+		CombatNet.Listen<AnimationGameplayTagNotify>((Action<Entity?, AnimationGameplayTagNotify, CombatCommon?>)CharacterAnimationSyncComponent.AnimationGameplayTagNotify, (ENotifyMessageId)15662, true, false);
+		CombatNet.Listen<AnimationStateChangedNotify>((Action<Entity?, AnimationStateChangedNotify, CombatCommon?>)CharacterAnimationSyncComponent.AnimationStateChangedNotify, (ENotifyMessageId)27832, true, false);
+		CombatNet.Listen<PackAnimChangedNotify>((Action<Entity?, PackAnimChangedNotify, CombatCommon?>)CharacterAnimationSyncComponent.PackAnimChangedNotify, (ENotifyMessageId)20142, false, false);
+		CombatNet.Listen<AnimationStateInitNotify>((Action<Entity?, AnimationStateInitNotify, CombatCommon?>)CharacterAnimationSyncComponent.AnimationStateInitNotify, (ENotifyMessageId)22298, false, false);
+		CombatNet.Listen<AddCombineEntitiesRelationNotify>((Action<Entity?, AddCombineEntitiesRelationNotify, CombatCommon?>)CharacterAttachComponent.AddCombineEntitiesRelationNotify, (ENotifyMessageId)29099, true, false);
+		CombatNet.Listen<RemoveCombineRelationNotify>((Action<Entity?, RemoveCombineRelationNotify, CombatCommon?>)CharacterAttachComponent.RemoveCombineRelationNotify, (ENotifyMessageId)26930, true, false);
+		CombatNet.Listen<CaughtNotify>((Action<Entity?, CaughtNotify, CombatCommon?>)CharacterCaughtNewComponent.CaughtNotify, (ENotifyMessageId)19062, true, false);
+		CombatNet.Listen<LogicStateInitNotify>((Action<Entity?, LogicStateInitNotify, CombatCommon?>)CharacterLogicStateSyncComponent.LogicStateInitNotify, (ENotifyMessageId)27674, true, false);
+		CombatNet.Listen<SwitchLogicStateNotify>((Action<Entity?, SwitchLogicStateNotify, CombatCommon?>)CharacterLogicStateSyncComponent.SwitchLogicStateNotify, (ENotifyMessageId)24865, true, false);
+		CombatNet.Listen<PartUpdateNotify>((Action<Entity?, PartUpdateNotify, CombatCommon?>)CharacterPartComponent.PartUpdateNotify, (ENotifyMessageId)23484, false, false);
+		CombatNet.Listen<PartComponentInitNotify>((Action<Entity?, PartComponentInitNotify, CombatCommon?>)CharacterPartComponent.PartComponentInitNotify, (ENotifyMessageId)17467, false, false);
+		CombatNet.Listen<ShieldUpdateNotify>((Action<Entity?, ShieldUpdateNotify, CombatCommon?>)CharacterShieldComponent.OnShieldUpdateNotify, (ENotifyMessageId)23775, false, false);
+		CombatNet.Listen<ChangeStateNotify>((Action<Entity?, ChangeStateNotify, CombatCommon?>)CharacterStateMachineNewComponent.ChangeStateNotify, (ENotifyMessageId)25121, true, false);
+		CombatNet.Listen<ChangeStateConfirmNotify>((Action<Entity?, ChangeStateConfirmNotify, CombatCommon?>)CharacterStateMachineNewComponent.ChangeStateConfirmNotify, (ENotifyMessageId)19275, true, false);
+		CombatNet.Listen<FsmResetNotify>((Action<Entity?, FsmResetNotify, CombatCommon?>)CharacterStateMachineNewComponent.FsmResetNotify, (ENotifyMessageId)19990, true, false);
+		CombatNet.Listen<FsmBlackboardNotify>((Action<Entity?, FsmBlackboardNotify, CombatCommon?>)CharacterStateMachineNewComponent.FsmBlackboardNotify, (ENotifyMessageId)17193, true, false);
+		CombatNet.Listen<FsmCustomBlackboardNotify>((Action<Entity?, FsmCustomBlackboardNotify, CombatCommon?>)CharacterStateMachineNewComponent.FsmCustomBlackboardNotify, (ENotifyMessageId)15401, true, false);
+		CombatNet.Listen<FsmMontageDurationNotify>((Action<Entity?, FsmMontageDurationNotify, CombatCommon?>)CharacterStateMachineNewComponent.FsmMontageDurationNotify, (ENotifyMessageId)16137, true, false);
+		CombatNet.Listen<CombatValNotify>((Action<Entity?, CombatValNotify, CombatCommon?>)CombatValComponent.OnCombatValNotify, (ENotifyMessageId)21843, false, false);
+		CombatNet.Listen<CombatValDecayBeginNotify>((Action<Entity?, CombatValDecayBeginNotify, CombatCommon?>)CombatValComponent.OnCombatValDecayBeginNotify, (ENotifyMessageId)22090, false, false);
+		CombatNet.Listen<VisionTriggerNotify>((Action<Entity?, VisionTriggerNotify, CombatCommon?>)CharacterVisionComponent.VisionTriggerNotify, (ENotifyMessageId)17173, true, false);
+		CombatNet.Listen<DrownNotify>((Action<Entity?, DrownNotify, CombatCommon?>)RoleDeathComponent.DrownNotify, (ENotifyMessageId)24616, true, false);
+		CombatNet.Listen<ExecuteQteNotify>((Action<Entity?, ExecuteQteNotify, CombatCommon?>)RoleQteComponent.ExecuteQteNotify, (ENotifyMessageId)19959, true, false);
+		CombatNet.Listen<ActivateLimitResourceNotify>((Action<Entity?, ActivateLimitResourceNotify, CombatCommon?>)BattleBubbleComponent.ActivateLimitResourceNotify, (ENotifyMessageId)18994, true, true);
+		CombatNet.Listen<SquadPropChangedNotify>((Action<Entity?, SquadPropChangedNotify, CombatCommon?>)SquadPropComponent.SquadPropChangedNotify, (ENotifyMessageId)21432, true, false);
+		CombatNet.Listen<MotorSummonAndRideNotify>((Action<Entity?, MotorSummonAndRideNotify, CombatCommon?>)VehicleController.MotorSummonAndRideNotify, (ENotifyMessageId)25013, true, false);
+		CombatNet.Listen<EntityLivingStatusNotify>((Action<Entity?, EntityLivingStatusNotify, CombatCommon?>)BattleLogicController.ExecuteEntityLivingStatus, (ENotifyMessageId)23598, true, false);
+		CombatNet.Listen<ModifyEntityCampNotify>((Action<Entity?, ModifyEntityCampNotify, CombatCommon?>)CreatureController.OnModifyEntityCampNotify, (ENotifyMessageId)16462, false, false);
+		CombatNet.Preprocess<UseSkillNotify>((Func<Entity?, UseSkillNotify, CombatCommon?, bool>)SkillMessageController.PreUseSkillNotify, (ENotifyMessageId)24210);
+		CombatNet.Preprocess<HitNotify>((Func<Entity?, HitNotify, CombatCommon?, bool>)BaseHitComponent.PreHitNotify, (ENotifyMessageId)24355);
+		return true;
+	}
+}

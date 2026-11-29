@@ -1,0 +1,8 @@
+namespace CSharpScript.Game.Module.RogueBattle;
+
+internal enum _003CRogueBattleSummaryTokenTabView_003EFF9518760EBC4EC4D2CB5F4F531D2BC8890256981C094266299119A817CC403AC__ERogueBattleSummaryTokenTabViewDefine
+{
+	LoopScrollView,
+	TokenItem,
+	GridItem
+}

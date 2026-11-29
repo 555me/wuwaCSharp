@@ -1,0 +1,9 @@
+namespace CSharpScript.Game.Module.RogueBattle;
+
+internal enum _003CRogueBattlePhantomSelectView_003EF92C8CC0AA907BDCDF06C651C0B8681D2D9D9B4E8EC45A9E8AE4EAD2160EDD269__ERogueBattlePhantomSelectViewDefine
+{
+	CaptionItem,
+	PhantomLayout,
+	BtnConfirm,
+	ElementInfoPanel
+}

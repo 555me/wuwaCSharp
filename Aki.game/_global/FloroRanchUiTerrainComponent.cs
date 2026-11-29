@@ -1,0 +1,444 @@
+using System;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using CSharpScript.Game.Ui;
+using Cysharp.Threading.Tasks;
+using Cysharp.Threading.Tasks.CompilerServices;
+
+[FloroRanchEntityComponent(EFloroRanchEntityComponent.FloroRanchUiTerrainComponent)]
+public class FloroRanchUiTerrainComponent : FloroRanchUiItemBaseComponent
+{
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CCreateUiItem_003Ed__2 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder<FloroRanchUiItemBase> _003C_003Et__builder;
+
+		public FloroRanchUiTerrainComponent _003C_003E4__this;
+
+		private Awaiter<FloroRanchUiTerrainItem> _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_0072: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0077: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0045: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005c: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			FloroRanchUiTerrainComponent floroRanchUiTerrainComponent = _003C_003E4__this;
+			FloroRanchUiItemBase result;
+			try
+			{
+				Awaiter<FloroRanchUiTerrainItem> val;
+				if (num == 0)
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_008e;
+				}
+				UiViewBase viewByName = UiManager.Instance.GetViewByName(EUiViewName.FloroRanchGamePlayView);
+				if (viewByName != null)
+				{
+					val = (viewByName as FloroRanchGamePlayView).BindTerrainItem(floroRanchUiTerrainComponent.OwnerEntity).GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<FloroRanchUiTerrainItem>, _003CCreateUiItem_003Ed__2>(ref val, ref this);
+						return;
+					}
+					goto IL_008e;
+				}
+				result = null;
+				goto end_IL_000e;
+				IL_008e:
+				result = val.GetResult();
+				end_IL_000e:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult(result);
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CPlayHideAnim_003Ed__3 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public FloroRanchUiTerrainComponent _003C_003E4__this;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_005c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0061: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0045: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			FloroRanchUiTerrainComponent floroRanchUiTerrainComponent = _003C_003E4__this;
+			try
+			{
+				Awaiter val;
+				if (num == 0)
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_0077;
+				}
+				if (floroRanchUiTerrainComponent.FloroRanchUiTerrainItem != null)
+				{
+					UniTask val2 = floroRanchUiTerrainComponent.FloroRanchUiTerrainItem.PlayHideAnim();
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayHideAnim_003Ed__3>(ref val, ref this);
+						return;
+					}
+					goto IL_0077;
+				}
+				goto end_IL_000e;
+				IL_0077:
+				val.GetResult();
+				floroRanchUiTerrainComponent.FloroRanchUiTerrainItem.UnbindData();
+				floroRanchUiTerrainComponent.FloroRanchUiTerrainItem = null;
+				end_IL_000e:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CPlayNormalAnim_003Ed__4 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public FloroRanchUiTerrainComponent _003C_003E4__this;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_0059: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0065: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			FloroRanchUiTerrainComponent floroRanchUiTerrainComponent = _003C_003E4__this;
+			try
+			{
+				Awaiter val;
+				if (num == 0)
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_0074;
+				}
+				if (floroRanchUiTerrainComponent.FloroRanchUiTerrainItem != null)
+				{
+					UniTask val2 = floroRanchUiTerrainComponent.FloroRanchUiTerrainItem.PlayNormalAnim();
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayNormalAnim_003Ed__4>(ref val, ref this);
+						return;
+					}
+					goto IL_0074;
+				}
+				goto end_IL_000e;
+				IL_0074:
+				val.GetResult();
+				end_IL_000e:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CPlayShowAnim_003Ed__1 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder<FloroRanchUiItemBase> _003C_003Et__builder;
+
+		public FloroRanchUiTerrainComponent _003C_003E4__this;
+
+		private Awaiter<FloroRanchUiItemBase?> _003C_003Eu__1;
+
+		private Awaiter _003C_003Eu__2;
+
+		private void MoveNext()
+		{
+			//IL_0057: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0022: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			FloroRanchUiTerrainComponent floroRanchUiTerrainComponent = _003C_003E4__this;
+			FloroRanchUiItemBase result2;
+			try
+			{
+				Awaiter val;
+				Awaiter<FloroRanchUiItemBase> val2;
+				if (num != 0)
+				{
+					if (num == 1)
+					{
+						val = _003C_003Eu__2;
+						_003C_003Eu__2 = default;
+						num = (_003C_003E1__state = -1);
+						goto IL_00f3;
+					}
+					val2 = floroRanchUiTerrainComponent.CreateUiItem().GetAwaiter();
+					if (!val2.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val2;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<FloroRanchUiItemBase>, _003CPlayShowAnim_003Ed__1>(ref val2, ref this);
+						return;
+					}
+				}
+				else
+				{
+					val2 = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+				}
+				FloroRanchUiItemBase result = val2.GetResult();
+				floroRanchUiTerrainComponent.FloroRanchUiTerrainItem = result as FloroRanchUiTerrainItem;
+				if (floroRanchUiTerrainComponent.FloroRanchUiTerrainItem != null)
+				{
+					UniTask val3 = floroRanchUiTerrainComponent.FloroRanchUiTerrainItem.PlayShowAnim();
+					val = val3.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 1);
+						_003C_003Eu__2 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayShowAnim_003Ed__1>(ref val, ref this);
+						return;
+					}
+					goto IL_00f3;
+				}
+				result2 = null;
+				goto end_IL_000e;
+				IL_00f3:
+				val.GetResult();
+				result2 = floroRanchUiTerrainComponent.FloroRanchUiTerrainItem;
+				end_IL_000e:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult(result2);
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	private FloroRanchUiTerrainItem? FloroRanchUiTerrainItem;
+
+	[AsyncStateMachine(typeof(_003CPlayShowAnim_003Ed__1))]
+	public override UniTask<FloroRanchUiItemBase?> PlayShowAnim()
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		_003CPlayShowAnim_003Ed__1 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<FloroRanchUiItemBase>.Create();
+		obj._003C_003E4__this = this;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CPlayShowAnim_003Ed__1>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	[AsyncStateMachine(typeof(_003CCreateUiItem_003Ed__2))]
+	public override UniTask<FloroRanchUiItemBase?> CreateUiItem()
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		_003CCreateUiItem_003Ed__2 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<FloroRanchUiItemBase>.Create();
+		obj._003C_003E4__this = this;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CCreateUiItem_003Ed__2>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	[AsyncStateMachine(typeof(_003CPlayHideAnim_003Ed__3))]
+	public override UniTask PlayHideAnim()
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		_003CPlayHideAnim_003Ed__3 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CPlayHideAnim_003Ed__3>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	[AsyncStateMachine(typeof(_003CPlayNormalAnim_003Ed__4))]
+	public override UniTask PlayNormalAnim()
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		_003CPlayNormalAnim_003Ed__4 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CPlayNormalAnim_003Ed__4>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	public override FloroRanchUiTerrainItem? GetUiItem()
+	{
+		if (FloroRanchUiTerrainItem == null)
+		{
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)79, "FloroRanchUiTerrainComponent GetUiItem 实体不存在", new ReadOnlySpan<(string, object)>(("entityId", (object)OwnerEntity.EntityId)));
+		}
+		return FloroRanchUiTerrainItem;
+	}
+}

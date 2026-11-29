@@ -1,0 +1,4 @@
+public enum EModifyInternalLockReason
+{
+	CameraDialogueController
+}

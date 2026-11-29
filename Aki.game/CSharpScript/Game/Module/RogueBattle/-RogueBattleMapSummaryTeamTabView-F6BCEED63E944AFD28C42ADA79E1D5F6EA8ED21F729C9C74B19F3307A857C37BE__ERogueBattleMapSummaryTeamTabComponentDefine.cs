@@ -1,0 +1,7 @@
+namespace CSharpScript.Game.Module.RogueBattle;
+
+internal enum _003CRogueBattleMapSummaryTeamTabView_003EF6BCEED63E944AFD28C42ADA79E1D5F6EA8ED21F729C9C74B19F3307A857C37BE__ERogueBattleMapSummaryTeamTabComponentDefine
+{
+	RightAttribute,
+	RoleList
+}

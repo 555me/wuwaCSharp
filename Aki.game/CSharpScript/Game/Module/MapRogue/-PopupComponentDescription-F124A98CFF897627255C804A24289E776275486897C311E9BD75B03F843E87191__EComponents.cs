@@ -1,0 +1,7 @@
+namespace CSharpScript.Game.Module.MapRogue;
+
+internal enum _003CPopupComponentDescription_003EF124A98CFF897627255C804A24289E776275486897C311E9BD75B03F843E87191__EComponents
+{
+	Panel,
+	Txt
+}

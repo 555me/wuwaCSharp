@@ -1,0 +1,7 @@
+internal enum _003CSurvivorsFunctionButtonItem_003EF3D81F61C9525BC75C1A10817CE2C355E039E4F871CB42399B1B49A00D05E83AE__EComponentsSurvivorsFunctionButton
+{
+	BtnSelf,
+	RedDot,
+	NewItem,
+	TxtDesc
+}

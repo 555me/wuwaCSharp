@@ -1,0 +1,7 @@
+internal enum _003CWheelTowerScoreLevelRuleView_003EF359BAB1C2CBBAA501BBF67AAC8FEECE2AC015DFA82A495B732ADB2D829EDF2C1__EWheelTowerScoreLevelRuleViewComponent
+{
+	ItemCaption,
+	TextModeName,
+	LoopScrollViewTarget,
+	ItemTarget
+}

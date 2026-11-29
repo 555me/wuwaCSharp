@@ -1,0 +1,6 @@
+internal enum _003CWuWuLogisticsInfoItem_003EF12D79041168E4E91690B9C39E18507C2778F595263AA74D3D0B83A864D65175B__EComponents
+{
+	SprPointDark,
+	SprPointLight,
+	TxtDescInfo
+}

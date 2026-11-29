@@ -1,0 +1,9 @@
+namespace CSharpScript.Game.Module.FlagChallenge;
+
+internal enum _003CFlagChallengeActivityRewardEntranceItem_003EF61639AB0B0E690538F34A0FAC2930F87B8D7438F4832C736745D47BEEAF5B936__EComponentType
+{
+	RewardBtn,
+	TitleTxt,
+	RedDotItem,
+	ProgressTxt
+}

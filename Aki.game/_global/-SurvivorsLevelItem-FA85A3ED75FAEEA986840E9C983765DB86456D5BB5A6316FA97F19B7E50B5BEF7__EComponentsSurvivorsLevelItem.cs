@@ -1,0 +1,7 @@
+internal enum _003CSurvivorsLevelItem_003EFA85A3ED75FAEEA986840E9C983765DB86456D5BB5A6316FA97F19B7E50B5BEF7__EComponentsSurvivorsLevelItem
+{
+	BtnSelf,
+	IconType1,
+	IconType2,
+	ItemBottomLocation
+}

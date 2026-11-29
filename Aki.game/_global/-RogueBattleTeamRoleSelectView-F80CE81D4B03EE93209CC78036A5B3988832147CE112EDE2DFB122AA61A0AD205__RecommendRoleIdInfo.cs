@@ -1,0 +1,6 @@
+internal struct _003CRogueBattleTeamRoleSelectView_003EF80CE81D4B03EE93209CC78036A5B3988832147CE112EDE2DFB122AA61A0AD205__RecommendRoleIdInfo
+{
+	public int RoleId;
+
+	public int RoleStarLv;
+}

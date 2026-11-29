@@ -1,0 +1,7 @@
+namespace CSharpScript.Game.Module.MapRogue;
+
+internal enum _003CPopupComponentRewardList_003EF4490780330BB74C084FFB43F2490C2C479A0E567060051066B831D113C7A6575__EComponents
+{
+	Layout,
+	Item
+}

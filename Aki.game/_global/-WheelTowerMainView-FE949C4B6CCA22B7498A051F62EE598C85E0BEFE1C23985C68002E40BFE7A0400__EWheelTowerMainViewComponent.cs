@@ -1,0 +1,19 @@
+internal enum _003CWheelTowerMainView_003EFE949C4B6CCA22B7498A051F62EE598C85E0BEFE1C23985C68002E40BFE7A0400__EWheelTowerMainViewComponent
+{
+	ItemCaption,
+	TextureSeason,
+	ItemSeasonReward,
+	TextCycleRemainTime,
+	ItemRewardBtn,
+	TextCycleTitle,
+	ItemNormalBtn,
+	ItemEndlessBtn,
+	ItemBossHandBookBtn,
+	ItemEnhanceRoleBtn,
+	TextSeasonTitle,
+	TextSeasonRemainTime,
+	SeasonTipsBtn,
+	SeasonMedalsBtn,
+	SeasonMedalRedDot,
+	BossBgItem
+}

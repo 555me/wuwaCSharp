@@ -1,0 +1,25 @@
+public enum EBulletAction
+{
+	Test,
+	InitBullet,
+	InitHit,
+	InitMove,
+	InitRender,
+	TimeScale,
+	InitCollision,
+	UpdateEffect,
+	UpdateLiveTime,
+	AfterInit,
+	Child,
+	SummonBullet,
+	SummonEntity,
+	DestroyBullet,
+	AttachActor,
+	UpdateAttackerFrozen,
+	AttachParentEffect,
+	DelayDestroyBullet,
+	SceneInteract,
+	UpdateKfc,
+	DestroyOnReachDest,
+	MAX
+}

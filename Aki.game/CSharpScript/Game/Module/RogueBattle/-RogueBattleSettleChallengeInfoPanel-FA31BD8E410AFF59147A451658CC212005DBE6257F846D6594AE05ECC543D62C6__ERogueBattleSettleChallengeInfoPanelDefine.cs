@@ -1,0 +1,10 @@
+namespace CSharpScript.Game.Module.RogueBattle;
+
+internal enum _003CRogueBattleSettleChallengeInfoPanel_003EFA31BD8E410AFF59147A451658CC212005DBE6257F846D6594AE05ECC543D62C6__ERogueBattleSettleChallengeInfoPanelDefine
+{
+	TxtTitle,
+	TxtTime,
+	TxtDesc,
+	RoleLayoutItem,
+	FetterLayoutItem
+}

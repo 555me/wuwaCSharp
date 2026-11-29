@@ -1,0 +1,7 @@
+namespace CSharpScript.Game.Module.Activity.ActivityContent.RhythmShip.View;
+
+internal enum _003CRhythmShipSetTipsView_003EF488B064D60982C18FAD42FF7FC55568FD02AD41876C0CBB60D76342220D3259A__EKeyItem
+{
+	IconTexture,
+	NameText
+}

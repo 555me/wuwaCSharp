@@ -1,0 +1,37 @@
+namespace CSharpScript.Game.Module.LevelLoading;
+
+public enum ELoadingReason
+{
+	Common,
+	Revive,
+	BehaviorTreeRollback,
+	JumpToNextSubtitleOrChildSeq,
+	TurntableControlViewOnBtnResetClicked,
+	SundialControlViewOnBtnResetClicked,
+	Teleport,
+	LoadingTeleport,
+	SimpleLevelSequence,
+	PlotTeleport,
+	CenterText,
+	Photograph,
+	WaitFormation,
+	Signal,
+	SubLevelLoading,
+	RogueSubLevelLoading,
+	BrokenRock,
+	AbyssSubLevelLoading,
+	RoverSubLevelLoading,
+	CG,
+	QuestFocusMode,
+	SpecialTransition,
+	SpecialTransitionKeep,
+	MotorRideSharing,
+	FindSunSpirit,
+	SlidingBlocks,
+	MusicalInstrument,
+	PlotFormationMemory,
+	UiTransition,
+	GeographEnter,
+	GeographExit,
+	None
+}

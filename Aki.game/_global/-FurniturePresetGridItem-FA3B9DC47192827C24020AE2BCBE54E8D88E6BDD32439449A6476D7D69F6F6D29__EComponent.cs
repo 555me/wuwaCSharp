@@ -1,0 +1,6 @@
+internal enum _003CFurniturePresetGridItem_003EFA3B9DC47192827C24020AE2BCBE54E8D88E6BDD32439449A6476D7D69F6F6D29__EComponent
+{
+	FurnitureNameText,
+	LocKItem,
+	FinishedItem
+}

@@ -1,0 +1,6 @@
+internal enum _003CFurnitureGetWayView_003EF0E01B7CEAF569DF030E2D7ECA69CD3E22F798EF2F24763B38A25356C5F492965__EComponent
+{
+	TitleText,
+	CloseButton,
+	ContentRootItem
+}

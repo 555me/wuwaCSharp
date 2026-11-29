@@ -1,0 +1,52 @@
+using CSharpScript.Core.Common;
+
+[EnumExtensions]
+public enum EQteItem
+{
+	[EnumStringMember("UiItem_QteBtnSingleTap")]
+	SingleClickItem,
+	[EnumStringMember("UiItem_QteBtnTapRapidly")]
+	ContinuousClickItem,
+	[EnumStringMember("UiItem_QteDrag")]
+	DragItem,
+	[EnumStringMember("UiItem_QteBtnLongPress")]
+	LongPressItem,
+	[EnumStringMember("UiView_PlotInteraction")]
+	SelectOptionItem,
+	[EnumStringMember("UiItem_QteObjectPos")]
+	CustomOptionItem,
+	[EnumStringMember("UiItem_PullUp")]
+	PullUpItem,
+	[EnumStringMember("UiItem_PullDown")]
+	PullDownItem,
+	[EnumStringMember("UiItem_PullLeft")]
+	PullLeftItem,
+	[EnumStringMember("UiItem_FocusSingleButton")]
+	FocusSingleButtonItem,
+	[EnumStringMember("UiItem_QteBtnRingTab")]
+	RingTapItem,
+	[EnumStringMember("UiItem_QteBtnRingMatch")]
+	RingMatchTapItem,
+	[EnumStringMember("UiItem_QteBtnBossShaduolisi")]
+	IntervalTapItem,
+	[EnumStringMember("UiItem_CompassRotate")]
+	CompassRotateItem,
+	[EnumStringMember("UiItem_FullScreenLongPress")]
+	FullScreenLongPressItem,
+	[EnumStringMember("UiItem_QteBtnSingleTap37")]
+	SingleTap37Item,
+	[EnumStringMember("UiItem_RightScreenDragItem")]
+	RightScreenDragItem,
+	[EnumStringMember("UiItem_PlotQteSuisui")]
+	SuisuiSlideItem,
+	[EnumStringMember("UiItem_PlotQteSuisuiRight")]
+	SuisuiRight,
+	[EnumStringMember("UiItem_PlotQteSuisuiDown")]
+	SuisuiDown,
+	[EnumStringMember("UiItem_PlotQteDragItem")]
+	PlotQteDragItem,
+	[EnumStringMember("UiItem_QteHuntBulbs")]
+	HuntBulbsItem,
+	[EnumStringMember("UiItem_QteHuntBulbsCombo")]
+	HuntBulbsComboItem
+}

@@ -1,0 +1,7 @@
+namespace CSharpScript.Game.Module.Activity.ActivityContent.TotalTopUp;
+
+internal enum _003CTotalTopUpPreviewRoleSubView_003EF1EE73B9EA0387E64D36EE03DF36AAAF1D3800B2D66AED697911CD9C5FE48AC41__ENode
+{
+	BtnCheckItem,
+	BtnCheckRole
+}

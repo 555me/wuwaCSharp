@@ -1,0 +1,7 @@
+namespace CSharpScript.Game.Module.RogueBattle;
+
+internal enum _003CRogueBattleTokenElementWithCount_003EFB0A49444A6C7035593301F5FCA1314E6BC78EB5ADE5AF66AD35BF95F82C81F16__ERogueBattleTokenElementWithCountDefine
+{
+	ElementItem,
+	TxtElementCount
+}

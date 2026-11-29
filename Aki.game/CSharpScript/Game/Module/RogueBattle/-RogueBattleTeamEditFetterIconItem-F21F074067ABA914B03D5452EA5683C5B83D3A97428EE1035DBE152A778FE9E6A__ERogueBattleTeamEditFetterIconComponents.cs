@@ -1,0 +1,9 @@
+namespace CSharpScript.Game.Module.RogueBattle;
+
+internal enum _003CRogueBattleTeamEditFetterIconItem_003EF21F074067ABA914B03D5452EA5683C5B83D3A97428EE1035DBE152A778FE9E6A__ERogueBattleTeamEditFetterIconComponents
+{
+	SpriteBg,
+	Icon,
+	FrameEffectItem,
+	NiagaraEffect
+}

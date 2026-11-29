@@ -1,0 +1,7 @@
+internal enum _003CWheelTowerBossBuffSmallItem_003EFB720E93F1C421521AA6B6580E50720F1ADE9BB53C7B20CBB028FA681FE2F56EA__EWheelTowerBossBuffSmallItemComponent
+{
+	SpriteBg,
+	TextName,
+	TextureIcon,
+	BtnRoot
+}

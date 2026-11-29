@@ -1,0 +1,23 @@
+namespace CSharpScript.Game.LevelGamePlay.LevelListeners;
+
+public enum ELevelListener
+{
+	ConditionCheckClientEvent,
+	ConditionCheckIsInDragActorPlay,
+	ConditionCheckMusicBeatsEvent,
+	ConditionCheckSceneItemDirection,
+	ConditionCompareEntityState,
+	ConditionCompareVar,
+	ConditionCheckEntitiesExist,
+	ConditionCheckEntityHasSceneItemAttributeTag,
+	ConditionCheckFollowShooterActive,
+	ConditionCheckEntitySelfDirection,
+	ConditionCheckGameplayTag,
+	ConditionCheckEntityPerformanceType,
+	ConditionCheckIsInDollGrabGamePlay,
+	ConditionCheckIsInDartGameplay,
+	ConditionCheckElementalWaterBoxStagnationSeq,
+	ConditionCheckIsTargetHoldElementalBox,
+	ConditionCheckPreloadComplete,
+	ConditionCheckIsInRideFlyingCarGameplay
+}

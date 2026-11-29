@@ -1,0 +1,6 @@
+internal enum _003CSurvivorsRogueRoleInfoItem_003EFA2E6028F0D60F2F6A1DE70768400BDA3C5429C545B98453F717A220207F004CE__EComponents
+{
+	TexRole,
+	TxtRole,
+	TxtLv
+}

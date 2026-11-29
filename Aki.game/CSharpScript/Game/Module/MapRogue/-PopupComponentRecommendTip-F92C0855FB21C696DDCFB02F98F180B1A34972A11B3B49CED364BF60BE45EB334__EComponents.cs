@@ -1,0 +1,7 @@
+namespace CSharpScript.Game.Module.MapRogue;
+
+internal enum _003CPopupComponentRecommendTip_003EF92C0855FB21C696DDCFB02F98F180B1A34972A11B3B49CED364BF60BE45EB334__EComponents
+{
+	Txt,
+	SpriteBg
+}

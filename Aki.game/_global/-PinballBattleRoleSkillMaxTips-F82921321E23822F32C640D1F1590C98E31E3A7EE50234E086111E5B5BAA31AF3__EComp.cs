@@ -1,0 +1,6 @@
+internal enum _003CPinballBattleRoleSkillMaxTips_003EF82921321E23822F32C640D1F1590C98E31E3A7EE50234E086111E5B5BAA31AF3__EComp
+{
+	Tips,
+	RoleHeadLayout,
+	RoleHead
+}

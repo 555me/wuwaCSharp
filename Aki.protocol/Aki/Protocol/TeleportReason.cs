@@ -1,0 +1,65 @@
+using Google.Protobuf.Reflection;
+
+namespace Aki.Protocol;
+
+public enum TeleportReason
+{
+	[OriginalName("Transfer")]
+	Transfer,
+	[OriginalName("ApiTeleport")]
+	ApiTeleport,
+	[OriginalName("BtRollbackFailed")]
+	BtRollbackFailed,
+	[OriginalName("ParkourTrans")]
+	ParkourTrans,
+	[OriginalName("Gm")]
+	Gm,
+	[OriginalName("Rouge")]
+	Rouge,
+	[OriginalName("Fall")]
+	Fall,
+	[OriginalName("Action")]
+	Action,
+	[OriginalName("UnOpenedAreaPullback")]
+	UnOpenedAreaPullback,
+	[OriginalName("TemporaryTransfer")]
+	TemporaryTransfer,
+	[OriginalName("FlowAction")]
+	FlowAction,
+	[OriginalName("Drown")]
+	Drown,
+	[OriginalName("FlowStart")]
+	FlowStart,
+	[OriginalName("CorniceTrans")]
+	CorniceTrans,
+	[OriginalName("TeleportVehicle")]
+	TeleportVehicle,
+	[OriginalName("GetOff")]
+	GetOff,
+	[OriginalName("LeaveGravityRegion")]
+	LeaveGravityRegion,
+	[OriginalName("TeleportToBoat")]
+	TeleportToBoat,
+	[OriginalName("GravityFlip")]
+	GravityFlip,
+	[OriginalName("RogueRes")]
+	RogueRes,
+	[OriginalName("AbyssTeleport")]
+	AbyssTeleport,
+	[OriginalName("GmForce")]
+	GmForce,
+	[OriginalName("CharacterMoveToPoint")]
+	CharacterMoveToPoint,
+	[OriginalName("InstEntity")]
+	InstEntity,
+	[OriginalName("InstRequestTeleportResetPoint")]
+	InstRequestTeleportResetPoint,
+	[OriginalName("StrongWindField")]
+	StrongWindField,
+	[OriginalName("FastReturn")]
+	FastReturn,
+	[OriginalName("RoverRogueRoomInChaos")]
+	RoverRogueRoomInChaos,
+	[OriginalName("RecallInstMark")]
+	RecallInstMark
+}

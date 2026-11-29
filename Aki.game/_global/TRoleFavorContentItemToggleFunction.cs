@@ -1,0 +1,1 @@
+public delegate void TRoleFavorContentItemToggleFunction(bool bSelected, RoleFavorContentDataBase contentData, RoleFavorContentItem roleFavorContentItem);

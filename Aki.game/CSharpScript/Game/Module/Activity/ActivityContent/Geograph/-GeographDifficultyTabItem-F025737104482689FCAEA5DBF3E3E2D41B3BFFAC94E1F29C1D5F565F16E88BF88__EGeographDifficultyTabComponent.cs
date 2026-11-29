@@ -1,0 +1,8 @@
+namespace CSharpScript.Game.Module.Activity.ActivityContent.Geograph;
+
+internal enum _003CGeographDifficultyTabItem_003EF025737104482689FCAEA5DBF3E3E2D41B3BFFAC94E1F29C1D5F565F16E88BF88__EGeographDifficultyTabComponent
+{
+	TogSelf,
+	TxtValue,
+	RedDot
+}

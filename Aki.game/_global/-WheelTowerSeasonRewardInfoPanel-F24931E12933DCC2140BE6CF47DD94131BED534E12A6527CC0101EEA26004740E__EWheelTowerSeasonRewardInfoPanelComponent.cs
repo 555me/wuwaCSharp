@@ -1,0 +1,9 @@
+internal enum _003CWheelTowerSeasonRewardInfoPanel_003EF24931E12933DCC2140BE6CF47DD94131BED534E12A6527CC0101EEA26004740E__EWheelTowerSeasonRewardInfoPanelComponent
+{
+	TxtRewardName,
+	BtnLook,
+	TxtRewardDesc,
+	BtnLeft,
+	BtnRight,
+	RewardInfoItem
+}

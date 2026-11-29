@@ -1,0 +1,6 @@
+internal enum _003CFurnitureExchangeShopItem_003EF0AEB12F8A3C37D7CAE94251C0D5F4FD5ED0580E87F1A28C86951162F52997A05__EComponents
+{
+	PayShopItem,
+	AtmosphereRootItem,
+	AtmosphereText
+}

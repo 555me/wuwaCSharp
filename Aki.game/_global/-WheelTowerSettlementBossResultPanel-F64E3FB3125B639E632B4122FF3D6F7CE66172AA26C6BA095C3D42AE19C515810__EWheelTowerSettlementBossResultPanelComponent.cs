@@ -1,0 +1,5 @@
+internal enum _003CWheelTowerSettlementBossResultPanel_003EF64E3FB3125B639E632B4122FF3D6F7CE66172AA26C6BA095C3D42AE19C515810__EWheelTowerSettlementBossResultPanelComponent
+{
+	BossScrollView,
+	BossItem
+}

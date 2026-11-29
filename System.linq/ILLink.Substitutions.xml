@@ -1,0 +1,20 @@
+﻿<linker>
+  <assembly fullname="System.Linq.Expressions">
+    <type fullname="System.Dynamic.Utils.DelegateHelpers">
+      <method signature="System.Boolean get_CanEmitObjectArrayDelegate()" feature="System.Linq.Expressions.CanEmitObjectArrayDelegate" featurevalue="false" body="stub" value="false" />
+    </type>
+  </assembly>
+  <assembly fullname="System.Linq.Expressions" feature="System.Resources.UseSystemResourceKeys" featurevalue="true">
+    <resource name="FxResources.System.Linq.Expressions.SR.resources" action="remove" />
+    <type fullname="System.SR">
+      <method signature="System.Boolean UsingResourceKeys()" body="stub" value="true" />
+      <method signature="System.Boolean GetUsingResourceKeysSwitchValue()" body="stub" value="true" />
+    </type>
+  </assembly>
+  <assembly fullname="System.Linq.Expressions" feature="System.Resources.UseSystemResourceKeys" featurevalue="false">
+    <type fullname="System.SR">
+      <method signature="System.Boolean UsingResourceKeys()" body="stub" value="false" />
+      <method signature="System.Boolean GetUsingResourceKeysSwitchValue()" body="stub" value="false" />
+    </type>
+  </assembly>
+</linker>

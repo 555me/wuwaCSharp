@@ -1,0 +1,7 @@
+namespace CSharpScript.Game.Module.QuestMultiLine.View.Items;
+
+internal enum _003CQuestMultiLineDialogueItem_003EFD6F6302521784826DF30B4DBC30723D6768CEADC0144FD7FB5B8933BDCAD9AD9__EComponent
+{
+	DialogueText,
+	SprIcon
+}

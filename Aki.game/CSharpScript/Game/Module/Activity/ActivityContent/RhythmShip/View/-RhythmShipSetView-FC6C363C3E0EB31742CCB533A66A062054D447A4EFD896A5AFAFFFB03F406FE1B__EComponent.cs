@@ -1,0 +1,7 @@
+namespace CSharpScript.Game.Module.Activity.ActivityContent.RhythmShip.View;
+
+internal enum _003CRhythmShipSetView_003EFC6C363C3E0EB31742CCB533A66A062054D447A4EFD896A5AFAFFFB03F406FE1B__EComponent
+{
+	MultiTemplateScrollView,
+	TabTitleItem
+}

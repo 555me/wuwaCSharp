@@ -1,0 +1,8 @@
+internal enum _003CWheelTowerTeamSelectView_003EF35C8BBB39956BCAB1D8DFCD6EED9991B4F1820F3C9F1389ECA8FEBD8EFC12F7C__EWheelTowerTeamSelectViewComponent
+{
+	Caption,
+	BtnBattleInfo,
+	TeamItem,
+	RoleInfoItem,
+	StrInfoItem
+}

@@ -1,0 +1,89 @@
+using System;
+using System.Collections.Generic;
+using Aki.Common.Proxy;
+using Google.FlatBuffers;
+
+namespace Aki.Config;
+
+public class ConfigNewTowerRoleAll : IConfigQuery, IStaticVariableResetter
+{
+	private const string DB = "db_newtower.db";
+
+	private const string FILE = "x.3.0新爬塔.xlsx";
+
+	private const string TABLE = "NewTowerRole";
+
+	private const string COMMAND = "select BinData from `NewTowerRole`";
+
+	private const string KEY_PREFIX = "NewTowerRoleAll";
+
+	private static ConfigLogList<(string, object?)>? LogPair;
+
+	private static int HandleId;
+
+	static ConfigNewTowerRoleAll()
+	{
+		StaticVariableRegister.RegisterAndExecute((Action)CreateStaticDefaultValue, (Action)ResetStaticDefaultValue);
+	}
+
+	public static void CreateStaticDefaultValue()
+	{
+		LogPair = new ConfigLogList<(string, object)>();
+		LogPair.SetHeaders(new (string, object)[4]
+		{
+			("数据库", "db_newtower.db"),
+			("文件", "x.3.0新爬塔.xlsx"),
+			("表名", "NewTowerRole"),
+			("语句", "select BinData from `NewTowerRole`")
+		});
+	}
+
+	public static void ResetStaticDefaultValue()
+	{
+		LogPair = null;
+		HandleId = 0;
+	}
+
+	public static void Init()
+	{
+		HandleId = ConfigCommon.InitDataStatement(HandleId, "db_newtower.db", "select BinData from `NewTowerRole`");
+	}
+
+	public static IReadOnlyList<NewTowerRole>? GetConfigList(bool useCache = true)
+	{
+		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0085: Expected Obj, but got Unknown
+		if (!ConfigCommon.CheckStatement(HandleId, (LogList<(string, object)>)(object)LogPair))
+		{
+			return null;
+		}
+		if (useCache)
+		{
+			IReadOnlyList<NewTowerRole> readOnlyList = (IReadOnlyList<NewTowerRole>)ConfigCommon.GetConfig("NewTowerRoleAll");
+			if (readOnlyList != null)
+			{
+				return readOnlyList;
+			}
+		}
+		List<NewTowerRole> list = new List<NewTowerRole>();
+		while (ConfigCommon.Step(HandleId, false, (LogList<(string, object)>)(object)LogPair) == 1)
+		{
+			byte[] array = null;
+			bool flag;
+			(flag, array) = ConfigCommon.GetValue(HandleId, 0, (LogList<(string, object)>)(object)LogPair);
+			if (!flag)
+			{
+				ConfigCommon.Reset(HandleId, (LogList<(string, object)>)(object)LogPair);
+				return null;
+			}
+			NewTowerRole rootAsNewTowerRole = NewTowerRole.GetRootAsNewTowerRole(new ByteBuffer(array));
+			list.Add(rootAsNewTowerRole);
+		}
+		if (useCache)
+		{
+			ConfigCommon.SaveConfig("NewTowerRoleAll", (object)list, list.Count);
+		}
+		ConfigCommon.Reset(HandleId, (LogList<(string, object)>)(object)LogPair);
+		return list;
+	}
+}

@@ -1,0 +1,7 @@
+namespace CSharpScript.Game.Module.MapRogue;
+
+internal enum _003CMapRogueFetterStarLvItem_003EFFAD00F51A54376563CAB12185CA1B8F84F005E4C5DDB37B505C610BC2AB56D6D__EStarLvComponents
+{
+	TxtLv,
+	SpriteArrow
+}

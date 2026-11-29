@@ -1,0 +1,7 @@
+namespace CSharpScript.Game.Module.Activity.ActivityContent.FeiXue;
+
+internal enum _003CFeiXueDayLeftPanel_003EF9ADE763C3D3C45D0727BFAEAD0640994ED8030A69D11CEAFC3BB0030FC950EFB__ELeftComponent
+{
+	SpriteIcon,
+	SpriteFrame
+}

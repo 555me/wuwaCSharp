@@ -1,0 +1,5 @@
+internal enum _003CFurnitureAreaFinishTipItem_003EFF893D48DD3ABCDE24722D972823FE19B91CC2BF7C5643154DB4967F5D94BA930__EComponent
+{
+	CircleSprite,
+	ContentText
+}

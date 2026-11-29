@@ -1,0 +1,7 @@
+internal enum _003CWheelTowerRoundTipsView_003EFE9190B32B86E45C9AA3DAD3832F6DA693B668C6A6A9E33928CB3D6E190632C66__EWheelTowerRoundTipsViewComponent
+{
+	CurrentRoundNum,
+	EnemyItem,
+	WarningTips,
+	RoundName
+}

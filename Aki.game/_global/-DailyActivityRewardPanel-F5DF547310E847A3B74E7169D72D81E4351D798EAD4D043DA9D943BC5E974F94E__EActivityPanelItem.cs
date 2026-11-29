@@ -1,0 +1,5 @@
+internal enum _003CDailyActivityRewardPanel_003EF5DF547310E847A3B74E7169D72D81E4351D798EAD4D043DA9D943BC5E974F94E__EActivityPanelItem
+{
+	RewardPanel,
+	RewardItem
+}

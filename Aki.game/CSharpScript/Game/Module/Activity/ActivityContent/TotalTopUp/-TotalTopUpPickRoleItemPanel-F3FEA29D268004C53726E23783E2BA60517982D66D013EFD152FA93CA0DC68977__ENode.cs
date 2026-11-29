@@ -1,0 +1,7 @@
+namespace CSharpScript.Game.Module.Activity.ActivityContent.TotalTopUp;
+
+internal enum _003CTotalTopUpPickRoleItemPanel_003EF3FEA29D268004C53726E23783E2BA60517982D66D013EFD152FA93CA0DC68977__ENode
+{
+	TxtTitle,
+	BtnCheck
+}

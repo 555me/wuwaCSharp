@@ -1,0 +1,7 @@
+namespace CSharpScript.Game.Module.MapRogue;
+
+internal enum _003CRogueGetListItem_003EF894396CCD91FD74BA9050AD663A9148C7629F2D1B0886C82E325497208CDC441__EItemComponents
+{
+	TexIcon,
+	TxtNum
+}

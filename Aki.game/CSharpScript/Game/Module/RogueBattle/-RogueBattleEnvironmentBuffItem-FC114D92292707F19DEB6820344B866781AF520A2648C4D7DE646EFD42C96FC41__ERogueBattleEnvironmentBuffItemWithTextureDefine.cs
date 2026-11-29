@@ -1,0 +1,7 @@
+namespace CSharpScript.Game.Module.RogueBattle;
+
+internal enum _003CRogueBattleEnvironmentBuffItem_003EFC114D92292707F19DEB6820344B866781AF520A2648C4D7DE646EFD42C96FC41__ERogueBattleEnvironmentBuffItemWithTextureDefine
+{
+	TextureIcon,
+	TxtDesc
+}

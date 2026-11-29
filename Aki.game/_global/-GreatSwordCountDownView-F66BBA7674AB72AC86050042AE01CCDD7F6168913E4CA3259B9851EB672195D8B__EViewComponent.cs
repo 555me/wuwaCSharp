@@ -1,0 +1,7 @@
+internal enum _003CGreatSwordCountDownView_003EF66BBA7674AB72AC86050042AE01CCDD7F6168913E4CA3259B9851EB672195D8B__EViewComponent
+{
+	TxtTime,
+	PanelLine,
+	TexTimeBg,
+	TxtAdditionTime
+}

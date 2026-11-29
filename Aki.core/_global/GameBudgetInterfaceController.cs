@@ -1,0 +1,383 @@
+using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using CSharpScript.Core.GameBudgetAllocator;
+using CSharpScript.Typing;
+using UnrealEngine;
+
+public class GameBudgetInterfaceController : Singleton
+{
+	public static Action<Action<bool>> SubscribeBattleStateChangedHook;
+
+	public static Action<Action<bool>> UnsubscribeBattleStateChangedHook;
+
+	public static Func<Entity, Nullable> CenterRoleOffsetHook;
+
+	[StaticVariableRuleIgnore]
+	public static readonly bool IsOpen;
+
+	private readonly Dictionary<IGameBudgetManagedObject, uint> ObjectTokenDic = new Dictionary<IGameBudgetManagedObject, uint>();
+
+	private readonly Dictionary<FName, IGameBudgetOnceTaskGroup> OnceTaskGroupDic = new Dictionary<FName, IGameBudgetOnceTaskGroup>();
+
+	public readonly FName TsGlobalFifoTaskGroupName = new FName("TsGlobalFifoTaskGroup");
+
+	public readonly ESignificanceGroup TsGlobalFifoTaskSignificanceGroup = (ESignificanceGroup)2;
+
+	private AActor? CenterRoleInternal;
+
+	private float? CacheUpdateMinUpdateFifoBudgetTime;
+
+	public bool IsInPlot;
+
+	public bool IsInFight;
+
+	private bool IsPerformanceLimitMode;
+
+	private EGameBudgetAllocatorGlobalMode CurrentGlobalModeInternal;
+
+	private IGameBudgetTimeEstimation GameBudgetTimeEstimation = new GameBudgetTimeEstimationFramesOffset();
+
+	private Vector? CenterOffsetInternal;
+
+	private GameBudgetModeBase CurrentModel;
+
+	public AActor? SequenceCamera;
+
+	private GameBudgetModeBase NoneMode;
+
+	private static GameBudgetInterfaceController? _instance;
+
+	public AActor? CenterRole => CenterRoleInternal;
+
+	public EGameBudgetAllocatorGlobalMode CurrentGlobalMode
+	{
+		get
+		{
+			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+			return CurrentGlobalModeInternal;
+		}
+	}
+
+	public float? MinUpdateFifoBudgetTime => CacheUpdateMinUpdateFifoBudgetTime;
+
+	public EGameBudgetMode BudgetMode => CurrentModel.Mode;
+
+	public static GameBudgetInterfaceController Instance
+	{
+		get
+		{
+			if (_instance == null)
+			{
+				_instance = new GameBudgetInterfaceController();
+				((Singleton)_instance).OnInit();
+			}
+			return _instance;
+		}
+	}
+
+	protected override bool OnInit()
+	{
+		SubscribeBattleStateChangedHook?.Invoke(BattleStateChanged);
+		NoneMode = new GameBudgetModeBase("EGameBudgetMode.None", EGameBudgetMode.None);
+		CurrentModel = NoneMode;
+		EnterGameBudgetMode(CurrentModel);
+		return ((Singleton)this).OnInit();
+	}
+
+	private void EnterGameBudgetMode(GameBudgetModeBase model)
+	{
+		if (PerfSight.Instance.IsEnable)
+		{
+			FKuroPerfSightHelper.BeginExtTag(model.GameBudgetModeName);
+		}
+		model.OnEnterMode();
+	}
+
+	private void ExitGameBudgetMode(GameBudgetModeBase model)
+	{
+		if (PerfSight.Instance.IsEnable)
+		{
+			FKuroPerfSightHelper.EndExtTag(model.GameBudgetModeName);
+		}
+		model.OnExitMode();
+	}
+
+	protected override bool OnClear()
+	{
+		UnsubscribeBattleStateChangedHook?.Invoke(BattleStateChanged);
+		SequenceCamera = null;
+		ExitGameBudgetMode(CurrentModel);
+		return ((Singleton)this).OnClear();
+	}
+
+	public void InitializeEnvironment(UWorld world)
+	{
+		UKuroGameBudgetAllocatorCSharpInterface.InitializeEnvironment(world, true);
+		UKuroGameBudgetAllocatorCSharpInterface.SetUpdateCompensateEnable(false);
+		if (CacheUpdateMinUpdateFifoBudgetTime.HasValue)
+		{
+			UKuroGameBudgetAllocatorCSharpInterface.UpdateMinUpdateFIFOBudgetTime(CacheUpdateMinUpdateFifoBudgetTime.Value);
+		}
+		GameBudgetTimeEstimation.Initialize();
+	}
+
+	public static bool IsEnvironmentValid()
+	{
+		return UKuroGameBudgetAllocatorCSharpInterface.IsEnvironmentValid();
+	}
+
+	public void SetMaximumFrameRate(int fps)
+	{
+		UKuroGameBudgetAllocatorCSharpInterface.SetMaximumFrameRate((fps > 0) ? ((uint)fps) : 0u);
+		GameBudgetTimeEstimation.SetMaximumFrameRate(fps);
+	}
+
+	public static void UpdateMinUpdateFifoBudgetTime(float time)
+	{
+		Instance.CacheUpdateMinUpdateFifoBudgetTime = time;
+		if (IsEnvironmentValid())
+		{
+			UKuroGameBudgetAllocatorCSharpInterface.UpdateMinUpdateFIFOBudgetTime(time);
+		}
+	}
+
+	public static void UpdateBudgetTime(float delta)
+	{
+		Instance.GameBudgetTimeEstimation.UpdateBudgetTime(delta);
+	}
+
+	public uint RegisterTick(FName groupTag, ESignificanceGroup significanceGroup, IGameBudgetManagedObject obj, AActor? actor, bool afterTick = true, bool onEnabledChange = true, bool wasRecentlyRenderedOnScreenChange = true, bool locationProxyFunction = true)
+	{
+		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+		if (ObjectTokenDic.TryGetValue(obj, out var value))
+		{
+			Log.Instance.Warn((ELogModule)23, (ELogAuthor)25, "Object has already added!", default(ReadOnlySpan<(string, object)>));
+			return value;
+		}
+		GCHandle gCHandle = obj.GetGCHandle();
+		if (!gCHandle.IsAllocated)
+		{
+			return 0u;
+		}
+		nint actorPtr = IntPtr.Zero;
+		if (actor != null)
+		{
+			actorPtr = ((UnrealObject)actor).NativePtr;
+		}
+		uint num = FKuroGameBudgetAllocatorCSharpInterface.RegisterFunction(GCHandle.ToIntPtr(gCHandle), in groupTag, significanceGroup, actorPtr, afterTick && obj.HasScheduledAfterTick, onEnabledChange && obj.HasOnEnabledChange, wasRecentlyRenderedOnScreenChange && obj.HasOnWasRecentlyRenderedOnScreenChange, locationProxyFunction && obj.HasLocationProxyFunction);
+		ObjectTokenDic[obj] = num;
+		return num;
+	}
+
+	public void UnregisterTick(IGameBudgetManagedObject obj)
+	{
+		if (ObjectTokenDic.TryGetValue(obj, out var value))
+		{
+			ObjectTokenDic.Remove(obj);
+			UKuroGameBudgetAllocatorCSharpInterface.UnregisterFunction(value);
+		}
+		else
+		{
+			Log.Instance.Warn((ELogModule)23, (ELogAuthor)25, "Not found error!", default(ReadOnlySpan<(string, object)>));
+		}
+	}
+
+	public void UpdateRegisterActor(FName groupName, uint token, AActor actor)
+	{
+		UKuroGameBudgetAllocatorCSharpInterface.UpdateActor(ref groupName, token, actor);
+	}
+
+	public void RegisterOnceTaskDefaultGroup(FName groupId, int priority, int maxWaitFrame)
+	{
+		UKuroGameBudgetAllocatorCSharpInterface.RegisterOnceTaskDefaultGroup(ref groupId, priority, maxWaitFrame);
+	}
+
+	public void RegisterOnceTaskCustomGroup(IGameBudgetOnceTaskGroup groupObject)
+	{
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		OnceTaskGroupDic.Add(groupObject.GroupId, groupObject);
+		FName groupId = groupObject.GroupId;
+		UKuroGameBudgetAllocatorCSharpInterface.RegisterOnceTaskCustomGroup(ref groupId, groupObject.Priority);
+	}
+
+	public IGameBudgetOnceTaskGroup? GetOnceTaskGroupById(FName GroupId)
+	{
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		if (OnceTaskGroupDic.TryGetValue(GroupId, out IGameBudgetOnceTaskGroup value))
+		{
+			return value;
+		}
+		return null;
+	}
+
+	public Vector? GetCenterOffset()
+	{
+		return CenterOffsetInternal;
+	}
+
+	public void SetUseBoundsCalculateDistance(FName groupName, uint token, bool useBoundsCalculateDistance)
+	{
+		UKuroGameBudgetAllocatorCSharpInterface.SetUseBoundsCalculateDistance(ref groupName, token, useBoundsCalculateDistance);
+	}
+
+	public void SetUsePerformanceActorCalculateBounds(FName groupName, uint token, bool usePerformanceActorCalculateBounds)
+	{
+		UKuroGameBudgetAllocatorCSharpInterface.SetUsePerformanceActorCalculateBounds(ref groupName, token, usePerformanceActorCalculateBounds);
+	}
+
+	public void SetConstantTick(FName groupName, uint token, bool value, string reason, bool reduceWhenInvisible = true)
+	{
+		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+		Log instance = Log.Instance;
+		_003C_003Ey__InlineArray5<(string, object)> buffer = default;
+		buffer[0] = ("GroupName", groupName);
+		buffer[1] = ("Token", token);
+		buffer[2] = ("Value", value);
+		buffer[3] = ("Reason", reason);
+		buffer[4] = ("ReduceWhenInvisible", reduceWhenInvisible);
+		instance.Info((ELogModule)23, (ELogAuthor)37, "[GameBudget]设置对象恒定高频Tick", buffer);
+		UKuroGameBudgetAllocatorCSharpInterface.SetConstantTick(ref groupName, token, value, reduceWhenInvisible);
+	}
+
+	public void SetPerformanceLimitMode(bool isPerformanceLimitMode)
+	{
+		IsPerformanceLimitMode = isPerformanceLimitMode;
+		RefreshGlobalMode();
+	}
+
+	public void SetPlotMode(bool isInPlot)
+	{
+		IsInPlot = isInPlot;
+		RefreshGlobalMode();
+	}
+
+	public void TryUpdateCenterRoleOffset(Entity entity)
+	{
+		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		Nullable val = CenterRoleOffsetHook?.Invoke(entity);
+		if (val.HasValue)
+		{
+			SetCenterActorLocationOffset(val.Value);
+		}
+	}
+
+	private void BattleStateChanged(bool isInFight)
+	{
+		IsInFight = isInFight;
+		if (IsInFight && IsInPlot)
+		{
+			IsInPlot = false;
+			Log.Instance.Error((ELogModule)23, (ELogAuthor)37, "[GameBudget]进入战斗时时间预算管理仍然处于剧情模式", default(ReadOnlySpan<(string, object)>));
+		}
+		RefreshGlobalMode();
+	}
+
+	private void RefreshGlobalMode()
+	{
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		UKuroGameBudgetAllocatorCSharpInterface.SetGlobalMode(CurrentGlobalModeInternal = (EGameBudgetAllocatorGlobalMode)(IsInPlot ? 2 : ((IsInFight && !IsPerformanceLimitMode) ? 1 : 0)));
+		Log instance = Log.Instance;
+		_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+		buffer[0] = ("IsInPlot", IsInPlot);
+		buffer[1] = ("IsInFight", IsInFight);
+		buffer[2] = ("IsPerformanceLimitMode", IsPerformanceLimitMode);
+		instance.Info((ELogModule)23, (ELogAuthor)37, "[GameBudget]RefreshGlobalMode", buffer);
+	}
+
+	private void SetModel(GameBudgetModeBase model)
+	{
+		if (CurrentModel != model)
+		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+			buffer[0] = ("NewModel", model);
+			buffer[1] = ("OldModel", CurrentModel);
+			instance.Info((ELogModule)23, (ELogAuthor)37, "[GameBudget]时间预算管理模式更改", buffer);
+			ExitGameBudgetMode(CurrentModel);
+			CurrentModel = model;
+			EnterGameBudgetMode(model);
+		}
+	}
+
+	public void OnBudgetModelChange(GameBudgetModeBase newModel)
+	{
+		SetModel(newModel);
+	}
+
+	public void OnChangeCenterRole(AActor? centerActor, Nullable offset)
+	{
+		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
+		if (centerActor != null)
+		{
+			SetCenterRole(centerActor);
+		}
+		if (offset.HasValue)
+		{
+			SetCenterActorLocationOffset(offset.Value);
+		}
+	}
+
+	public void SetCenterActorLocationOffset(FVectorDouble offset)
+	{
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		CenterOffsetInternal = Vector.Create((IVector?)(object)offset);
+		UKuroGameBudgetAllocatorCSharpInterface.SetCenterActorLocationOffset(ref offset);
+	}
+
+	public void SetCenterRole(AActor? roleActor)
+	{
+		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+		if (roleActor != null && CenterRoleInternal != roleActor)
+		{
+			UKuroGameBudgetAllocatorCSharpInterface.SetCenterActor(roleActor);
+			CenterRoleInternal = roleActor;
+			SetCenterActorLocationOffset(Vector.ZeroVectorDouble);
+		}
+	}
+
+	public static void CreateStaticDefaultValue()
+	{
+		OnCreateStaticDefaultValue();
+	}
+
+	public static void ResetStaticDefaultValue()
+	{
+		GameBudgetInterfaceController? instance = _instance;
+		if (instance != null)
+		{
+			((Singleton)instance).OnClear();
+		}
+		_instance = null;
+		OnResetStaticDefaultValue();
+	}
+
+	private static void OnCreateStaticDefaultValue()
+	{
+	}
+
+	private static void OnResetStaticDefaultValue()
+	{
+		SubscribeBattleStateChangedHook = null;
+		UnsubscribeBattleStateChangedHook = null;
+		CenterRoleOffsetHook = null;
+	}
+
+	static GameBudgetInterfaceController()
+	{
+		IsOpen = true;
+		StaticVariableRegister.RegisterAndExecute((Action)CreateStaticDefaultValue, (Action)ResetStaticDefaultValue);
+	}
+
+	public GameBudgetInterfaceController()
+	{
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+	}
+}

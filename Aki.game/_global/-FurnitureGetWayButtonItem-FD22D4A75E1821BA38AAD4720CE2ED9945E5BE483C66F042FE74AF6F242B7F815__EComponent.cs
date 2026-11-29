@@ -1,0 +1,6 @@
+internal enum _003CFurnitureGetWayButtonItem_003EFD22D4A75E1821BA38AAD4720CE2ED9945E5BE483C66F042FE74AF6F242B7F815__EComponent
+{
+	IconSprite,
+	NameText,
+	JumpButton
+}

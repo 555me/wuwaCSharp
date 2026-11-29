@@ -1,0 +1,6 @@
+namespace CSharpScript.Game.Module.RogueBattle;
+
+internal enum _003CRogueBattleShopGridComponent_003EF9B4C111FACF92E64A96CDB3220A42C4FA09F2F66F73BE4DDAD30ACCD887DA630__ERogueBattleShopDiscountTagDefine
+{
+	TxtDiscount
+}

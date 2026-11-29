@@ -1,0 +1,5 @@
+internal enum _003CWheelTowerRecommendView_003EF240A2367190BFF76756476A110C83CAE4AB03EB8E4A95D5A091BA8E5B786AB94__EWheelTowerRecommendViewComponent
+{
+	ScrollViewTeam,
+	TextNoRecord
+}

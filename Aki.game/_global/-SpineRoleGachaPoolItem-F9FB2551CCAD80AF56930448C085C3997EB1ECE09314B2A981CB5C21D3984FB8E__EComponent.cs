@@ -1,0 +1,6 @@
+internal enum _003CSpineRoleGachaPoolItem_003EF9FB2551CCAD80AF56930448C085C3997EB1ECE09314B2A981CB5C21D3984FB8E__EComponent
+{
+	DescItem,
+	ThemeTextTexture,
+	SpineActor
+}

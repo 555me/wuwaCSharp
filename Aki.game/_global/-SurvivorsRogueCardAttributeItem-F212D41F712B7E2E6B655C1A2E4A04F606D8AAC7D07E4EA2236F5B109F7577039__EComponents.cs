@@ -1,0 +1,6 @@
+internal enum _003CSurvivorsRogueCardAttributeItem_003EF212D41F712B7E2E6B655C1A2E4A04F606D8AAC7D07E4EA2236F5B109F7577039__EComponents
+{
+	PanelBase,
+	PanelUp,
+	TexIcon
+}

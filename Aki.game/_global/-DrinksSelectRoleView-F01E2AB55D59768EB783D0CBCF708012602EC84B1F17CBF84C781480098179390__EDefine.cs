@@ -1,0 +1,23 @@
+internal enum _003CDrinksSelectRoleView_003EF01E2AB55D59768EB783D0CBCF708012602EC84B1F17CBF84C781480098179390__EDefine
+{
+	Caption,
+	PanelRole,
+	RoleItem,
+	TxtRoleName,
+	SpriteLogoNor,
+	PanelComplete,
+	TxtWineName,
+	TxtWineDesc,
+	PanelUnknown,
+	TexIconWine,
+	ScrollViewReward,
+	ItemReward,
+	SpriteLock,
+	SpriteFinish,
+	BtnConfirm,
+	PanelActive,
+	BtnWine,
+	NiagaraSuccessGlow,
+	BtnGetReward,
+	RewardRedDot
+}

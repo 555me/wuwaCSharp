@@ -1,0 +1,119 @@
+using Google.FlatBuffers;
+
+namespace Aki.UniverseEditor.Interface.Fbs.Action;
+
+public struct IPrefabConfig : IFlatbufferObject
+{
+	private Table __p;
+
+	public ByteBuffer ByteBuffer => __p.bb;
+
+	public ECreatePrefabType Type
+	{
+		get
+		{
+			int num = __p.__offset(4);
+			if (num == 0)
+			{
+				return ECreatePrefabType.PrefabId;
+			}
+			return (ECreatePrefabType)__p.bb.Get(num + __p.bb_pos);
+		}
+	}
+
+	public int PrefabId
+	{
+		get
+		{
+			int num = __p.__offset(6);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.bb.GetInt(num + __p.bb_pos);
+		}
+	}
+
+	public static void ValidateVersion()
+	{
+		FlatBufferConstants.FLATBUFFERS_25_2_10();
+	}
+
+	public static IPrefabConfig GetRootAsIPrefabConfig(ByteBuffer _bb)
+	{
+		return GetRootAsIPrefabConfig(_bb, default);
+	}
+
+	public static IPrefabConfig GetRootAsIPrefabConfig(ByteBuffer _bb, IPrefabConfig obj)
+	{
+		return obj.__assign(_bb.GetInt(_bb.Position) + _bb.Position, _bb);
+	}
+
+	public void __init(int _i, ByteBuffer _bb)
+	{
+		//IL_0003: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		__p = new Table(_i, _bb);
+	}
+
+	public IPrefabConfig __assign(int _i, ByteBuffer _bb)
+	{
+		__init(_i, _bb);
+		return this;
+	}
+
+	public static Offset<IPrefabConfig> CreateIPrefabConfig(FlatBufferBuilder builder, ECreatePrefabType Type = ECreatePrefabType.PrefabId, int PrefabId = 0)
+	{
+		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
+		builder.StartTable(2);
+		AddPrefabId(builder, PrefabId);
+		AddType(builder, Type);
+		return EndIPrefabConfig(builder);
+	}
+
+	public static void StartIPrefabConfig(FlatBufferBuilder builder)
+	{
+		builder.StartTable(2);
+	}
+
+	public static void AddType(FlatBufferBuilder builder, ECreatePrefabType type)
+	{
+		builder.AddByte(0, (byte)type, (byte)0);
+	}
+
+	public static void AddPrefabId(FlatBufferBuilder builder, int prefabId)
+	{
+		builder.AddInt(1, prefabId, 0);
+	}
+
+	public static Offset<IPrefabConfig> EndIPrefabConfig(FlatBufferBuilder builder)
+	{
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		return new Offset<IPrefabConfig>(builder.EndTable());
+	}
+
+	public IPrefabConfigT UnPack()
+	{
+		IPrefabConfigT prefabConfigT = new IPrefabConfigT();
+		UnPackTo(prefabConfigT);
+		return prefabConfigT;
+	}
+
+	public void UnPackTo(IPrefabConfigT _o)
+	{
+		_o.Type = Type;
+		_o.PrefabId = PrefabId;
+	}
+
+	public static Offset<IPrefabConfig> Pack(FlatBufferBuilder builder, IPrefabConfigT _o)
+	{
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		if (_o == null)
+		{
+			return default;
+		}
+		return CreateIPrefabConfig(builder, _o.Type, _o.PrefabId);
+	}
+}

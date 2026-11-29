@@ -1,0 +1,7 @@
+internal enum _003CWheelTowerSubView_003EF70E71BB4031F6C065A16134F25A74F56987DD8B95EBF83264103169E2BC9ADAC__EWheelTowerSubViewComponent
+{
+	CommonActivityInfo,
+	BtnReward,
+	NormalProgress,
+	EndlessProgress
+}

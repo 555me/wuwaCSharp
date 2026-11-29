@@ -1,0 +1,22 @@
+internal enum _003CSurvivorsRogueSettleBaseView_003EF212292A90FF6E6030E8D242BC77DD79A7E6F4024FB457BA69C993687363FB4AB__EComponents
+{
+	RoleCardItem,
+	TexLevelIcon,
+	TxtLevelTitle,
+	PanelEasy,
+	PanelNormal,
+	PanelChallenge,
+	PanelEndless,
+	SpriteWaveBg,
+	PanelWave,
+	TxtWaveTitle,
+	TxtWave,
+	TxtPoints,
+	TxtTimeTitle,
+	TxtTime,
+	TxtKill,
+	WeaponVerticalLayout,
+	WeaponInfo,
+	BtnReturn,
+	BtnReturnMain
+}

@@ -1,0 +1,160 @@
+using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using CSharpScript.Game.Module.Util;
+using CSharpScript.Game.Ui;
+using UnrealEngine;
+
+public class WheelTowerTemplateSelectPanel : UiPanelBase
+{
+	public Action<int>? OnTemplateSelect;
+
+	private GenericScrollViewNew<WheelTowerRoleGridItem, RoleDataWithBranch>? ScrollView;
+
+	private FilterSortEntrance<RoleDataBase>? FilterSortEntrance;
+
+	private int FirstRoleId;
+
+	protected override void OnRegisterComponent()
+	{
+		int num = 2;
+		List<(int, Type)> list = new List<(int, Type)>(num);
+		CollectionsMarshal.SetCount(list, num);
+		Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
+		int num2 = 0;
+		span[num2] = (0, typeof(UUIScrollViewWithScrollbarComponent));
+		num2++;
+		span[num2] = (1, typeof(UUIItem));
+		ComponentRegisterInfos = list;
+	}
+
+	protected override void OnStart()
+	{
+		ScrollView = new GenericScrollViewNew<WheelTowerRoleGridItem, RoleDataWithBranch>(GetScrollViewWithScrollbar(0), CreateWheelTowerRoleGridItem);
+		FilterSortEntrance = new FilterSortEntrance<RoleDataBase>(GetItem(1), UpdateRoleList);
+	}
+
+	public void Refresh()
+	{
+		List<RoleDataBase> list = new List<RoleDataBase>();
+		foreach (int roleId in RoleModel.Instance.GetRoleIdList())
+		{
+			list.Add(RoleModel.Instance.GetRoleDataById(roleId));
+		}
+		FilterSortEntrance?.UpdateData(EFilterSortGroupId.EditFormation, list);
+	}
+
+	public int GetFirstRoleId()
+	{
+		return FirstRoleId;
+	}
+
+	public void OnlyRefreshScroll()
+	{
+		ScrollView?.GetGenericLayout()?.RefreshWithoutDataSync();
+	}
+
+	public void RefreshRoleSkillBranch(int roleId)
+	{
+		if (roleId <= 0)
+		{
+			return;
+		}
+		IReadOnlyList<RoleDataWithBranch> readOnlyList = ScrollView?.GetGenericLayout()?.GetDatas();
+		if (readOnlyList == null)
+		{
+			return;
+		}
+		int num = -1;
+		for (int i = 0; i < readOnlyList.Count; i++)
+		{
+			if (readOnlyList[i].RoleId == roleId)
+			{
+				num = i;
+				break;
+			}
+		}
+		if (num >= 0)
+		{
+			RoleDataWithBranch roleDataWithBranch = readOnlyList[num];
+			int num2 = (roleDataWithBranch.SkillBranchId = RoleModel.Instance.GetRoleSkillBranchIdInCurrentGamePlay(roleId));
+			roleDataWithBranch.SkillBranchIndex = ((roleDataWithBranch.RoleId > 0 && num2 > 0) ? RoleModel.Instance.GetRoleBranchIndexById(roleId, num2) : (-1));
+			ScrollView?.GetScrollItemByIndex(num)?.Refresh(roleDataWithBranch, isSelected: false, num);
+		}
+	}
+
+	private WheelTowerRoleGridItem CreateWheelTowerRoleGridItem()
+	{
+		WheelTowerRoleGridItem wheelTowerRoleGridItem = new WheelTowerRoleGridItem();
+		wheelTowerRoleGridItem.SetToggleClickCallback(OnToggleClick);
+		return wheelTowerRoleGridItem;
+	}
+
+	private void OnToggleClick(int roleId)
+	{
+		OnTemplateSelect?.Invoke(roleId);
+		OnlyRefreshScroll();
+	}
+
+	private void UpdateRoleList(List<RoleDataBase> list, bool isShowText, EFilterSortType sortType)
+	{
+		//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
+		List<int> list2 = new List<int>();
+		Dictionary<int, int> tmpSelectedRoleMap = WheelTowerModel.Instance.TmpSelectedRoleMap;
+		for (int i = 0; i < WheelTowerModel.Instance.GetTeamMaxRoleCount(); i++)
+		{
+			if (tmpSelectedRoleMap.TryGetValue(i, out var value))
+			{
+				list2.Add(value);
+			}
+		}
+		List<int> list3 = new List<int>();
+		foreach (RoleDataBase item in list)
+		{
+			int templateRoleId = WheelTowerModel.Instance.GetTemplateRoleId(item.GetRoleId());
+			if (templateRoleId == 0 || list2.Contains(templateRoleId))
+			{
+				continue;
+			}
+			int roleEnergy = WheelTowerModel.Instance.SelectedEnergyInfo.GetRoleEnergy(item.GetRoleId());
+			if (roleEnergy >= 0)
+			{
+				if (roleEnergy == 0)
+				{
+					list3.Add(templateRoleId);
+				}
+				else
+				{
+					list2.Add(templateRoleId);
+				}
+			}
+		}
+		list2.AddRange(list3);
+		bool flag = list2.Count > 0;
+		GenericScrollViewNew<WheelTowerRoleGridItem, RoleDataWithBranch>? scrollView = ScrollView;
+		if (scrollView != null)
+		{
+			Nullable contentItem = scrollView.ContentItem;
+			if (contentItem.HasValue)
+			{
+				UUIItem val = contentItem.GetValueOrDefault().Get();
+				if (val != null)
+				{
+					val.SetUIActive(flag);
+				}
+			}
+		}
+		if (!flag)
+		{
+			return;
+		}
+		List<RoleDataWithBranch> list4 = new List<RoleDataWithBranch>();
+		foreach (int item2 in list2)
+		{
+			list4.Add(new RoleDataWithBranch(item2, RoleModel.Instance.GetRoleSkillBranchIdInCurrentGamePlay(item2)));
+		}
+		FirstRoleId = list4[0].RoleId;
+		ScrollView?.RefreshByData(list4);
+	}
+}

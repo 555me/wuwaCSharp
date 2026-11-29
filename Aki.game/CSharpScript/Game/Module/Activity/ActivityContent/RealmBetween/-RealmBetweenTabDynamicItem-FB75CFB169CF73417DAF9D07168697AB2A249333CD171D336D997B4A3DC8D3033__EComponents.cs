@@ -1,0 +1,7 @@
+namespace CSharpScript.Game.Module.Activity.ActivityContent.RealmBetween;
+
+internal enum _003CRealmBetweenTabDynamicItem_003EFB75CFB169CF73417DAF9D07168697AB2A249333CD171D336D997B4A3DC8D3033__EComponents
+{
+	NormalItem,
+	LockItem
+}

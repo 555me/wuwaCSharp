@@ -1,0 +1,7 @@
+namespace CSharpScript.Game.Module.PermanentRogue;
+
+internal enum _003CRogueIllustratedEventView_003EFC64DF205EDA37CAE4172A50568CE5C16F6DD81F0DD1183B4E9C7EAC0E50603BE__EChildComponentType
+{
+	CaptionItem,
+	Content
+}

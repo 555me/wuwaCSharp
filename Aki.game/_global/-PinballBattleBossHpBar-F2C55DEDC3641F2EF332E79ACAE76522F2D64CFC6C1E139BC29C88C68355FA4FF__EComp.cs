@@ -1,0 +1,7 @@
+internal enum _003CPinballBattleBossHpBar_003EF2C55DEDC3641F2EF332E79ACAE76522F2D64CFC6C1E139BC29C88C68355FA4FF__EComp
+{
+	HpBar,
+	ShieldBar,
+	BuffLayout,
+	BuffItem
+}

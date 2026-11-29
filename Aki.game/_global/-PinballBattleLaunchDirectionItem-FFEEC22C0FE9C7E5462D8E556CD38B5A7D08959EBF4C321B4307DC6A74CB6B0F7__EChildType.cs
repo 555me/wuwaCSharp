@@ -1,0 +1,5 @@
+internal enum _003CPinballBattleLaunchDirectionItem_003EFFEEC22C0FE9C7E5462D8E556CD38B5A7D08959EBF4C321B4307DC6A74CB6B0F7__EChildType
+{
+	BallTexture,
+	DirectionLine
+}

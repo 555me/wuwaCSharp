@@ -1,0 +1,28 @@
+using System;
+using System.Reflection;
+
+namespace Google.Protobuf.Reflection;
+
+internal abstract class FieldAccessorBase : IFieldAccessor
+{
+	private readonly Func<IMessage, object> getValueDelegate;
+
+	public FieldDescriptor Descriptor { get; }
+
+	internal FieldAccessorBase(PropertyInfo property, FieldDescriptor descriptor)
+	{
+		Descriptor = descriptor;
+		getValueDelegate = ReflectionUtil.CreateFuncIMessageObject(property.GetGetMethod());
+	}
+
+	public object GetValue(IMessage message)
+	{
+		return getValueDelegate(message);
+	}
+
+	public abstract bool HasValue(IMessage message);
+
+	public abstract void Clear(IMessage message);
+
+	public abstract void SetValue(IMessage message, object value);
+}

@@ -1,0 +1,116 @@
+using System.Collections.Generic;
+using Aki.UniverseEditor.Interface.Fbs.Component;
+
+namespace Aki.TDConfigMgr.Component.Fb;
+
+public class IHitComponentBase : IComponentBase
+{
+	private Aki.UniverseEditor.Interface.Fbs.Component.IHitComponentBase Instance;
+
+	private Aki.TDConfigMgr.Component.IHitBulletType _HitBulletCache;
+
+	private bool _HitBulletInited;
+
+	private IHitTimeScaleRatio? _AttackerHitTimeScaleRatioCache;
+
+	private bool _AttackerHitTimeScaleRatioInited;
+
+	private IHitTimeScaleRatio? _VictimHitTimeScaleRatioCache;
+
+	private bool _VictimHitTimeScaleRatioInited;
+
+	private List<IAimPart>? _AimPartsCache;
+
+	private bool _AimPartsInited;
+
+	public override bool? Disabled
+	{
+		get
+		{
+			if ((Instance.NullMask & 1) == 0)
+			{
+				return null;
+			}
+			return Instance.Disabled;
+		}
+	}
+
+	public override bool? EdIsLocked => null;
+
+	public virtual Aki.TDConfigMgr.Component.IHitBulletType HitBullet
+	{
+		get
+		{
+			if (_HitBulletInited)
+			{
+				return _HitBulletCache;
+			}
+			_HitBulletInited = true;
+			_HitBulletCache = ComponentReadHelper.ReadIHitComponentBase_HitBullet(Instance);
+			return _HitBulletCache;
+		}
+	}
+
+	public virtual IHitTimeScaleRatio? AttackerHitTimeScaleRatio
+	{
+		get
+		{
+			if (_AttackerHitTimeScaleRatioInited)
+			{
+				return _AttackerHitTimeScaleRatioCache;
+			}
+			_AttackerHitTimeScaleRatioInited = true;
+			_AttackerHitTimeScaleRatioCache = IHitTimeScaleRatio.Create(Instance.AttackerHitTimeScaleRatio);
+			return _AttackerHitTimeScaleRatioCache;
+		}
+	}
+
+	public virtual IHitTimeScaleRatio? VictimHitTimeScaleRatio
+	{
+		get
+		{
+			if (_VictimHitTimeScaleRatioInited)
+			{
+				return _VictimHitTimeScaleRatioCache;
+			}
+			_VictimHitTimeScaleRatioInited = true;
+			_VictimHitTimeScaleRatioCache = IHitTimeScaleRatio.Create(Instance.VictimHitTimeScaleRatio);
+			return _VictimHitTimeScaleRatioCache;
+		}
+	}
+
+	public virtual List<IAimPart>? AimParts
+	{
+		get
+		{
+			if (_AimPartsInited)
+			{
+				return _AimPartsCache;
+			}
+			_AimPartsInited = true;
+			if ((Instance.NullMask & 2) == 0)
+			{
+				return null;
+			}
+			int aimPartsLength = Instance.AimPartsLength;
+			_AimPartsCache = new List<IAimPart>(aimPartsLength);
+			for (int i = 0; i < aimPartsLength; i++)
+			{
+				_AimPartsCache.Add(IAimPart.Create(Instance.AimParts(i)));
+			}
+			return _AimPartsCache;
+		}
+	}
+
+	public static IHitComponentBase Create(Aki.UniverseEditor.Interface.Fbs.Component.IHitComponentBase? instance)
+	{
+		if (!instance.HasValue)
+		{
+			return null;
+		}
+		return new IHitComponentBase
+		{
+			Instance = instance.Value
+		};
+	}
+}

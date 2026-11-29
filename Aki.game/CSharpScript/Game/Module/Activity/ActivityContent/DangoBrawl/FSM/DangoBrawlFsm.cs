@@ -1,0 +1,90 @@
+using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using CSharpScript.Game.Module.Activity.ActivityContent.DangoBrawl.FSM.State;
+using CSharpScript.Game.Module.ActivityGamePlay.CommonFSMManager;
+
+namespace CSharpScript.Game.Module.Activity.ActivityContent.DangoBrawl.FSM;
+
+public class DangoBrawlFsm : CommonFsmManager<ActivityGameplayTurnStateBase<EDangoBrawlFsmState>, EDangoBrawlFsmState>
+{
+	protected override void InitState()
+	{
+		RegisterState(EDangoBrawlFsmState.GameStart, new DangoBrawlGameStartState());
+		RegisterState(EDangoBrawlFsmState.ShopState, new DangoBrawlShopState());
+		RegisterState(EDangoBrawlFsmState.TrashTalkState, new DangoBrawlTrashTalkState());
+		RegisterState(EDangoBrawlFsmState.LoadingBattle, new DangoBrawlLoadingBattleState());
+		RegisterState(EDangoBrawlFsmState.FightingState, new DangoBrawlFightingState());
+		RegisterState(EDangoBrawlFsmState.RoundSettle, new DangoBrawlRoundSettleState());
+		RegisterState(EDangoBrawlFsmState.FinalSettle, new DangoBrawlFinalSettleState());
+		RegisterState(EDangoBrawlFsmState.GameExit, new DangoBrawlGameExitState());
+		int num = 1;
+		List<EDangoBrawlFsmState> list = new List<EDangoBrawlFsmState>(num);
+		CollectionsMarshal.SetCount(list, num);
+		Span<EDangoBrawlFsmState> span = CollectionsMarshal.AsSpan(list);
+		int index = 0;
+		span[index] = EDangoBrawlFsmState.GameStart;
+		RegisterTransition(EDangoBrawlFsmState.None, list);
+		index = 2;
+		List<EDangoBrawlFsmState> list2 = new List<EDangoBrawlFsmState>(index);
+		CollectionsMarshal.SetCount(list2, index);
+		span = CollectionsMarshal.AsSpan(list2);
+		num = 0;
+		span[num] = EDangoBrawlFsmState.ShopState;
+		num++;
+		span[num] = EDangoBrawlFsmState.LoadingBattle;
+		RegisterTransition(EDangoBrawlFsmState.GameStart, list2);
+		num = 3;
+		List<EDangoBrawlFsmState> list3 = new List<EDangoBrawlFsmState>(num);
+		CollectionsMarshal.SetCount(list3, num);
+		span = CollectionsMarshal.AsSpan(list3);
+		index = 0;
+		span[index] = EDangoBrawlFsmState.FightingState;
+		index++;
+		span[index] = EDangoBrawlFsmState.TrashTalkState;
+		index++;
+		span[index] = EDangoBrawlFsmState.FinalSettle;
+		RegisterTransition(EDangoBrawlFsmState.ShopState, list3);
+		index = 1;
+		List<EDangoBrawlFsmState> list4 = new List<EDangoBrawlFsmState>(index);
+		CollectionsMarshal.SetCount(list4, index);
+		span = CollectionsMarshal.AsSpan(list4);
+		num = 0;
+		span[num] = EDangoBrawlFsmState.FightingState;
+		RegisterTransition(EDangoBrawlFsmState.TrashTalkState, list4);
+		num = 1;
+		List<EDangoBrawlFsmState> list5 = new List<EDangoBrawlFsmState>(num);
+		CollectionsMarshal.SetCount(list5, num);
+		span = CollectionsMarshal.AsSpan(list5);
+		index = 0;
+		span[index] = EDangoBrawlFsmState.FightingState;
+		RegisterTransition(EDangoBrawlFsmState.LoadingBattle, list5);
+		index = 3;
+		List<EDangoBrawlFsmState> list6 = new List<EDangoBrawlFsmState>(index);
+		CollectionsMarshal.SetCount(list6, index);
+		span = CollectionsMarshal.AsSpan(list6);
+		num = 0;
+		span[num] = EDangoBrawlFsmState.RoundSettle;
+		num++;
+		span[num] = EDangoBrawlFsmState.ShopState;
+		num++;
+		span[num] = EDangoBrawlFsmState.FinalSettle;
+		RegisterTransition(EDangoBrawlFsmState.FightingState, list6);
+		num = 2;
+		List<EDangoBrawlFsmState> list7 = new List<EDangoBrawlFsmState>(num);
+		CollectionsMarshal.SetCount(list7, num);
+		span = CollectionsMarshal.AsSpan(list7);
+		index = 0;
+		span[index] = EDangoBrawlFsmState.ShopState;
+		index++;
+		span[index] = EDangoBrawlFsmState.FinalSettle;
+		RegisterTransition(EDangoBrawlFsmState.RoundSettle, list7);
+		index = 1;
+		List<EDangoBrawlFsmState> list8 = new List<EDangoBrawlFsmState>(index);
+		CollectionsMarshal.SetCount(list8, index);
+		span = CollectionsMarshal.AsSpan(list8);
+		num = 0;
+		span[num] = EDangoBrawlFsmState.GameExit;
+		RegisterTransition(EDangoBrawlFsmState.FinalSettle, list8);
+	}
+}

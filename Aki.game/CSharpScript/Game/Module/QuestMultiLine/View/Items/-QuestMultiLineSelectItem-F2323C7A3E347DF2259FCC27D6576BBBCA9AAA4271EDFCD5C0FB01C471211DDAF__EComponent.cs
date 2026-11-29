@@ -1,0 +1,8 @@
+namespace CSharpScript.Game.Module.QuestMultiLine.View.Items;
+
+internal enum _003CQuestMultiLineSelectItem_003EF2323C7A3E347DF2259FCC27D6576BBBCA9AAA4271EDFCD5C0FB01C471211DDAF__EComponent
+{
+	RoleIconTexture,
+	EnsureButton,
+	DescriptionText
+}

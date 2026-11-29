@@ -1,0 +1,7 @@
+internal enum _003CWheelTowerBossAttrItem_003EF55C567629BEFD37C72941518EBA4EAE575A2A40120347B38E3375995293EAA80__EWheelTowerBossAttrItemComponent
+{
+	TexIconAttr,
+	TxtBossName,
+	TagLayout,
+	TagItem
+}

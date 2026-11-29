@@ -1,0 +1,6 @@
+internal enum _003CSurvivorsRewardTabItem_003EF5A250D49CD41CD01C462CF36E3416238F1298479BB5455DC1721C9BE00077C7A__EComponentDefineRewardTab
+{
+	Name,
+	Toggle,
+	RedDot
+}

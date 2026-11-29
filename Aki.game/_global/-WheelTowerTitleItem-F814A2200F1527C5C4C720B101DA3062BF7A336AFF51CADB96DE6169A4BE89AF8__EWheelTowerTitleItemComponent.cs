@@ -1,0 +1,8 @@
+internal enum _003CWheelTowerTitleItem_003EF814A2200F1527C5C4C720B101DA3062BF7A336AFF51CADB96DE6169A4BE89AF8__EWheelTowerTitleItemComponent
+{
+	TextureEndless,
+	TextureNormal,
+	TextTitle,
+	TextureBgEndless,
+	TextureBgNormal
+}

@@ -1,0 +1,5 @@
+internal enum _003CRogueBattleFetterIconItem_003EF8B1CF576FED9F34685969EF04C9293F9CF86228340D2382FFD19707B70FD4AAD__ERogueBattleFetterIconItemDefine
+{
+	SpriteBg,
+	Icon
+}

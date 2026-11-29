@@ -1,0 +1,5 @@
+internal enum _003CWheelTowerSettlementRoundPanel_003EFFCBE21A565C24D6519EB4B465F785F6D5CDEE0A3B955F2DB278CA80E932F8055__EWheelTowerSettlementRoundPanelComponent
+{
+	TxtTitle,
+	TxtValue
+}

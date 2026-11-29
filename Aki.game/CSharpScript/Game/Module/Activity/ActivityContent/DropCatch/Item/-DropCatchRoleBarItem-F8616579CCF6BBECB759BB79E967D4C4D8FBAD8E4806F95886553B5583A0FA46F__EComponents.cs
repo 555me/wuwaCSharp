@@ -1,0 +1,6 @@
+namespace CSharpScript.Game.Module.Activity.ActivityContent.DropCatch.Item;
+
+internal enum _003CDropCatchRoleBarItem_003EF8616579CCF6BBECB759BB79E967D4C4D8FBAD8E4806F95886553B5583A0FA46F__EComponents
+{
+	UISpriteActor
+}
