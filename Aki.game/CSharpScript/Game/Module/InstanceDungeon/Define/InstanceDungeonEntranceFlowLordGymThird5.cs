@@ -1,0 +1,76 @@
+using System;
+using CSharpScript.Game.Ui;
+using CSharpScript.Module.InstanceDungeon;
+using Cysharp.Threading.Tasks;
+
+namespace CSharpScript.Game.Module.InstanceDungeon.Define;
+
+public class InstanceDungeonEntranceFlowLordGymThird5 : InstanceDungeonEntranceFlowBase
+{
+	protected override void OnCreate()
+	{
+		AddStep(() =>
+		{
+			if (LordGymController.Instance.IsInLordGymDungeon())
+			{
+				LordGymDifficultySelectViewParam param = new LordGymDifficultySelectViewParam
+				{
+					LordEntranceSetId = 200104,
+					LordEntranceId = LordGymModel.Instance.EntranceEntityId,
+					IsPlaySpecialSequence = true
+				};
+				TowerController.Instance.ClearAllHatredInTower();
+				UiManager.Instance.OpenView(EUiViewName.LordGymThird5DifficultySelectView, param);
+			}
+			else if (LordGymModel.Instance.SkipBossSelectInFlow)
+			{
+				LordGymModel.Instance.SkipBossSelectInFlow = false;
+				LordGymDifficultySelectViewParam param2 = new LordGymDifficultySelectViewParam
+				{
+					LordEntranceSetId = 200104,
+					LordEntranceId = LordGymModel.Instance.EntranceEntityId,
+					IsPlaySpecialSequence = true
+				};
+				UiManager.Instance.OpenView(EUiViewName.LordGymThird5DifficultySelectView, param2);
+			}
+			else
+			{
+				LordGymLordEntranceSelectViewParam param3 = new LordGymLordEntranceSelectViewParam
+				{
+					EntranceSetId = 200104,
+					IsPlaySpecialSequence = true,
+					NeedBlackScreenAnim = false
+				};
+				UiManager.Instance.OpenView(EUiViewName.LordGymThird5LittleLoadingView, param3);
+			}
+		});
+		AddStep(() =>
+		{
+			FormationController.Instance.OpenBattleTeamView(InstanceDungeonEntranceModel.Instance.InstanceId, isMulti: false, isNeedEntrance: true, isHideTitle: true);
+		});
+		AddStep(() =>
+		{
+			//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+			if (!UiManager.Instance.IsViewOpen(EUiViewName.BattleTeam2DView))
+			{
+				RevertStep();
+			}
+			else
+			{
+				UniTaskExtensions.ContinueWith<bool>(InstanceDungeonEntranceController.Instance.EnterInstanceDungeon(), (Action<bool>)((bool bSuccess) =>
+				{
+					FormationController.Instance.CloseBattleTeamView();
+					if (bSuccess)
+					{
+						Reset();
+					}
+					else
+					{
+						RevertStep();
+					}
+				}));
+			}
+		});
+	}
+}

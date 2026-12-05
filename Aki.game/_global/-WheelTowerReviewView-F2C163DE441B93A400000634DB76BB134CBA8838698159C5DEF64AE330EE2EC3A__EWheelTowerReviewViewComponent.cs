@@ -1,0 +1,7 @@
+internal enum _003CWheelTowerReviewView_003EF2C163DE441B93A400000634DB76BB134CBA8838698159C5DEF64AE330EE2EC3A__EWheelTowerReviewViewComponent
+{
+	TextTitle,
+	ScrollViewResult,
+	ItemResult,
+	BtnConfirm
+}

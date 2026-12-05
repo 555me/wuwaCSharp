@@ -1,0 +1,217 @@
+using System;
+using System.CodeDom.Compiler;
+using System.Collections.Generic;
+using System.Diagnostics;
+using Google.Protobuf;
+using Google.Protobuf.Collections;
+using Google.Protobuf.Reflection;
+
+namespace Aki.Protocol;
+
+[NetMessage(EMessageId.RoverRogueInsListResponse)]
+public sealed class RoverRogueInsListResponse : IMessage<RoverRogueInsListResponse>, IMessage, IEquatable<RoverRogueInsListResponse>, IDeepCloneable<RoverRogueInsListResponse>, IBufferMessage
+{
+	private UnknownFieldSet _unknownFields;
+
+	public const int ErrorCodeFieldNumber = 5;
+
+	private ErrorCode errorCode_;
+
+	public const int ListFieldNumber = 15;
+
+	private static readonly FieldCodec<RoverRogueInsEntry> _repeated_list_codec = FieldCodec.ForMessage<RoverRogueInsEntry>(122u, RoverRogueInsEntry.Parser);
+
+	private readonly RepeatedField<RoverRogueInsEntry> list_ = new RepeatedField<RoverRogueInsEntry>();
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public static MessageDescriptor Descriptor => null;
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	MessageDescriptor IMessage.Descriptor => Descriptor;
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public ErrorCode ErrorCode
+	{
+		get
+		{
+			return errorCode_;
+		}
+		set
+		{
+			errorCode_ = value;
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public RepeatedField<RoverRogueInsEntry> List => list_;
+
+	public static RoverRogueInsListResponse Create()
+	{
+		return new RoverRogueInsListResponse();
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public RoverRogueInsListResponse()
+	{
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public RoverRogueInsListResponse(RoverRogueInsListResponse other)
+		: this()
+	{
+		errorCode_ = other.errorCode_;
+		list_ = other.list_.Clone();
+		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public RoverRogueInsListResponse Clone()
+	{
+		return new RoverRogueInsListResponse(this);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public override bool Equals(object other)
+	{
+		return Equals(other as RoverRogueInsListResponse);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public bool Equals(RoverRogueInsListResponse other)
+	{
+		if (other == null)
+		{
+			return false;
+		}
+		if (other == this)
+		{
+			return true;
+		}
+		if (ErrorCode != other.ErrorCode)
+		{
+			return false;
+		}
+		if (!list_.Equals(other.list_))
+		{
+			return false;
+		}
+		return object.Equals(_unknownFields, other._unknownFields);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public override int GetHashCode()
+	{
+		int num = 1;
+		if (ErrorCode != ErrorCode.Success)
+		{
+			num ^= ErrorCode.GetHashCode();
+		}
+		num ^= ((object)list_).GetHashCode();
+		if (_unknownFields != null)
+		{
+			num ^= ((object)_unknownFields).GetHashCode();
+		}
+		return num;
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public override string ToString()
+	{
+		return GetType().Name;
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public void WriteTo(CodedOutputStream output)
+	{
+		output.WriteRawMessage((IMessage)(object)this);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	void IBufferMessage.InternalWriteTo(ref WriteContext output)
+	{
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteEnum((int)ErrorCode);
+		}
+		list_.WriteTo(ref output, _repeated_list_codec);
+		if (_unknownFields != null)
+		{
+			_unknownFields.WriteTo(ref output);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public int CalculateSize()
+	{
+		int num = 0;
+		if (ErrorCode != ErrorCode.Success)
+		{
+			num += 1 + CodedOutputStream.ComputeEnumSize((int)ErrorCode);
+		}
+		num += list_.CalculateSize(_repeated_list_codec);
+		if (_unknownFields != null)
+		{
+			num += _unknownFields.CalculateSize();
+		}
+		return num;
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public void MergeFrom(RoverRogueInsListResponse other)
+	{
+		if (other != null)
+		{
+			if (other.ErrorCode != ErrorCode.Success)
+			{
+				ErrorCode = other.ErrorCode;
+			}
+			list_.Add((IEnumerable<RoverRogueInsEntry>)other.list_);
+			_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public void MergeFrom(CodedInputStream input)
+	{
+		input.ReadRawMessage((IMessage)(object)this);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	void IBufferMessage.InternalMergeFrom(ref ParseContext input)
+	{
+		uint num;
+		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
+		{
+			switch (num)
+			{
+			default:
+				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+				break;
+			case 40u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 122u:
+				list_.AddEntriesFrom(ref input, _repeated_list_codec);
+				break;
+			}
+		}
+	}
+}

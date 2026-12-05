@@ -1,0 +1,1 @@
+public delegate void THandBookPhantomItemToggleFunction(HandBookCommonItemData handBookCommonItemData, int girdIndex);

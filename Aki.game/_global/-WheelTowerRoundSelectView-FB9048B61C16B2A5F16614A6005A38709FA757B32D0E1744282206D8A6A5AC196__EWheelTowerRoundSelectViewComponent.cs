@@ -1,0 +1,23 @@
+internal enum _003CWheelTowerRoundSelectView_003EFB9048B61C16B2A5F16614A6005A38709FA757B32D0E1744282206D8A6A5AC196__EWheelTowerRoundSelectViewComponent
+{
+	BgEndless,
+	BgNormal,
+	Caption,
+	BtnBattleInfo,
+	BtnSwitchLeft,
+	BtnSwitchRight,
+	TabAttachView,
+	BossSv,
+	BossTemplate,
+	Desc,
+	LevelBuffItem,
+	RoleTeamItem,
+	BestRecord,
+	CurRecord,
+	CostNum,
+	BtnStart,
+	BtnReset,
+	TxtBossRound,
+	RoundTab,
+	TxtConfirm
+}

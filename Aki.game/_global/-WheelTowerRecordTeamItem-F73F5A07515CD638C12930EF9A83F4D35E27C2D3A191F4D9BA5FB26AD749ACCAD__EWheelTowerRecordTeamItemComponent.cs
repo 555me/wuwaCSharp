@@ -1,0 +1,7 @@
+internal enum _003CWheelTowerRecordTeamItem_003EF73F5A07515CD638C12930EF9A83F4D35E27C2D3A191F4D9BA5FB26AD749ACCAD__EWheelTowerRecordTeamItemComponent
+{
+	ToggleRoot,
+	TextNum,
+	TextName,
+	TextScore
+}

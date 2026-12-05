@@ -1,0 +1,7 @@
+namespace CSharpScript.Game.Module.FlagChallenge;
+
+internal enum _003CFlagChallengeAreaStrongholdContainer_003EFC976D171D8C60B8DBD661D12CCDE95C161F99A59E2CD31E2193B82CC0A476A62__EComponentType
+{
+	BgTex,
+	RootItem
+}

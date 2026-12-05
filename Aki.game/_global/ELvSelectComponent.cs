@@ -1,0 +1,28 @@
+public enum ELvSelectComponent
+{
+	TexBg,
+	CaptionItem,
+	PnlEnterQuest,
+	TogLeft,
+	TogRight,
+	TxtLevelNum,
+	TxtLevelFallQua,
+	PnlTeamEquipment,
+	TexDanger,
+	TxtDangerTitle,
+	TexPoint,
+	PnlDangerControl,
+	SprRomanNum,
+	BtnReduce,
+	BtnAdd,
+	SprRomanNum2,
+	TogUseItem,
+	TxtUseItem,
+	TexRight,
+	TxtRight,
+	BtnConfirm,
+	TxtTargetNameTitle,
+	PnlBoZaiTalk,
+	PnlEnterProfit,
+	TxtDesc
+}

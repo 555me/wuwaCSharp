@@ -1,0 +1,5 @@
+internal enum _003CSurvivorsRogueCardComponentRoleItem_003EF1FB08E0EE59A519A52D157D7C16877238CBDCABE962F4D4F35839A7D3A7A292F__EComponents
+{
+	TexIcon,
+	AttributeItem
+}

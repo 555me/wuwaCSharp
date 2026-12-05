@@ -1,0 +1,32 @@
+using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using CSharpScript.Game.Ui;
+using UnrealEngine;
+
+public class PhantomManagerConfigNewElementItem : UiPanelBase
+{
+	private enum EElement
+	{
+		Sprite,
+		Texture
+	}
+
+	protected override void OnRegisterComponent()
+	{
+		int num = 2;
+		List<(int, Type)> list = new List<(int, Type)>(num);
+		CollectionsMarshal.SetCount(list, num);
+		Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
+		int num2 = 0;
+		span[num2] = (0, typeof(UUISprite));
+		num2++;
+		span[num2] = (1, typeof(UUITexture));
+		ComponentRegisterInfos = list;
+	}
+
+	public void Refresh(string path)
+	{
+		SetTextureByPath(path, GetTexture(1));
+	}
+}

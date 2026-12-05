@@ -1,0 +1,6 @@
+internal enum _003CWheelTowerSeasonScoreItem_003EF58E4FBE92EFB64EC9506DB28CA7D0610108BFA96C1B4C7141C74218B75B73696__EWheelTowerSeasonScoreItemComponent
+{
+	RewardItem,
+	FillSprite,
+	TxtPointNum
+}

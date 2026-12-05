@@ -1,0 +1,8 @@
+namespace CSharpScript.Game.Module.RogueBattle;
+
+internal enum _003CRogueBattleRandomEventItem_003EFFC3366902734AA336965BFF6E352B5A119F590CB86FC886D54DD519747174A1C__ERogueBattleRandomEventItemCom
+{
+	ExtendToggle,
+	TxtTitle,
+	TxtDesc
+}

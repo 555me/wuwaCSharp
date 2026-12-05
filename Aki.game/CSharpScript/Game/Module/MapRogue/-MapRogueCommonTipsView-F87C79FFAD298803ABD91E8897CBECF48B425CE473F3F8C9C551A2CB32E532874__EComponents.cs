@@ -1,0 +1,6 @@
+namespace CSharpScript.Game.Module.MapRogue;
+
+internal enum _003CMapRogueCommonTipsView_003EF87C79FFAD298803ABD91E8897CBECF48B425CE473F3F8C9C551A2CB32E532874__EComponents
+{
+	MaskButton
+}

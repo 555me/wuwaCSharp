@@ -1,0 +1,5 @@
+internal enum _003CWheelTowerRoleSelectPanel_003EFBA537B6E74408B329FA247A3279A23F4F8E09CC2FA2C6DD9E7C6D9BCECE69F10__EWheelTowerRoleSelectPanelComponent
+{
+	RoleScrollView,
+	SortFilter
+}

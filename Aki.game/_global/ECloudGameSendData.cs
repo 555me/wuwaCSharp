@@ -1,0 +1,19 @@
+public enum ECloudGameSendData
+{
+	RequestLogin,
+	SDKPay,
+	Share,
+	InitPostWebView,
+	OpenPostWebView,
+	OpenUserCenter,
+	OpenAgreement,
+	OpenPrivacyClause,
+	OpenWebView,
+	OpenCustomerService,
+	RequestGamePadDevice,
+	RequestLoginPreLaunch,
+	ExitGame,
+	SDKCreateRole,
+	SDKLevelUpRole,
+	SDKSelectRole
+}

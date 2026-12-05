@@ -1,0 +1,7 @@
+namespace CSharpScript.Game.Module.Activity.ActivityContent.SpringManor;
+
+internal enum _003CSpringManorBrochureDetailPointItem_003EF4FC2043A1AA096D299944251326492A0167F5F301BFBB4C86F68DD346620AA12__EComponents
+{
+	SprNormal,
+	SprSelected
+}

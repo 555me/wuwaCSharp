@@ -1,0 +1,11 @@
+internal enum _003CSurvivorsTalentTreeAreaItem_003EFDF5BD5C843377C7C6D3F1422C2F5BF9F7C60C5D034F6FC4C65ED479DDDBB826A__EComponentTalentArea
+{
+	SprAreaID,
+	LeftSkillItem,
+	TopLeftSkillItem,
+	TopRightSkillItem,
+	MiddleLeftSkillItem,
+	MiddleRightSkillItem,
+	BottomLeftSkillItem,
+	BottomRightSkillItem
+}

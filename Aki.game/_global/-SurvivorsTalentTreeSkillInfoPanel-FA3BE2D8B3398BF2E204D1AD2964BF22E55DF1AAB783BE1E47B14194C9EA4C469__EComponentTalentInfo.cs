@@ -1,0 +1,19 @@
+internal enum _003CSurvivorsTalentTreeSkillInfoPanel_003EFA3BE2D8B3398BF2E204D1AD2964BF22E55DF1AAB783BE1E47B14194C9EA4C469__EComponentTalentInfo
+{
+	ItemTag,
+	TxtTag,
+	SprIconBg,
+	SprLockBg,
+	SprSkillIcon,
+	TxtSkillName,
+	NodeSkillInfo,
+	TxtSkillInfo,
+	PnlRewardItem,
+	ItemRewardLayout,
+	ItemRewardItem,
+	PnlCost,
+	PnlLockTips,
+	PnlUnLockTips,
+	BtnConfirm,
+	SpriteTag
+}

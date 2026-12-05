@@ -1,0 +1,7 @@
+internal enum _003CWeatherUnlockTipsView_003EF8A9B3C67E67FFE75233853B457083C907EA4122F9402B1B9CC574A216FE12BF9__EComp
+{
+	TopDesc,
+	CenterDesc,
+	BottomDesc,
+	ExitBtn
+}

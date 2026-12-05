@@ -1,0 +1,9 @@
+namespace CSharpScript.Game.Module.Activity.ActivityContent.UniversalActivity;
+
+internal enum _003CActivitySubViewUniversal_003EFFFAB7827B7B543D01F60FCEA0C5EA5B84C6B4DE681C7A746646153F6F2EB278B__EComponents
+{
+	TitleItem,
+	DescriptionItem,
+	RewardListItem,
+	FunctionArea
+}

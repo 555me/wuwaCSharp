@@ -1,0 +1,553 @@
+using System;
+using System.Collections.Generic;
+using Aki.Config;
+using Aki.Protocol;
+using CSharpScript.Game.Common.Event;
+using CSharpScript.Game.Module.Functional;
+using CSharpScript.Game.Module.RecallQuest.Model;
+using CSharpScript.Game.Module.SkillButtonUi;
+using CSharpScript.Game.NewWorld.Character.Common.Component.Explore;
+using CSharpScript.Game.Ui;
+using Google.Protobuf;
+using Google.Protobuf.Collections;
+
+[Controller(0)]
+public class RouletteController : UiControllerBase
+{
+	private static RouletteController? _Instance;
+
+	public static RouletteController Instance => _Instance;
+
+	protected override bool OnInit()
+	{
+		InputManager.Instance.RegisterOpenViewFunc(EUiViewName.PhantomExploreSetView, OpenView);
+		return true;
+	}
+
+	private void OpenView()
+	{
+		Instance.OpenAssemblyView();
+	}
+
+	protected override void OnRegisterNetEvent()
+	{
+		Net.Instance.Register((ENotifyMessageId)17772, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		{
+			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0007: Expected Obj, but got Unknown
+			VisionExploreSkillNotify val = (VisionExploreSkillNotify)msg;
+			if (val != null)
+			{
+				Log.Instance.Info((ELogModule)59, (ELogAuthor)38, "推送探索技能设置更新信息", default(ReadOnlySpan<(string, object)>));
+				int exploreSkill = val.ExploreSkill;
+				RecallQuestModel instance = RecallQuestModel.Instance;
+				if (instance.IsInRecallInstance())
+				{
+					instance.RecallExploreSkillRevision++;
+					if (!GameModeModel.Instance.WorldDone)
+					{
+						instance.CacheRecallExploreSkillId = exploreSkill;
+						Log.Instance.Info((ELogModule)106, (ELogAuthor)28, "缓存回顾探索技能，等待替换轮盘初始化", new ReadOnlySpan<(string, object)>(("SkillId", (object)exploreSkill)));
+						return;
+					}
+				}
+				CharacterExploreModel.Instance.SetDefaultExploreSkillId(exploreSkill);
+				RouletteModel.Instance.CurrentExploreSkillId = exploreSkill;
+			}
+		}));
+		Net.Instance.Register((ENotifyMessageId)25728, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		{
+			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0007: Expected Obj, but got Unknown
+			ExploreSkillRouletteUpdateNotify val = (ExploreSkillRouletteUpdateNotify)msg;
+			if (val != null)
+			{
+				Log.Instance.Info((ELogModule)59, (ELogAuthor)38, "推送当前轮盘保存的数据", default(ReadOnlySpan<(string, object)>));
+				RouletteModel.Instance.UpdateRouletteData((IReadOnlyList<ExploreSkillRoulette>)val.RouletteInfo);
+			}
+		}));
+		Net.Instance.Register((ENotifyMessageId)26462, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		{
+			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0007: Expected Obj, but got Unknown
+			ExploreToolUpdateNotify val = (ExploreToolUpdateNotify)msg;
+			if (val != null)
+			{
+				Log.Instance.Info((ELogModule)59, (ELogAuthor)38, "推送探索技能解锁", new ReadOnlySpan<(string, object)>(("Id", (object)val.SkillId)));
+				RouletteModel.Instance.UnlockExploreSkill(val.SkillId);
+			}
+		}));
+		Net.Instance.Register((ENotifyMessageId)23555, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		{
+			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0007: Expected Obj, but got Unknown
+			ExploreToolAllNotify val = (ExploreToolAllNotify)msg;
+			if (val == null)
+			{
+				return;
+			}
+			Log.Instance.Info((ELogModule)59, (ELogAuthor)38, "推送所有已解锁的探索技能及当前装备的探索技能", default(ReadOnlySpan<(string, object)>));
+			RouletteModel.Instance.CreateAllUnlockExploreSkill((IEnumerable<int>)val.SkillList);
+			RouletteModel.Instance.CurrentExploreSkillId = val.ExploreSkill;
+			RepeatedField<int> newUnlock = val.NewUnlock;
+			Log.Instance.Info((ELogModule)59, (ELogAuthor)38, "新解锁探索技能", new ReadOnlySpan<(string, object)>(("NewUnlock", (object)newUnlock)));
+			foreach (int item in newUnlock)
+			{
+				RouletteModel.Instance.UnlockExploreSkill(item);
+			}
+		}));
+	}
+
+	protected override void OnUnRegisterNetEvent()
+	{
+		Net.Instance.UnRegister((ENotifyMessageId)17772);
+		Net.Instance.UnRegister((ENotifyMessageId)25728);
+		Net.Instance.UnRegister((ENotifyMessageId)26462);
+		Net.Instance.UnRegister((ENotifyMessageId)23555);
+	}
+
+	protected override void OnAddEvents()
+	{
+		EventSystem.Instance.Add<int, int, bool>(EEventName.CharUseSkill, OnCharUseExploreSkill);
+		EventSystem.Instance.Add<int, int>(EEventName.OnItemUse, OnRefreshExploreSkillButton);
+		EventSystem.Instance.Add<int, long, int>(EEventName.OnUseBuffItem, OnUseBuffItem);
+		EventSystem.Instance.Add<ERouletteExploreId, int>(EEventName.OnMapExploreToolPlaceNumUpdated, OnMapExploreToolPlaceNumUpdated);
+		EventSystem.Instance.Add(EEventName.OnRefreshTempFishingPointNum, (Action)OnRefreshTempFishingPointNum);
+		EventSystem.Instance.Add<int, int>(EEventName.OnCommonItemCountAnyChange, OnCommonItemCountAnyChange);
+	}
+
+	protected override void OnRemoveEvents()
+	{
+		EventSystem.Instance.Remove<int, int, bool>(EEventName.CharUseSkill, OnCharUseExploreSkill);
+		EventSystem.Instance.Remove(EEventName.OnItemUse, (Delegate)new _003C_003Ef__AnonymousDelegate8<int, int>(OnRefreshExploreSkillButton));
+		EventSystem.Instance.Remove(EEventName.OnUseBuffItem, (Delegate)new Action<int, long, int>(OnUseBuffItem));
+		EventSystem.Instance.Remove(EEventName.OnMapExploreToolPlaceNumUpdated, (Delegate)new Action<ERouletteExploreId, int>(OnMapExploreToolPlaceNumUpdated));
+		EventSystem.Instance.Remove(EEventName.OnRefreshTempFishingPointNum, (Action)OnRefreshTempFishingPointNum);
+		EventSystem.Instance.Remove(EEventName.OnCommonItemCountAnyChange, (Delegate)new Action<int, int>(OnCommonItemCountAnyChange));
+	}
+
+	public void ApplyCachedRecallExploreSkill()
+	{
+		RecallQuestModel instance = RecallQuestModel.Instance;
+		int? cacheRecallExploreSkillId = instance.CacheRecallExploreSkillId;
+		if (cacheRecallExploreSkillId.HasValue)
+		{
+			CharacterExploreModel.Instance.SetDefaultExploreSkillId(cacheRecallExploreSkillId.Value);
+			RouletteModel.Instance.CurrentExploreSkillId = cacheRecallExploreSkillId.Value;
+			instance.CacheRecallExploreSkillId = null;
+			Log.Instance.Info((ELogModule)106, (ELogAuthor)28, "替换轮盘初始化完成，应用回顾探索技能", new ReadOnlySpan<(string, object)>(("SkillId", (object)cacheRecallExploreSkillId.Value)));
+		}
+	}
+
+	public void ExploreSkillSetRequest(int skillId, Action<bool>? callBack = null, bool autoChange = false)
+	{
+		//IL_016e: Unknown result type (might be due to invalid IL or missing references)
+		RecallQuestModel recallModel = RecallQuestModel.Instance;
+		if (recallModel.CacheRecallExploreSkillId.HasValue)
+		{
+			callBack?.Invoke(obj: false);
+			return;
+		}
+		int recallSkillRevision = recallModel.RecallExploreSkillRevision;
+		if (!Instance.CheckCanExploreSkillEquip(skillId))
+		{
+			callBack?.Invoke(obj: false);
+			return;
+		}
+		RouletteListDataBase currentRouletteListData = RouletteModel.Instance.GetCurrentExploreRouletteListData();
+		if (!currentRouletteListData.IsExploreSkillIdAllowEquip(skillId))
+		{
+			callBack?.Invoke(obj: false);
+			return;
+		}
+		List<int> onSettingList = RouletteModel.Instance.OnSettingExploreSkillIdList;
+		int? num = ((onSettingList.Count > 0) ? new int?(onSettingList[onSettingList.Count - 1]) : ((int?)null));
+		if (!num.HasValue && RouletteModel.Instance.CurrentExploreSkillId == skillId)
+		{
+			callBack?.Invoke(obj: false);
+			return;
+		}
+		if (num == skillId)
+		{
+			callBack?.Invoke(obj: false);
+			return;
+		}
+		RouletteModel.Instance.OnSettingExploreSkillIdList.Add(skillId);
+		VisionExploreSkillSetRequest val = VisionExploreSkillSetRequest.Create();
+		val.SkillId = skillId;
+		val.IsAutoChange = autoChange;
+		val.RouletteType = RouletteDefine.rouletteTypeDefine[currentRouletteListData.RouletteType];
+		Log instance = Log.Instance;
+		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+		buffer[0] = ("skillId", skillId);
+		buffer[1] = ("RouletteType", currentRouletteListData.RouletteType);
+		instance.Info((ELogModule)59, (ELogAuthor)38, "请求设置探索技能", (ReadOnlySpan<(string, object)>)buffer);
+		Net.Instance.Call((ERequestMessageId)16974, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		{
+			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0007: Expected Obj, but got Unknown
+			//IL_005c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
+			VisionExploreSkillSetResponse val2 = (VisionExploreSkillSetResponse)msg;
+			if (onSettingList.Count > 0)
+			{
+				onSettingList.RemoveAt(0);
+			}
+			if (recallSkillRevision != recallModel.RecallExploreSkillRevision)
+			{
+				callBack?.Invoke(obj: false);
+			}
+			else if (val2 == null)
+			{
+				callBack?.Invoke(obj: false);
+			}
+			else if ((int)val2.ErrCode == 0)
+			{
+				RouletteModel.Instance.CurrentExploreSkillId = val2.SkillId;
+				currentRouletteListData.EquipExploreSkillIdServer = val2.SkillId;
+				callBack?.Invoke(obj: true);
+			}
+			else
+			{
+				callBack?.Invoke(obj: false);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 18378);
+			}
+		}), 0);
+	}
+
+	public void SaveRouletteDataRequest(IRouletteListSaveData rouletteListData, Action<bool>? callback = null)
+	{
+		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+		ExploreSkillRouletteSetRequest val = ExploreSkillRouletteSetRequest.Create();
+		ExploreSkillRoulette val2 = ExploreSkillRoulette.Create();
+		val2.SkillIds.AddRange((IEnumerable<int>)rouletteListData.RouletteIdList);
+		val2.ExtraItemId = rouletteListData.ExtraItemId;
+		val2.ExploreSkill = rouletteListData.EquipExploreSkillId;
+		val.SkillRoulette = val2;
+		val.RouletteType = RouletteDefine.rouletteTypeDefine[rouletteListData.RouletteType];
+		Net.Instance.Call((ERequestMessageId)15609, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		{
+			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0007: Expected Obj, but got Unknown
+			//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0042: Expected I4, but got Unknown
+			ExploreSkillRouletteSetResponse val3 = (ExploreSkillRouletteSetResponse)msg;
+			if (val3 == null)
+			{
+				callback?.Invoke(obj: false);
+			}
+			else if ((int)val3.ErrCode == 0)
+			{
+				if (val3.SkillRoulette != null)
+				{
+					RouletteModel.Instance.UpdateRouletteDataByType((int)val3.RouletteType, val3.SkillRoulette);
+				}
+				callback?.Invoke(obj: true);
+			}
+			else
+			{
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrCode, 27182);
+				callback?.Invoke(obj: false);
+			}
+		}), 0);
+	}
+
+	public void SaveExploreRouletteExtraItemId(int equipItemId, Action<bool>? callback = null)
+	{
+		if (RouletteModel.Instance.RouletteListDataMap.TryGetValue(ERouletteType.Explore, out RouletteListDataBase value) && value is RouletteListDataExplore rouletteListDataExplore)
+		{
+			rouletteListDataExplore.GetExtraItemIdProxy().SetExtraItemId(equipItemId, callback);
+		}
+	}
+
+	public bool TrySetExtraItemIdForReplace(int equipItemId)
+	{
+		return (RouletteModel.Instance.RouletteListDataMap[ERouletteType.Explore] as RouletteListDataExplore)?.SetExtraItemIdReplace(equipItemId) ?? false;
+	}
+
+	public void FunctionOpenRequest(int funcId)
+	{
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
+		if (funcId == 0)
+		{
+			return;
+		}
+		Nullable funcDataByFuncId = RouletteModel.Instance.GetFuncDataByFuncId(funcId);
+		if (funcDataByFuncId.HasValue)
+		{
+			Log instance = Log.Instance;
+			FuncMenuWheel value = funcDataByFuncId.Value;
+			(string, object) reference = ("Function Id", value.UnlockCondition);
+			instance.Info((ELogModule)59, (ELogAuthor)38, "轮盘请求打开界面", new ReadOnlySpan<(string, object)>(in reference));
+			value = funcDataByFuncId.Value;
+			if (value.UnlockCondition > 0)
+			{
+				FunctionController instance2 = FunctionController.Instance;
+				value = funcDataByFuncId.Value;
+				instance2.OpenFunctionRelateView((EFunctionType)value.UnlockCondition);
+			}
+			else
+			{
+				value = funcDataByFuncId.Value;
+				RouletteFunctionOpenController.OpenRelateView((ERouletteFuncId)value.FuncId);
+			}
+		}
+	}
+
+	public void EquipItemSetRequest(int itemId, Action<bool>? callBack = null, EExploreSkillLayer layer = EExploreSkillLayer.Roulette)
+	{
+		if (RouletteModel.Instance.IsEquipItemSelectOn)
+		{
+			RefreshExploreSkillButton();
+			return;
+		}
+		CharacterExploreModel.Instance.SetExploreSkillId(3001, layer, "EquipItemSetRequest");
+		Instance.ExploreSkillSetRequest(3001, callBack);
+	}
+
+	private void OnMapExploreToolPlaceNumUpdated(ERouletteExploreId phantomSkillId, int placeNum)
+	{
+		if (RouletteModel.Instance.CurrentExploreSkillId == (int)phantomSkillId)
+		{
+			RefreshExploreSkillButton();
+		}
+	}
+
+	private void OnRefreshTempFishingPointNum()
+	{
+		if (RouletteModel.Instance.CurrentExploreSkillId == 1018)
+		{
+			RefreshExploreSkillButton();
+		}
+	}
+
+	public static void RefreshExploreSkillButton()
+	{
+		EventSystem.Instance.Emit(EEventName.OnChangeSelectedExploreId);
+		EventSystem.Instance.Emit(EEventName.OnSkillButtonSkillIdRefresh, ESkillButtonType.幻象1);
+		Log.Instance.Info((ELogModule)59, (ELogAuthor)38, "刷新探索技能按钮表现", default(ReadOnlySpan<(string, object)>));
+	}
+
+	private void OnCommonItemCountAnyChange(int configId, int count)
+	{
+		Instance.OnRefreshExploreSkillButton(configId);
+		int currentExploreSkillId = RouletteModel.Instance.CurrentExploreSkillId;
+		if (!RouletteModel.Instance.UnlockExploreSkillDataMap.TryGetValue(currentExploreSkillId, out var value))
+		{
+			return;
+		}
+		Dictionary<int, int> dictionary = value.Cost();
+		if (dictionary == null || dictionary.Count <= 0)
+		{
+			return;
+		}
+		using Dictionary<int, int>.KeyCollection.Enumerator enumerator = dictionary.Keys.GetEnumerator();
+		if (enumerator.MoveNext() && enumerator.Current == configId)
+		{
+			RefreshExploreSkillButton();
+		}
+	}
+
+	private void OnUseBuffItem(int configId, long l, int arg3)
+	{
+		OnRefreshExploreSkillButton(configId);
+	}
+
+	private void OnRefreshExploreSkillButton(int configId, int _ = 0)
+	{
+		int currentEquipItemId = RouletteModel.Instance.CurrentEquipItemId;
+		if (configId == currentEquipItemId)
+		{
+			if (InventoryModel.Instance.GetItemCountByConfigId(configId) == 0)
+			{
+				Instance.SaveExploreRouletteExtraItemId(0);
+			}
+			else
+			{
+				RefreshExploreSkillButton();
+			}
+		}
+	}
+
+	private void OnCharUseExploreSkill(int entityId, int skillId, bool isAutonomousProxy)
+	{
+		RouletteExploreSkillController.Instance.UseExploreSkillId(entityId, skillId);
+	}
+
+	public void OnUseEquipItem()
+	{
+		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+		int currentEquipItemId = RouletteModel.Instance.CurrentEquipItemId;
+		if (!RouletteModel.Instance.IsEquipItemSelectOn)
+		{
+			return;
+		}
+		if (SpecialItemController.Instance.IsSpecialItem(currentEquipItemId))
+		{
+			Nullable config = SpecialItemConfig.Instance.GetConfig(currentEquipItemId);
+			if (!config.HasValue)
+			{
+				return;
+			}
+			if (GameModeController.Instance.IsInInstance())
+			{
+				SpecialItem value = config.Value;
+				if (!value.UseInstance)
+				{
+					ScrollingTipsController.Instance.ShowTipsById("CanNotUseInstance");
+					return;
+				}
+			}
+			InventoryController.Instance.RequestItemUse(currentEquipItemId, 1);
+			Log.Instance.Info((ELogModule)59, (ELogAuthor)38, "请求使用特殊道具", new ReadOnlySpan<(string, object)>(("道具Id", (object)currentEquipItemId)));
+			RouletteModel.Instance.SendExploreToolItemUseLogData(currentEquipItemId);
+			return;
+		}
+		if (BuffItemConfig.Instance.IsBuffItem(currentEquipItemId))
+		{
+			SceneTeamItem getCurrentTeamItem = SceneTeamModel.Instance.GetCurrentTeamItem;
+			if (getCurrentTeamItem == null)
+			{
+				return;
+			}
+			ItemUseLogic.TryUseBuffItem(currentEquipItemId, 1, isDirect: true, getCurrentTeamItem.GetConfigId);
+		}
+		else
+		{
+			InventoryController.Instance.TryUseItem(currentEquipItemId);
+		}
+		Log.Instance.Info((ELogModule)59, (ELogAuthor)38, "请求使用普通道具", new ReadOnlySpan<(string, object)>(("道具Id", (object)currentEquipItemId)));
+		RouletteModel.Instance.SendExploreToolItemUseLogData(currentEquipItemId);
+	}
+
+	public void OpenEmptyTips()
+	{
+		ConfirmBoxDataNew confirmBoxDataNew = new ConfirmBoxDataNew(EConfirmBoxConfigId.ExploreSkillEmptyEquipItemTips);
+		confirmBoxDataNew.FunctionMap.Add(2, () =>
+		{
+			Instance.OpenAssemblyView(ERouletteType.Explore, 7, 3001);
+		});
+		ConfirmBoxController.Instance.ShowConfirmBoxNew(confirmBoxDataNew);
+	}
+
+	protected override void OnAddOpenViewCheckFunction()
+	{
+		UiManager.Instance.AddOpenViewCheckFunction(EUiViewName.PhantomExploreView, CanOpenView, "RouletteController.CanOpenView");
+		UiManager.Instance.AddOpenViewCheckFunction(EUiViewName.PhantomExploreSetView, CanOpenSetView, "RouletteController.CanOpenSetView");
+	}
+
+	protected override void OnRemoveOpenViewCheckFunction()
+	{
+		UiManager.Instance.RemoveOpenViewCheckFunction(EUiViewName.PhantomExploreView, CanOpenView);
+		UiManager.Instance.RemoveOpenViewCheckFunction(EUiViewName.PhantomExploreSetView, CanOpenSetView);
+	}
+
+	private bool CanOpenView(EUiViewName viewName, object param)
+	{
+		EntityHandle getCurrentEntity = SceneTeamModel.Instance.GetCurrentEntity;
+		if (getCurrentEntity == null || getCurrentEntity.Entity == null)
+		{
+			return false;
+		}
+		return (param as RouletteMainViewProxyBase)?.CanOpenView() ?? false;
+	}
+
+	private bool CanOpenSetView(EUiViewName viewName, object param)
+	{
+		EntityHandle getCurrentEntity = SceneTeamModel.Instance.GetCurrentEntity;
+		if (getCurrentEntity == null || getCurrentEntity.Entity == null)
+		{
+			return false;
+		}
+		return (param as RouletteAssemblyViewProxy)?.CanOpenView() ?? false;
+	}
+
+	public RouletteMainViewProxyBase GetCurrentRouletteMainViewProxy()
+	{
+		return RouletteModel.Instance.GetCurrentExploreRouletteListData().GetRouletteMainViewProxy();
+	}
+
+	public void OpenRouletteMainView(RouletteMainViewProxyBase viewProxy)
+	{
+		UiManager.Instance.OpenView(EUiViewName.PhantomExploreView, viewProxy);
+	}
+
+	public bool OpenAssemblyView(ERouletteType type = ERouletteType.Explore, int? selectIndex = null, int? endSwitchSkillId = null, int? selectGridId = null, bool locateEquippableSpecialItem = false)
+	{
+		if (UiManager.Instance.IsViewOpen(EUiViewName.PhantomExploreSetView))
+		{
+			return false;
+		}
+		RouletteAssemblyViewProxy rouletteAssemblyViewProxy = new RouletteAssemblyViewProxy();
+		rouletteAssemblyViewProxy.OpenParam = new RouletteAssemblyOpenParam
+		{
+			RouletteType = type,
+			SelectGridId = selectGridId,
+			SelectGridIndex = selectIndex,
+			EndSwitchSkillId = (ERouletteExploreId?)endSwitchSkillId,
+			LocateEquippableSpecialItem = locateEquippableSpecialItem
+		};
+		UiManager.Instance.OpenView(EUiViewName.PhantomExploreSetView, rouletteAssemblyViewProxy);
+		return false;
+	}
+
+	public bool CheckCanExploreSkillEquip(int exploreSkillId)
+	{
+		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+		Nullable exploreConfigById = RouletteConfig.Instance.GetExploreConfigById(exploreSkillId);
+		if (!exploreConfigById.HasValue)
+		{
+			return false;
+		}
+		if (exploreSkillId == 3001 && RouletteModel.Instance.CurrentEquipItemId == 0)
+		{
+			return false;
+		}
+		ExploreTools value = exploreConfigById.Value;
+		return value.CanEquip;
+	}
+
+	public static RouletteController GetOrCreateInstance()
+	{
+		if (_Instance == null)
+		{
+			CreateInstance();
+		}
+		return _Instance;
+	}
+
+	public static bool CreateInstance()
+	{
+		if (_Instance != null)
+		{
+			return true;
+		}
+		_Instance = new RouletteController();
+		return true;
+	}
+
+	public static void CreateStaticDefaultValue()
+	{
+	}
+
+	public static void ResetStaticDefaultValue()
+	{
+		_Instance = null;
+	}
+
+	static RouletteController()
+	{
+		StaticVariableRegister.RegisterAndExecute((Action)CreateStaticDefaultValue, (Action)ResetStaticDefaultValue);
+	}
+}

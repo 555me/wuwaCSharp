@@ -1,0 +1,6 @@
+internal enum _003CSurvivorsRogueCardComponentEvolveBond_003EFC2FA1347ABCD38E0B971F392DA1DA50942EEF17DAAD9223B8A3524CE1DE0E8B9__EComponents
+{
+	AttributeItem1,
+	AttributeItem2,
+	TxtEvolve
+}

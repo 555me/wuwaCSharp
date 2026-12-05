@@ -1,0 +1,6 @@
+internal enum _003CWheelTowerBossHandBookModeItem_003EF329CC12B6414476D6CD089EC5127B9B5B09B96B0C415C9E196371689C8C72F60__EWheelTowerBossHandBookModeItemComponent
+{
+	TogItem,
+	TxtTitle,
+	RedDotItem
+}

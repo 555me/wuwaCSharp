@@ -1,0 +1,7 @@
+internal enum _003CWheelTowerSeasonScoreProgressItem_003EF0F389F2CB8EC68ED91616833AFB70839CE7C40A7AE2FDBF9E4E74B49F2A3626A__EWheelTowerSeasonScoreProgressItemComponent
+{
+	TxtScore,
+	TxtTitle,
+	ScoreRewardLayout,
+	ScoreRewardItem
+}

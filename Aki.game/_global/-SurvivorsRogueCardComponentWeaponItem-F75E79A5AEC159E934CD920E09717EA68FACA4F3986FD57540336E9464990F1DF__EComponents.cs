@@ -1,0 +1,6 @@
+internal enum _003CSurvivorsRogueCardComponentWeaponItem_003EF75E79A5AEC159E934CD920E09717EA68FACA4F3986FD57540336E9464990F1DF__EComponents
+{
+	TexQuality,
+	TexIcon,
+	AttributeItem
+}

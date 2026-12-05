@@ -1,0 +1,3 @@
+public class RedDotActivityRegressBp : RedDotBase
+{
+}

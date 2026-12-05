@@ -1,0 +1,10 @@
+internal enum _003CWuWuLogisticsActivitySubView_003EF892D6033A4F8CC1D619DA8E364628F01919E82C6DF16F1438BB21EB1178465FC__EComponents
+{
+	UiItemComActivityTitle,
+	UiItemComActivityDescript,
+	TxtProgressValue,
+	UiItemComActivityReward,
+	UiItemComActivityBottomGuide,
+	PnlAactivedB,
+	BtnConfirmB
+}

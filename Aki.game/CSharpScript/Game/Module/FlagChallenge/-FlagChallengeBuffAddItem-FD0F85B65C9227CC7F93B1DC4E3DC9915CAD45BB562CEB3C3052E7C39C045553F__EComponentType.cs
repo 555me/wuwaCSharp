@@ -1,0 +1,8 @@
+namespace CSharpScript.Game.Module.FlagChallenge;
+
+internal enum _003CFlagChallengeBuffAddItem_003EFD0F85B65C9227CC7F93B1DC4E3DC9915CAD45BB562CEB3C3052E7C39C045553F__EComponentType
+{
+	TextureIcon,
+	TxtName,
+	TxtValue
+}

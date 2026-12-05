@@ -1,0 +1,22 @@
+public enum EItemChatComponent
+{
+	TxtTime,
+	TexHeadIcon,
+	TxtPlayerName,
+	PhraseChatItem,
+	TxtChat,
+	ItemError,
+	TexChatEmoji,
+	InputtingItem,
+	BtnChatPic,
+	TexChatPic,
+	SpriteChatDialog,
+	TxtPlayerNameUnDefaultBg,
+	VoiceRedDot,
+	VoiceIcon,
+	VoiceTxtLoadingPanel,
+	VoiceTxtLoadingIcon,
+	VoiceTxt,
+	BtnAudio,
+	BtnInfo
+}

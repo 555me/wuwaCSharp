@@ -1,0 +1,6 @@
+namespace CSharpScript.Game.Module.Activity.ActivityContent.FeiXue;
+
+internal enum _003CFeiXueCheckDetailItem_003EFA55820763EF08F3E5E7A256F0F30396E5DC8E684CF6E300EBB53C430855CD06C__EComponents
+{
+	BtnTxt
+}

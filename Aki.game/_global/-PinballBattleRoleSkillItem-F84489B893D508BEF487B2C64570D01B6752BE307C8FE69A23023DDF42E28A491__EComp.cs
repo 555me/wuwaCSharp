@@ -1,0 +1,21 @@
+internal enum _003CPinballBattleRoleSkillItem_003EF84489B893D508BEF487B2C64570D01B6752BE307C8FE69A23023DDF42E28A491__EComp
+{
+	TexRoleHead,
+	BtnSkill,
+	BgDead,
+	IconDead,
+	BgNormal,
+	IconNormal,
+	BgCharge,
+	IconCharge,
+	BuffLayout,
+	BuffItem,
+	BuffMore,
+	HpBar,
+	ChargeBar,
+	EmptyPanel,
+	ActivePanel,
+	TexHpBar,
+	SprSkillIconNor,
+	SprSkillIconCharge
+}

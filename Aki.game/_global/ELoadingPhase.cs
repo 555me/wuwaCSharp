@@ -1,0 +1,24 @@
+public enum ELoadingPhase
+{
+	None,
+	Finished,
+	Start,
+	OpenLoadingStart,
+	OpenLoadingEnd,
+	OpenLevelStart,
+	OpenLevelEnd,
+	PreloadStart,
+	PreloadEnd,
+	SetDataLayerAndLoadSubLevelStart,
+	SetDataLayerAndLoadSubLevelEnd,
+	CheckVoxelStreamingStart,
+	CheckVoxelStreamingEnd,
+	CheckStreamingStart,
+	CheckStreamingEnd,
+	CreateEntityStart,
+	CreateEntityEnd,
+	WorldDoneStart,
+	WorldDoneEnd,
+	CloseLoadingStart,
+	CloseLoadingEnd
+}

@@ -1,0 +1,8 @@
+namespace CSharpScript.Game.Module.Activity.ActivityContent.DropCatch.Item;
+
+internal enum _003CDropCatchRoleDetailLockItem_003EFC93870F41CE093D9091A9F32BE0124E85F806240DFD48506EA9FDD1AEFAC776D__ELockComponent
+{
+	LockSprite,
+	LockDescriptionText,
+	FunctionButton
+}

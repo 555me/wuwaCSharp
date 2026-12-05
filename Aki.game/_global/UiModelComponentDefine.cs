@@ -1,0 +1,217 @@
+using System;
+using System.Collections.Generic;
+
+public class UiModelComponentDefine : IStaticVariableResetter
+{
+	private static Dictionary<Type, UiModelComponentHandler>? _handlers;
+
+	public static Dictionary<Type, UiModelComponentHandler> Handlers => _handlers;
+
+	static UiModelComponentDefine()
+	{
+		StaticVariableRegister.RegisterAndExecute((Action)CreateStaticDefaultValue, (Action)ResetStaticDefaultValue);
+	}
+
+	private static T HandlerImp<T>(UiModelBase model) where T : UiModelComponentBase, new()
+	{
+		T val = new T();
+		val.Create(model);
+		return val;
+	}
+
+	public static void CreateStaticDefaultValue()
+	{
+		_handlers = new Dictionary<Type, UiModelComponentHandler>
+		{
+			{
+				typeof(UiModelDataComponent),
+				HandlerImp<UiModelDataComponent>
+			},
+			{
+				typeof(UiModelActorComponent),
+				HandlerImp<UiModelActorComponent>
+			},
+			{
+				typeof(UiModelLoadComponent),
+				HandlerImp<UiModelLoadComponent>
+			},
+			{
+				typeof(UiModelLoadingIconComponent),
+				HandlerImp<UiModelLoadingIconComponent>
+			},
+			{
+				typeof(UiModelEffectComponent),
+				HandlerImp<UiModelEffectComponent>
+			},
+			{
+				typeof(UiModelRenderingMaterialComponent),
+				HandlerImp<UiModelRenderingMaterialComponent>
+			},
+			{
+				typeof(UiModelAnsControllerComponent),
+				HandlerImp<UiModelAnsControllerComponent>
+			},
+			{
+				typeof(UiModelTagComponent),
+				HandlerImp<UiModelTagComponent>
+			},
+			{
+				typeof(UiModelFadeComponent),
+				HandlerImp<UiModelFadeComponent>
+			},
+			{
+				typeof(UiModelRotateComponent),
+				HandlerImp<UiModelRotateComponent>
+			},
+			{
+				typeof(UiModelInputDataComponent),
+				HandlerImp<UiModelInputDataComponent>
+			},
+			{
+				typeof(UiModelControlRotateComponent),
+				HandlerImp<UiModelControlRotateComponent>
+			},
+			{
+				typeof(UiModelAnimationComponent),
+				HandlerImp<UiModelAnimationComponent>
+			},
+			{
+				typeof(UiModelBuffComponent),
+				HandlerImp<UiModelBuffComponent>
+			},
+			{
+				typeof(UiModelMorphComponent),
+				HandlerImp<UiModelMorphComponent>
+			},
+			{
+				typeof(UiRoleDataComponent),
+				HandlerImp<UiRoleDataComponent>
+			},
+			{
+				typeof(UiFormationRoleDataComponent),
+				HandlerImp<UiFormationRoleDataComponent>
+			},
+			{
+				typeof(UiRoleLoadComponent),
+				HandlerImp<UiRoleLoadComponent>
+			},
+			{
+				typeof(UiFormationRoleLoadComponent),
+				HandlerImp<UiFormationRoleLoadComponent>
+			},
+			{
+				typeof(UiRoleMorphComponent),
+				HandlerImp<UiRoleMorphComponent>
+			},
+			{
+				typeof(UiRoleStateMachineComponent),
+				HandlerImp<UiRoleStateMachineComponent>
+			},
+			{
+				typeof(UiRoleWeaponComponent),
+				HandlerImp<UiRoleWeaponComponent>
+			},
+			{
+				typeof(UiRoleHuluComponent),
+				HandlerImp<UiRoleHuluComponent>
+			},
+			{
+				typeof(UiRoleEyeHighLightComponent),
+				HandlerImp<UiRoleEyeHighLightComponent>
+			},
+			{
+				typeof(UiRoleHuluLightSequenceComponent),
+				HandlerImp<UiRoleHuluLightSequenceComponent>
+			},
+			{
+				typeof(UiRoleBuffComponent),
+				HandlerImp<UiRoleBuffComponent>
+			},
+			{
+				typeof(UiWeaponDataComponent),
+				HandlerImp<UiWeaponDataComponent>
+			},
+			{
+				typeof(UiWeaponLevelMaterialComponent),
+				HandlerImp<UiWeaponLevelMaterialComponent>
+			},
+			{
+				typeof(UiDangoLoadComponent),
+				HandlerImp<UiDangoLoadComponent>
+			},
+			{
+				typeof(UiDangoDataComponent),
+				HandlerImp<UiDangoDataComponent>
+			},
+			{
+				typeof(UiDangoOddsComponent),
+				HandlerImp<UiDangoOddsComponent>
+			},
+			{
+				typeof(UiDangoStateMachineComponent),
+				HandlerImp<UiDangoStateMachineComponent>
+			},
+			{
+				typeof(UiAbyssDangoLoadComponent),
+				HandlerImp<UiAbyssDangoLoadComponent>
+			},
+			{
+				typeof(UiDangoCollisionComponent),
+				HandlerImp<UiDangoCollisionComponent>
+			},
+			{
+				typeof(UiDangoMaterialChangeComponent),
+				HandlerImp<UiDangoMaterialChangeComponent>
+			},
+			{
+				typeof(UiHuluSkinDataComponent),
+				HandlerImp<UiHuluSkinDataComponent>
+			},
+			{
+				typeof(UiMotorDataComponent),
+				HandlerImp<UiMotorDataComponent>
+			},
+			{
+				typeof(UiMotorLoadComponent),
+				HandlerImp<UiMotorLoadComponent>
+			},
+			{
+				typeof(UiMotorRoleComponent),
+				HandlerImp<UiMotorRoleComponent>
+			},
+			{
+				typeof(UiRoleBuffPreviewComponent),
+				HandlerImp<UiRoleBuffPreviewComponent>
+			},
+			{
+				typeof(UiMotorStickerComponent),
+				HandlerImp<UiMotorStickerComponent>
+			},
+			{
+				typeof(UiMotorDecorationComponent),
+				HandlerImp<UiMotorDecorationComponent>
+			},
+			{
+				typeof(UiMotorSoarWingComponent),
+				HandlerImp<UiMotorSoarWingComponent>
+			},
+			{
+				typeof(UiDecorationLoadComponent),
+				HandlerImp<UiDecorationLoadComponent>
+			},
+			{
+				typeof(UiRoleOrnamentComponent),
+				HandlerImp<UiRoleOrnamentComponent>
+			},
+			{
+				typeof(UiRoleSpecialCaseComponent),
+				HandlerImp<UiRoleSpecialCaseComponent>
+			}
+		};
+	}
+
+	public static void ResetStaticDefaultValue()
+	{
+		_handlers = null;
+	}
+}

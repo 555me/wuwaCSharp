@@ -1,0 +1,33 @@
+using UnrealEngine.Service;
+using UnrealEngine.Service.Flags;
+
+namespace UnrealEngine;
+
+[UEnum(EEnumFlags.None)]
+[UnrealObjectPath("/Script/KuroRenderingRuntimeBPPlugin.EKuroSceneInteractionState")]
+public enum EKuroSceneInteractionState : byte
+{
+	State1,
+	State2,
+	State3,
+	State4,
+	State5,
+	State6,
+	State7,
+	State8,
+	State9,
+	State10,
+	State11,
+	State12,
+	State13,
+	State14,
+	State15,
+	State16,
+	State17,
+	State18,
+	State19,
+	State20,
+	ConcealedState,
+	Error,
+	EKuroSceneInteractionState_MAX
+}

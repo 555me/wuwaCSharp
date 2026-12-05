@@ -1,0 +1,19 @@
+public enum ERoleExpItemGridComponent
+{
+	AddMaterialText,
+	PanelButton,
+	ConditionButton,
+	AutoButton,
+	LoopItem,
+	ScrollView,
+	CostRootItem,
+	ConsumeTexture,
+	ConsumeText,
+	ConditionText,
+	MaterialRootItem,
+	StrengthItem,
+	MaxItem,
+	LockItem,
+	TopButtons,
+	AutoButtonText
+}

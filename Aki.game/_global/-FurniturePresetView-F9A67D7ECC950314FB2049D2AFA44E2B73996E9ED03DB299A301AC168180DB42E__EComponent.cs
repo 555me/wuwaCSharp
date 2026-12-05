@@ -1,0 +1,6 @@
+internal enum _003CFurniturePresetView_003EF9A67D7ECC950314FB2049D2AFA44E2B73996E9ED03DB299A301AC168180DB42E__EComponent
+{
+	TitleText,
+	CloseButton,
+	ContentRootItem
+}

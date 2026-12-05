@@ -1,0 +1,6 @@
+internal enum _003CWheelTowerRoleInfoPanel_003EF6C3343BB97914C7D5169DFF49C8E4278931B6463E5881642F95FCE22B99C9B10__EWheelTowerRoleSkillItemComponent
+{
+	Toggle,
+	Icon,
+	Upgrade
+}

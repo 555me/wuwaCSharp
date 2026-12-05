@@ -1,0 +1,36 @@
+namespace CSharpScript.Game.Module.RoleUi.RoleDevelop;
+
+public enum ERoleDevelopLogSubPage
+{
+	RoleDevelopJump = 1,
+	RoleDevelopExpMaterial,
+	RoleDevelopBreakMaterial,
+	RoleDevelopMapMaterial,
+	RoleDevelopWeaponAndSkillMaterial,
+	WeaponDevelopReplace,
+	WeaponDevelopEquip1,
+	WeaponDevelopEquip2,
+	WeaponDevelopEquip3,
+	WeaponDevelopViewRecommendedWeapons,
+	WeaponDevelopJump,
+	WeaponDevelopExpMaterial,
+	WeaponDevelopWeaponAndSkillMaterial1,
+	WeaponDevelopWeaponAndSkillMaterial2,
+	WeaponDevelopPerfectJump,
+	PhantomDevelopJump,
+	PhantomDevelopSwitchSuit,
+	PhantomDevelopCost4,
+	PhantomDevelopVision,
+	SkillDevelopSwitchPlan,
+	SkillDevelopJump,
+	SkillDevelopWeaponAndSkillMaterial1,
+	SkillDevelopSkillMaterial,
+	SkillDevelopWeaponAndSkillMaterial2,
+	SkillDevelopPerfectJump,
+	PhantomDevelopNightMare,
+	PhantomDevelopFirstVision,
+	OverviewCallJump,
+	OverviewWeaponPageJump,
+	OverviewSkillPageJump,
+	OverviewPhantomPageJump
+}

@@ -1,0 +1,38 @@
+namespace CSharpScript.Game.Module.ActivityAction;
+
+public enum EActivityActionType
+{
+	None = 0,
+	SolarSchoolAvg = 1,
+	SolarSchoolReward = 2,
+	SolarSchoolBehavior = 3,
+	SolarSchoolEventCheck = 4,
+	SolarSchoolAffairs = 5,
+	SolarSchoolLetter = 6,
+	SolarSchoolForum = 7,
+	SolarSchoolExam = 8,
+	SolarSchoolFavorLevel = 9,
+	SolarSchoolScoreNotify = 10,
+	SolarSchoolEnding = 11,
+	SolarSchoolPopup = 12,
+	SolarSchoolAvgParam = 13,
+	SolarSchoolAvgDialogue = 14,
+	SolarSchoolScratchTicket = 15,
+	SolarSchoolSpecialBehaviorAccept = 16,
+	SolarSchoolShop = 17,
+	SolarSchoolPrizeDrawing = 18,
+	SolarSchoolGiveGift = 19,
+	SolarSchoolEndingTimeSwitch = 20,
+	SolarSchoolInfluenceLevel = 22,
+	SolarSchoolMonthSummary = 21,
+	SolarSchoolEndingSummary = 23,
+	SolarSchoolMapUnlock = 24,
+	SolarSchoolSaveReminder = 25,
+	SolarSchoolAttrImportant = 26,
+	SolarSchoolSkipDays = 27,
+	SolarSchoolItemGetPopup = 28,
+	SolarSchoolTimeSlotSwitch = 100001,
+	SolarSchoolGoHome = 100002,
+	SolarSchoolDayTransition = 100003,
+	SolarSchoolFullScreenDayTransition = 100004
+}

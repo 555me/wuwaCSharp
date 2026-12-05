@@ -1,0 +1,6 @@
+internal enum _003CWheelTowerSeasonRewardInfoItem_003EFAEBC09392E300B97711B6F53842D6F560E0BC9F869453A6FBB254A933F62B7FC__EWheelTowerSeasonRewardInfoItemComponent
+{
+	TexRewardIcon,
+	TexRewardShadow,
+	TexRewardGitch
+}

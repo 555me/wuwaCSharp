@@ -1,0 +1,8 @@
+namespace CSharpScript.Game.Module.Activity.ActivityContent.SpringManor;
+
+internal enum _003CSpringManorWeaponSlotToggle_003EF264FF974E272ED4B515578338CE7EB6B13F0DB22681BF204829FE14BA640D1AB__EWeaponTogComponents
+{
+	WeaponTog,
+	Empty,
+	HasWeapon
+}

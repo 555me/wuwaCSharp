@@ -1,0 +1,173 @@
+using System;
+using System.Collections.Generic;
+using Google.FlatBuffers;
+
+namespace Aki.UniverseEditor.Interface.Fbs.Actor;
+
+public struct ILevelRefList : IFlatbufferObject
+{
+	private Table __p;
+
+	public ByteBuffer ByteBuffer => __p.bb;
+
+	public int LevelRefListLength
+	{
+		get
+		{
+			int num = __p.__offset(4);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.__vector_len(num);
+		}
+	}
+
+	public static void ValidateVersion()
+	{
+		FlatBufferConstants.FLATBUFFERS_25_2_10();
+	}
+
+	public static ILevelRefList GetRootAsILevelRefList(ByteBuffer _bb)
+	{
+		return GetRootAsILevelRefList(_bb, default);
+	}
+
+	public static ILevelRefList GetRootAsILevelRefList(ByteBuffer _bb, ILevelRefList obj)
+	{
+		return obj.__assign(_bb.GetInt(_bb.Position) + _bb.Position, _bb);
+	}
+
+	public void __init(int _i, ByteBuffer _bb)
+	{
+		//IL_0003: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		__p = new Table(_i, _bb);
+	}
+
+	public ILevelRefList __assign(int _i, ByteBuffer _bb)
+	{
+		__init(_i, _bb);
+		return this;
+	}
+
+	public ILevelRefData? LevelRefList(int j)
+	{
+		int num = __p.__offset(4);
+		if (num == 0)
+		{
+			return null;
+		}
+		return default(ILevelRefData).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
+	}
+
+	public static Offset<ILevelRefList> CreateILevelRefList(FlatBufferBuilder builder, VectorOffset LevelRefListOffset = default(VectorOffset))
+	{
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
+		builder.StartTable(1);
+		AddLevelRefList(builder, LevelRefListOffset);
+		return EndILevelRefList(builder);
+	}
+
+	public static void StartILevelRefList(FlatBufferBuilder builder)
+	{
+		builder.StartTable(1);
+	}
+
+	public static void AddLevelRefList(FlatBufferBuilder builder, VectorOffset levelRefListOffset)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		builder.AddOffset(0, levelRefListOffset.Value, 0);
+	}
+
+	public static VectorOffset CreateLevelRefListVector(FlatBufferBuilder builder, Offset<ILevelRefData>[] data)
+	{
+		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+		builder.StartVector(4, data.Length, 4);
+		for (int num = data.Length - 1; num >= 0; num--)
+		{
+			builder.AddOffset(data[num].Value);
+		}
+		return builder.EndVector();
+	}
+
+	public static VectorOffset CreateLevelRefListVectorBlock(FlatBufferBuilder builder, Offset<ILevelRefData>[] data)
+	{
+		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
+		builder.StartVector(4, data.Length, 4);
+		builder.Add<Offset<ILevelRefData>>(data);
+		return builder.EndVector();
+	}
+
+	public static VectorOffset CreateLevelRefListVectorBlock(FlatBufferBuilder builder, ArraySegment<Offset<ILevelRefData>> data)
+	{
+		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+		builder.StartVector(4, data.Count, 4);
+		builder.Add<Offset<ILevelRefData>>(data);
+		return builder.EndVector();
+	}
+
+	public static VectorOffset CreateLevelRefListVectorBlock(FlatBufferBuilder builder, nint dataPtr, int sizeInBytes)
+	{
+		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+		builder.StartVector(1, sizeInBytes, 1);
+		builder.Add<Offset<ILevelRefData>>(dataPtr, sizeInBytes);
+		return builder.EndVector();
+	}
+
+	public static void StartLevelRefListVector(FlatBufferBuilder builder, int numElems)
+	{
+		builder.StartVector(4, numElems, 4);
+	}
+
+	public static Offset<ILevelRefList> EndILevelRefList(FlatBufferBuilder builder)
+	{
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		return new Offset<ILevelRefList>(builder.EndTable());
+	}
+
+	public ILevelRefListT UnPack()
+	{
+		ILevelRefListT levelRefListT = new ILevelRefListT();
+		UnPackTo(levelRefListT);
+		return levelRefListT;
+	}
+
+	public void UnPackTo(ILevelRefListT _o)
+	{
+		_o.LevelRefList = new List<ILevelRefDataT>();
+		for (int i = 0; i < LevelRefListLength; i++)
+		{
+			_o.LevelRefList.Add(LevelRefList(i).HasValue ? LevelRefList(i).Value.UnPack() : null);
+		}
+	}
+
+	public static Offset<ILevelRefList> Pack(FlatBufferBuilder builder, ILevelRefListT _o)
+	{
+		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
+		if (_o == null)
+		{
+			return default;
+		}
+		VectorOffset levelRefListOffset = default;
+		if (_o.LevelRefList != null)
+		{
+			Offset<ILevelRefData>[] array = new Offset<ILevelRefData>[_o.LevelRefList.Count];
+			for (int i = 0; i < array.Length; i++)
+			{
+				array[i] = ILevelRefData.Pack(builder, _o.LevelRefList[i]);
+			}
+			levelRefListOffset = CreateLevelRefListVector(builder, array);
+		}
+		return CreateILevelRefList(builder, levelRefListOffset);
+	}
+}

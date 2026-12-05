@@ -1,0 +1,21 @@
+internal enum EGachaAccumulateBonusViewContentStageComponent
+{
+	Caption,
+	TextTips,
+	ScrollViewLoopDefault,
+	ToggleLuckyDrawPopupItemA,
+	PanelBar,
+	SpriteForeground,
+	PanelBarPointList,
+	PanelPointItem,
+	ToggleStageReward,
+	PanelCyclicReward,
+	TextNumber,
+	PanelHLayoutFixed,
+	ToggleStageRewardItemFixed,
+	PanelBarFixed,
+	SpriteForegroundFixed,
+	PanelBarPointListFixed,
+	PanelPointItemFixed,
+	TextGachaNumTitle
+}

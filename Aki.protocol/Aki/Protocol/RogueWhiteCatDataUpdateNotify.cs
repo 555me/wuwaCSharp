@@ -1,0 +1,245 @@
+using System;
+using System.CodeDom.Compiler;
+using System.Diagnostics;
+using Google.Protobuf;
+using Google.Protobuf.Reflection;
+
+namespace Aki.Protocol;
+
+[NetMessage(EMessageId.RogueWhiteCatDataUpdateNotify)]
+public sealed class RogueWhiteCatDataUpdateNotify : IMessage<RogueWhiteCatDataUpdateNotify>, IMessage, IEquatable<RogueWhiteCatDataUpdateNotify>, IDeepCloneable<RogueWhiteCatDataUpdateNotify>, IBufferMessage
+{
+	private UnknownFieldSet _unknownFields;
+
+	public const int ActivityIdFieldNumber = 2;
+
+	private int activityId_;
+
+	public const int RogueWhiteCatDataFieldNumber = 9;
+
+	private RogueWhiteCatData rogueWhiteCatData_;
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public static MessageDescriptor Descriptor => null;
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	MessageDescriptor IMessage.Descriptor => Descriptor;
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public int ActivityId
+	{
+		get
+		{
+			return activityId_;
+		}
+		set
+		{
+			activityId_ = value;
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public RogueWhiteCatData RogueWhiteCatData
+	{
+		get
+		{
+			return rogueWhiteCatData_;
+		}
+		set
+		{
+			rogueWhiteCatData_ = value;
+		}
+	}
+
+	public static RogueWhiteCatDataUpdateNotify Create()
+	{
+		return new RogueWhiteCatDataUpdateNotify();
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public RogueWhiteCatDataUpdateNotify()
+	{
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public RogueWhiteCatDataUpdateNotify(RogueWhiteCatDataUpdateNotify other)
+		: this()
+	{
+		activityId_ = other.activityId_;
+		rogueWhiteCatData_ = ((other.rogueWhiteCatData_ != null) ? other.rogueWhiteCatData_.Clone() : null);
+		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public RogueWhiteCatDataUpdateNotify Clone()
+	{
+		return new RogueWhiteCatDataUpdateNotify(this);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public override bool Equals(object other)
+	{
+		return Equals(other as RogueWhiteCatDataUpdateNotify);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public bool Equals(RogueWhiteCatDataUpdateNotify other)
+	{
+		if (other == null)
+		{
+			return false;
+		}
+		if (other == this)
+		{
+			return true;
+		}
+		if (ActivityId != other.ActivityId)
+		{
+			return false;
+		}
+		if (!object.Equals(RogueWhiteCatData, other.RogueWhiteCatData))
+		{
+			return false;
+		}
+		return object.Equals(_unknownFields, other._unknownFields);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public override int GetHashCode()
+	{
+		int num = 1;
+		if (ActivityId != 0)
+		{
+			num ^= ActivityId.GetHashCode();
+		}
+		if (rogueWhiteCatData_ != null)
+		{
+			num ^= RogueWhiteCatData.GetHashCode();
+		}
+		if (_unknownFields != null)
+		{
+			num ^= ((object)_unknownFields).GetHashCode();
+		}
+		return num;
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public override string ToString()
+	{
+		return GetType().Name;
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public void WriteTo(CodedOutputStream output)
+	{
+		output.WriteRawMessage((IMessage)(object)this);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	void IBufferMessage.InternalWriteTo(ref WriteContext output)
+	{
+		if (ActivityId != 0)
+		{
+			output.WriteRawTag((byte)16);
+			output.WriteInt32(ActivityId);
+		}
+		if (rogueWhiteCatData_ != null)
+		{
+			output.WriteRawTag((byte)74);
+			output.WriteMessage((IMessage)(object)RogueWhiteCatData);
+		}
+		if (_unknownFields != null)
+		{
+			_unknownFields.WriteTo(ref output);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public int CalculateSize()
+	{
+		int num = 0;
+		if (ActivityId != 0)
+		{
+			num += 1 + CodedOutputStream.ComputeInt32Size(ActivityId);
+		}
+		if (rogueWhiteCatData_ != null)
+		{
+			num += 1 + CodedOutputStream.ComputeMessageSize((IMessage)(object)RogueWhiteCatData);
+		}
+		if (_unknownFields != null)
+		{
+			num += _unknownFields.CalculateSize();
+		}
+		return num;
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public void MergeFrom(RogueWhiteCatDataUpdateNotify other)
+	{
+		if (other == null)
+		{
+			return;
+		}
+		if (other.ActivityId != 0)
+		{
+			ActivityId = other.ActivityId;
+		}
+		if (other.rogueWhiteCatData_ != null)
+		{
+			if (rogueWhiteCatData_ == null)
+			{
+				RogueWhiteCatData = new RogueWhiteCatData();
+			}
+			RogueWhiteCatData.MergeFrom(other.RogueWhiteCatData);
+		}
+		_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public void MergeFrom(CodedInputStream input)
+	{
+		input.ReadRawMessage((IMessage)(object)this);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	void IBufferMessage.InternalMergeFrom(ref ParseContext input)
+	{
+		uint num;
+		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
+		{
+			switch (num)
+			{
+			default:
+				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+				break;
+			case 16u:
+				ActivityId = input.ReadInt32();
+				break;
+			case 74u:
+				if (rogueWhiteCatData_ == null)
+				{
+					RogueWhiteCatData = new RogueWhiteCatData();
+				}
+				input.ReadMessage((IMessage)(object)RogueWhiteCatData);
+				break;
+			}
+		}
+	}
+}

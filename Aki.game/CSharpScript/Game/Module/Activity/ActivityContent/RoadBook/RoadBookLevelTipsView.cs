@@ -1,0 +1,703 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using Aki.Config;
+using CSharpScript.Game.Common.Event;
+using CSharpScript.Game.Module.Util;
+using CSharpScript.Game.Ui;
+using Cysharp.Threading.Tasks;
+using Cysharp.Threading.Tasks.CompilerServices;
+using UnrealEngine;
+
+namespace CSharpScript.Game.Module.Activity.ActivityContent.RoadBook;
+
+public class RoadBookLevelTipsView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
+{
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CRunExpAdd_003Ed__27 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public RoadBookLevelTipsView _003C_003E4__this;
+
+		private bool _003CisFull_003E5__2;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_0080: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0085: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00fe: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0103: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0045: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0066: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0067: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			RoadBookLevelTipsView roadBookLevelTipsView = _003C_003E4__this;
+			try
+			{
+				Awaiter val;
+				UniTask val2;
+				if (num != 0)
+				{
+					if (num == 1)
+					{
+						val = _003C_003Eu__1;
+						_003C_003Eu__1 = default;
+						num = (_003C_003E1__state = -1);
+						goto IL_0119;
+					}
+					_003CisFull_003E5__2 = roadBookLevelTipsView.CurExpCount >= roadBookLevelTipsView.CurTargetExp;
+					val2 = roadBookLevelTipsView.StartBarAnim(roadBookLevelTipsView.PreCurExpCount, roadBookLevelTipsView.CurExpCount, roadBookLevelTipsView.CurTargetExp);
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRunExpAdd_003Ed__27>(ref val, ref this);
+						return;
+					}
+				}
+				else
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+				}
+				val.GetResult();
+				if (_003CisFull_003E5__2)
+				{
+					val2 = roadBookLevelTipsView.UiViewSequence.PlaySequenceAsync("Full", new CustomPromise<bool>());
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 1);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRunExpAdd_003Ed__27>(ref val, ref this);
+						return;
+					}
+					goto IL_0119;
+				}
+				goto IL_0120;
+				IL_0119:
+				val.GetResult();
+				goto IL_0120;
+				IL_0120:
+				roadBookLevelTipsView.CloseMe();
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CRunLevelUp_003Ed__28 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public RoadBookLevelTipsView _003C_003E4__this;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_0076: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0180: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0185: Unknown result type (might be due to invalid IL or missing references)
+			//IL_018c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_020d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0212: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0219: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0276: Unknown result type (might be due to invalid IL or missing references)
+			//IL_027b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0282: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0048: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_023d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0242: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0246: Unknown result type (might be due to invalid IL or missing references)
+			//IL_024b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01da: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01df: Unknown result type (might be due to invalid IL or missing references)
+			//IL_025f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0260: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01f3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01f4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0144: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0149: Unknown result type (might be due to invalid IL or missing references)
+			//IL_014d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0152: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0166: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0167: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			RoadBookLevelTipsView roadBookLevelTipsView = _003C_003E4__this;
+			try
+			{
+				UniTask val2;
+				Awaiter val;
+				int num2;
+				switch (num)
+				{
+				default:
+					val2 = roadBookLevelTipsView.StartBarAnim(roadBookLevelTipsView.PreCurExpCount, roadBookLevelTipsView.PreLevelTargetExp, roadBookLevelTipsView.PreLevelTargetExp);
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRunLevelUp_003Ed__28>(ref val, ref this);
+						return;
+					}
+					goto IL_0091;
+				case 0:
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_0091;
+				case 1:
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_019b;
+				case 2:
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_0228;
+				case 3:
+					{
+						val = _003C_003Eu__1;
+						_003C_003Eu__1 = default;
+						num = (_003C_003E1__state = -1);
+						break;
+					}
+					IL_022f:
+					num2 = 500;
+					val2 = TimerSystem.Instance.Wait((float)num2, (Stat)null);
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 3);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRunLevelUp_003Ed__28>(ref val, ref this);
+						return;
+					}
+					break;
+					IL_0091:
+					val.GetResult();
+					roadBookLevelTipsView.UiViewSequence.PlaySequence("LevelChange");
+					roadBookLevelTipsView.OffsetTweenX?.PlayTween(roadBookLevelTipsView.LevelLayout.GetRootUiItem().GetAnchorOffsetX(), roadBookLevelTipsView.GetOffsetX(roadBookLevelTipsView.CurLevel), 1f);
+					roadBookLevelTipsView.LevelLayout.GetLayoutItemByIndex(roadBookLevelTipsView.PreLevel)?.PlaySmallAnim();
+					roadBookLevelTipsView.LevelLayout.GetLayoutItemByIndex(roadBookLevelTipsView.CurLevel)?.PlayBigAnim();
+					roadBookLevelTipsView.RefreshBar(0f, roadBookLevelTipsView.CurTargetExp);
+					val2 = roadBookLevelTipsView.StartBarAnim(0f, roadBookLevelTipsView.CurExpCount, roadBookLevelTipsView.CurTargetExp);
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 1);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRunLevelUp_003Ed__28>(ref val, ref this);
+						return;
+					}
+					goto IL_019b;
+					IL_0228:
+					val.GetResult();
+					goto IL_022f;
+					IL_019b:
+					val.GetResult();
+					if (roadBookLevelTipsView.CurExpCount >= roadBookLevelTipsView.CurTargetExp)
+					{
+						val2 = roadBookLevelTipsView.UiViewSequence.PlaySequenceAsync("Full", new CustomPromise<bool>());
+						val = val2.GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 2);
+							_003C_003Eu__1 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRunLevelUp_003Ed__28>(ref val, ref this);
+							return;
+						}
+						goto IL_0228;
+					}
+					goto IL_022f;
+				}
+				val.GetResult();
+				roadBookLevelTipsView.CloseMe();
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CStartBarAnim_003Ed__38 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public RoadBookLevelTipsView _003C_003E4__this;
+
+		public float current;
+
+		public float target;
+
+		public float end;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00de: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0061: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006b: Expected Obj, but got Unknown
+			//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			RoadBookLevelTipsView roadBookLevelTipsView = _003C_003E4__this;
+			try
+			{
+				Awaiter val;
+				if (num != 0)
+				{
+					roadBookLevelTipsView.StartValue = current;
+					roadBookLevelTipsView.TargetValue = Math.Min(target, end);
+					roadBookLevelTipsView.EndValue = end;
+					roadBookLevelTipsView.RunBarAnim = true;
+					roadBookLevelTipsView.RunBarAnimTime = 0f;
+					roadBookLevelTipsView.BarAnimPromise.SetResult();
+					roadBookLevelTipsView.BarAnimPromise = new CustomPromise();
+					float fillAmount = MathUtils.Instance.Clamp(target / end, 0f, 1f);
+					roadBookLevelTipsView.GetSprite(4).SetFillAmount(fillAmount);
+					UniTask promise = roadBookLevelTipsView.BarAnimPromise.Promise;
+					val = promise.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CStartBarAnim_003Ed__38>(ref val, ref this);
+						return;
+					}
+				}
+				else
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+				}
+				val.GetResult();
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	private ETipsType TipsType;
+
+	private int PreLevel;
+
+	private int CurLevel;
+
+	private int PreExpTotalCount;
+
+	private int CurExpTotalCount;
+
+	private int PreLevelTargetExp;
+
+	private int PreCurExpCount;
+
+	private int CurExpCount;
+
+	private int CurTargetExp;
+
+	private GenericLayout<LevelItemGrid, int> LevelLayout;
+
+	private float LevelItemWidth;
+
+	private LguiFloatTween? OffsetTweenX;
+
+	private float LevelItemSpacing;
+
+	protected TimerHandle? TickHandle;
+
+	protected int BarAnimTime = ConfigCommonParamById.GetIntConfig("TravelExpBarDisplayTime").Value;
+
+	protected bool RunBarAnim;
+
+	protected float RunBarAnimTime;
+
+	protected float StartValue;
+
+	protected float TargetValue;
+
+	protected float EndValue;
+
+	protected CustomPromise BarAnimPromise = new CustomPromise();
+
+	protected override void OnRegisterComponent()
+	{
+		ComponentRegisterInfos = new List<(int, Type)>
+		{
+			(0, typeof(UUIText)),
+			(1, typeof(UUIText)),
+			(2, typeof(UUIHorizontalLayout)),
+			(3, typeof(UUIItem)),
+			(4, typeof(UUISprite)),
+			(5, typeof(UUISprite))
+		};
+	}
+
+	protected override void OnStart()
+	{
+		OffsetTweenX = new LguiFloatTween();
+		OffsetTweenX.BindUpdateTween(UpdateOffsetX);
+		OffsetTweenX.BindCompleteTween(OnCompleteOffsetX);
+		ActivityRoadBookData activityRoadBookData = OpenParam as ActivityRoadBookData;
+		PreLevel = activityRoadBookData.LastTravelLevel;
+		CurLevel = activityRoadBookData.TravelLevel;
+		PreExpTotalCount = activityRoadBookData.LastExpCount;
+		CurExpTotalCount = activityRoadBookData.GetExpItemCount();
+		PreCurExpCount = activityRoadBookData.LastCurrentExpCount;
+		activityRoadBookData.TravelLevelData.TryGetValue(PreLevel, out IRoadBookLevelData value);
+		PreLevelTargetExp = value.TargetExp;
+		CurExpCount = activityRoadBookData.GetCurrentExp();
+		CurTargetExp = activityRoadBookData.GetCurrentTargetExp();
+		bool flag = CurLevel > PreLevel;
+		bool flag2 = CurExpTotalCount > PreExpTotalCount;
+		if (flag)
+		{
+			if (flag2)
+			{
+				TipsType = ETipsType.LevelUpAndExpAdd;
+			}
+			else
+			{
+				TipsType = ETipsType.LevelUp;
+			}
+		}
+		else if (flag2)
+		{
+			TipsType = ETipsType.ExpAdd;
+		}
+		else
+		{
+			CloseMe();
+		}
+		LevelLayout = new GenericLayout<LevelItemGrid, int>((UUILayoutBase)(object)GetHorizontalLayout(2), OnCreateItem);
+		LevelItemWidth = GetItem(3).Width;
+		LevelItemSpacing = GetHorizontalLayout(2).Spacing;
+		RefreshLayout(activityRoadBookData.MaxTravelLevel);
+	}
+
+	protected override void OnAddEventListener()
+	{
+		EventSystem.Instance.Add<string>(EEventName.OnActivitySequenceEmitEvent, OnActivitySequenceEmitEvent);
+	}
+
+	protected override void OnRemoveEventListener()
+	{
+		EventSystem.Instance.Remove(EEventName.OnActivitySequenceEmitEvent, (Delegate)new Action<string>(OnActivitySequenceEmitEvent));
+	}
+
+	private void OnActivitySequenceEmitEvent(string param)
+	{
+		if (param == "TipsChange")
+		{
+			SetExpMaxText();
+		}
+	}
+
+	protected override void OnBeforeShow()
+	{
+		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0024: Expected Obj, but got Unknown
+		TickHandle = TimerSystem.GameplayTimeInstance.Forever((TTimerAction)Refresh, 20f, 1f, (Stat)null, (string)null, true);
+		RefreshBar(0f, 1f);
+		switch (TipsType)
+		{
+		case ETipsType.LevelUpAndExpAdd:
+			SetExpText(CurExpTotalCount - PreExpTotalCount);
+			SetExpTextVisible(bVisible: true);
+			RefreshBar(PreCurExpCount, PreLevelTargetExp);
+			break;
+		case ETipsType.ExpAdd:
+			SetExpText(CurExpCount - PreCurExpCount);
+			SetExpTextVisible(bVisible: true);
+			RefreshBar(PreCurExpCount, CurTargetExp);
+			break;
+		case ETipsType.LevelUp:
+			SetExpTextVisible(bVisible: false);
+			RefreshBar(PreCurExpCount, PreLevelTargetExp);
+			break;
+		}
+	}
+
+	protected override void OnAfterShow()
+	{
+		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+		switch (TipsType)
+		{
+		case ETipsType.LevelUpAndExpAdd:
+			UniTaskExtensions.Forget(RunLevelUp());
+			break;
+		case ETipsType.ExpAdd:
+			UniTaskExtensions.Forget(RunExpAdd());
+			break;
+		case ETipsType.LevelUp:
+			UniTaskExtensions.Forget(RunLevelUp());
+			break;
+		}
+	}
+
+	protected override void OnBeforeDestroy()
+	{
+		RemoveTick();
+		OffsetTweenX?.Destroy();
+	}
+
+	private void UpdateOffsetX(float value)
+	{
+		UUIItem? rootUiItem = LevelLayout.GetRootUiItem();
+		if (rootUiItem != null)
+		{
+			rootUiItem.SetAnchorOffsetX(value);
+		}
+	}
+
+	private void OnCompleteOffsetX()
+	{
+		LevelLayout.GetLayoutItemByIndex(CurLevel)?.PlayLevelUpAnim();
+	}
+
+	private void RefreshLayout(int maxLevel)
+	{
+		List<int> list = new List<int>();
+		for (int i = 0; i <= maxLevel; i++)
+		{
+			list.Add(i);
+		}
+		LevelLayout.RefreshByData(list, () =>
+		{
+			LevelLayout.SelectGridProxy(PreLevel);
+		});
+		UUIItem? rootUiItem = LevelLayout.GetRootUiItem();
+		if (rootUiItem != null)
+		{
+			rootUiItem.SetAnchorOffsetX(GetOffsetX(PreLevel));
+		}
+	}
+
+	private float GetOffsetX(int index)
+	{
+		return 0f - ((float)index * (LevelItemWidth + LevelItemSpacing) + LevelItemWidth * 0.5f);
+	}
+
+	private LevelItemGrid OnCreateItem()
+	{
+		return new LevelItemGrid();
+	}
+
+	[AsyncStateMachine(typeof(_003CRunExpAdd_003Ed__27))]
+	private UniTask RunExpAdd()
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		_003CRunExpAdd_003Ed__27 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CRunExpAdd_003Ed__27>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	[AsyncStateMachine(typeof(_003CRunLevelUp_003Ed__28))]
+	private UniTask RunLevelUp()
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		_003CRunLevelUp_003Ed__28 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CRunLevelUp_003Ed__28>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	protected void Refresh(float delta)
+	{
+		if (RunBarAnim)
+		{
+			RunBarAnimTime += delta;
+			float current = MathUtils.Instance.Lerp(StartValue, TargetValue, RunBarAnimTime / (float)BarAnimTime);
+			RefreshBar(current, EndValue);
+			if (RunBarAnimTime >= (float)BarAnimTime)
+			{
+				EndBarAnim();
+			}
+		}
+	}
+
+	[AsyncStateMachine(typeof(_003CStartBarAnim_003Ed__38))]
+	private UniTask StartBarAnim(float current, float target, float end)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		_003CStartBarAnim_003Ed__38 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj.current = current;
+		obj.target = target;
+		obj.end = end;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CStartBarAnim_003Ed__38>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	private void EndBarAnim()
+	{
+		RunBarAnim = false;
+		BarAnimPromise.SetResult();
+	}
+
+	private void RemoveTick()
+	{
+		if (TickHandle != null)
+		{
+			TimerSystem.GameplayTimeInstance.Remove(TickHandle);
+			TickHandle = null;
+		}
+	}
+
+	private void RefreshBar(float current, float target)
+	{
+		float fillAmount = MathUtils.Instance.Clamp(current / target, 0f, 1f);
+		GetSprite(5).SetFillAmount(fillAmount);
+	}
+
+	private void SetExpTextVisible(bool bVisible)
+	{
+		((UUIItem)GetText(1)).SetUIActive(bVisible);
+	}
+
+	private void SetExpText(int expCount)
+	{
+		LguiUtil.Instance.SetLocalTextNew(GetText(1), "RoadBookLevelUpTipsExp_Text", new _003C_003Ez__ReadOnlySingleElementList<object>(expCount));
+	}
+
+	private void SetExpMaxText()
+	{
+		LguiUtil.Instance.SetLocalTextNew(GetText(1), "RoadBookLevelCanUp_Text");
+		SetExpTextVisible(bVisible: true);
+	}
+}

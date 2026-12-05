@@ -1,0 +1,4 @@
+internal enum _003CWheelTowerResultRoundItem_003EFF1EADF1134FC5466D6858ABAFB35BFA16860590C1BCB90B2F67AC4F3015FD29B__EWheelTowerResultRoundItemComponent
+{
+	Text
+}

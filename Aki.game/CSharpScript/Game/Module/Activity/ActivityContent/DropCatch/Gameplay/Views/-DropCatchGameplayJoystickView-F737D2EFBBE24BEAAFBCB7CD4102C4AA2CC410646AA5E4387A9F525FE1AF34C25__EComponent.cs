@@ -1,0 +1,6 @@
+namespace CSharpScript.Game.Module.Activity.ActivityContent.DropCatch.Gameplay.Views;
+
+internal enum _003CDropCatchGameplayJoystickView_003EF737D2EFBBE24BEAAFBCB7CD4102C4AA2CC410646AA5E4387A9F525FE1AF34C25__EComponent
+{
+	DragComp
+}

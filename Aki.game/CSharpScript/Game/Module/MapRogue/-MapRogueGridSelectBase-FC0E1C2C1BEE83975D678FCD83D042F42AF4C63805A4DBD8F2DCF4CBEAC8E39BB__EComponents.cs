@@ -1,0 +1,7 @@
+namespace CSharpScript.Game.Module.MapRogue;
+
+internal enum _003CMapRogueGridSelectBase_003EFC0E1C2C1BEE83975D678FCD83D042F42AF4C63805A4DBD8F2DCF4CBEAC8E39BB__EComponents
+{
+	GroupA,
+	GroupB
+}

@@ -1,0 +1,7 @@
+namespace CSharpScript.Game.Module.QuestMultiLine.View.Items;
+
+internal enum _003CQuestMultiLinePathItem_003EFFD887D3940D8E1528DB40B5B7A9A4E95BE12884F2FCA561D2F6E4F2D5C9A674B__EComponent
+{
+	PathLineRaw,
+	ArrowSprite
+}

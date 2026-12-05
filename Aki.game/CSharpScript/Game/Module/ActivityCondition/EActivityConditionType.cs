@@ -1,0 +1,35 @@
+namespace CSharpScript.Game.Module.ActivityCondition;
+
+public enum EActivityConditionType
+{
+	None = 0,
+	SolarSchoolConditionSecondAttrValue = 1,
+	SolarSchoolConditionBehaviorCount = 2,
+	SolarSchoolConditionRoleFavorLevel = 3,
+	SolarSchoolConditionExamScore = 4,
+	SolarSchoolConditionRoleUnlocked = 5,
+	SolarSchoolConditionDateInRange = 6,
+	SolarSchoolConditionDateReached = 7,
+	SolarSchoolConditionSpecialState = 8,
+	SolarSchoolConditionSpecialFinishedCount = 9,
+	SolarSchoolConditionHasItem = 10,
+	SolarSchoolConditionRoundCount = 11,
+	SolarSchoolConditionLocationUnlocked = 12,
+	SolarSchoolConditionWeekday = 13,
+	SolarSchoolConditionAtLocation = 14,
+	SolarSchoolConditionAvgParam = 15,
+	SolarSchoolConditionTodayInstance = 16,
+	SolarSchoolConditionEndingSelected = 17,
+	SolarSchoolConditionRoleFavorValueFull = 19,
+	SolarSchoolConditionTired = 20,
+	SolarSchoolConditionTimeSlot = 21,
+	SolarSchoolConditionBehaviorUnlocked = 22,
+	SolarSchoolConditionInfluenceLevel = 23,
+	SolarSchoolConditionAttrCount = 24,
+	SolarSchoolConditionShopPurchaseCount = 25,
+	SolarSchoolConditionGiftCount = 26,
+	SolarSchoolConditionQuestRewardClaimed = 27,
+	SolarSchoolConditionQuestNodeState = 28,
+	SolarSchoolConditionItemCountRange = 29,
+	SolarSchoolConditionEndingUnlocked = 30
+}

@@ -1,0 +1,5 @@
+internal enum _003CGreatSwordOpenTipsView_003EFA64A2F957B61B5EF6F2CA46A6374C6409D22F9030931158C87E8C66A0870592B__EGreatSwordOpenTipsComponent
+{
+	TitleText,
+	DescribeText
+}

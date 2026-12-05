@@ -1,0 +1,9 @@
+namespace CSharpScript.Game.Module.PermanentRogue;
+
+internal enum _003CRogueTokenIllustratedView_003EF32141885C9C501ABD1397E4FFFF4A1164A0774780E43F397C1424CDABE439717__EChildComponentType
+{
+	CaptionItem,
+	InfoContent,
+	EmptyItem,
+	DetailSwitchToggle
+}

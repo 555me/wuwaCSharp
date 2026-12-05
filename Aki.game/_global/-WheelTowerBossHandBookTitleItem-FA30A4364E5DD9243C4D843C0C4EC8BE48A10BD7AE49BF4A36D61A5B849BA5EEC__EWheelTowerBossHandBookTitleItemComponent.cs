@@ -1,0 +1,6 @@
+internal enum _003CWheelTowerBossHandBookTitleItem_003EFA30A4364E5DD9243C4D843C0C4EC8BE48A10BD7AE49BF4A36D61A5B849BA5EEC__EWheelTowerBossHandBookTitleItemComponent
+{
+	TogItem,
+	TexBossSmallBg,
+	TxtBossName
+}

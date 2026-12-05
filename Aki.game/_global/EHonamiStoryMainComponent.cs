@@ -1,0 +1,22 @@
+public enum EHonamiStoryMainComponent
+{
+	ItemCaption,
+	InfoPanel,
+	EnterButton,
+	FirstEnterItem,
+	OtherEnterItem,
+	TechnologyButton,
+	PrepareButton,
+	ShopButton,
+	MascotCollectButton,
+	ItemCollectButton,
+	ScoreRewardButton,
+	LimitTaskButton,
+	TalkButton,
+	ProfitPanel,
+	HideToggle,
+	TitlePanel,
+	BackButton,
+	QuestPanel,
+	HelpButton
+}

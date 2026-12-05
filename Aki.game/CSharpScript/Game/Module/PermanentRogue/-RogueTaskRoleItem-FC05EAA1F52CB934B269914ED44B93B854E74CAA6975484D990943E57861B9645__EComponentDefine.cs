@@ -1,0 +1,7 @@
+namespace CSharpScript.Game.Module.PermanentRogue;
+
+internal enum _003CRogueTaskRoleItem_003EFC05EAA1F52CB934B269914ED44B93B854E74CAA6975484D990943E57861B9645__EComponentDefine
+{
+	Texture,
+	Mask
+}

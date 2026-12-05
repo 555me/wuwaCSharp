@@ -1,0 +1,8 @@
+namespace CSharpScript.Game.Module.FlagChallenge;
+
+internal enum _003CFlagChallengeStateItem_003EFCCACC138D01299038748331AECF4B2C0792C0E25F1DCC16B18647AC75FEDDB87__ELockComponent
+{
+	LockSprite,
+	LockDescriptionText,
+	FunctionButton
+}

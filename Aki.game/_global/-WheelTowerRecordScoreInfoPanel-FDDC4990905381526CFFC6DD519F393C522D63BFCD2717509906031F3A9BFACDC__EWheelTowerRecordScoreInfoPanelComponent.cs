@@ -1,0 +1,6 @@
+internal enum _003CWheelTowerRecordScoreInfoPanel_003EFDDC4990905381526CFFC6DD519F393C522D63BFCD2717509906031F3A9BFACDC__EWheelTowerRecordScoreInfoPanelComponent
+{
+	TextTeamScore,
+	TextBossRound,
+	TextProgress
+}

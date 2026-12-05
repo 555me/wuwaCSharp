@@ -1,0 +1,35 @@
+using System.Runtime.CompilerServices;
+using Google.FlatBuffers;
+
+namespace Aki.UniverseEditor.Interface.Fbs.Action;
+
+public static class IChangeElementalBoxStateVerify
+{
+	[CompilerGenerated]
+	private static class _003C_003EO
+	{
+		public static VerifyUnionAction _003C0_003E__Verify;
+	}
+
+	public static bool Verify(Verifier verifier, uint tablePos)
+	{
+		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0037: Expected Obj, but got Unknown
+		if (verifier.VerifyTableStart(tablePos) && verifier.VerifyField(tablePos, (short)4, 1uL, 1uL, false))
+		{
+			VerifyUnionAction val = _003C_003EO._003C0_003E__Verify;
+			if (val == null)
+			{
+				VerifyUnionAction val2 = TChangeElementalBoxStateTargetVerify.Verify;
+				_003C_003EO._003C0_003E__Verify = val2;
+				val = val2;
+			}
+			if (verifier.VerifyUnion(tablePos, (short)4, (short)6, val, false) && verifier.VerifyString(tablePos, (short)8, false))
+			{
+				return verifier.VerifyTableEnd(tablePos);
+			}
+		}
+		return false;
+	}
+}

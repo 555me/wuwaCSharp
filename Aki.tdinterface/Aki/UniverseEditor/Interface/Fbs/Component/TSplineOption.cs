@@ -1,0 +1,19 @@
+namespace Aki.UniverseEditor.Interface.Fbs.Component;
+
+public enum TSplineOption : byte
+{
+	NONE,
+	IAirPassageSpline,
+	IButterflySpline,
+	ICommonSpline,
+	IContinuesVariableSpeedMovementSpline,
+	IEffectSpline,
+	ILevelAISpline,
+	IMotorSlideSpline,
+	IParkourSpline,
+	IPatrolSpline,
+	IRangeSpline,
+	ISwordRiderRailSpline,
+	ITimePatrolSpline,
+	IWaySpline
+}

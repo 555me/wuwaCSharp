@@ -1,0 +1,6 @@
+namespace CSharpScript.Game.Module.Activity.ActivityContent.MotorDecalLink;
+
+internal enum _003CMotorDecalLinkData_003EF34D1227BA158349B2B9CF72579913C836237D3AC61B7FE3902C1A6AE8AE79F44__EStorageKey
+{
+	HasFirstRead = 1
+}

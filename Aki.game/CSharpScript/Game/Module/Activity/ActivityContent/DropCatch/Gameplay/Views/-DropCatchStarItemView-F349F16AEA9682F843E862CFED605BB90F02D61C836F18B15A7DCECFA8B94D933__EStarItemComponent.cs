@@ -1,0 +1,7 @@
+namespace CSharpScript.Game.Module.Activity.ActivityContent.DropCatch.Gameplay.Views;
+
+internal enum _003CDropCatchStarItemView_003EF349F16AEA9682F843E862CFED605BB90F02D61C836F18B15A7DCECFA8B94D933__EStarItemComponent
+{
+	SpriteStarBg,
+	SpriteStar
+}

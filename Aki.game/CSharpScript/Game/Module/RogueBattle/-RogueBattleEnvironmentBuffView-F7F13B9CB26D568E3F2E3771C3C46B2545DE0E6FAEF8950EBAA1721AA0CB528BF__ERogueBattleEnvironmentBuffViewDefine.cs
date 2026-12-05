@@ -1,0 +1,7 @@
+namespace CSharpScript.Game.Module.RogueBattle;
+
+internal enum _003CRogueBattleEnvironmentBuffView_003EF7F13B9CB26D568E3F2E3771C3C46B2545DE0E6FAEF8950EBAA1721AA0CB528BF__ERogueBattleEnvironmentBuffViewDefine
+{
+	EnvironmentBuffLayout,
+	MonsterBuffLayout
+}

@@ -1,0 +1,25 @@
+internal enum ETssSdkAccountType
+{
+	EntryIdQZone = 1,
+	EntryIdWeChat = 2,
+	EntryIdFacebook = 3,
+	EntryIdTwitter = 4,
+	EntryIdLine = 5,
+	EntryIdWhatsApp = 6,
+	EntryIdGameCenter = 7,
+	EntryIdGooglePlay = 8,
+	EntryIdVK = 9,
+	EntryIdKuaishou = 10,
+	EntryIdApple = 11,
+	EntryIdNexon = 12,
+	EntryIdNaver = 13,
+	EntryIdGarena = 14,
+	EntryIdHuawei = 15,
+	EntryIdRiot = 16,
+	EntryIdNintendo = 17,
+	EntryIdPSN = 18,
+	EntryIdMicrosoft = 19,
+	EntryIdEA = 20,
+	EntryIdCustom = 21,
+	EntryIdOthers = 99
+}

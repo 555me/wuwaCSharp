@@ -1,0 +1,19 @@
+public enum EPlayerInfoNumber
+{
+	Level,
+	Experience,
+	MoneyGold,
+	MoneyDiamond,
+	HeadPhoto,
+	HeadFrame,
+	AreaId,
+	Name,
+	Signature,
+	Sex,
+	OriginWorldLevel,
+	CurWorldLevel,
+	WorldLevelTimeStamp,
+	CashCoin,
+	WorldPermission,
+	PlayerTitle
+}

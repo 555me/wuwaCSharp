@@ -1,0 +1,23 @@
+public enum EPersonalOptionViewDefine
+{
+	HeadPhotoItem,
+	HeadFrameSprite,
+	NameText,
+	BracketNameParent,
+	BracketNameText,
+	LevelNumberText,
+	ChatBtn,
+	LevelText,
+	BlockShowItem,
+	GirdLayout,
+	Title,
+	SignText,
+	PlayStationItem,
+	PlayStationText,
+	PlayerTitleItem,
+	PlayStationTexture,
+	PcItem,
+	Card,
+	XboxButton,
+	XboxText
+}

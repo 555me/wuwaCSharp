@@ -1,0 +1,8 @@
+namespace CSharpScript.Game.Module.FlagChallenge;
+
+internal enum _003CFlagChallengeRoleCategoryItem_003EFF14281C8632DCD7B20C4AFEDCA7DE5FCF1F933237FF1ED713FFDF424B51E9BD2__EComponentType
+{
+	TitleTxt,
+	RoleLayoutRoot,
+	RoleItem
+}

@@ -1,0 +1,8 @@
+namespace CSharpScript.Game.Module.PermanentRogue;
+
+internal enum _003CRogueIllustratedEventGrid_003EFC250EFBABE8C899BFF4E0A1F9CEB7677320C2DEB2B6744D3B8E5332B0DE953DC__ETogComponentDefine
+{
+	TogItem,
+	TxtName,
+	RedDot
+}

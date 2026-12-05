@@ -1,0 +1,5 @@
+internal enum _003CSurvivorsHandbookView_003EF2C9E18B6C9183A1BABE9DEFCABE22B03368B407BAC9B523EC914EE36B10203D5__EComponents
+{
+	InfContent,
+	CaptionList
+}

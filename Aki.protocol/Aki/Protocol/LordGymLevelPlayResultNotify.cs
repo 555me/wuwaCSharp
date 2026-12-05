@@ -1,0 +1,441 @@
+using System;
+using System.CodeDom.Compiler;
+using System.Collections.Generic;
+using System.Diagnostics;
+using Google.Protobuf;
+using Google.Protobuf.Collections;
+using Google.Protobuf.Reflection;
+
+namespace Aki.Protocol;
+
+[NetMessage(EMessageId.LordGymLevelPlayResultNotify)]
+public sealed class LordGymLevelPlayResultNotify : IMessage<LordGymLevelPlayResultNotify>, IMessage, IEquatable<LordGymLevelPlayResultNotify>, IDeepCloneable<LordGymLevelPlayResultNotify>, IBufferMessage
+{
+	private UnknownFieldSet _unknownFields;
+
+	public const int IsSuccessFieldNumber = 4;
+
+	private bool isSuccess_;
+
+	public const int IsNewRecordFieldNumber = 9;
+
+	private bool isNewRecord_;
+
+	public const int LordGymPassRecordFieldNumber = 8;
+
+	private LordGymPassRecord lordGymPassRecord_;
+
+	public const int FailLoadGymIdFieldNumber = 1;
+
+	private int failLoadGymId_;
+
+	public const int ItemDatasFieldNumber = 12;
+
+	private static readonly FieldCodec<ItemData> _repeated_itemDatas_codec = FieldCodec.ForMessage<ItemData>(98u, ItemData.Parser);
+
+	private readonly RepeatedField<ItemData> itemDatas_ = new RepeatedField<ItemData>();
+
+	public const int IsPkgFullFieldNumber = 11;
+
+	private bool isPkgFull_;
+
+	public const int PassTimeFieldNumber = 7;
+
+	private int passTime_;
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public static MessageDescriptor Descriptor => null;
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	MessageDescriptor IMessage.Descriptor => Descriptor;
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public bool IsSuccess
+	{
+		get
+		{
+			return isSuccess_;
+		}
+		set
+		{
+			isSuccess_ = value;
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public bool IsNewRecord
+	{
+		get
+		{
+			return isNewRecord_;
+		}
+		set
+		{
+			isNewRecord_ = value;
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public LordGymPassRecord LordGymPassRecord
+	{
+		get
+		{
+			return lordGymPassRecord_;
+		}
+		set
+		{
+			lordGymPassRecord_ = value;
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public int FailLoadGymId
+	{
+		get
+		{
+			return failLoadGymId_;
+		}
+		set
+		{
+			failLoadGymId_ = value;
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public RepeatedField<ItemData> ItemDatas => itemDatas_;
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public bool IsPkgFull
+	{
+		get
+		{
+			return isPkgFull_;
+		}
+		set
+		{
+			isPkgFull_ = value;
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public int PassTime
+	{
+		get
+		{
+			return passTime_;
+		}
+		set
+		{
+			passTime_ = value;
+		}
+	}
+
+	public static LordGymLevelPlayResultNotify Create()
+	{
+		return new LordGymLevelPlayResultNotify();
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public LordGymLevelPlayResultNotify()
+	{
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public LordGymLevelPlayResultNotify(LordGymLevelPlayResultNotify other)
+		: this()
+	{
+		isSuccess_ = other.isSuccess_;
+		isNewRecord_ = other.isNewRecord_;
+		lordGymPassRecord_ = ((other.lordGymPassRecord_ != null) ? other.lordGymPassRecord_.Clone() : null);
+		failLoadGymId_ = other.failLoadGymId_;
+		itemDatas_ = other.itemDatas_.Clone();
+		isPkgFull_ = other.isPkgFull_;
+		passTime_ = other.passTime_;
+		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public LordGymLevelPlayResultNotify Clone()
+	{
+		return new LordGymLevelPlayResultNotify(this);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public override bool Equals(object other)
+	{
+		return Equals(other as LordGymLevelPlayResultNotify);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public bool Equals(LordGymLevelPlayResultNotify other)
+	{
+		if (other == null)
+		{
+			return false;
+		}
+		if (other == this)
+		{
+			return true;
+		}
+		if (IsSuccess != other.IsSuccess)
+		{
+			return false;
+		}
+		if (IsNewRecord != other.IsNewRecord)
+		{
+			return false;
+		}
+		if (!object.Equals(LordGymPassRecord, other.LordGymPassRecord))
+		{
+			return false;
+		}
+		if (FailLoadGymId != other.FailLoadGymId)
+		{
+			return false;
+		}
+		if (!itemDatas_.Equals(other.itemDatas_))
+		{
+			return false;
+		}
+		if (IsPkgFull != other.IsPkgFull)
+		{
+			return false;
+		}
+		if (PassTime != other.PassTime)
+		{
+			return false;
+		}
+		return object.Equals(_unknownFields, other._unknownFields);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public override int GetHashCode()
+	{
+		int num = 1;
+		if (IsSuccess)
+		{
+			num ^= IsSuccess.GetHashCode();
+		}
+		if (IsNewRecord)
+		{
+			num ^= IsNewRecord.GetHashCode();
+		}
+		if (lordGymPassRecord_ != null)
+		{
+			num ^= LordGymPassRecord.GetHashCode();
+		}
+		if (FailLoadGymId != 0)
+		{
+			num ^= FailLoadGymId.GetHashCode();
+		}
+		num ^= ((object)itemDatas_).GetHashCode();
+		if (IsPkgFull)
+		{
+			num ^= IsPkgFull.GetHashCode();
+		}
+		if (PassTime != 0)
+		{
+			num ^= PassTime.GetHashCode();
+		}
+		if (_unknownFields != null)
+		{
+			num ^= ((object)_unknownFields).GetHashCode();
+		}
+		return num;
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public override string ToString()
+	{
+		return GetType().Name;
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public void WriteTo(CodedOutputStream output)
+	{
+		output.WriteRawMessage((IMessage)(object)this);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	void IBufferMessage.InternalWriteTo(ref WriteContext output)
+	{
+		if (FailLoadGymId != 0)
+		{
+			output.WriteRawTag((byte)8);
+			output.WriteInt32(FailLoadGymId);
+		}
+		if (IsSuccess)
+		{
+			output.WriteRawTag((byte)32);
+			output.WriteBool(IsSuccess);
+		}
+		if (PassTime != 0)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteInt32(PassTime);
+		}
+		if (lordGymPassRecord_ != null)
+		{
+			output.WriteRawTag((byte)66);
+			output.WriteMessage((IMessage)(object)LordGymPassRecord);
+		}
+		if (IsNewRecord)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteBool(IsNewRecord);
+		}
+		if (IsPkgFull)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteBool(IsPkgFull);
+		}
+		itemDatas_.WriteTo(ref output, _repeated_itemDatas_codec);
+		if (_unknownFields != null)
+		{
+			_unknownFields.WriteTo(ref output);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public int CalculateSize()
+	{
+		int num = 0;
+		if (IsSuccess)
+		{
+			num += 2;
+		}
+		if (IsNewRecord)
+		{
+			num += 2;
+		}
+		if (lordGymPassRecord_ != null)
+		{
+			num += 1 + CodedOutputStream.ComputeMessageSize((IMessage)(object)LordGymPassRecord);
+		}
+		if (FailLoadGymId != 0)
+		{
+			num += 1 + CodedOutputStream.ComputeInt32Size(FailLoadGymId);
+		}
+		num += itemDatas_.CalculateSize(_repeated_itemDatas_codec);
+		if (IsPkgFull)
+		{
+			num += 2;
+		}
+		if (PassTime != 0)
+		{
+			num += 1 + CodedOutputStream.ComputeInt32Size(PassTime);
+		}
+		if (_unknownFields != null)
+		{
+			num += _unknownFields.CalculateSize();
+		}
+		return num;
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public void MergeFrom(LordGymLevelPlayResultNotify other)
+	{
+		if (other == null)
+		{
+			return;
+		}
+		if (other.IsSuccess)
+		{
+			IsSuccess = other.IsSuccess;
+		}
+		if (other.IsNewRecord)
+		{
+			IsNewRecord = other.IsNewRecord;
+		}
+		if (other.lordGymPassRecord_ != null)
+		{
+			if (lordGymPassRecord_ == null)
+			{
+				LordGymPassRecord = new LordGymPassRecord();
+			}
+			LordGymPassRecord.MergeFrom(other.LordGymPassRecord);
+		}
+		if (other.FailLoadGymId != 0)
+		{
+			FailLoadGymId = other.FailLoadGymId;
+		}
+		itemDatas_.Add((IEnumerable<ItemData>)other.itemDatas_);
+		if (other.IsPkgFull)
+		{
+			IsPkgFull = other.IsPkgFull;
+		}
+		if (other.PassTime != 0)
+		{
+			PassTime = other.PassTime;
+		}
+		_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public void MergeFrom(CodedInputStream input)
+	{
+		input.ReadRawMessage((IMessage)(object)this);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	void IBufferMessage.InternalMergeFrom(ref ParseContext input)
+	{
+		uint num;
+		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
+		{
+			switch (num)
+			{
+			default:
+				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+				break;
+			case 8u:
+				FailLoadGymId = input.ReadInt32();
+				break;
+			case 32u:
+				IsSuccess = input.ReadBool();
+				break;
+			case 56u:
+				PassTime = input.ReadInt32();
+				break;
+			case 66u:
+				if (lordGymPassRecord_ == null)
+				{
+					LordGymPassRecord = new LordGymPassRecord();
+				}
+				input.ReadMessage((IMessage)(object)LordGymPassRecord);
+				break;
+			case 72u:
+				IsNewRecord = input.ReadBool();
+				break;
+			case 88u:
+				IsPkgFull = input.ReadBool();
+				break;
+			case 98u:
+				itemDatas_.AddEntriesFrom(ref input, _repeated_itemDatas_codec);
+				break;
+			}
+		}
+	}
+}

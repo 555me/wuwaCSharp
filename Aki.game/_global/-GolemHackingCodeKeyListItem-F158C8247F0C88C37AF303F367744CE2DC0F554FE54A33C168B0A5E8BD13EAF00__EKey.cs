@@ -1,0 +1,6 @@
+internal enum _003CGolemHackingCodeKeyListItem_003EF158C8247F0C88C37AF303F367744CE2DC0F554FE54A33C168B0A5E8BD13EAF00__EKey
+{
+	PanelHightLight,
+	TxtKeyCode,
+	Btn
+}

@@ -1,0 +1,119 @@
+using Google.FlatBuffers;
+
+namespace Aki.UniverseEditor.Interface.Fbs.Component;
+
+public struct IHookFetchMoveUniform : IFlatbufferObject
+{
+	private Table __p;
+
+	public ByteBuffer ByteBuffer => __p.bb;
+
+	public EHookFetchMoveMode Type
+	{
+		get
+		{
+			int num = __p.__offset(4);
+			if (num == 0)
+			{
+				return EHookFetchMoveMode.Uniform;
+			}
+			return (EHookFetchMoveMode)__p.bb.Get(num + __p.bb_pos);
+		}
+	}
+
+	public float Speed
+	{
+		get
+		{
+			int num = __p.__offset(6);
+			if (num == 0)
+			{
+				return 0f;
+			}
+			return __p.bb.GetFloat(num + __p.bb_pos);
+		}
+	}
+
+	public static void ValidateVersion()
+	{
+		FlatBufferConstants.FLATBUFFERS_25_2_10();
+	}
+
+	public static IHookFetchMoveUniform GetRootAsIHookFetchMoveUniform(ByteBuffer _bb)
+	{
+		return GetRootAsIHookFetchMoveUniform(_bb, default);
+	}
+
+	public static IHookFetchMoveUniform GetRootAsIHookFetchMoveUniform(ByteBuffer _bb, IHookFetchMoveUniform obj)
+	{
+		return obj.__assign(_bb.GetInt(_bb.Position) + _bb.Position, _bb);
+	}
+
+	public void __init(int _i, ByteBuffer _bb)
+	{
+		//IL_0003: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		__p = new Table(_i, _bb);
+	}
+
+	public IHookFetchMoveUniform __assign(int _i, ByteBuffer _bb)
+	{
+		__init(_i, _bb);
+		return this;
+	}
+
+	public static Offset<IHookFetchMoveUniform> CreateIHookFetchMoveUniform(FlatBufferBuilder builder, EHookFetchMoveMode Type = EHookFetchMoveMode.Uniform, float Speed = 0f)
+	{
+		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
+		builder.StartTable(2);
+		AddSpeed(builder, Speed);
+		AddType(builder, Type);
+		return EndIHookFetchMoveUniform(builder);
+	}
+
+	public static void StartIHookFetchMoveUniform(FlatBufferBuilder builder)
+	{
+		builder.StartTable(2);
+	}
+
+	public static void AddType(FlatBufferBuilder builder, EHookFetchMoveMode type)
+	{
+		builder.AddByte(0, (byte)type, (byte)0);
+	}
+
+	public static void AddSpeed(FlatBufferBuilder builder, float speed)
+	{
+		builder.AddFloat(1, speed, 0.0);
+	}
+
+	public static Offset<IHookFetchMoveUniform> EndIHookFetchMoveUniform(FlatBufferBuilder builder)
+	{
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		return new Offset<IHookFetchMoveUniform>(builder.EndTable());
+	}
+
+	public IHookFetchMoveUniformT UnPack()
+	{
+		IHookFetchMoveUniformT hookFetchMoveUniformT = new IHookFetchMoveUniformT();
+		UnPackTo(hookFetchMoveUniformT);
+		return hookFetchMoveUniformT;
+	}
+
+	public void UnPackTo(IHookFetchMoveUniformT _o)
+	{
+		_o.Type = Type;
+		_o.Speed = Speed;
+	}
+
+	public static Offset<IHookFetchMoveUniform> Pack(FlatBufferBuilder builder, IHookFetchMoveUniformT _o)
+	{
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		if (_o == null)
+		{
+			return default;
+		}
+		return CreateIHookFetchMoveUniform(builder, _o.Type, _o.Speed);
+	}
+}

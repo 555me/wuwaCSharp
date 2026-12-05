@@ -1,0 +1,20 @@
+internal enum _003CBeginnerCarnivalSubView_003EF2A31082FC3F7691F8345D41E7E7C8EDCE83091261AE78DB9030EFF646269B798__EComponentDefine
+{
+	TitleItem,
+	DesText,
+	RewardItem,
+	ComActivityBottom,
+	SelectRoleBtn,
+	SelectRoleHeadTexture,
+	SelectRoleDoneHeadTexture,
+	SelectRoleDoneItem,
+	NoSelectRoleItem,
+	SelectRoleBtnText,
+	ShopBtn,
+	ShopBtnRedDotItem,
+	GachaBtn,
+	GachaBtnRedDotItem,
+	SelectRoleBtnRedDotItem,
+	MaleItem,
+	FemaleItem
+}

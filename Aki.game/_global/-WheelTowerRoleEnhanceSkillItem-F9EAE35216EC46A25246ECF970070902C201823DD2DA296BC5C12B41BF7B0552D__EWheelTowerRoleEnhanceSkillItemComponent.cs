@@ -1,0 +1,10 @@
+internal enum _003CWheelTowerRoleEnhanceSkillItem_003EF9EAE35216EC46A25246ECF970070902C201823DD2DA296BC5C12B41BF7B0552D__EWheelTowerRoleEnhanceSkillItemComponent
+{
+	TextureBg,
+	TextureSkillBg,
+	TextureSkillIcon,
+	TextName,
+	TextDesc,
+	ItemEffective,
+	SpriteSkillIcon
+}

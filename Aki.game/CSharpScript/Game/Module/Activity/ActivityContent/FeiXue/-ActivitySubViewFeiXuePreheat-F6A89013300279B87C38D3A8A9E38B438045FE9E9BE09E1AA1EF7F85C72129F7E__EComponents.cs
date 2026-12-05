@@ -1,0 +1,8 @@
+namespace CSharpScript.Game.Module.Activity.ActivityContent.FeiXue;
+
+internal enum _003CActivitySubViewFeiXuePreheat_003EF6A89013300279B87C38D3A8A9E38B438045FE9E9BE09E1AA1EF7F85C72129F7E__EComponents
+{
+	CommonActionInfo,
+	ItemRewardBtn,
+	PreOpenTipsItem
+}

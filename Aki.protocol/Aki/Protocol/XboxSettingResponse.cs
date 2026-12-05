@@ -1,0 +1,236 @@
+using System;
+using System.CodeDom.Compiler;
+using System.Diagnostics;
+using Google.Protobuf;
+using Google.Protobuf.Reflection;
+
+namespace Aki.Protocol;
+
+[NetMessage(EMessageId.XboxSettingResponse)]
+public sealed class XboxSettingResponse : IMessage<XboxSettingResponse>, IMessage, IEquatable<XboxSettingResponse>, IDeepCloneable<XboxSettingResponse>, IBufferMessage
+{
+	private UnknownFieldSet _unknownFields;
+
+	public const int MatchXboxUserFieldNumber = 1;
+
+	private bool matchXboxUser_;
+
+	public const int XboxBlockUserCreatedContentViewingFieldNumber = 10;
+
+	private bool xboxBlockUserCreatedContentViewing_;
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public static MessageDescriptor Descriptor => null;
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	MessageDescriptor IMessage.Descriptor => Descriptor;
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public bool MatchXboxUser
+	{
+		get
+		{
+			return matchXboxUser_;
+		}
+		set
+		{
+			matchXboxUser_ = value;
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public bool XboxBlockUserCreatedContentViewing
+	{
+		get
+		{
+			return xboxBlockUserCreatedContentViewing_;
+		}
+		set
+		{
+			xboxBlockUserCreatedContentViewing_ = value;
+		}
+	}
+
+	public static XboxSettingResponse Create()
+	{
+		return new XboxSettingResponse();
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public XboxSettingResponse()
+	{
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public XboxSettingResponse(XboxSettingResponse other)
+		: this()
+	{
+		matchXboxUser_ = other.matchXboxUser_;
+		xboxBlockUserCreatedContentViewing_ = other.xboxBlockUserCreatedContentViewing_;
+		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public XboxSettingResponse Clone()
+	{
+		return new XboxSettingResponse(this);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public override bool Equals(object other)
+	{
+		return Equals(other as XboxSettingResponse);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public bool Equals(XboxSettingResponse other)
+	{
+		if (other == null)
+		{
+			return false;
+		}
+		if (other == this)
+		{
+			return true;
+		}
+		if (MatchXboxUser != other.MatchXboxUser)
+		{
+			return false;
+		}
+		if (XboxBlockUserCreatedContentViewing != other.XboxBlockUserCreatedContentViewing)
+		{
+			return false;
+		}
+		return object.Equals(_unknownFields, other._unknownFields);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public override int GetHashCode()
+	{
+		int num = 1;
+		if (MatchXboxUser)
+		{
+			num ^= MatchXboxUser.GetHashCode();
+		}
+		if (XboxBlockUserCreatedContentViewing)
+		{
+			num ^= XboxBlockUserCreatedContentViewing.GetHashCode();
+		}
+		if (_unknownFields != null)
+		{
+			num ^= ((object)_unknownFields).GetHashCode();
+		}
+		return num;
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public override string ToString()
+	{
+		return GetType().Name;
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public void WriteTo(CodedOutputStream output)
+	{
+		output.WriteRawMessage((IMessage)(object)this);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	void IBufferMessage.InternalWriteTo(ref WriteContext output)
+	{
+		if (MatchXboxUser)
+		{
+			output.WriteRawTag((byte)8);
+			output.WriteBool(MatchXboxUser);
+		}
+		if (XboxBlockUserCreatedContentViewing)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteBool(XboxBlockUserCreatedContentViewing);
+		}
+		if (_unknownFields != null)
+		{
+			_unknownFields.WriteTo(ref output);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public int CalculateSize()
+	{
+		int num = 0;
+		if (MatchXboxUser)
+		{
+			num += 2;
+		}
+		if (XboxBlockUserCreatedContentViewing)
+		{
+			num += 2;
+		}
+		if (_unknownFields != null)
+		{
+			num += _unknownFields.CalculateSize();
+		}
+		return num;
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public void MergeFrom(XboxSettingResponse other)
+	{
+		if (other != null)
+		{
+			if (other.MatchXboxUser)
+			{
+				MatchXboxUser = other.MatchXboxUser;
+			}
+			if (other.XboxBlockUserCreatedContentViewing)
+			{
+				XboxBlockUserCreatedContentViewing = other.XboxBlockUserCreatedContentViewing;
+			}
+			_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public void MergeFrom(CodedInputStream input)
+	{
+		input.ReadRawMessage((IMessage)(object)this);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	void IBufferMessage.InternalMergeFrom(ref ParseContext input)
+	{
+		uint num;
+		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
+		{
+			switch (num)
+			{
+			default:
+				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+				break;
+			case 8u:
+				MatchXboxUser = input.ReadBool();
+				break;
+			case 80u:
+				XboxBlockUserCreatedContentViewing = input.ReadBool();
+				break;
+			}
+		}
+	}
+}

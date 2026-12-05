@@ -1,0 +1,8 @@
+public enum EApplicationLifetimeDelegate
+{
+	ApplicationWillDeactivateDelegate,
+	ApplicationHasReactivatedDelegate,
+	ApplicationWillEnterBackgroundDelegate,
+	ApplicationHasEnteredForegroundDelegate,
+	ApplicationShouldUnloadResourcesDelegate
+}

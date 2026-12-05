@@ -1,0 +1,6 @@
+internal enum _003CSurvivorsScoreProgressItem_003EF63223C7BE0FFEEAF79F243965AC89D00A79B7E060D74EA015E59294FD3F12C2C__EItemComponentScore
+{
+	SpriteBg,
+	TxtGoal,
+	RewardItem
+}

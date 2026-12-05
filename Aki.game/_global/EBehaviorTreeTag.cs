@@ -1,0 +1,22 @@
+public enum EBehaviorTreeTag
+{
+	CanShow,
+	HideTrackExpression,
+	HideQuestUpdateTips,
+	HideInAllView,
+	ShowNavigation,
+	AlwaysShowNavigation,
+	RollbackWaiting,
+	CanCommunicateAgain,
+	NewQuest,
+	Suspending,
+	SuspendingCanShow,
+	CustomUi,
+	ChallengeUi,
+	InTrackRange,
+	IsRangeTrack,
+	CanChallengeAgain,
+	SkipMissionPanelAnim,
+	BindingLevelPlayTrack,
+	ForceClosedRestriction
+}

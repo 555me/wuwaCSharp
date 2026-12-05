@@ -1,0 +1,8 @@
+internal enum _003CSurvivorsAttributeItem_003EFA1DC3E5D0EF54FB800832563F04F608EF4A6E3F30B26B928EFBAD1458798DF40__EComp
+{
+	TxtName,
+	TxtValue,
+	TexIcon,
+	SprBg,
+	SprGood
+}

@@ -1,0 +1,8 @@
+namespace CSharpScript.Game.Module.Activity.ActivityContent.MatchThree.Activity;
+
+internal enum _003CActivityMatchThreeSubView_003EFCC35B3F75C5D76A7D8CCF923B298D218E69E00E805A753A7EED17CB842AAAE61__EComponents
+{
+	ActivityInfo,
+	ProgressPanel,
+	ProgressTxt
+}

@@ -1,0 +1,9 @@
+namespace CSharpScript.Game.Module.RogueBattle;
+
+internal enum _003CRogueBattleRandomEventView_003EF8615D35F73F471CA94C8BBE02C5158F30767BE6DE3F0761841419EA7E52A4FA8__ERogueBattleRandomEventViewDefine
+{
+	ItemLayout,
+	EventItem,
+	BtnConfirm,
+	BgPanelItem
+}

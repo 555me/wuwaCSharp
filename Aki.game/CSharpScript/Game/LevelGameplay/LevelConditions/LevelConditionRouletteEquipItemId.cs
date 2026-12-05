@@ -1,0 +1,20 @@
+using Aki.Config;
+using UnrealEngine;
+
+namespace CSharpScript.Game.LevelGamePlay.LevelConditions;
+
+public class LevelConditionRouletteEquipItemId : LevelConditionBase
+{
+	public override bool Check(Condition inConditionInfo, AActor? inTrigger, params object[] eventArgs)
+	{
+		if (inConditionInfo.LimitParamsLength == 0)
+		{
+			return false;
+		}
+		if (!int.TryParse(inConditionInfo.GetLimitParams("ItemId"), out var result))
+		{
+			return false;
+		}
+		return RouletteModel.Instance.CurrentEquipItemId == result;
+	}
+}

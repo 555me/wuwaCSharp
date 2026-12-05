@@ -1,0 +1,7 @@
+namespace CSharpScript.Game.Module.Activity.ActivityContent.DangoBrawl;
+
+public enum EDangoBrawlHandBookTab
+{
+	Item,
+	Occupation
+}

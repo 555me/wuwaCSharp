@@ -1,0 +1,23 @@
+using System;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
+namespace Aki.TDConfigMgr.Component;
+
+public class EConveyorBeltFieldTypeJsonConverter : JsonConverter<EConveyorBeltFieldType>
+{
+	public override EConveyorBeltFieldType Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+	{
+		string text = reader.GetString();
+		if (string.IsNullOrEmpty(text))
+		{
+			return EConveyorBeltFieldType.DirectionalField;
+		}
+		return EConveyorBeltFieldTypeExtensions.FromString(text);
+	}
+
+	public override void Write(Utf8JsonWriter writer, EConveyorBeltFieldType value, JsonSerializerOptions options)
+	{
+		writer.WriteStringValue(value.ToEnumString());
+	}
+}

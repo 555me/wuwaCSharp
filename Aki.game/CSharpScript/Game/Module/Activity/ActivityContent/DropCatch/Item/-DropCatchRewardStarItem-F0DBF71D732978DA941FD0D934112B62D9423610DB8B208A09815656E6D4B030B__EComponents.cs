@@ -1,0 +1,7 @@
+namespace CSharpScript.Game.Module.Activity.ActivityContent.DropCatch.Item;
+
+internal enum _003CDropCatchRewardStarItem_003EF0DBF71D732978DA941FD0D934112B62D9423610DB8B208A09815656E6D4B030B__EComponents
+{
+	SprStarBg,
+	SprStar
+}

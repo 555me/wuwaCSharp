@@ -1,0 +1,7 @@
+internal enum _003CSurvivorsRogueRoleInfoGrid_003EFE3179761891C2564150255141C15808E5F073B78A5CDBEC340680088764B1000__EComponents
+{
+	BtnRole,
+	TexRole,
+	UpItem,
+	TxtLv
+}

@@ -1,0 +1,6 @@
+internal enum _003CGreatSwordGoalItem_003EFE14C472A0B4FBF7D092A6FFF7C1A33316DD954E54FBB6BB729999A1F88FA97C0__EComponent
+{
+	TxtDescript,
+	SprRing,
+	SprFinish
+}

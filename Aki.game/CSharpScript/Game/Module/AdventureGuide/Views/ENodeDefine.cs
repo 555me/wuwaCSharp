@@ -1,0 +1,38 @@
+namespace CSharpScript.Game.Module.AdventureGuide.Views;
+
+public enum ENodeDefine
+{
+	PowerItemViewer,
+	TypeScroll,
+	TypeItem,
+	RoguelikePanel,
+	RoguelikeTokenCountText,
+	RoguelikeRefreshTimeText,
+	TimeAndCountItem,
+	TimeText,
+	CountText,
+	PlayTitleItem,
+	TowerItem,
+	TowerText,
+	LordGymItem,
+	LordGymBtn,
+	TeachDungeonItem,
+	DropDownItem,
+	DoubleActivity,
+	DoubleActivityTipTxt,
+	TeachSkillItem,
+	DropDownParentItem,
+	WeeklyRogueItem,
+	WeeklyRogueCycleName,
+	TextureTowerBg,
+	DoubleTitleTxt,
+	DungeonTabScroll,
+	DungeonTabItem,
+	DungeonTabScrollItem,
+	SuitDropDownItem,
+	DropDownText,
+	RegressPanel,
+	RoleDevelopTabItem,
+	RoleDevelopItem,
+	WeaponSuitItem
+}

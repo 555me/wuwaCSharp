@@ -1,0 +1,9 @@
+namespace Aki.UniverseEditor.Interface.Fbs.Action;
+
+public enum IModifyActorMaterialParamBySplineProgressConfig_Union : byte
+{
+	NONE,
+	IModifyActorMaterialParamBySplineProgressConfig,
+	IModifyActorMaterialParamBySplineProgressEnterSpline,
+	IModifyActorMaterialParamBySplineProgressExitSpline
+}

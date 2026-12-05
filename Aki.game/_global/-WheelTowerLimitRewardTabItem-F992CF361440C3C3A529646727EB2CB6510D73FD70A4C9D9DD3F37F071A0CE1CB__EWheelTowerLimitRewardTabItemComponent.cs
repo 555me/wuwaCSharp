@@ -1,0 +1,7 @@
+internal enum _003CWheelTowerLimitRewardTabItem_003EF992CF361440C3C3A529646727EB2CB6510D73FD70A4C9D9DD3F37F071A0CE1CB__EWheelTowerLimitRewardTabItemComponent
+{
+	Toggle,
+	RedPoint,
+	Name,
+	Progress
+}

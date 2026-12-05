@@ -1,0 +1,6 @@
+internal enum _003CRogueBattleTokenSelectResultView_003EF7E589160D43D0AD8BE40D85A2335CB8DA5C55DEAEE3F88AE798EAA80E1248ED8__ERogueBattleTokenSelectResultViewDefine
+{
+	TokenLayoutItem,
+	RogueTopPanelItem,
+	BtnMask
+}

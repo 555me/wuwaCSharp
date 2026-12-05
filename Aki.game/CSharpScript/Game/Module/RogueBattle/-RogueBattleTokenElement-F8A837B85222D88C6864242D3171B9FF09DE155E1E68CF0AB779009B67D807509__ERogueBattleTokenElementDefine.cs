@@ -1,0 +1,7 @@
+namespace CSharpScript.Game.Module.RogueBattle;
+
+internal enum _003CRogueBattleTokenElement_003EF8A837B85222D88C6864242D3171B9FF09DE155E1E68CF0AB779009B67D807509__ERogueBattleTokenElementDefine
+{
+	SpriteElementBg,
+	TexElementIcon
+}

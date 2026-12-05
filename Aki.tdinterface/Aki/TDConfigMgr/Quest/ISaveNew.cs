@@ -1,0 +1,72 @@
+using System;
+using Aki.TDConfigMgr.Quest.Fb;
+
+namespace Aki.TDConfigMgr.Quest;
+
+public class ISaveNew : ISaveConfigType
+{
+	protected new Aki.TDConfigMgr.Quest.Fb.ISaveNew? FbInstance;
+
+	protected new ISaveNew_SetValue? PocoInterface;
+
+	public override ESaveConfig Type
+	{
+		get
+		{
+			if (FbInstance != null)
+			{
+				return FbInstance.Type;
+			}
+			if (PocoInterface == null)
+			{
+				return ESaveConfig.SaveNew;
+			}
+			return PocoInterface.Type;
+		}
+		set
+		{
+			GetOrCreatePoco().Type = value;
+		}
+	}
+
+	private ISaveNew_SetValue GetOrCreatePoco()
+	{
+		if (FbInstance != null)
+		{
+			throw new InvalidOperationException("ISaveNew 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+		}
+		return PocoInterface ?? (PocoInterface = new ISaveNew_SetValue());
+	}
+
+	public static ISaveNew Create(Aki.TDConfigMgr.Quest.Fb.ISaveNew? instance)
+	{
+		if (instance == null)
+		{
+			return null;
+		}
+		return new ISaveNew
+		{
+			FbInstance = instance
+		};
+	}
+
+	public static ISaveNew CreateFromSetValue(ISaveNew_SetValue? value)
+	{
+		if (value == null)
+		{
+			return null;
+		}
+		return new ISaveNew
+		{
+			PocoInterface = value
+		};
+	}
+
+	public new ISaveNew_SetValue ToSetValue()
+	{
+		return new ISaveNew_SetValue
+		{
+			Type = Type
+		};
+	}
+}

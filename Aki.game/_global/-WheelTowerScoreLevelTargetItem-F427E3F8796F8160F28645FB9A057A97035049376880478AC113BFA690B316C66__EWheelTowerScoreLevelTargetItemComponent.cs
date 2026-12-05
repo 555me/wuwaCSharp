@@ -1,0 +1,7 @@
+internal enum _003CWheelTowerScoreLevelTargetItem_003EF427E3F8796F8160F28645FB9A057A97035049376880478AC113BFA690B316C66__EWheelTowerScoreLevelTargetItemComponent
+{
+	TextureIcon,
+	TextDesc,
+	ItemFinishPanel,
+	TextUnFinish
+}

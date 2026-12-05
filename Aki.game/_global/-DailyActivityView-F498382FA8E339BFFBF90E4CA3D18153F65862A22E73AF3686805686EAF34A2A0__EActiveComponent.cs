@@ -1,0 +1,20 @@
+internal enum _003CDailyActivityView_003EF498382FA8E339BFFBF90E4CA3D18153F65862A22E73AF3686805686EAF34A2A0__EActiveComponent
+{
+	TaskScrollView,
+	TaskExampleItem,
+	DailyActivityText,
+	DailyZeroText,
+	DailyPanelProgress,
+	TabHorizontalLayout,
+	TabItem,
+	WeeklyChallengeLoopView,
+	WeeklyChallengeItem,
+	WeeklyActivityText,
+	WeeklyActivityZeroText,
+	WeeklyPanelProgress,
+	DailyPanel,
+	WeeklyPanel,
+	TimePanel,
+	TextTime,
+	PnlDoubleExp
+}

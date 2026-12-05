@@ -1,0 +1,8 @@
+internal enum _003CWheelTowerCoverRecordResetBossItem_003EF888B051B753036A05C04C2C850F66A1ABB7EED564F34091C4715BBE598EA04EE__EWheelTowerCoverRecordResetBossItemComponent
+{
+	TxtTitle,
+	TxtOldBossRound,
+	TxtOldBossWave,
+	TxtNewBossRound,
+	TxtNewBossWave
+}

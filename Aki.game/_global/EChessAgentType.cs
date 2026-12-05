@@ -1,0 +1,4 @@
+public enum EChessAgentType
+{
+	EntityComponent
+}

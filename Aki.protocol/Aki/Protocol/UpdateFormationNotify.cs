@@ -1,0 +1,173 @@
+using System;
+using System.CodeDom.Compiler;
+using System.Collections.Generic;
+using System.Diagnostics;
+using Google.Protobuf;
+using Google.Protobuf.Collections;
+using Google.Protobuf.Reflection;
+
+namespace Aki.Protocol;
+
+[NetMessage(EMessageId.UpdateFormationNotify)]
+public sealed class UpdateFormationNotify : IMessage<UpdateFormationNotify>, IMessage, IEquatable<UpdateFormationNotify>, IDeepCloneable<UpdateFormationNotify>, IBufferMessage
+{
+	private UnknownFieldSet _unknownFields;
+
+	public const int PlayersFormationsFieldNumber = 5;
+
+	private static readonly FieldCodec<PlayerFightFormations> _repeated_playersFormations_codec = FieldCodec.ForMessage<PlayerFightFormations>(42u, PlayerFightFormations.Parser);
+
+	private readonly RepeatedField<PlayerFightFormations> playersFormations_ = new RepeatedField<PlayerFightFormations>();
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public static MessageDescriptor Descriptor => null;
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	MessageDescriptor IMessage.Descriptor => Descriptor;
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public RepeatedField<PlayerFightFormations> PlayersFormations => playersFormations_;
+
+	public static UpdateFormationNotify Create()
+	{
+		return new UpdateFormationNotify();
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public UpdateFormationNotify()
+	{
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public UpdateFormationNotify(UpdateFormationNotify other)
+		: this()
+	{
+		playersFormations_ = other.playersFormations_.Clone();
+		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public UpdateFormationNotify Clone()
+	{
+		return new UpdateFormationNotify(this);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public override bool Equals(object other)
+	{
+		return Equals(other as UpdateFormationNotify);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public bool Equals(UpdateFormationNotify other)
+	{
+		if (other == null)
+		{
+			return false;
+		}
+		if (other == this)
+		{
+			return true;
+		}
+		if (!playersFormations_.Equals(other.playersFormations_))
+		{
+			return false;
+		}
+		return object.Equals(_unknownFields, other._unknownFields);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public override int GetHashCode()
+	{
+		int num = 1;
+		num ^= ((object)playersFormations_).GetHashCode();
+		if (_unknownFields != null)
+		{
+			num ^= ((object)_unknownFields).GetHashCode();
+		}
+		return num;
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public override string ToString()
+	{
+		return GetType().Name;
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public void WriteTo(CodedOutputStream output)
+	{
+		output.WriteRawMessage((IMessage)(object)this);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	void IBufferMessage.InternalWriteTo(ref WriteContext output)
+	{
+		playersFormations_.WriteTo(ref output, _repeated_playersFormations_codec);
+		if (_unknownFields != null)
+		{
+			_unknownFields.WriteTo(ref output);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public int CalculateSize()
+	{
+		int num = 0;
+		num += playersFormations_.CalculateSize(_repeated_playersFormations_codec);
+		if (_unknownFields != null)
+		{
+			num += _unknownFields.CalculateSize();
+		}
+		return num;
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public void MergeFrom(UpdateFormationNotify other)
+	{
+		if (other != null)
+		{
+			playersFormations_.Add((IEnumerable<PlayerFightFormations>)other.playersFormations_);
+			_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public void MergeFrom(CodedInputStream input)
+	{
+		input.ReadRawMessage((IMessage)(object)this);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	void IBufferMessage.InternalMergeFrom(ref ParseContext input)
+	{
+		uint num;
+		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
+		{
+			if (num != 42)
+			{
+				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+			}
+			else
+			{
+				playersFormations_.AddEntriesFrom(ref input, _repeated_playersFormations_codec);
+			}
+		}
+	}
+}

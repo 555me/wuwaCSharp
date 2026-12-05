@@ -1,0 +1,26 @@
+using Aki.TDConfigMgr.Action;
+
+namespace Aki.TDConfigMgr.Component;
+
+public class INpcUiInteractOnAntiqueShop_SetValue
+{
+	public ENpcUiInteractType Type;
+
+	public string EnterMontage;
+
+	public string StandByMontage;
+
+	public string ShopSuccessMontage;
+
+	public PlayFlow EnterFlow;
+
+	public PlayFlow ShopSuccessFlow;
+
+	public PlayFlow ShopFailedFlow;
+
+	public string UpgradeSequence;
+
+	public IMontageConfig? ExitMontage;
+
+	public PlayFlow? ExitFlow;
+}

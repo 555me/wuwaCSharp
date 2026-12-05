@@ -1,0 +1,6 @@
+namespace CSharpScript.Game.Module.MapRogue;
+
+internal enum _003CMapRogueGridDecoration_003EFE37BFF918B79A198FCA38CC5CC55D20047C116AAE471891FA3878E607ED21C1D__EComponents
+{
+	Sprite
+}

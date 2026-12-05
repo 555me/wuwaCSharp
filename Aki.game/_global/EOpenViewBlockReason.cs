@@ -1,0 +1,23 @@
+public enum EOpenViewBlockReason
+{
+	None,
+	FunctionNotOpen,
+	LockByBehaviorTree,
+	InPhantomTeam,
+	EntityInvalid,
+	Dead,
+	TagComponentMissing,
+	BuffComponentMissing,
+	OnVehicle,
+	InRoleTrial,
+	InWater,
+	Drowning,
+	InAir,
+	InFight,
+	Climbing,
+	CannotSwitchRole,
+	PhantomTransformedInAir,
+	InElevator,
+	WalkingOnWater,
+	NotBattleGroup
+}

@@ -1,0 +1,8 @@
+namespace CSharpScript.Game.Module.Activity.ActivityContent.WheelTower.View.Season;
+
+internal enum _003CWheelTowerSeasonOverviewView_003EF4AC6437215A50D06849944BBC4A421BAD5E5CF11D15BF41BBBF80097FE381CBD__EWheelTowerSeasonOverviewViewComponent
+{
+	ItemCaption,
+	ScrollSeason,
+	ItemSeason
+}

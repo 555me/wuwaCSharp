@@ -1,0 +1,6 @@
+internal class _003CPinballBattleRoleSkillItem_003EF84489B893D508BEF487B2C64570D01B6752BE307C8FE69A23023DDF42E28A491__RoleSkillConstants
+{
+	public const int MAX_BUFF_SHOW_COUNT = 4;
+
+	public const int SKILL_CLICK_COOLDOWN = 500;
+}

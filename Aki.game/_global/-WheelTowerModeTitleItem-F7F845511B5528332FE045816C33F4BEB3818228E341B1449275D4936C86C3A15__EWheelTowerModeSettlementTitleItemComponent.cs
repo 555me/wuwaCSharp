@@ -1,0 +1,7 @@
+internal enum _003CWheelTowerModeTitleItem_003EF7F845511B5528332FE045816C33F4BEB3818228E341B1449275D4936C86C3A15__EWheelTowerModeSettlementTitleItemComponent
+{
+	TexIconNormal,
+	TexIconEndless,
+	TexBg,
+	TxtModeTitle
+}

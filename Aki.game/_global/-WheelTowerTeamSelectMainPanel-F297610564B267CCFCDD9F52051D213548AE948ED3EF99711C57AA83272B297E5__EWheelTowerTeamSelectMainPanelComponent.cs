@@ -1,0 +1,8 @@
+internal enum _003CWheelTowerTeamSelectMainPanel_003EF297610564B267CCFCDD9F52051D213548AE948ED3EF99711C57AA83272B297E5__EWheelTowerTeamSelectMainPanelComponent
+{
+	TabLayout,
+	TabItem,
+	RoleSelect,
+	TeamSelect,
+	TemplateSelect
+}

@@ -1,0 +1,7 @@
+internal enum _003CWheelTowerLoadingBuffInfoPanel_003EF3E31E53D910ABC6E49B2E25D1915B875B1E5BF6CED2BE055EBA0B7FAB16DA4A3__EWheelTowerLoadingBuffInfoPanelComponent
+{
+	TxtTeamName,
+	TexBuffIcon,
+	TxtTeamBuffDesc,
+	TxtBuffName
+}

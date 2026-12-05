@@ -1,0 +1,28 @@
+internal enum _003CGuessJokerSelectRoleView_003EF2C5945A527CB63B31AD51BCA7FD0C2F1F6EF66897D45427F064310894AC1995F__EComponentDefine
+{
+	ItemCaption,
+	RoleLayout,
+	RoleItem,
+	RoleNameText,
+	NoSprite,
+	FinishItem,
+	SkillNameText,
+	SkillDescText,
+	LockSkillIconSprite,
+	SkillIconTexture,
+	RewardScrollView,
+	RewardItem,
+	RewardLockSprite,
+	RewardGotSprite,
+	ConfirmButton,
+	LockPanel,
+	HeroSkillItem,
+	MaskButton,
+	ConfirmText,
+	HideItem,
+	HideToggle,
+	GetRewardButton,
+	TitleItem,
+	HelpButton,
+	CloseButton
+}

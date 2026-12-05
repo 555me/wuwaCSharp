@@ -1,0 +1,23 @@
+﻿<linker>
+  <assembly fullname="System.Runtime.InteropServices">
+    <type fullname="System.Runtime.InteropServices.Marshalling.ComObject" feature="System.Runtime.InteropServices.Marshalling.EnableGeneratedComInterfaceComImportInterop" featurevalue="false">
+      <method signature="System.Boolean get_ComImportInteropEnabled()" body="stub" value="false" />
+    </type>
+    <type fullname="System.Runtime.InteropServices.Marshalling.ComObject" feature="System.Runtime.InteropServices.BuiltInComInterop.IsSupported" featurevalue="false">
+      <method signature="System.Boolean get_BuiltInComSupported()" body="stub" value="false" />
+    </type>
+  </assembly>
+  <assembly fullname="System.Runtime.InteropServices" feature="System.Resources.UseSystemResourceKeys" featurevalue="true">
+    <resource name="FxResources.System.Runtime.InteropServices.SR.resources" action="remove" />
+    <type fullname="System.SR">
+      <method signature="System.Boolean UsingResourceKeys()" body="stub" value="true" />
+      <method signature="System.Boolean GetUsingResourceKeysSwitchValue()" body="stub" value="true" />
+    </type>
+  </assembly>
+  <assembly fullname="System.Runtime.InteropServices" feature="System.Resources.UseSystemResourceKeys" featurevalue="false">
+    <type fullname="System.SR">
+      <method signature="System.Boolean UsingResourceKeys()" body="stub" value="false" />
+      <method signature="System.Boolean GetUsingResourceKeysSwitchValue()" body="stub" value="false" />
+    </type>
+  </assembly>
+</linker>

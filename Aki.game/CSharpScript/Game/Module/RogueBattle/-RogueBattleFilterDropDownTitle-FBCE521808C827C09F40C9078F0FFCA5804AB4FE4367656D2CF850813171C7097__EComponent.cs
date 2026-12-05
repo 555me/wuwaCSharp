@@ -1,0 +1,8 @@
+namespace CSharpScript.Game.Module.RogueBattle;
+
+internal enum _003CRogueBattleFilterDropDownTitle_003EFBCE521808C827C09F40C9078F0FFCA5804AB4FE4367656D2CF850813171C7097__EComponent
+{
+	TxtOption,
+	TexFetter,
+	FrameEffect
+}

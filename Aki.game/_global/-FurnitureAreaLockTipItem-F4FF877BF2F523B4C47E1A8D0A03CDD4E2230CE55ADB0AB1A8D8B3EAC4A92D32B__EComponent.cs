@@ -1,0 +1,6 @@
+internal enum _003CFurnitureAreaLockTipItem_003EF4FF877BF2F523B4C47E1A8D0A03CDD4E2230CE55ADB0AB1A8D8B3EAC4A92D32B__EComponent
+{
+	LockSprite,
+	ContentText,
+	JumpButton
+}

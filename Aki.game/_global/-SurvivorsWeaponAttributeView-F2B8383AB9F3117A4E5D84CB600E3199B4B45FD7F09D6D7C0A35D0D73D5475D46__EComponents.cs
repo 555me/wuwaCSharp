@@ -1,0 +1,7 @@
+internal enum _003CSurvivorsWeaponAttributeView_003EF2B8383AB9F3117A4E5D84CB600E3199B4B45FD7F09D6D7C0A35D0D73D5475D46__EComponents
+{
+	CaptionItem,
+	AttributeScrollView,
+	AttributeLayout,
+	AttributeItem
+}

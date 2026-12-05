@@ -1,0 +1,4 @@
+internal enum _003CWheelTowerBuffGridItem_003EF796E4461C61E2C031AA8F3B0C8FFAEEB2EBE26827DAF2D95FB45A90BC6862A43__EWheelTowerBuffGridItemComponent
+{
+	GridItem = 6
+}

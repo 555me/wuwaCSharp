@@ -1,0 +1,4 @@
+public class QuestTreeEnterLogEvent : PlayerCommonLogData
+{
+	public override string event_id { get; set; } = "1911";
+}

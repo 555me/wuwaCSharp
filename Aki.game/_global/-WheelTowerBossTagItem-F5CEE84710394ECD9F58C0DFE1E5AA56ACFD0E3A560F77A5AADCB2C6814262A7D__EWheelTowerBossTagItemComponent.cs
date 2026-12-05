@@ -1,0 +1,6 @@
+internal enum _003CWheelTowerBossTagItem_003EF5CEE84710394ECD9F58C0DFE1E5AA56ACFD0E3A560F77A5AADCB2C6814262A7D__EWheelTowerBossTagItemComponent
+{
+	SpriteBg,
+	TxtName,
+	SpriteIcon
+}

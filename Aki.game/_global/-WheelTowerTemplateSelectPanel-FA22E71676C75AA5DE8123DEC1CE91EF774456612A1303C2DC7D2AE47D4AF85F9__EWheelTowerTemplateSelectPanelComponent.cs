@@ -1,0 +1,5 @@
+internal enum _003CWheelTowerTemplateSelectPanel_003EFA22E71676C75AA5DE8123DEC1CE91EF774456612A1303C2DC7D2AE47D4AF85F9__EWheelTowerTemplateSelectPanelComponent
+{
+	ScrollView,
+	SortFilter
+}

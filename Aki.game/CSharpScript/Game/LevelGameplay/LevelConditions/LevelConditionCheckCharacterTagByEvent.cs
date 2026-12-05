@@ -1,0 +1,29 @@
+using Aki.Config;
+using UnrealEngine;
+
+namespace CSharpScript.Game.LevelGamePlay.LevelConditions;
+
+public class LevelConditionCheckCharacterTagByEvent : LevelConditionBase
+{
+	public override bool Check(Condition inConditionInfo, AActor inTrigger, params object[] eventArgs)
+	{
+		if (eventArgs == null || eventArgs.Length < 4)
+		{
+			return false;
+		}
+		if ((int)eventArgs[2] >= (int)eventArgs[3])
+		{
+			return false;
+		}
+		EntityHandle getCurrentEntity = SceneTeamModel.Instance.GetCurrentEntity;
+		if (getCurrentEntity == null)
+		{
+			return false;
+		}
+		if ((int)eventArgs[0] != getCurrentEntity.Id)
+		{
+			return false;
+		}
+		return true;
+	}
+}

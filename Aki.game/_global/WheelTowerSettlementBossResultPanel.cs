@@ -1,0 +1,45 @@
+using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using CSharpScript.Game.Module.Activity.ActivityContent.WheelTower;
+using CSharpScript.Game.Module.Util;
+using CSharpScript.Game.Ui;
+using UnrealEngine;
+
+public class WheelTowerSettlementBossResultPanel : UiPanelBase
+{
+	private GenericScrollViewNew<WheelTowerSettlementBossItem, IBossItemData>? BossScrollView;
+
+	protected override void OnRegisterComponent()
+	{
+		int num = 2;
+		List<(int, Type)> list = new List<(int, Type)>(num);
+		CollectionsMarshal.SetCount(list, num);
+		Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
+		int num2 = 0;
+		span[num2] = (0, typeof(UUIScrollViewWithScrollbarComponent));
+		num2++;
+		span[num2] = (1, typeof(UUIItem));
+		ComponentRegisterInfos = list;
+	}
+
+	protected override void OnStart()
+	{
+		BossScrollView = new GenericScrollViewNew<WheelTowerSettlementBossItem, IBossItemData>(GetScrollViewWithScrollbar(0), CreateBossItem);
+	}
+
+	public void Refresh(List<IBossItemData> bossList)
+	{
+		BossScrollView?.RefreshByData(bossList, null, playGridAnim: true);
+	}
+
+	public void SetBossScrollEnable(bool canScroll)
+	{
+		BossScrollView?.SetVerticalScrollEnable(canScroll);
+	}
+
+	private WheelTowerSettlementBossItem CreateBossItem()
+	{
+		return new WheelTowerSettlementBossItem();
+	}
+}

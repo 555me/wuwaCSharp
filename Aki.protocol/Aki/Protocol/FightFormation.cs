@@ -1,0 +1,352 @@
+using System;
+using System.CodeDom.Compiler;
+using System.Collections.Generic;
+using System.Diagnostics;
+using Google.Protobuf;
+using Google.Protobuf.Collections;
+using Google.Protobuf.Reflection;
+
+namespace Aki.Protocol;
+
+public sealed class FightFormation : IMessage<FightFormation>, IMessage, IEquatable<FightFormation>, IDeepCloneable<FightFormation>, IBufferMessage
+{
+	private static readonly MessageParser<FightFormation> _parser = new MessageParser<FightFormation>((Func<FightFormation>)(() => new FightFormation()));
+
+	private UnknownFieldSet _unknownFields;
+
+	public const int FormationIdFieldNumber = 1;
+
+	private int formationId_;
+
+	public const int CurRoleFieldNumber = 2;
+
+	private int curRole_;
+
+	public const int RoleIdsFieldNumber = 3;
+
+	private static readonly FieldCodec<int> _repeated_roleIds_codec = FieldCodec.ForInt32(26u);
+
+	private readonly RepeatedField<int> roleIds_ = new RepeatedField<int>();
+
+	public const int IsCurrentFieldNumber = 4;
+
+	private bool isCurrent_;
+
+	public const int NameFieldNumber = 5;
+
+	private string name_ = "";
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public static MessageParser<FightFormation> Parser => _parser;
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public static MessageDescriptor Descriptor => null;
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	MessageDescriptor IMessage.Descriptor => Descriptor;
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public int FormationId
+	{
+		get
+		{
+			return formationId_;
+		}
+		set
+		{
+			formationId_ = value;
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public int CurRole
+	{
+		get
+		{
+			return curRole_;
+		}
+		set
+		{
+			curRole_ = value;
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public RepeatedField<int> RoleIds => roleIds_;
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public bool IsCurrent
+	{
+		get
+		{
+			return isCurrent_;
+		}
+		set
+		{
+			isCurrent_ = value;
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public string Name
+	{
+		get
+		{
+			return name_;
+		}
+		set
+		{
+			name_ = ProtoPreconditions.CheckNotNull<string>(value, "value");
+		}
+	}
+
+	public static FightFormation Create()
+	{
+		return new FightFormation();
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public FightFormation()
+	{
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public FightFormation(FightFormation other)
+		: this()
+	{
+		formationId_ = other.formationId_;
+		curRole_ = other.curRole_;
+		roleIds_ = other.roleIds_.Clone();
+		isCurrent_ = other.isCurrent_;
+		name_ = other.name_;
+		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public FightFormation Clone()
+	{
+		return new FightFormation(this);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public override bool Equals(object other)
+	{
+		return Equals(other as FightFormation);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public bool Equals(FightFormation other)
+	{
+		if (other == null)
+		{
+			return false;
+		}
+		if (other == this)
+		{
+			return true;
+		}
+		if (FormationId != other.FormationId)
+		{
+			return false;
+		}
+		if (CurRole != other.CurRole)
+		{
+			return false;
+		}
+		if (!roleIds_.Equals(other.roleIds_))
+		{
+			return false;
+		}
+		if (IsCurrent != other.IsCurrent)
+		{
+			return false;
+		}
+		if (Name != other.Name)
+		{
+			return false;
+		}
+		return object.Equals(_unknownFields, other._unknownFields);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public override int GetHashCode()
+	{
+		int num = 1;
+		if (FormationId != 0)
+		{
+			num ^= FormationId.GetHashCode();
+		}
+		if (CurRole != 0)
+		{
+			num ^= CurRole.GetHashCode();
+		}
+		num ^= ((object)roleIds_).GetHashCode();
+		if (IsCurrent)
+		{
+			num ^= IsCurrent.GetHashCode();
+		}
+		if (Name.Length != 0)
+		{
+			num ^= Name.GetHashCode();
+		}
+		if (_unknownFields != null)
+		{
+			num ^= ((object)_unknownFields).GetHashCode();
+		}
+		return num;
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public override string ToString()
+	{
+		return GetType().Name;
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public void WriteTo(CodedOutputStream output)
+	{
+		output.WriteRawMessage((IMessage)(object)this);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	void IBufferMessage.InternalWriteTo(ref WriteContext output)
+	{
+		if (FormationId != 0)
+		{
+			output.WriteRawTag((byte)8);
+			output.WriteInt32(FormationId);
+		}
+		if (CurRole != 0)
+		{
+			output.WriteRawTag((byte)16);
+			output.WriteInt32(CurRole);
+		}
+		roleIds_.WriteTo(ref output, _repeated_roleIds_codec);
+		if (IsCurrent)
+		{
+			output.WriteRawTag((byte)32);
+			output.WriteBool(IsCurrent);
+		}
+		if (Name.Length != 0)
+		{
+			output.WriteRawTag((byte)42);
+			output.WriteString(Name);
+		}
+		if (_unknownFields != null)
+		{
+			_unknownFields.WriteTo(ref output);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public int CalculateSize()
+	{
+		int num = 0;
+		if (FormationId != 0)
+		{
+			num += 1 + CodedOutputStream.ComputeInt32Size(FormationId);
+		}
+		if (CurRole != 0)
+		{
+			num += 1 + CodedOutputStream.ComputeInt32Size(CurRole);
+		}
+		num += roleIds_.CalculateSize(_repeated_roleIds_codec);
+		if (IsCurrent)
+		{
+			num += 2;
+		}
+		if (Name.Length != 0)
+		{
+			num += 1 + CodedOutputStream.ComputeStringSize(Name);
+		}
+		if (_unknownFields != null)
+		{
+			num += _unknownFields.CalculateSize();
+		}
+		return num;
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public void MergeFrom(FightFormation other)
+	{
+		if (other != null)
+		{
+			if (other.FormationId != 0)
+			{
+				FormationId = other.FormationId;
+			}
+			if (other.CurRole != 0)
+			{
+				CurRole = other.CurRole;
+			}
+			roleIds_.Add((IEnumerable<int>)other.roleIds_);
+			if (other.IsCurrent)
+			{
+				IsCurrent = other.IsCurrent;
+			}
+			if (other.Name.Length != 0)
+			{
+				Name = other.Name;
+			}
+			_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public void MergeFrom(CodedInputStream input)
+	{
+		input.ReadRawMessage((IMessage)(object)this);
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	void IBufferMessage.InternalMergeFrom(ref ParseContext input)
+	{
+		uint num;
+		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
+		{
+			switch (num)
+			{
+			default:
+				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+				break;
+			case 8u:
+				FormationId = input.ReadInt32();
+				break;
+			case 16u:
+				CurRole = input.ReadInt32();
+				break;
+			case 24u:
+			case 26u:
+				roleIds_.AddEntriesFrom(ref input, _repeated_roleIds_codec);
+				break;
+			case 32u:
+				IsCurrent = input.ReadBool();
+				break;
+			case 42u:
+				Name = input.ReadString();
+				break;
+			}
+		}
+	}
+}

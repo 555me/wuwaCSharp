@@ -1,0 +1,8 @@
+namespace CSharpScript.Game.Module.FlagChallenge;
+
+internal enum _003CFlagChallengeFormationRoleItem_003EFA684139A47B34EC693E86B377B380B67D64DA186CCB5FE8071C14269688DB12E__EComponentType
+{
+	Button,
+	AddIconSprite,
+	RoleIconTex
+}

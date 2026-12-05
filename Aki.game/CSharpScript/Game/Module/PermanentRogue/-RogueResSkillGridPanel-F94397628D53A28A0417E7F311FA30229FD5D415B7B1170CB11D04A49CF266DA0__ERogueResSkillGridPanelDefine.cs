@@ -1,0 +1,8 @@
+namespace CSharpScript.Game.Module.PermanentRogue;
+
+internal enum _003CRogueResSkillGridPanel_003EF94397628D53A28A0417E7F311FA30229FD5D415B7B1170CB11D04A49CF266DA0__ERogueResSkillGridPanelDefine
+{
+	Pos1,
+	Pos2,
+	Pos3
+}

@@ -1,0 +1,7 @@
+internal enum _003CWheelTowerNormalModeBtn_003EFFC971538CFE7697ECAD267676B7A93EAF13C70C5E08C5D42AEC91A3B4B885847__EWheelTowerNormalModeBtnComponent
+{
+	ButtonRoot,
+	TextureScoreLevel,
+	TextProgress,
+	TextureScoreLevelBg
+}

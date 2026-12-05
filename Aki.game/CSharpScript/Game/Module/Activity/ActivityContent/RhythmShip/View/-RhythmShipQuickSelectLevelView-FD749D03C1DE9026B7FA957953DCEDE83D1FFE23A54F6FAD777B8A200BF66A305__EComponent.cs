@@ -1,0 +1,7 @@
+namespace CSharpScript.Game.Module.Activity.ActivityContent.RhythmShip.View;
+
+internal enum _003CRhythmShipQuickSelectLevelView_003EFD749D03C1DE9026B7FA957953DCEDE83D1FFE23A54F6FAD777B8A200BF66A305__EComponent
+{
+	CaptionItem,
+	MultiTemplateScrollView
+}

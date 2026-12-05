@@ -1,0 +1,7 @@
+namespace CSharpScript.Game.Module.Activity.ActivityContent.MotoLinkage;
+
+internal enum _003CMotorLinkageStickerItem_003EFA75EB7A6E6F033A487BD2B01775622FBD6857ED7AA513059AA9FEABFD5FCCB80__EComp
+{
+	Toggle,
+	Finish
+}

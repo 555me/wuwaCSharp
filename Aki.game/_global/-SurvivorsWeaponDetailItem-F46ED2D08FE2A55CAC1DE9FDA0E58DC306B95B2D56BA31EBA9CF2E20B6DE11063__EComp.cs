@@ -1,0 +1,19 @@
+internal enum _003CSurvivorsWeaponDetailItem_003EF46ED2D08FE2A55CAC1DE9FDA0E58DC306B95B2D56BA31EBA9CF2E20B6DE11063__EComp
+{
+	SprRB1,
+	SprRB2,
+	SprLT1,
+	TexTop,
+	SprTopLine,
+	SprBtmLine,
+	TxtTitle,
+	SprIconBg,
+	TexIcon,
+	GridItemLayout,
+	GridItem,
+	TxtDesc,
+	PnlCur,
+	TxtCur,
+	PnlLock,
+	TexCurEffect
+}
