@@ -2,6 +2,7 @@ using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Dynamic;
 using System.Numerics.Hashing;
+using Microsoft.CSharp.RuntimeBinder.ComInterop;
 using Microsoft.CSharp.RuntimeBinder.Semantics;
 
 namespace Microsoft.CSharp.RuntimeBinder;
@@ -79,7 +80,10 @@ internal sealed class CSharpConvertBinder : ConvertBinder, ICSharpBinder
 	[UnconditionalSuppressMessage("ReflectionAnalysis", "IL2026:RequiresUnreferencedCode", Justification = "This whole class is unsafe. Constructors are marked as such.")]
 	public override DynamicMetaObject FallbackConvert(DynamicMetaObject target, DynamicMetaObject errorSuggestion)
 	{
-		BinderHelper.ThrowIfUsingDynamicCom(target);
+		if (ComBinder.TryConvert(this, target, out var result))
+		{
+			return result;
+		}
 		BinderHelper.ValidateBindArgument(target, "target");
 		return BinderHelper.Bind(this, _binder, new DynamicMetaObject[1] { target }, null, errorSuggestion);
 	}

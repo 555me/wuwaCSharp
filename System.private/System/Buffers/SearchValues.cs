@@ -2,7 +2,7 @@ using System.Diagnostics;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using System.Runtime.Intrinsics.Arm;
+using System.Runtime.Intrinsics.X86;
 
 namespace System.Buffers;
 
@@ -65,48 +65,63 @@ public static class SearchValues
 		ReadOnlySpan<short> values2 = MemoryMarshal.Cast<char, short>(values);
 		if (values.Length == 1)
 		{
-			char c = values[0];
-			if (false)
+			char value = values[0];
+			if (!PackedSpanHelpers.PackedIndexOfIsSupported || !PackedSpanHelpers.CanUsePackedIndexOf(value))
 			{
+				return new Any1SearchValues<char, short>(values2);
 			}
-			return new Any1SearchValues<char, short>(values2);
+			return new Any1CharPackedSearchValues(value);
 		}
 		if (TryGetSingleRange(values, out var minInclusive, out var maxInclusive))
 		{
-			if (false)
+			if (!PackedSpanHelpers.PackedIndexOfIsSupported || !PackedSpanHelpers.CanUsePackedIndexOf(minInclusive) || !PackedSpanHelpers.CanUsePackedIndexOf(maxInclusive))
 			{
+				return new RangeCharSearchValues<FalseConst>(minInclusive, maxInclusive);
 			}
-			return new RangeCharSearchValues<FalseConst>(minInclusive, maxInclusive);
+			return new RangeCharSearchValues<TrueConst>(minInclusive, maxInclusive);
 		}
 		if (values.Length == 2)
 		{
-			char c2 = values[0];
-			char c3 = values[1];
-			if (false)
+			char c = values[0];
+			char c2 = values[1];
+			if (PackedSpanHelpers.PackedIndexOfIsSupported && PackedSpanHelpers.CanUsePackedIndexOf(c) && PackedSpanHelpers.CanUsePackedIndexOf(c2))
 			{
+				if ((c ^ c2) != 32)
+				{
+					return new Any2CharPackedSearchValues(c, c2);
+				}
+				return new Any1CharPackedIgnoreCaseSearchValues((char)Math.Max(c, c2));
 			}
 			return new Any2SearchValues<char, short>(values2);
 		}
 		if (values.Length == 3)
 		{
-			char c4 = values[0];
-			char c5 = values[1];
-			char c6 = values[2];
-			if (false)
+			char c3 = values[0];
+			char c4 = values[1];
+			char c5 = values[2];
+			if (!PackedSpanHelpers.PackedIndexOfIsSupported || !PackedSpanHelpers.CanUsePackedIndexOf(c3) || !PackedSpanHelpers.CanUsePackedIndexOf(c4) || !PackedSpanHelpers.CanUsePackedIndexOf(c5))
 			{
+				return new Any3SearchValues<char, short>(values2);
 			}
-			return new Any3SearchValues<char, short>(values2);
+			return new Any3CharPackedSearchValues(c3, c4, c5);
 		}
 		if (IndexOfAnyAsciiSearcher.IsVectorizationSupported && maxInclusive < '\u0080')
 		{
-			if (false)
+			if (PackedSpanHelpers.PackedIndexOfIsSupported && values.Length == 4 && minInclusive > '\0')
 			{
+				Span<char> span = stackalloc char[4];
+				values.CopyTo(span);
+				span.Sort();
+				if ((span[0] ^ span[2]) == 32 && (span[1] ^ span[3]) == 32)
+				{
+					return new Any2CharPackedIgnoreCaseSearchValues(span[2], span[3]);
+				}
 			}
-			_ = 0;
-			if (false)
+			if ((!Ssse3.IsSupported && 0 == 0) || minInclusive != '\0')
 			{
+				return new AsciiCharSearchValues<IndexOfAnyAsciiSearcher.Default>(values);
 			}
-			return new AsciiCharSearchValues<IndexOfAnyAsciiSearcher.Default>(values);
+			return new AsciiCharSearchValues<IndexOfAnyAsciiSearcher.Ssse3AndWasmHandleZeroInNeedle>(values);
 		}
 		if (values.Length == 4)
 		{
@@ -118,11 +133,11 @@ public static class SearchValues
 		}
 		if (IndexOfAnyAsciiSearcher.IsVectorizationSupported && minInclusive < '\u0080')
 		{
-			_ = 0;
-			if (false)
+			if ((!Ssse3.IsSupported && 0 == 0) || !values.Contains('\0'))
 			{
+				return new ProbabilisticWithAsciiCharSearchValues<IndexOfAnyAsciiSearcher.Default>(values, maxInclusive);
 			}
-			return new ProbabilisticWithAsciiCharSearchValues<IndexOfAnyAsciiSearcher.Default>(values, maxInclusive);
+			return new ProbabilisticWithAsciiCharSearchValues<IndexOfAnyAsciiSearcher.Ssse3AndWasmHandleZeroInNeedle>(values, maxInclusive);
 		}
 		if (ShouldUseProbabilisticMap(values.Length, maxInclusive))
 		{
@@ -135,8 +150,7 @@ public static class SearchValues
 			{
 				return false;
 			}
-			_ = 0;
-			if (AdvSimd.Arm64.IsSupported)
+			if (Sse41.IsSupported ? true : false)
 			{
 				return true;
 			}

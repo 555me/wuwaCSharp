@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 using System.Runtime.Serialization;
 
 namespace System.Net.Sockets;
@@ -50,28 +51,12 @@ public class SocketException : Win32Exception
 	}
 
 	public SocketException()
-		: this(Interop.Sys.GetLastErrorInfo())
-	{
-	}
-
-	internal SocketException(SocketError errorCode, uint platformError)
-		: base((int)platformError)
-	{
-		_errorCode = errorCode;
-	}
-
-	private SocketException(Interop.ErrorInfo error)
-		: this(SocketErrorPal.GetSocketErrorForNativeError(error.Error), (uint)error.RawErrno)
+		: this(Marshal.GetLastPInvokeError())
 	{
 	}
 
 	private static int GetNativeErrorForSocketError(SocketError error)
 	{
-		int result = (int)error;
-		if (SocketErrorPal.TryGetNativeErrorForSocketError(error, out var errno))
-		{
-			result = errno.Info().RawErrno;
-		}
-		return result;
+		return (int)error;
 	}
 }

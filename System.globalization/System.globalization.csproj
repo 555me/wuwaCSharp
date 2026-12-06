@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <AssemblyName>System.Globalization</AssemblyName>
+    <AssemblyName>System.Globalization.Extensions</AssemblyName>
     <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
     <TargetFramework>net9.0</TargetFramework>
   </PropertyGroup>

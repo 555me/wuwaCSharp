@@ -118,7 +118,30 @@ public class InputDevice : Singleton
 
 	private EInputControllerType? GetCurrentDeviceInputController()
 	{
-		return null;
+		TArray<FRegisteredDeviceInfo> registeredDevices = URawInputFunctionLibrary.GetRegisteredDevices();
+		if (registeredDevices == null || registeredDevices.Num() == 0)
+		{
+			return null;
+		}
+		FRegisteredDeviceInfo val = registeredDevices.Get(0);
+		string text = $"{val.VendorID}_{val.ProductID}";
+		if (deviceIdMap.TryGetValue(text, out var value))
+		{
+			return value;
+		}
+		foreach (KeyValuePair<string, EInputControllerType> item in deviceIdMap)
+		{
+			int num = item.Key.IndexOf("_*", StringComparison.Ordinal);
+			if (num > 0 && num == item.Key.Length - 2)
+			{
+				string value2 = item.Key.Substring(0, num);
+				if (text.StartsWith(value2))
+				{
+					return item.Value;
+				}
+			}
+		}
+		return EInputControllerType.XboxOne;
 	}
 
 	private bool RefreshPlatformByDevice()

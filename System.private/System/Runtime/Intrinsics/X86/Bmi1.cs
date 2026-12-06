@@ -2,97 +2,85 @@ using System.Runtime.CompilerServices;
 
 namespace System.Runtime.Intrinsics.X86;
 
+[Intrinsic]
 [CLSCompliant(false)]
 public abstract class Bmi1 : X86Base
 {
+	[Intrinsic]
 	public new abstract class X64 : X86Base.X64
 	{
-		public new static bool IsSupported
-		{
-			[Intrinsic]
-			get
-			{
-				return false;
-			}
-		}
+		public new static bool IsSupported => IsSupported;
 
 		public static ulong AndNot(ulong left, ulong right)
 		{
-			throw new PlatformNotSupportedException();
+			return AndNot(left, right);
 		}
 
 		public static ulong BitFieldExtract(ulong value, byte start, byte length)
 		{
-			throw new PlatformNotSupportedException();
+			return BitFieldExtract(value, (ushort)(start | (length << 8)));
 		}
 
 		public static ulong BitFieldExtract(ulong value, ushort control)
 		{
-			throw new PlatformNotSupportedException();
+			return BitFieldExtract(value, control);
 		}
 
 		public static ulong ExtractLowestSetBit(ulong value)
 		{
-			throw new PlatformNotSupportedException();
+			return ExtractLowestSetBit(value);
 		}
 
 		public static ulong GetMaskUpToLowestSetBit(ulong value)
 		{
-			throw new PlatformNotSupportedException();
+			return GetMaskUpToLowestSetBit(value);
 		}
 
 		public static ulong ResetLowestSetBit(ulong value)
 		{
-			throw new PlatformNotSupportedException();
+			return ResetLowestSetBit(value);
 		}
 
 		public static ulong TrailingZeroCount(ulong value)
 		{
-			throw new PlatformNotSupportedException();
+			return TrailingZeroCount(value);
 		}
 	}
 
-	public new static bool IsSupported
-	{
-		[Intrinsic]
-		get
-		{
-			return false;
-		}
-	}
+	public new static bool IsSupported => IsSupported;
 
 	public static uint AndNot(uint left, uint right)
 	{
-		throw new PlatformNotSupportedException();
+		return AndNot(left, right);
 	}
 
 	public static uint BitFieldExtract(uint value, byte start, byte length)
 	{
-		throw new PlatformNotSupportedException();
+		return BitFieldExtract(value, (ushort)(start | (length << 8)));
 	}
 
 	public static uint BitFieldExtract(uint value, ushort control)
 	{
-		throw new PlatformNotSupportedException();
+		return BitFieldExtract(value, control);
 	}
 
 	public static uint ExtractLowestSetBit(uint value)
 	{
-		throw new PlatformNotSupportedException();
+		return ExtractLowestSetBit(value);
 	}
 
 	public static uint GetMaskUpToLowestSetBit(uint value)
 	{
-		throw new PlatformNotSupportedException();
+		return GetMaskUpToLowestSetBit(value);
 	}
 
 	public static uint ResetLowestSetBit(uint value)
 	{
-		throw new PlatformNotSupportedException();
+		return ResetLowestSetBit(value);
 	}
 
 	public static uint TrailingZeroCount(uint value)
 	{
-		throw new PlatformNotSupportedException();
+		return TrailingZeroCount(value);
 	}
 }

@@ -1,10 +1,8 @@
 using System.Buffers;
-using System.Reflection;
 using System.Runtime.CompilerServices;
 
 namespace System.Text;
 
-[DefaultMember("Item")]
 internal ref struct ValueStringBuilder
 {
 	private char[] _arrayToReturnToPool;
@@ -13,7 +11,19 @@ internal ref struct ValueStringBuilder
 
 	private int _pos;
 
-	public int Length => _pos;
+	public int Length
+	{
+		get
+		{
+			return _pos;
+		}
+		set
+		{
+			_pos = value;
+		}
+	}
+
+	public ref char this[int index] => ref _chars[index];
 
 	public ValueStringBuilder(Span<char> initialBuffer)
 	{
@@ -34,6 +44,16 @@ internal ref struct ValueStringBuilder
 		string result = _chars.Slice(0, _pos).ToString();
 		Dispose();
 		return result;
+	}
+
+	public ReadOnlySpan<char> AsSpan()
+	{
+		return _chars.Slice(0, _pos);
+	}
+
+	public ReadOnlySpan<char> AsSpan(int start, int length)
+	{
+		return _chars.Slice(start, length);
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -81,6 +101,20 @@ internal ref struct ValueStringBuilder
 		_pos += s.Length;
 	}
 
+	public void Append(char c, int count)
+	{
+		if (_pos > _chars.Length - count)
+		{
+			Grow(count);
+		}
+		Span<char> span = _chars.Slice(_pos, count);
+		for (int i = 0; i < span.Length; i++)
+		{
+			span[i] = c;
+		}
+		_pos += count;
+	}
+
 	public void Append(scoped ReadOnlySpan<char> value)
 	{
 		if (_pos > _chars.Length - value.Length)
@@ -89,6 +123,18 @@ internal ref struct ValueStringBuilder
 		}
 		value.CopyTo(_chars.Slice(_pos));
 		_pos += value.Length;
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public Span<char> AppendSpan(int length)
+	{
+		int pos = _pos;
+		if (pos > _chars.Length - length)
+		{
+			Grow(length);
+		}
+		_pos = pos + length;
+		return _chars.Slice(pos, length);
 	}
 
 	[MethodImpl(MethodImplOptions.NoInlining)]

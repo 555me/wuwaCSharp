@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 namespace System.Diagnostics;
 
 [DebuggerDisplay("{DebuggerDisplay,nq}")]
@@ -9,7 +11,7 @@ public class Stopwatch
 
 	private bool _isRunning;
 
-	public static readonly long Frequency = 1000000000L;
+	public static readonly long Frequency = QueryPerformanceFrequency();
 
 	public static readonly bool IsHighResolution = true;
 
@@ -110,8 +112,17 @@ public class Stopwatch
 		return (long)((double)GetRawElapsedTicks() * s_tickFrequency);
 	}
 
-	private static long QueryPerformanceCounter()
+	private unsafe static long QueryPerformanceFrequency()
 	{
-		return (long)Interop.Sys.GetTimestamp();
+		Unsafe.SkipInit(out long result);
+		Interop.Kernel32.QueryPerformanceFrequency(&result);
+		return result;
+	}
+
+	private unsafe static long QueryPerformanceCounter()
+	{
+		Unsafe.SkipInit(out long result);
+		Interop.Kernel32.QueryPerformanceCounter(&result);
+		return result;
 	}
 }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Dynamic;
 using System.Numerics.Hashing;
+using Microsoft.CSharp.RuntimeBinder.ComInterop;
 using Microsoft.CSharp.RuntimeBinder.Semantics;
 
 namespace Microsoft.CSharp.RuntimeBinder;
@@ -89,7 +90,10 @@ internal sealed class CSharpInvokeBinder : InvokeBinder, ICSharpInvokeOrInvokeMe
 	[UnconditionalSuppressMessage("ReflectionAnalysis", "IL2026:RequiresUnreferencedCode", Justification = "This whole class is unsafe. Constructors are marked as such.")]
 	public override DynamicMetaObject FallbackInvoke(DynamicMetaObject target, DynamicMetaObject[] args, DynamicMetaObject errorSuggestion)
 	{
-		BinderHelper.ThrowIfUsingDynamicCom(target);
+		if (ComBinder.TryBindInvoke(this, target, args, out var result))
+		{
+			return result;
+		}
 		BinderHelper.ValidateBindArgument(target, "target");
 		BinderHelper.ValidateBindArgument(args, "args");
 		return BinderHelper.Bind(this, _binder, BinderHelper.Cons(target, args), _argumentInfo, errorSuggestion);

@@ -87,14 +87,20 @@ public class BattleUiMonsterExplicitAttrData
 		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
 		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0107: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0129: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012e: Unknown result type (might be due to invalid IL or missing references)
 		MonsterExplicitAttrData valueOrDefault = AttrDataMap.GetValueOrDefault(id);
 		if (valueOrDefault != null)
 		{
@@ -113,20 +119,29 @@ public class BattleUiMonsterExplicitAttrData
 		value = config.Value;
 		monsterExplicitAttrData2.AttrId = value.AttrId;
 		value = config.Value;
-		int lowerAttrListLength = value.LowerAttrListLength;
-		for (int i = 0; i < lowerAttrListLength; i++)
+		int attrRangeListLength = value.AttrRangeListLength;
+		for (int i = 0; i < attrRangeListLength; i++)
 		{
-			List<int> lowAttrList = valueOrDefault.LowAttrList;
 			value = config.Value;
-			lowAttrList.Add(value.LowerAttrList(i));
-		}
-		if (valueOrDefault.LowAttrList.Count <= 0)
-		{
-			valueOrDefault.LowAttrList.Add(0);
+			Nullable val = value.AttrRangeList(i);
+			if (val.HasValue)
+			{
+				IntArray value2 = val.Value;
+				if (value2.ArrayIntLength == 2)
+				{
+					List<(int Lower, int Upper)> attrRangeList = valueOrDefault.AttrRangeList;
+					value2 = val.Value;
+					int item = value2.ArrayInt(0);
+					value2 = val.Value;
+					attrRangeList.Add((item, value2.ArrayInt(1)));
+					continue;
+				}
+			}
+			valueOrDefault.AttrRangeList.Add((0, 0));
 		}
 		value = config.Value;
-		lowerAttrListLength = value.PathLength;
-		for (int j = 0; j < lowerAttrListLength; j++)
+		attrRangeListLength = value.PathLength;
+		for (int j = 0; j < attrRangeListLength; j++)
 		{
 			List<string> pathList = valueOrDefault.PathList;
 			value = config.Value;

@@ -34,7 +34,7 @@ public static class Marshal
 
 	public static readonly int SystemDefaultCharSize = 2;
 
-	public static readonly int SystemMaxDBCSCharSize = 3;
+	public static readonly int SystemMaxDBCSCharSize = GetSystemMaxDBCSCharSize();
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	public static extern int GetLastPInvokeError();
@@ -1074,20 +1074,6 @@ public static class Marshal
 		return num2;
 	}
 
-	private unsafe static nint StringToHGlobalUTF8(string s)
-	{
-		if (s == null)
-		{
-			return IntPtr.Zero;
-		}
-		int maxByteCount = Encoding.UTF8.GetMaxByteCount(s.Length);
-		byte* ptr;
-		byte* result = (ptr = (byte*)AllocHGlobal(checked(maxByteCount + 1)));
-		int bytes = Encoding.UTF8.GetBytes(s, new Span<byte>(ptr, maxByteCount));
-		ptr[bytes] = 0;
-		return (nint)result;
-	}
-
 	public unsafe static nint StringToCoTaskMemUni(string? s)
 	{
 		if (s == null)
@@ -1318,6 +1304,222 @@ public static class Marshal
 		return GetPInvokeErrorMessage(GetLastPInvokeError());
 	}
 
+	public static string? PtrToStringAuto(nint ptr, int len)
+	{
+		return PtrToStringUni(ptr, len);
+	}
+
+	public static string? PtrToStringAuto(nint ptr)
+	{
+		return PtrToStringUni(ptr);
+	}
+
+	public static nint StringToHGlobalAuto(string? s)
+	{
+		return StringToHGlobalUni(s);
+	}
+
+	public static nint StringToCoTaskMemAuto(string? s)
+	{
+		return StringToCoTaskMemUni(s);
+	}
+
+	private unsafe static int GetSystemMaxDBCSCharSize()
+	{
+		Interop.Kernel32.CPINFO cPINFO = default;
+		if (Interop.Kernel32.GetCPInfo(0u, &cPINFO) == Interop.BOOL.FALSE)
+		{
+			return 2;
+		}
+		return cPINFO.MaxCharSize;
+	}
+
+	private static bool IsNullOrWin32Atom(nint ptr)
+	{
+		long num = ptr;
+		return (num & -65536) == 0;
+	}
+
+	internal unsafe static int StringToAnsiString(string s, byte* buffer, int bufferLength, bool bestFit = false, bool throwOnUnmappableChar = false)
+	{
+		uint dwFlags = ((!bestFit) ? 1024u : 0u);
+		Interop.BOOL bOOL = Interop.BOOL.FALSE;
+		int num;
+		fixed (char* lpWideCharStr = s)
+		{
+			num = Interop.Kernel32.WideCharToMultiByte(0u, dwFlags, lpWideCharStr, s.Length, buffer, bufferLength, null, throwOnUnmappableChar ? (&bOOL) : null);
+		}
+		if (bOOL != Interop.BOOL.FALSE)
+		{
+			throw new ArgumentException(SR.Interop_Marshal_Unmappable_Char);
+		}
+		buffer[num] = 0;
+		return num;
+	}
+
+	internal unsafe static int GetAnsiStringByteCount(ReadOnlySpan<char> chars)
+	{
+		int num;
+		if (chars.Length == 0)
+		{
+			num = 0;
+		}
+		else
+		{
+			fixed (char* lpWideCharStr = chars)
+			{
+				num = Interop.Kernel32.WideCharToMultiByte(0u, 1024u, lpWideCharStr, chars.Length, null, 0, null, null);
+				if (num <= 0)
+				{
+					throw new ArgumentException();
+				}
+			}
+		}
+		return checked(num + 1);
+	}
+
+	internal unsafe static void GetAnsiStringBytes(ReadOnlySpan<char> chars, Span<byte> bytes)
+	{
+		int num;
+		if (chars.Length == 0)
+		{
+			num = 0;
+		}
+		else
+		{
+			fixed (char* lpWideCharStr = chars)
+			{
+				fixed (byte* lpMultiByteStr = bytes)
+				{
+					num = Interop.Kernel32.WideCharToMultiByte(0u, 1024u, lpWideCharStr, chars.Length, lpMultiByteStr, bytes.Length, null, null);
+					if (num <= 0)
+					{
+						throw new ArgumentException();
+					}
+				}
+			}
+		}
+		bytes[num] = 0;
+	}
+
+	public unsafe static nint AllocHGlobal(nint cb)
+	{
+		void* ptr = Interop.Kernel32.LocalAlloc((nuint)cb);
+		if (ptr == null)
+		{
+			throw new OutOfMemoryException();
+		}
+		return (nint)ptr;
+	}
+
+	public unsafe static void FreeHGlobal(nint hglobal)
+	{
+		if (!IsNullOrWin32Atom(hglobal))
+		{
+			Interop.Kernel32.LocalFree((void*)hglobal);
+		}
+	}
+
+	public unsafe static nint ReAllocHGlobal(nint pv, nint cb)
+	{
+		if (pv == IntPtr.Zero)
+		{
+			return AllocHGlobal(cb);
+		}
+		void* ptr = Interop.Kernel32.LocalReAlloc((void*)pv, (nuint)cb);
+		if (ptr == null)
+		{
+			throw new OutOfMemoryException();
+		}
+		return (nint)ptr;
+	}
+
+	public static nint AllocCoTaskMem(int cb)
+	{
+		nint num = Interop.Ole32.CoTaskMemAlloc((uint)cb);
+		if (num == IntPtr.Zero)
+		{
+			throw new OutOfMemoryException();
+		}
+		return num;
+	}
+
+	public static void FreeCoTaskMem(nint ptr)
+	{
+		if (!IsNullOrWin32Atom(ptr))
+		{
+			Interop.Ole32.CoTaskMemFree(ptr);
+		}
+	}
+
+	public static nint ReAllocCoTaskMem(nint pv, int cb)
+	{
+		nint num = Interop.Ole32.CoTaskMemRealloc(pv, (uint)cb);
+		if (num == IntPtr.Zero && cb != 0)
+		{
+			throw new OutOfMemoryException();
+		}
+		return num;
+	}
+
+	public static int GetLastSystemError()
+	{
+		return Interop.Kernel32.GetLastError();
+	}
+
+	public static void SetLastSystemError(int error)
+	{
+		Interop.Kernel32.SetLastError(error);
+	}
+
+	public static string GetPInvokeErrorMessage(int error)
+	{
+		return Interop.Kernel32.GetMessage(error);
+	}
+
+	internal static nint AllocBSTR(int length)
+	{
+		nint num = Interop.OleAut32.SysAllocStringLen(IntPtr.Zero, (uint)length);
+		if (num == IntPtr.Zero)
+		{
+			throw new OutOfMemoryException();
+		}
+		return num;
+	}
+
+	internal static nint AllocBSTRByteLen(uint length)
+	{
+		nint num = Interop.OleAut32.SysAllocStringByteLen(null, length);
+		if (num == IntPtr.Zero)
+		{
+			throw new OutOfMemoryException();
+		}
+		return num;
+	}
+
+	public static void FreeBSTR(nint ptr)
+	{
+		if (!IsNullOrWin32Atom(ptr))
+		{
+			Interop.OleAut32.SysFreeString(ptr);
+		}
+	}
+
+	internal static Type GetTypeFromProgID(string progID, string server, bool throwOnError)
+	{
+		ArgumentNullException.ThrowIfNull(progID, "progID");
+		int num = Interop.Ole32.CLSIDFromProgID(progID, out var lpclsid);
+		if (num < 0)
+		{
+			if (throwOnError)
+			{
+				throw GetExceptionForHR(num, new IntPtr(-1));
+			}
+			return null;
+		}
+		return GetTypeFromCLSID(lpclsid, server, throwOnError);
+	}
+
 	public static int GetHRForException(Exception? e)
 	{
 		return e?.HResult ?? 0;
@@ -1525,154 +1727,5 @@ public static class Marshal
 	public static bool SetComObjectData(object obj, object key, object? data)
 	{
 		throw new PlatformNotSupportedException(SR.PlatformNotSupported_ComInterop);
-	}
-
-	public static string? PtrToStringAuto(nint ptr, int len)
-	{
-		return PtrToStringUTF8(ptr, len);
-	}
-
-	public static string? PtrToStringAuto(nint ptr)
-	{
-		return PtrToStringUTF8(ptr);
-	}
-
-	public static nint StringToHGlobalAuto(string? s)
-	{
-		return StringToHGlobalUTF8(s);
-	}
-
-	public static nint StringToCoTaskMemAuto(string? s)
-	{
-		return StringToCoTaskMemUTF8(s);
-	}
-
-	private static bool IsNullOrWin32Atom(nint ptr)
-	{
-		return ptr == IntPtr.Zero;
-	}
-
-	internal unsafe static int StringToAnsiString(string s, byte* buffer, int bufferLength, bool bestFit = false, bool throwOnUnmappableChar = false)
-	{
-		int bytes = Encoding.UTF8.GetBytes(s, new Span<byte>(buffer, bufferLength));
-		buffer[bytes] = 0;
-		return bytes;
-	}
-
-	internal static int GetAnsiStringByteCount(ReadOnlySpan<char> chars)
-	{
-		return checked(Encoding.UTF8.GetByteCount(chars) + 1);
-	}
-
-	internal static void GetAnsiStringBytes(ReadOnlySpan<char> chars, Span<byte> bytes)
-	{
-		int bytes2 = Encoding.UTF8.GetBytes(chars, bytes);
-		bytes[bytes2] = 0;
-	}
-
-	public unsafe static nint AllocHGlobal(nint cb)
-	{
-		return (nint)NativeMemory.Alloc((nuint)cb);
-	}
-
-	public unsafe static void FreeHGlobal(nint hglobal)
-	{
-		NativeMemory.Free((void*)hglobal);
-	}
-
-	public unsafe static nint ReAllocHGlobal(nint pv, nint cb)
-	{
-		return (nint)NativeMemory.Realloc((void*)pv, (nuint)cb);
-	}
-
-	public static nint AllocCoTaskMem(int cb)
-	{
-		return AllocHGlobal((nint)(uint)cb);
-	}
-
-	public static void FreeCoTaskMem(nint ptr)
-	{
-		FreeHGlobal(ptr);
-	}
-
-	public unsafe static nint ReAllocCoTaskMem(nint pv, int cb)
-	{
-		nuint num = (uint)cb;
-		if (num == 0 && pv != (nint)0)
-		{
-			Interop.Sys.Free((void*)pv);
-			return IntPtr.Zero;
-		}
-		return (nint)NativeMemory.Realloc((void*)pv, num);
-	}
-
-	internal unsafe static nint AllocBSTR(int length)
-	{
-		long num = 2L * (long)(uint)length + 8u + 2 + 15;
-		if ((ulong)num > 4294967295uL)
-		{
-			throw new OutOfMemoryException();
-		}
-		void* ptr = Interop.Sys.Malloc((nuint)((nint)num & ~(nint)15));
-		if (ptr == null)
-		{
-			throw new OutOfMemoryException();
-		}
-		void* ptr2 = (byte*)ptr + 8;
-		*((int*)ptr2 - 1) = length * 2;
-		((short*)ptr2)[length] = 0;
-		return (nint)ptr2;
-	}
-
-	internal unsafe static nint AllocBSTRByteLen(uint length)
-	{
-		long num = (long)length + 8L + 2 + 15;
-		if ((ulong)num > 4294967295uL)
-		{
-			throw new OutOfMemoryException();
-		}
-		void* ptr = Interop.Sys.Malloc((nuint)((nint)num & ~(nint)15));
-		if (ptr == null)
-		{
-			throw new OutOfMemoryException();
-		}
-		void* ptr2 = (byte*)ptr + 8;
-		*((int*)ptr2 - 1) = (int)length;
-		((sbyte*)ptr2)[length] = 0;
-		*(short*)((byte*)ptr2 + ((length + 1) & -2)) = 0;
-		return (nint)ptr2;
-	}
-
-	public unsafe static void FreeBSTR(nint ptr)
-	{
-		if (ptr != (nint)0)
-		{
-			Interop.Sys.Free((void*)(ptr - 8));
-		}
-	}
-
-	internal static Type GetTypeFromProgID(string progID, string server, bool throwOnError)
-	{
-		ArgumentNullException.ThrowIfNull(progID, "progID");
-		if (throwOnError)
-		{
-			throw new PlatformNotSupportedException(SR.PlatformNotSupported_ComInterop);
-		}
-		return null;
-	}
-
-	public static int GetLastSystemError()
-	{
-		return Interop.Sys.GetErrNo();
-	}
-
-	public static void SetLastSystemError(int error)
-	{
-		Interop.Sys.SetErrNo(error);
-	}
-
-	public static string GetPInvokeErrorMessage(int error)
-	{
-		return Interop.Sys.StrError(error);
 	}
 }

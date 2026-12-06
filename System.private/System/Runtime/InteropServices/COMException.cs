@@ -58,7 +58,7 @@ public class COMException : ExternalException
 		Exception innerException = InnerException;
 		if (innerException != null)
 		{
-			stringBuilder.Append("\n ---> ").Append(innerException.ToString());
+			stringBuilder.Append("\r\n ---> ").Append(innerException.ToString());
 		}
 		string stackTrace = StackTrace;
 		if (stackTrace != null)

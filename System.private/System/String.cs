@@ -1221,7 +1221,21 @@ public sealed class String : IComparable, IEnumerable, IConvertible, IEnumerable
 		{
 			return Empty;
 		}
-		return CreateStringFromEncoding(pb, numBytes, Encoding.UTF8);
+		int num = Interop.Kernel32.MultiByteToWideChar(0u, 1u, pb, numBytes, null, 0);
+		if (num == 0)
+		{
+			throw new ArgumentException(SR.Arg_InvalidANSIString);
+		}
+		string text = FastAllocateString(num);
+		fixed (char* firstChar = &text._firstChar)
+		{
+			num = Interop.Kernel32.MultiByteToWideChar(0u, 1u, pb, numBytes, firstChar, num);
+		}
+		if (num == 0)
+		{
+			throw new ArgumentException(SR.Arg_InvalidANSIString);
+		}
+		return text;
 	}
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
@@ -2658,32 +2672,45 @@ public sealed class String : IComparable, IEnumerable, IConvertible, IEnumerable
 			}
 			char value = oldValue[0];
 			int num = 0;
-			if (false)
+			if (PackedSpanHelpers.PackedIndexOfIsSupported && PackedSpanHelpers.CanUsePackedIndexOf(value))
 			{
-			}
-			while (true)
-			{
-				int num2 = SpanHelpers.NonPackedIndexOfChar(ref Unsafe.Add(ref _firstChar, num), value, Length - num);
-				if (num2 < 0)
+				while (true)
 				{
-					break;
+					int num2 = PackedSpanHelpers.IndexOf(ref Unsafe.Add(ref _firstChar, num), value, Length - num);
+					if (num2 < 0)
+					{
+						break;
+					}
+					valueListBuilder.Append(num + num2);
+					num += num2 + 1;
 				}
-				valueListBuilder.Append(num + num2);
-				num += num2 + 1;
+			}
+			else
+			{
+				while (true)
+				{
+					int num3 = SpanHelpers.NonPackedIndexOfChar(ref Unsafe.Add(ref _firstChar, num), value, Length - num);
+					if (num3 < 0)
+					{
+						break;
+					}
+					valueListBuilder.Append(num + num3);
+					num += num3 + 1;
+				}
 			}
 		}
 		else
 		{
-			int num3 = 0;
+			int num4 = 0;
 			while (true)
 			{
-				int num4 = SpanHelpers.IndexOf(ref Unsafe.Add(ref _firstChar, num3), Length - num3, ref oldValue._firstChar, oldValue.Length);
-				if (num4 < 0)
+				int num5 = SpanHelpers.IndexOf(ref Unsafe.Add(ref _firstChar, num4), Length - num4, ref oldValue._firstChar, oldValue.Length);
+				if (num5 < 0)
 				{
 					break;
 				}
-				valueListBuilder.Append(num3 + num4);
-				num3 += num4 + oldValue.Length;
+				valueListBuilder.Append(num4 + num5);
+				num4 += num5 + oldValue.Length;
 			}
 		}
 		if (valueListBuilder.Length == 0)
@@ -2725,7 +2752,7 @@ public sealed class String : IComparable, IEnumerable, IConvertible, IEnumerable
 
 	public string ReplaceLineEndings()
 	{
-		return ReplaceLineEndings("\n");
+		return ReplaceLineEndings("\r\n");
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -3571,10 +3598,13 @@ public sealed class String : IComparable, IEnumerable, IConvertible, IEnumerable
 		}
 		if (char.IsAsciiLetter(value))
 		{
-			char value2 = (char)(value | 0x20);
-			char value3 = (char)(value & -33);
-			_ = 0;
-			return SpanHelpers.IndexOfAnyChar(ref _firstChar, value2, value3, Length);
+			char c = (char)(value | 0x20);
+			char value2 = (char)(value & -33);
+			if (!PackedSpanHelpers.PackedIndexOfIsSupported)
+			{
+				return SpanHelpers.IndexOfAnyChar(ref _firstChar, c, value2, Length);
+			}
+			return PackedSpanHelpers.IndexOfAnyIgnoreCase(ref _firstChar, c, Length);
 		}
 		return SpanHelpers.IndexOfChar(ref _firstChar, value, Length);
 	}

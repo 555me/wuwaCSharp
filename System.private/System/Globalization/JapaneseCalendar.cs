@@ -1,4 +1,7 @@
 using System.Collections.Generic;
+using System.IO;
+using System.Security;
+using Internal.Win32;
 
 namespace System.Globalization;
 
@@ -50,8 +53,7 @@ public class JapaneseCalendar : Calendar
 		EraInfo[] array = s_japaneseEraInfo;
 		if (array == null)
 		{
-			_ = 0;
-			array = IcuGetJapaneseEras() ?? new EraInfo[5]
+			array = (GlobalizationMode.UseNls ? NlsGetJapaneseEras() : IcuGetJapaneseEras()) ?? new EraInfo[5]
 			{
 				new EraInfo(5, 2019, 5, 1, 2018, 1, 7981, "令和", "令", "R"),
 				new EraInfo(4, 1989, 1, 8, 1988, 1, 31, "平成", "平", "H"),
@@ -274,5 +276,104 @@ public class JapaneseCalendar : Calendar
 			dateTime = new DateTime(startYear, startMonth, startDay);
 		}
 		return japaneseEraStartDate;
+	}
+
+	private static EraInfo[] NlsGetJapaneseEras()
+	{
+		int num = 0;
+		EraInfo[] array = null;
+		try
+		{
+			using RegistryKey registryKey = Registry.LocalMachine.OpenSubKey("System\\CurrentControlSet\\Control\\Nls\\Calendars\\Japanese\\Eras");
+			if (registryKey == null)
+			{
+				return null;
+			}
+			string[] valueNames = registryKey.GetValueNames();
+			if (valueNames != null && valueNames.Length != 0)
+			{
+				array = new EraInfo[valueNames.Length];
+				for (int i = 0; i < valueNames.Length; i++)
+				{
+					EraInfo eraFromValue = GetEraFromValue(valueNames[i], registryKey.GetValue(valueNames[i])?.ToString());
+					if (eraFromValue != null)
+					{
+						array[num] = eraFromValue;
+						num++;
+					}
+				}
+			}
+		}
+		catch (SecurityException)
+		{
+			return null;
+		}
+		catch (IOException)
+		{
+			return null;
+		}
+		catch (UnauthorizedAccessException)
+		{
+			return null;
+		}
+		if (num < 4)
+		{
+			return null;
+		}
+		Array.Resize(ref array, num);
+		Array.Sort(array, CompareEraRanges);
+		for (int j = 0; j < array.Length; j++)
+		{
+			array[j].era = array.Length - j;
+			if (j == 0)
+			{
+				array[0].maxEraYear = 9999 - array[0].yearOffset;
+			}
+			else
+			{
+				array[j].maxEraYear = array[j - 1].yearOffset + 1 - array[j].yearOffset;
+			}
+		}
+		return array;
+	}
+
+	private static int CompareEraRanges(EraInfo a, EraInfo b)
+	{
+		return b.ticks.CompareTo(a.ticks);
+	}
+
+	private static EraInfo GetEraFromValue(string value, string data)
+	{
+		if (value == null || data == null)
+		{
+			return null;
+		}
+		if (value.Length != 10)
+		{
+			return null;
+		}
+		ReadOnlySpan<char> readOnlySpan = value;
+		if (!int.TryParse(readOnlySpan.Slice(0, 4), NumberStyles.None, NumberFormatInfo.InvariantInfo, out var result) || !int.TryParse(readOnlySpan.Slice(5, 2), NumberStyles.None, NumberFormatInfo.InvariantInfo, out var result2) || !int.TryParse(readOnlySpan.Slice(8, 2), NumberStyles.None, NumberFormatInfo.InvariantInfo, out var result3))
+		{
+			return null;
+		}
+		Span<Range> destination = stackalloc Range[5];
+		ReadOnlySpan<char> source = data;
+		if (source.Split(destination, '_') == 4)
+		{
+			Range range = destination[0];
+			ReadOnlySpan<char> readOnlySpan2 = source[range.Start..range.End];
+			range = destination[1];
+			ReadOnlySpan<char> readOnlySpan3 = source[range.Start..range.End];
+			range = destination[2];
+			ReadOnlySpan<char> readOnlySpan4 = source[range.Start..range.End];
+			range = destination[3];
+			ReadOnlySpan<char> readOnlySpan5 = source[range.Start..range.End];
+			if (!readOnlySpan2.IsEmpty && !readOnlySpan3.IsEmpty && !readOnlySpan4.IsEmpty && !readOnlySpan5.IsEmpty)
+			{
+				return new EraInfo(0, result, result2, result3, result - 1, 1, 0, readOnlySpan2.ToString(), readOnlySpan3.ToString(), readOnlySpan5.ToString());
+			}
+		}
+		return null;
 	}
 }

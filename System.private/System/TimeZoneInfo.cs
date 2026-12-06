@@ -1,4 +1,3 @@
-using System.Buffers.Binary;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics.CodeAnalysis;
@@ -9,6 +8,7 @@ using System.Runtime.Serialization;
 using System.Security;
 using System.Text;
 using System.Threading;
+using Internal.Win32;
 
 namespace System;
 
@@ -253,6 +253,8 @@ public sealed class TimeZoneInfo : IEquatable<TimeZoneInfo?>, ISerializable, IDe
 
 		public bool _allSystemTimeZonesRead;
 
+		private volatile OffsetAndRule _oneYearLocalFromUtc;
+
 		public TimeZoneInfo Local => _localTimeZone ?? CreateLocal();
 
 		private TimeZoneInfo CreateLocal()
@@ -280,6 +282,28 @@ public sealed class TimeZoneInfo : IEquatable<TimeZoneInfo?>, ISerializable, IDe
 				return DateTimeKind.Local;
 			}
 			return DateTimeKind.Utc;
+		}
+
+		private static TimeZoneInfo GetCurrentOneYearLocal()
+		{
+			if (Interop.Kernel32.GetTimeZoneInformation(out var lpTimeZoneInformation) != uint.MaxValue)
+			{
+				return GetLocalTimeZoneFromWin32Data(in lpTimeZoneInformation, dstDisabled: false);
+			}
+			return CreateCustomTimeZone("Local", TimeSpan.Zero, "Local", "Local");
+		}
+
+		public OffsetAndRule GetOneYearLocalFromUtc(int year)
+		{
+			OffsetAndRule offsetAndRule = _oneYearLocalFromUtc;
+			if (offsetAndRule == null || offsetAndRule.Year != year)
+			{
+				TimeZoneInfo currentOneYearLocal = GetCurrentOneYearLocal();
+				AdjustmentRule[] adjustmentRules = currentOneYearLocal._adjustmentRules;
+				AdjustmentRule rule = ((adjustmentRules != null) ? adjustmentRules[0] : null);
+				offsetAndRule = (_oneYearLocalFromUtc = new OffsetAndRule(year, currentOneYearLocal.BaseUtcOffset, rule));
+			}
+			return offsetAndRule;
 		}
 	}
 
@@ -898,319 +922,19 @@ public sealed class TimeZoneInfo : IEquatable<TimeZoneInfo?>, ISerializable, IDe
 		}
 	}
 
-	private readonly struct TZifType
+	private sealed class OffsetAndRule
 	{
-		public readonly TimeSpan UtcOffset;
+		public readonly int Year;
 
-		public readonly bool IsDst;
+		public readonly TimeSpan Offset;
 
-		public readonly byte AbbreviationIndex;
+		public readonly AdjustmentRule Rule;
 
-		public TZifType(byte[] data, int index)
+		public OffsetAndRule(int year, TimeSpan offset, AdjustmentRule rule)
 		{
-			if (data == null || data.Length < index + 6)
-			{
-				throw new ArgumentException(SR.Argument_TimeZoneInfoInvalidTZif, "data");
-			}
-			UtcOffset = new TimeSpan(0, 0, TZif_ToInt32(data, index));
-			IsDst = data[index + 4] != 0;
-			AbbreviationIndex = data[index + 5];
-		}
-	}
-
-	private readonly struct TZifHead
-	{
-		public readonly uint Magic;
-
-		public readonly TZVersion Version;
-
-		public readonly uint IsGmtCount;
-
-		public readonly uint IsStdCount;
-
-		public readonly uint LeapCount;
-
-		public readonly uint TimeCount;
-
-		public readonly uint TypeCount;
-
-		public readonly uint CharCount;
-
-		public TZifHead(byte[] data, int index)
-		{
-			if (data == null || data.Length < 44)
-			{
-				throw new ArgumentException("bad data", "data");
-			}
-			Magic = (uint)TZif_ToInt32(data, index);
-			if (Magic != 1415211366)
-			{
-				throw new ArgumentException(SR.Argument_TimeZoneInfoBadTZif, "data");
-			}
-			Version = data[index + 4] switch
-			{
-				51 => TZVersion.V3, 
-				50 => TZVersion.V2, 
-				_ => TZVersion.V1, 
-			};
-			IsGmtCount = (uint)TZif_ToInt32(data, index + 20);
-			IsStdCount = (uint)TZif_ToInt32(data, index + 24);
-			LeapCount = (uint)TZif_ToInt32(data, index + 28);
-			TimeCount = (uint)TZif_ToInt32(data, index + 32);
-			TypeCount = (uint)TZif_ToInt32(data, index + 36);
-			CharCount = (uint)TZif_ToInt32(data, index + 40);
-		}
-	}
-
-	private enum TZVersion : byte
-	{
-		V1,
-		V2,
-		V3
-	}
-
-	private sealed class AndroidTzData
-	{
-		private string[] _ids;
-
-		private int[] _byteOffsets;
-
-		private int[] _lengths;
-
-		private bool[] _isBackwards;
-
-		private string _tzFileDir;
-
-		private string _tzFilePath;
-
-		private static string GetApexTimeDataRoot()
-		{
-			string environmentVariable = Environment.GetEnvironmentVariable("ANDROID_TZDATA_ROOT");
-			if (!string.IsNullOrEmpty(environmentVariable))
-			{
-				return environmentVariable;
-			}
-			return "/apex/com.android.tzdata";
-		}
-
-		private static string GetApexRuntimeRoot()
-		{
-			string environmentVariable = Environment.GetEnvironmentVariable("ANDROID_RUNTIME_ROOT");
-			if (!string.IsNullOrEmpty(environmentVariable))
-			{
-				return environmentVariable;
-			}
-			return "/apex/com.android.runtime";
-		}
-
-		public AndroidTzData()
-		{
-			string[] array = new string[4]
-			{
-				GetApexTimeDataRoot() + "/etc/tz/",
-				GetApexRuntimeRoot() + "/etc/tz/",
-				Environment.GetEnvironmentVariable("ANDROID_DATA") + "/misc/zoneinfo/",
-				Environment.GetEnvironmentVariable("ANDROID_ROOT") + "/usr/share/zoneinfo/"
-			};
-			foreach (string text in array)
-			{
-				string text2 = Path.Combine(text, "tzdata");
-				if (LoadData(text, text2))
-				{
-					_tzFileDir = text;
-					_tzFilePath = text2;
-					return;
-				}
-			}
-			throw new TimeZoneNotFoundException(SR.TimeZoneNotFound_ValidTimeZoneFileMissing);
-		}
-
-		private static HashSet<string> FilterBackwardIDs(string tzFileDir)
-		{
-			string path = Path.Combine(tzFileDir, "tzlookup.xml");
-			if (!File.Exists(path))
-			{
-				return null;
-			}
-			HashSet<string> hashSet = null;
-			try
-			{
-				using StreamReader streamReader = File.OpenText(path);
-				while (streamReader.Peek() >= 0)
-				{
-					string text;
-					if (!MemoryExtensions.TrimStart(text = streamReader.ReadLine()).StartsWith("<id", StringComparison.Ordinal))
-					{
-						continue;
-					}
-					int num = text.IndexOf('>') + 1;
-					int num2 = text.LastIndexOf("</", StringComparison.Ordinal) - num;
-					if (num > 0 && num2 >= 0)
-					{
-						if (hashSet == null)
-						{
-							hashSet = new HashSet<string>();
-						}
-						string item = text.Substring(num, num2);
-						hashSet.Add(item);
-					}
-				}
-				return hashSet;
-			}
-			catch
-			{
-				return null;
-			}
-		}
-
-		[MemberNotNullWhen(true, "_ids")]
-		[MemberNotNullWhen(true, "_byteOffsets")]
-		[MemberNotNullWhen(true, "_lengths")]
-		[MemberNotNullWhen(true, "_isBackwards")]
-		private bool LoadData(string tzFileDir, string path)
-		{
-			if (!File.Exists(path))
-			{
-				return false;
-			}
-			try
-			{
-				using (FileStream fs = File.OpenRead(path))
-				{
-					LoadTzFile(tzFileDir, fs);
-				}
-				return true;
-			}
-			catch
-			{
-			}
-			return false;
-		}
-
-		[MemberNotNull("_ids")]
-		[MemberNotNull("_byteOffsets")]
-		[MemberNotNull("_lengths")]
-		[MemberNotNull("_isBackwards")]
-		private void LoadTzFile(string tzFileDir, Stream fs)
-		{
-			Span<byte> span = stackalloc byte[24];
-			ReadTzDataIntoBuffer(fs, 0L, span);
-			LoadHeader(span, out var indexOffset, out var dataOffset);
-			ReadIndex(tzFileDir, fs, indexOffset, dataOffset);
-		}
-
-		private static void LoadHeader(ReadOnlySpan<byte> buffer, out int indexOffset, out int dataOffset)
-		{
-			ushort num = (ushort)TZif_ToInt16(buffer.Slice(0, 2));
-			uint num2 = (uint)TZif_ToInt32(buffer.Slice(2, 4));
-			if (num != 29818 || num2 != 1684108385 || buffer[11] != 0)
-			{
-				StringBuilder stringBuilder = new StringBuilder(buffer.Length);
-				for (int i = 0; i < 12; i++)
-				{
-					stringBuilder.Append(' ').Append(HexConverter.ToCharLower(buffer[i]));
-				}
-				throw new InvalidOperationException(SR.Format(SR.InvalidOperation_BadTZHeader, "tzdata", stringBuilder.ToString()));
-			}
-			indexOffset = TZif_ToInt32(buffer.Slice(12, 4));
-			dataOffset = TZif_ToInt32(buffer.Slice(16, 4));
-		}
-
-		[MemberNotNull("_ids")]
-		[MemberNotNull("_byteOffsets")]
-		[MemberNotNull("_lengths")]
-		[MemberNotNull("_isBackwards")]
-		private void ReadIndex(string tzFileDir, Stream fs, int indexOffset, int dataOffset)
-		{
-			int num = (dataOffset - indexOffset) / 52;
-			_byteOffsets = new int[num];
-			_ids = new string[num];
-			_lengths = new int[num];
-			_isBackwards = new bool[num];
-			HashSet<string> hashSet = FilterBackwardIDs(tzFileDir);
-			for (int i = 0; i < num; i++)
-			{
-				LoadEntryAt(fs, indexOffset + 52 * i, out var id, out var byteOffset, out var length);
-				_byteOffsets[i] = byteOffset + dataOffset;
-				_ids[i] = id;
-				_lengths[i] = length;
-				if (hashSet != null)
-				{
-					_isBackwards[i] = !hashSet.Contains(id);
-				}
-				if (length < 24)
-				{
-					throw new InvalidOperationException(SR.InvalidOperation_BadIndexLength);
-				}
-			}
-		}
-
-		private void ReadTzDataIntoBuffer(Stream fs, long position, Span<byte> buffer)
-		{
-			fs.Position = position;
-			int num = 0;
-			int num2 = buffer.Length;
-			while (num2 > 0)
-			{
-				int num3 = fs.Read(buffer.Slice(num));
-				if (num3 == 0)
-				{
-					break;
-				}
-				num += num3;
-				num2 -= num3;
-			}
-			if (num2 != 0)
-			{
-				throw new InvalidOperationException(SR.Format(SR.InvalidOperation_ReadTZError, _tzFilePath, position, buffer.Length, num, buffer.Length));
-			}
-		}
-
-		private void LoadEntryAt(Stream fs, long position, out string id, out int byteOffset, out int length)
-		{
-			Span<byte> buffer = stackalloc byte[52];
-			ReadTzDataIntoBuffer(fs, position, buffer);
-			int i;
-			for (i = 0; buffer[i] != 0 && i < 40; i++)
-			{
-			}
-			id = Encoding.UTF8.GetString(buffer.Slice(0, i));
-			byteOffset = TZif_ToInt32(buffer.Slice(40, 4));
-			length = TZif_ToInt32(buffer.Slice(44, 4));
-		}
-
-		public string[] GetTimeZoneIds()
-		{
-			string[] array = new string[_isBackwards.AsSpan(0, _ids.Length).Count(value: false)];
-			int num = 0;
-			for (int i = 0; i < _ids.Length; i++)
-			{
-				if (!_isBackwards[i])
-				{
-					array[num] = _ids[i];
-					num++;
-				}
-			}
-			return array;
-		}
-
-		public string GetTimeZoneDirectory()
-		{
-			return _tzFilePath;
-		}
-
-		public byte[] GetTimeZoneData(string id)
-		{
-			int num = Array.BinarySearch(_ids, id, StringComparer.Ordinal);
-			if (num < 0)
-			{
-				throw new InvalidOperationException(SR.Format(SR.TimeZoneNotFound_MissingData, id));
-			}
-			int num2 = _byteOffsets[num];
-			byte[] array = new byte[_lengths[num]];
-			using FileStream fs = File.OpenRead(_tzFilePath);
-			ReadTzDataIntoBuffer(fs, num2, array);
-			return array;
+			Year = year;
+			Offset = offset;
+			Rule = rule;
 		}
 	}
 
@@ -1242,18 +966,6 @@ public sealed class TimeZoneInfo : IEquatable<TimeZoneInfo?>, ISerializable, IDe
 
 	private static readonly TimeSpan MinOffset = -MaxOffset;
 
-	private string _standardAbbrevName;
-
-	private string _daylightAbbrevName;
-
-	private static readonly TransitionTime s_daylightRuleMarker = TransitionTime.CreateFixedDateRule(DateTime.MinValue.AddMilliseconds(2.0), 1, 1);
-
-	private static AndroidTzData s_tzData;
-
-	private static readonly string[] s_ZonesThatUseLocationName = new string[5] { "Europe/Minsk", "Europe/Moscow", "Europe/Simferopol", "Pacific/Apia", "Pacific/Pitcairn" };
-
-	private static CultureInfo _uiCulture;
-
 	public string Id => _id;
 
 	public bool HasIanaId { get; }
@@ -1264,7 +976,7 @@ public sealed class TimeZoneInfo : IEquatable<TimeZoneInfo?>, ISerializable, IDe
 		{
 			if (_displayName == null)
 			{
-				Interlocked.CompareExchange(ref _displayName, PopulateDisplayName(), null);
+				Interlocked.CompareExchange(ref _displayName, null, null);
 			}
 			return _displayName ?? string.Empty;
 		}
@@ -1276,7 +988,7 @@ public sealed class TimeZoneInfo : IEquatable<TimeZoneInfo?>, ISerializable, IDe
 		{
 			if (_standardDisplayName == null)
 			{
-				Interlocked.CompareExchange(ref _standardDisplayName, PopulateStandardDisplayName(), null);
+				Interlocked.CompareExchange(ref _standardDisplayName, null, null);
 			}
 			return _standardDisplayName ?? string.Empty;
 		}
@@ -1288,7 +1000,7 @@ public sealed class TimeZoneInfo : IEquatable<TimeZoneInfo?>, ISerializable, IDe
 		{
 			if (_daylightDisplayName == null)
 			{
-				Interlocked.CompareExchange(ref _daylightDisplayName, PopulateDaylightDisplayName(), null);
+				Interlocked.CompareExchange(ref _daylightDisplayName, null, null);
 			}
 			return _daylightDisplayName ?? string.Empty;
 		}
@@ -1301,60 +1013,6 @@ public sealed class TimeZoneInfo : IEquatable<TimeZoneInfo?>, ISerializable, IDe
 	public static TimeZoneInfo Local => s_cachedData.Local;
 
 	public static TimeZoneInfo Utc => s_utcTimeZone;
-
-	private string NameLookupId
-	{
-		get
-		{
-			string text;
-			if (!HasIanaId)
-			{
-				if (_equivalentZones != null && _equivalentZones.Count > 0)
-				{
-					return _equivalentZones[0].Id;
-				}
-				text = GetAlternativeId(Id, out var _);
-				if (text == null)
-				{
-					return Id;
-				}
-			}
-			else
-			{
-				text = Id;
-			}
-			return text;
-		}
-	}
-
-	private static AndroidTzData AndroidTzDataInstance
-	{
-		get
-		{
-			if (s_tzData == null)
-			{
-				Interlocked.CompareExchange(ref s_tzData, new AndroidTzData(), null);
-			}
-			return s_tzData;
-		}
-	}
-
-	private static CultureInfo UICulture
-	{
-		get
-		{
-			if (_uiCulture == null)
-			{
-				CultureInfo cultureInfo = CultureInfo.CurrentUICulture;
-				if (cultureInfo.Name.Length == 0)
-				{
-					cultureInfo = CultureInfo.GetCultureInfo("en-US");
-				}
-				Interlocked.CompareExchange(ref _uiCulture, cultureInfo, null);
-			}
-			return _uiCulture;
-		}
-	}
 
 	public TimeSpan[] GetAmbiguousTimeOffsets(DateTimeOffset dateTimeOffset)
 	{
@@ -2722,21 +2380,17 @@ public sealed class TimeZoneInfo : IEquatable<TimeZoneInfo?>, ISerializable, IDe
 
 	private unsafe static bool TryConvertIanaIdToWindowsId(string ianaId, bool allocate, out string windowsId)
 	{
-		if (!GlobalizationMode.Invariant)
+		if (GlobalizationMode.Invariant || GlobalizationMode.UseNls || ianaId == null || ianaId.ContainsAny('\\', '\n', '\r'))
 		{
-			_ = 0;
-			if (ianaId != null && !ianaId.ContainsAny('\\', '\n', '\r'))
-			{
-				char* ptr = stackalloc char[100];
-				int num = Interop.Globalization.IanaIdToWindowsId(ianaId, ptr, 100);
-				if (num > 0)
-				{
-					windowsId = (allocate ? new string(ptr, 0, num) : null);
-					return true;
-				}
-				windowsId = null;
-				return false;
-			}
+			windowsId = null;
+			return false;
+		}
+		char* ptr = stackalloc char[100];
+		int num = Interop.Globalization.IanaIdToWindowsId(ianaId, ptr, 100);
+		if (num > 0)
+		{
+			windowsId = (allocate ? new string(ptr, 0, num) : null);
+			return true;
 		}
 		windowsId = null;
 		return false;
@@ -2744,131 +2398,45 @@ public sealed class TimeZoneInfo : IEquatable<TimeZoneInfo?>, ISerializable, IDe
 
 	private unsafe static bool TryConvertWindowsIdToIanaId(string windowsId, string region, bool allocate, out string ianaId)
 	{
-		if (!GlobalizationMode.Invariant)
+		if (GlobalizationMode.Invariant || GlobalizationMode.UseNls || windowsId == null)
 		{
-			_ = 0;
-			if (windowsId != null)
+			ianaId = null;
+			return false;
+		}
+		if (windowsId.Equals("utc", StringComparison.OrdinalIgnoreCase))
+		{
+			ianaId = "Etc/UTC";
+			return true;
+		}
+		if (windowsId.ContainsAny('\\', '\n', '\r'))
+		{
+			ianaId = null;
+			return false;
+		}
+		nint region2 = IntPtr.Zero;
+		if (region != null && region.Length < 11)
+		{
+			byte* ptr = stackalloc byte[(int)(uint)(region.Length + 1)];
+			int i;
+			for (i = 0; i < region.Length && region[i] <= '\u007f'; i++)
 			{
-				if (windowsId.Equals("utc", StringComparison.OrdinalIgnoreCase))
-				{
-					ianaId = "Etc/UTC";
-					return true;
-				}
-				if (windowsId.ContainsAny('\\', '\n', '\r'))
-				{
-					ianaId = null;
-					return false;
-				}
-				nint region2 = IntPtr.Zero;
-				if (region != null && region.Length < 11)
-				{
-					byte* ptr = stackalloc byte[(int)(uint)(region.Length + 1)];
-					int i;
-					for (i = 0; i < region.Length && region[i] <= '\u007f'; i++)
-					{
-						ptr[i] = (char.IsAsciiLetterLower(region[i]) ? ((byte)(region[i] - 97 + 65)) : ((byte)region[i]));
-					}
-					if (i >= region.Length)
-					{
-						ptr[region.Length] = 0;
-						region2 = new IntPtr(ptr);
-					}
-				}
-				char* ptr2 = stackalloc char[100];
-				int num = Interop.Globalization.WindowsIdToIanaId(windowsId, region2, ptr2, 100);
-				if (num > 0)
-				{
-					ianaId = (allocate ? new string(ptr2, 0, num) : null);
-					return true;
-				}
-				ianaId = null;
-				return false;
+				ptr[i] = (char.IsAsciiLetterLower(region[i]) ? ((byte)(region[i] - 97 + 65)) : ((byte)region[i]));
 			}
+			if (i >= region.Length)
+			{
+				ptr[region.Length] = 0;
+				region2 = new IntPtr(ptr);
+			}
+		}
+		char* ptr2 = stackalloc char[100];
+		int num = Interop.Globalization.WindowsIdToIanaId(windowsId, region2, ptr2, 100);
+		if (num > 0)
+		{
+			ianaId = (allocate ? new string(ptr2, 0, num) : null);
+			return true;
 		}
 		ianaId = null;
 		return false;
-	}
-
-	private static bool IsUtcAlias(string id)
-	{
-		switch ((ushort)id[0])
-		{
-		case 69:
-		case 101:
-			if (!string.Equals(id, "Etc/UTC", StringComparison.OrdinalIgnoreCase) && !string.Equals(id, "Etc/UCT", StringComparison.OrdinalIgnoreCase) && !string.Equals(id, "Etc/Universal", StringComparison.OrdinalIgnoreCase))
-			{
-				return string.Equals(id, "Etc/Zulu", StringComparison.OrdinalIgnoreCase);
-			}
-			return true;
-		case 85:
-		case 117:
-			if (!string.Equals(id, "UCT", StringComparison.OrdinalIgnoreCase) && !string.Equals(id, "UTC", StringComparison.OrdinalIgnoreCase))
-			{
-				return string.Equals(id, "Universal", StringComparison.OrdinalIgnoreCase);
-			}
-			return true;
-		case 90:
-		case 122:
-			return string.Equals(id, "Zulu", StringComparison.OrdinalIgnoreCase);
-		default:
-			return false;
-		}
-	}
-
-	private TimeZoneInfo(byte[] data, string id, bool dstDisabled)
-	{
-		_id = id;
-		HasIanaId = true;
-		if (IsUtcAlias(id))
-		{
-			_baseUtcOffset = TimeSpan.Zero;
-			_adjustmentRules = Array.Empty<AdjustmentRule>();
-			return;
-		}
-		TZif_ParseRaw(data, out var dts, out var typeOfLocalTime, out var transitionType, out var zoneAbbreviations, out var futureTransitionsPosixFormat);
-		DateTime utcNow = DateTime.UtcNow;
-		for (int i = 0; i < dts.Length && dts[i] <= utcNow; i++)
-		{
-			int num = typeOfLocalTime[i];
-			if (!transitionType[num].IsDst)
-			{
-				_baseUtcOffset = transitionType[num].UtcOffset;
-				_standardAbbrevName = TZif_GetZoneAbbreviation(zoneAbbreviations, transitionType[num].AbbreviationIndex);
-			}
-			else
-			{
-				_daylightAbbrevName = TZif_GetZoneAbbreviation(zoneAbbreviations, transitionType[num].AbbreviationIndex);
-			}
-		}
-		if (dts.Length == 0)
-		{
-			for (int j = 0; j < transitionType.Length; j++)
-			{
-				if (!transitionType[j].IsDst)
-				{
-					_baseUtcOffset = transitionType[j].UtcOffset;
-					_standardAbbrevName = TZif_GetZoneAbbreviation(zoneAbbreviations, transitionType[j].AbbreviationIndex);
-				}
-				else
-				{
-					_daylightAbbrevName = TZif_GetZoneAbbreviation(zoneAbbreviations, transitionType[j].AbbreviationIndex);
-				}
-			}
-		}
-		if (_baseUtcOffset.Ticks % 600000000 != 0L)
-		{
-			_baseUtcOffset = new TimeSpan(_baseUtcOffset.Hours, _baseUtcOffset.Minutes, 0);
-		}
-		if (!dstDisabled)
-		{
-			TZif_GenerateAdjustmentRules(out _adjustmentRules, _baseUtcOffset, dts, typeOfLocalTime, transitionType, futureTransitionsPosixFormat);
-		}
-		ValidateTimeZoneInfo(_id, _baseUtcOffset, _adjustmentRules, out _supportsDaylightSavingTime);
-	}
-
-	private static DateTime GetTimeOnlyInMillisecondsPrecision(DateTime input)
-	{
-		return new DateTime(input.TimeOfDay.Ticks / 10000 * 10000);
 	}
 
 	public AdjustmentRule[] GetAdjustmentRules()
@@ -2877,133 +2445,146 @@ public sealed class TimeZoneInfo : IEquatable<TimeZoneInfo?>, ISerializable, IDe
 		{
 			return Array.Empty<AdjustmentRule>();
 		}
-		List<AdjustmentRule> list = new List<AdjustmentRule>(_adjustmentRules.Length);
-		for (int i = 0; i < _adjustmentRules.Length; i++)
-		{
-			AdjustmentRule adjustmentRule = _adjustmentRules[i];
-			if (adjustmentRule.NoDaylightTransitions && adjustmentRule.DaylightTransitionStart != s_daylightRuleMarker && adjustmentRule.DaylightDelta == TimeSpan.Zero && adjustmentRule.BaseUtcOffsetDelta == TimeSpan.Zero)
-			{
-				continue;
-			}
-			DateTime input = ((adjustmentRule.DateStart.Kind == DateTimeKind.Utc) ? new DateTime(adjustmentRule.DateStart.Ticks + _baseUtcOffset.Ticks, DateTimeKind.Unspecified) : adjustmentRule.DateStart);
-			DateTime input2 = ((adjustmentRule.DateEnd.Kind == DateTimeKind.Utc) ? new DateTime(adjustmentRule.DateEnd.Ticks + _baseUtcOffset.Ticks + adjustmentRule.DaylightDelta.Ticks, DateTimeKind.Unspecified) : adjustmentRule.DateEnd);
-			if (input.Year == input2.Year || !adjustmentRule.NoDaylightTransitions)
-			{
-				TransitionTime daylightTransitionStart = (adjustmentRule.NoDaylightTransitions ? TransitionTime.CreateFixedDateRule(GetTimeOnlyInMillisecondsPrecision(input), input.Month, input.Day) : adjustmentRule.DaylightTransitionStart);
-				TransitionTime daylightTransitionEnd = (adjustmentRule.NoDaylightTransitions ? TransitionTime.CreateFixedDateRule(GetTimeOnlyInMillisecondsPrecision(input2), input2.Month, input2.Day) : adjustmentRule.DaylightTransitionEnd);
-				list.Add(AdjustmentRule.CreateAdjustmentRule(input.Date, input2.Date, adjustmentRule.DaylightDelta, daylightTransitionStart, daylightTransitionEnd, adjustmentRule.BaseUtcOffsetDelta));
-				continue;
-			}
-			DateTime input3 = new DateTime(input.Year + 1, 1, 1).AddMilliseconds(-1.0);
-			TransitionTime daylightTransitionStart2 = TransitionTime.CreateFixedDateRule(GetTimeOnlyInMillisecondsPrecision(input), input.Month, input.Day);
-			TransitionTime daylightTransitionEnd2 = TransitionTime.CreateFixedDateRule(GetTimeOnlyInMillisecondsPrecision(input3), input3.Month, input3.Day);
-			list.Add(AdjustmentRule.CreateAdjustmentRule(input.Date, input3.Date, adjustmentRule.DaylightDelta, daylightTransitionStart2, daylightTransitionEnd2, adjustmentRule.BaseUtcOffsetDelta));
-			if (input2.Year - input.Year > 1)
-			{
-				DateTime input4 = new DateTime(input.Year + 1, 1, 1);
-				DateTime input5 = new DateTime(input2.Year, 1, 1).AddMilliseconds(-1.0);
-				daylightTransitionStart2 = TransitionTime.CreateFixedDateRule(GetTimeOnlyInMillisecondsPrecision(input4), input4.Month, input4.Day);
-				daylightTransitionEnd2 = TransitionTime.CreateFixedDateRule(GetTimeOnlyInMillisecondsPrecision(input5), input5.Month, input5.Day);
-				list.Add(AdjustmentRule.CreateAdjustmentRule(input4.Date, input5.Date, adjustmentRule.DaylightDelta, daylightTransitionStart2, daylightTransitionEnd2, adjustmentRule.BaseUtcOffsetDelta));
-			}
-			DateTime input6 = new DateTime(input2.Year, 1, 1);
-			daylightTransitionStart2 = TransitionTime.CreateFixedDateRule(GetTimeOnlyInMillisecondsPrecision(input6), input6.Month, input6.Day);
-			daylightTransitionEnd2 = TransitionTime.CreateFixedDateRule(GetTimeOnlyInMillisecondsPrecision(input2), input2.Month, input2.Day);
-			list.Add(AdjustmentRule.CreateAdjustmentRule(input6.Date, input2.Date, adjustmentRule.DaylightDelta, daylightTransitionStart2, daylightTransitionEnd2, adjustmentRule.BaseUtcOffsetDelta));
-		}
-		return list.ToArray();
-	}
-
-	private string PopulateDisplayName()
-	{
-		if (IsUtcAlias(Id))
-		{
-			return GetUtcFullDisplayName(Id, StandardName);
-		}
-		IFormatProvider formatProvider = null;
-		IFormatProvider provider = formatProvider;
-		Span<char> initialBuffer = stackalloc char[256];
-		DefaultInterpolatedStringHandler handler = new DefaultInterpolatedStringHandler(6, 3, formatProvider, initialBuffer);
-		handler.AppendLiteral("(UTC");
-		handler.AppendFormatted((_baseUtcOffset >= TimeSpan.Zero) ? '+' : '-');
-		handler.AppendFormatted(_baseUtcOffset, "hh\\:mm");
-		handler.AppendLiteral(") ");
-		handler.AppendFormatted(_id);
-		string displayName = string.Create(provider, initialBuffer, ref handler);
-		if (GlobalizationMode.Invariant)
-		{
-			return displayName;
-		}
-		GetFullValueForDisplayNameField(NameLookupId, BaseUtcOffset, ref displayName);
-		return displayName;
-	}
-
-	private string PopulateStandardDisplayName()
-	{
-		if (IsUtcAlias(Id))
-		{
-			return GetUtcStandardDisplayName();
-		}
-		string displayName = _standardAbbrevName;
-		if (GlobalizationMode.Invariant)
-		{
-			return displayName;
-		}
-		GetStandardDisplayName(NameLookupId, ref displayName);
-		return displayName;
-	}
-
-	private string PopulateDaylightDisplayName()
-	{
-		if (IsUtcAlias(Id))
-		{
-			return StandardName;
-		}
-		string displayName = _daylightAbbrevName ?? _standardAbbrevName;
-		if (GlobalizationMode.Invariant)
-		{
-			return displayName;
-		}
-		GetDaylightDisplayName(NameLookupId, ref displayName);
-		return displayName;
+		return (AdjustmentRule[])_adjustmentRules.Clone();
 	}
 
 	private static void PopulateAllSystemTimeZones(CachedData cachedData)
 	{
-		string[] timeZoneIds = GetTimeZoneIds();
-		for (int i = 0; i < timeZoneIds.Length; i++)
+		using RegistryKey registryKey = Registry.LocalMachine.OpenSubKey("SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Time Zones", writable: false);
+		if (registryKey != null)
 		{
-			TryGetTimeZone(timeZoneIds[i], dstDisabled: false, out var _, out var _, cachedData, alwaysFallbackToLocalMachine: true);
+			string[] subKeyNames = registryKey.GetSubKeyNames();
+			for (int i = 0; i < subKeyNames.Length; i++)
+			{
+				TryGetTimeZone(subKeyNames[i], dstDisabled: false, out var _, out var _, cachedData);
+			}
 		}
+	}
+
+	private static string GetAlternativeId(string id, out bool idIsIana)
+	{
+		idIsIana = true;
+		if (!TryConvertIanaIdToWindowsId(id, out string windowsId))
+		{
+			return null;
+		}
+		return windowsId;
+	}
+
+	private TimeZoneInfo(in Interop.Kernel32.TIME_ZONE_INFORMATION zone, bool dstDisabled)
+	{
+		string standardName = zone.GetStandardName();
+		if (standardName.Length == 0)
+		{
+			_id = "Local";
+		}
+		else
+		{
+			_id = standardName;
+		}
+		_baseUtcOffset = new TimeSpan(0, -zone.Bias, 0);
+		if (!dstDisabled)
+		{
+			AdjustmentRule adjustmentRule = CreateAdjustmentRuleFromTimeZoneInformation(new Interop.Kernel32.REG_TZI_FORMAT(in zone), DateTime.MinValue.Date, DateTime.MaxValue.Date, zone.Bias);
+			if (adjustmentRule != null)
+			{
+				_adjustmentRules = new AdjustmentRule[1] { adjustmentRule };
+			}
+		}
+		ValidateTimeZoneInfo(_id, _baseUtcOffset, _adjustmentRules, out _supportsDaylightSavingTime);
+		_displayName = standardName;
+		_standardDisplayName = standardName;
+		_daylightDisplayName = zone.GetDaylightName();
+	}
+
+	private static bool CheckDaylightSavingTimeNotSupported(in Interop.Kernel32.TIME_ZONE_INFORMATION timeZone)
+	{
+		return timeZone.DaylightDate.Equals(in timeZone.StandardDate);
+	}
+
+	private static AdjustmentRule CreateAdjustmentRuleFromTimeZoneInformation(in Interop.Kernel32.REG_TZI_FORMAT timeZoneInformation, DateTime startDate, DateTime endDate, int defaultBaseUtcOffset)
+	{
+		if (timeZoneInformation.StandardDate.Month == 0)
+		{
+			if (timeZoneInformation.Bias == defaultBaseUtcOffset)
+			{
+				return null;
+			}
+			return AdjustmentRule.CreateAdjustmentRule(startDate, endDate, TimeSpan.Zero, TransitionTime.CreateFixedDateRule(DateTime.MinValue, 1, 1), TransitionTime.CreateFixedDateRule(DateTime.MinValue.AddMilliseconds(1.0), 1, 1), new TimeSpan(0, defaultBaseUtcOffset - timeZoneInformation.Bias, 0), noDaylightTransitions: false);
+		}
+		if (!TransitionTimeFromTimeZoneInformation(in timeZoneInformation, out var transitionTime, readStartDate: true))
+		{
+			return null;
+		}
+		if (!TransitionTimeFromTimeZoneInformation(in timeZoneInformation, out var transitionTime2, readStartDate: false))
+		{
+			return null;
+		}
+		if (transitionTime.Equals(transitionTime2))
+		{
+			return null;
+		}
+		return AdjustmentRule.CreateAdjustmentRule(startDate, endDate, new TimeSpan(0, -timeZoneInformation.DaylightBias, 0), transitionTime, transitionTime2, new TimeSpan(0, defaultBaseUtcOffset - timeZoneInformation.Bias, 0), noDaylightTransitions: false);
+	}
+
+	private static string FindIdFromTimeZoneInformation(in Interop.Kernel32.TIME_ZONE_INFORMATION timeZone, out bool dstDisabled)
+	{
+		dstDisabled = false;
+		using (RegistryKey registryKey = Registry.LocalMachine.OpenSubKey("SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Time Zones", writable: false))
+		{
+			if (registryKey == null)
+			{
+				return null;
+			}
+			string[] subKeyNames = registryKey.GetSubKeyNames();
+			foreach (string text in subKeyNames)
+			{
+				if (TryCompareTimeZoneInformationToRegistry(in timeZone, text, out dstDisabled))
+				{
+					return text;
+				}
+			}
+		}
+		return null;
 	}
 
 	private static TimeZoneInfo GetLocalTimeZone(CachedData cachedData)
 	{
-		return GetLocalTimeZoneCore();
+		if (Interop.Kernel32.GetDynamicTimeZoneInformation(out var pTimeZoneInformation) == uint.MaxValue)
+		{
+			return CreateCustomTimeZone("Local", TimeSpan.Zero, "Local", "Local");
+		}
+		string timeZoneKeyName = pTimeZoneInformation.GetTimeZoneKeyName();
+		if (timeZoneKeyName.Length != 0 && TryGetTimeZone(timeZoneKeyName, pTimeZoneInformation.DynamicDaylightTimeDisabled != 0, out var value, out var e, cachedData) == TimeZoneInfoResult.Success)
+		{
+			return value;
+		}
+		Interop.Kernel32.TIME_ZONE_INFORMATION timeZone = new Interop.Kernel32.TIME_ZONE_INFORMATION(in pTimeZoneInformation);
+		string text = FindIdFromTimeZoneInformation(in timeZone, out var dstDisabled);
+		if (text != null && TryGetTimeZone(text, dstDisabled, out var value2, out e, cachedData) == TimeZoneInfoResult.Success)
+		{
+			return value2;
+		}
+		return GetLocalTimeZoneFromWin32Data(in timeZone, dstDisabled);
 	}
 
-	private static TimeZoneInfoResult TryGetTimeZoneFromLocalMachine(string id, out TimeZoneInfo value, out Exception e)
+	private static TimeZoneInfo GetLocalTimeZoneFromWin32Data(in Interop.Kernel32.TIME_ZONE_INFORMATION timeZoneInformation, bool dstDisabled)
 	{
-		return TryGetTimeZoneFromLocalMachineCore(id, out value, out e);
-	}
-
-	private static TimeZoneInfo GetTimeZoneFromTzData(byte[] rawData, string id)
-	{
-		if (rawData != null)
+		try
+		{
+			return new TimeZoneInfo(in timeZoneInformation, dstDisabled);
+		}
+		catch (ArgumentException)
+		{
+		}
+		catch (InvalidTimeZoneException)
+		{
+		}
+		if (!dstDisabled)
 		{
 			try
 			{
-				return new TimeZoneInfo(rawData, id, dstDisabled: false);
-			}
-			catch (ArgumentException)
-			{
-			}
-			catch (InvalidTimeZoneException)
-			{
-			}
-			try
-			{
-				return new TimeZoneInfo(rawData, id, dstDisabled: true);
+				return new TimeZoneInfo(in timeZoneInformation, dstDisabled: true);
 			}
 			catch (ArgumentException)
 			{
@@ -3012,752 +2593,372 @@ public sealed class TimeZoneInfo : IEquatable<TimeZoneInfo?>, ISerializable, IDe
 			{
 			}
 		}
-		return null;
+		return CreateCustomTimeZone("Local", TimeSpan.Zero, "Local", "Local");
 	}
 
 	private static TimeZoneInfoResult TryGetTimeZone(string id, out TimeZoneInfo timeZone, out Exception e, CachedData cachedData)
 	{
-		return TryGetTimeZone(id, dstDisabled: false, out timeZone, out e, cachedData, alwaysFallbackToLocalMachine: true);
+		return TryGetTimeZone(id, dstDisabled: false, out timeZone, out e, cachedData);
 	}
 
 	internal static TimeSpan GetDateTimeNowUtcOffsetFromUtc(DateTime time, out bool isAmbiguousLocalDst)
 	{
-		bool isDaylightSavings;
-		return GetUtcOffsetFromUtc(time, Local, out isDaylightSavings, out isAmbiguousLocalDst);
+		isAmbiguousLocalDst = false;
+		int year = time.Year;
+		OffsetAndRule oneYearLocalFromUtc = s_cachedData.GetOneYearLocalFromUtc(year);
+		TimeSpan offset = oneYearLocalFromUtc.Offset;
+		if (oneYearLocalFromUtc.Rule != null)
+		{
+			offset += oneYearLocalFromUtc.Rule.BaseUtcOffsetDelta;
+			if (oneYearLocalFromUtc.Rule.HasDaylightSaving)
+			{
+				bool isDaylightSavingsFromUtc = GetIsDaylightSavingsFromUtc(time, year, oneYearLocalFromUtc.Offset, oneYearLocalFromUtc.Rule, null, out isAmbiguousLocalDst, Local);
+				offset += (isDaylightSavingsFromUtc ? oneYearLocalFromUtc.Rule.DaylightDelta : TimeSpan.Zero);
+			}
+		}
+		return offset;
 	}
 
-	private static void TZif_GenerateAdjustmentRules(out AdjustmentRule[] rules, TimeSpan baseUtcOffset, DateTime[] dts, byte[] typeOfLocalTime, TZifType[] transitionType, string futureTransitionsPosixFormat)
+	private static bool TransitionTimeFromTimeZoneInformation(in Interop.Kernel32.REG_TZI_FORMAT timeZoneInformation, out TransitionTime transitionTime, bool readStartDate)
+	{
+		if (timeZoneInformation.StandardDate.Month == 0)
+		{
+			transitionTime = default;
+			return false;
+		}
+		if (readStartDate)
+		{
+			if (timeZoneInformation.DaylightDate.Year == 0)
+			{
+				transitionTime = TransitionTime.CreateFloatingDateRule(new DateTime(1, 1, 1, timeZoneInformation.DaylightDate.Hour, timeZoneInformation.DaylightDate.Minute, timeZoneInformation.DaylightDate.Second, timeZoneInformation.DaylightDate.Milliseconds), timeZoneInformation.DaylightDate.Month, timeZoneInformation.DaylightDate.Day, (DayOfWeek)timeZoneInformation.DaylightDate.DayOfWeek);
+			}
+			else
+			{
+				transitionTime = TransitionTime.CreateFixedDateRule(new DateTime(1, 1, 1, timeZoneInformation.DaylightDate.Hour, timeZoneInformation.DaylightDate.Minute, timeZoneInformation.DaylightDate.Second, timeZoneInformation.DaylightDate.Milliseconds), timeZoneInformation.DaylightDate.Month, timeZoneInformation.DaylightDate.Day);
+			}
+		}
+		else if (timeZoneInformation.StandardDate.Year == 0)
+		{
+			transitionTime = TransitionTime.CreateFloatingDateRule(new DateTime(1, 1, 1, timeZoneInformation.StandardDate.Hour, timeZoneInformation.StandardDate.Minute, timeZoneInformation.StandardDate.Second, timeZoneInformation.StandardDate.Milliseconds), timeZoneInformation.StandardDate.Month, timeZoneInformation.StandardDate.Day, (DayOfWeek)timeZoneInformation.StandardDate.DayOfWeek);
+		}
+		else
+		{
+			transitionTime = TransitionTime.CreateFixedDateRule(new DateTime(1, 1, 1, timeZoneInformation.StandardDate.Hour, timeZoneInformation.StandardDate.Minute, timeZoneInformation.StandardDate.Second, timeZoneInformation.StandardDate.Milliseconds), timeZoneInformation.StandardDate.Month, timeZoneInformation.StandardDate.Day);
+		}
+		return true;
+	}
+
+	private static bool TryCreateAdjustmentRules(string id, in Interop.Kernel32.REG_TZI_FORMAT defaultTimeZoneInformation, out AdjustmentRule[] rules, out Exception e, int defaultBaseUtcOffset)
 	{
 		rules = null;
-		if (dts.Length != 0)
-		{
-			int index = 0;
-			List<AdjustmentRule> list = new List<AdjustmentRule>();
-			while (index <= dts.Length)
-			{
-				TZif_GenerateAdjustmentRule(ref index, baseUtcOffset, list, dts, typeOfLocalTime, transitionType, futureTransitionsPosixFormat);
-			}
-			rules = list.ToArray();
-			if (rules != null && rules.Length == 0)
-			{
-				rules = null;
-			}
-		}
-	}
-
-	private static void TZif_GenerateAdjustmentRule(ref int index, TimeSpan timeZoneBaseUtcOffset, List<AdjustmentRule> rulesList, DateTime[] dts, byte[] typeOfLocalTime, TZifType[] transitionTypes, string futureTransitionsPosixFormat)
-	{
-		while (index < dts.Length && dts[index] == DateTime.MinValue)
-		{
-			index++;
-		}
-		if (rulesList.Count == 0 && index < dts.Length)
-		{
-			TZifType tZifType = TZif_GetEarlyDateTransitionType(transitionTypes);
-			DateTime dateTime = dts[index];
-			TimeSpan timeSpan = TZif_CalculateTransitionOffsetFromBase(tZifType.UtcOffset, timeZoneBaseUtcOffset);
-			TimeSpan daylightDelta = (tZifType.IsDst ? timeSpan : TimeSpan.Zero);
-			TimeSpan baseUtcOffsetDelta = (tZifType.IsDst ? TimeSpan.Zero : timeSpan);
-			AdjustmentRule adjustmentRule = AdjustmentRule.CreateAdjustmentRule(DateTime.MinValue, dateTime.AddTicks(-1L), daylightDelta, default, default, baseUtcOffsetDelta, noDaylightTransitions: true);
-			if (!IsValidAdjustmentRuleOffset(timeZoneBaseUtcOffset, adjustmentRule))
-			{
-				NormalizeAdjustmentRuleOffset(timeZoneBaseUtcOffset, ref adjustmentRule);
-			}
-			rulesList.Add(adjustmentRule);
-		}
-		else if (index < dts.Length)
-		{
-			DateTime dateStart = dts[index - 1];
-			TZifType tZifType2 = transitionTypes[typeOfLocalTime[index - 1]];
-			DateTime dateTime2 = dts[index];
-			TimeSpan timeSpan2 = TZif_CalculateTransitionOffsetFromBase(tZifType2.UtcOffset, timeZoneBaseUtcOffset);
-			AdjustmentRule adjustmentRule2 = AdjustmentRule.CreateAdjustmentRule(daylightDelta: tZifType2.IsDst ? timeSpan2 : TimeSpan.Zero, baseUtcOffsetDelta: tZifType2.IsDst ? TimeSpan.Zero : timeSpan2, daylightTransitionStart: (!tZifType2.IsDst) ? default(TransitionTime) : s_daylightRuleMarker, dateStart: dateStart, dateEnd: dateTime2.AddTicks(-1L), daylightTransitionEnd: default, noDaylightTransitions: true);
-			if (!IsValidAdjustmentRuleOffset(timeZoneBaseUtcOffset, adjustmentRule2))
-			{
-				NormalizeAdjustmentRuleOffset(timeZoneBaseUtcOffset, ref adjustmentRule2);
-			}
-			rulesList.Add(adjustmentRule2);
-		}
-		else
-		{
-			DateTime dateTime3 = dts[index - 1];
-			AdjustmentRule adjustmentRule3 = ((!string.IsNullOrEmpty(futureTransitionsPosixFormat)) ? TZif_CreateAdjustmentRuleForPosixFormat(futureTransitionsPosixFormat, dateTime3, timeZoneBaseUtcOffset) : null);
-			if (adjustmentRule3 == null)
-			{
-				TZifType tZifType3 = transitionTypes[typeOfLocalTime[index - 1]];
-				TimeSpan timeSpan3 = TZif_CalculateTransitionOffsetFromBase(tZifType3.UtcOffset, timeZoneBaseUtcOffset);
-				TimeSpan daylightDelta2 = (tZifType3.IsDst ? timeSpan3 : TimeSpan.Zero);
-				TimeSpan baseUtcOffsetDelta2 = (tZifType3.IsDst ? TimeSpan.Zero : timeSpan3);
-				adjustmentRule3 = AdjustmentRule.CreateAdjustmentRule(dateTime3, DateTime.MaxValue, daylightDelta2, default, default, baseUtcOffsetDelta2, noDaylightTransitions: true);
-			}
-			if (!IsValidAdjustmentRuleOffset(timeZoneBaseUtcOffset, adjustmentRule3))
-			{
-				NormalizeAdjustmentRuleOffset(timeZoneBaseUtcOffset, ref adjustmentRule3);
-			}
-			rulesList.Add(adjustmentRule3);
-		}
-		index++;
-	}
-
-	private static TimeSpan TZif_CalculateTransitionOffsetFromBase(TimeSpan transitionOffset, TimeSpan timeZoneBaseUtcOffset)
-	{
-		TimeSpan result = transitionOffset - timeZoneBaseUtcOffset;
-		if (result.Ticks % 600000000 != 0L)
-		{
-			result = new TimeSpan(result.Hours, result.Minutes, 0);
-		}
-		return result;
-	}
-
-	private static TZifType TZif_GetEarlyDateTransitionType(TZifType[] transitionTypes)
-	{
-		for (int i = 0; i < transitionTypes.Length; i++)
-		{
-			TZifType result = transitionTypes[i];
-			if (!result.IsDst)
-			{
-				return result;
-			}
-		}
-		if (transitionTypes.Length != 0)
-		{
-			return transitionTypes[0];
-		}
-		throw new InvalidTimeZoneException(SR.InvalidTimeZone_NoTTInfoStructures);
-	}
-
-	private static AdjustmentRule TZif_CreateAdjustmentRuleForPosixFormat(string posixFormat, DateTime startTransitionDate, TimeSpan timeZoneBaseUtcOffset)
-	{
-		if (TZif_ParsePosixFormat(posixFormat, out var _, out var standardOffset, out var daylightSavingsName, out var daylightSavingsOffset, out var start, out var startTime, out var end, out var endTime))
-		{
-			TimeSpan? timeSpan = TZif_ParseOffsetString(standardOffset);
-			if (timeSpan.HasValue)
-			{
-				TimeSpan transitionOffset = timeSpan.GetValueOrDefault().Negate();
-				transitionOffset = TZif_CalculateTransitionOffsetFromBase(transitionOffset, timeZoneBaseUtcOffset);
-				if (!daylightSavingsName.IsEmpty)
-				{
-					TimeSpan? timeSpan2 = TZif_ParseOffsetString(daylightSavingsOffset);
-					TimeSpan daylightDelta;
-					if (!timeSpan2.HasValue)
-					{
-						daylightDelta = new TimeSpan(1, 0, 0);
-					}
-					else
-					{
-						daylightDelta = timeSpan2.GetValueOrDefault().Negate();
-						daylightDelta = TZif_CalculateTransitionOffsetFromBase(daylightDelta, timeZoneBaseUtcOffset);
-						daylightDelta = TZif_CalculateTransitionOffsetFromBase(daylightDelta, transitionOffset);
-					}
-					TransitionTime? transitionTime = TZif_CreateTransitionTimeFromPosixRule(start, startTime);
-					TransitionTime? transitionTime2 = TZif_CreateTransitionTimeFromPosixRule(end, endTime);
-					if (!transitionTime.HasValue || !transitionTime2.HasValue)
-					{
-						return null;
-					}
-					return AdjustmentRule.CreateAdjustmentRule(startTransitionDate, DateTime.MaxValue, daylightDelta, transitionTime.GetValueOrDefault(), transitionTime2.GetValueOrDefault(), transitionOffset, noDaylightTransitions: false);
-				}
-				return AdjustmentRule.CreateAdjustmentRule(startTransitionDate, DateTime.MaxValue, TimeSpan.Zero, default, default, transitionOffset, noDaylightTransitions: true);
-			}
-		}
-		return null;
-	}
-
-	private static TimeSpan? TZif_ParseOffsetString(ReadOnlySpan<char> offset)
-	{
-		TimeSpan? result = null;
-		if (offset.Length > 0)
-		{
-			bool flag = offset[0] == '-';
-			if (flag || offset[0] == '+')
-			{
-				offset = offset.Slice(1);
-			}
-			TimeSpan result3;
-			if (int.TryParse(offset, out var result2))
-			{
-				result = new TimeSpan(result2, 0, 0);
-			}
-			else if (TimeSpan.TryParseExact(offset, "g", CultureInfo.InvariantCulture, out result3))
-			{
-				result = result3;
-			}
-			if (result.HasValue & flag)
-			{
-				result = result.GetValueOrDefault().Negate();
-			}
-		}
-		return result;
-	}
-
-	private static DateTime ParseTimeOfDay(ReadOnlySpan<char> time)
-	{
-		TimeSpan? timeSpan = TZif_ParseOffsetString(time);
-		if (timeSpan.HasValue)
-		{
-			timeSpan = new TimeSpan(timeSpan.GetValueOrDefault().Hours, timeSpan.GetValueOrDefault().Minutes, timeSpan.GetValueOrDefault().Seconds);
-			DateTime dateTime = ((!(timeSpan.GetValueOrDefault() < TimeSpan.Zero)) ? new DateTime(1, 1, 1, 0, 0, 0) : new DateTime(1, 1, 2, 0, 0, 0));
-			return dateTime + timeSpan.GetValueOrDefault();
-		}
-		return new DateTime(1, 1, 1, 2, 0, 0);
-	}
-
-	private static TransitionTime? TZif_CreateTransitionTimeFromPosixRule(ReadOnlySpan<char> date, ReadOnlySpan<char> time)
-	{
-		if (date.IsEmpty)
-		{
-			return null;
-		}
-		if (date[0] == 'M')
-		{
-			if (!TZif_ParseMDateRule(date, out var month, out var week, out var dayOfWeek))
-			{
-				throw new InvalidTimeZoneException(SR.Format(SR.InvalidTimeZone_UnparsablePosixMDateString, date.ToString()));
-			}
-			return TransitionTime.CreateFloatingDateRule(ParseTimeOfDay(time), month, week, dayOfWeek);
-		}
-		if (date[0] != 'J')
-		{
-			if (int.TryParse(date, out var result) && result < 59)
-			{
-				int month2;
-				int day;
-				if (result <= 30)
-				{
-					month2 = 1;
-					day = result + 1;
-				}
-				else
-				{
-					month2 = 2;
-					day = result - 30;
-				}
-				return TransitionTime.CreateFixedDateRule(ParseTimeOfDay(time), month2, day);
-			}
-			return null;
-		}
-		TZif_ParseJulianDay(date, out var month3, out var day2);
-		return TransitionTime.CreateFixedDateRule(ParseTimeOfDay(time), month3, day2);
-	}
-
-	private static void TZif_ParseJulianDay(ReadOnlySpan<char> date, out int month, out int day)
-	{
-		month = (day = 0);
-		int num = 1;
-		if ((uint)num >= (uint)date.Length || !char.IsAsciiDigit(date[num]))
-		{
-			throw new InvalidTimeZoneException(SR.InvalidTimeZone_InvalidJulianDay);
-		}
-		int num2 = 0;
-		do
-		{
-			num2 = num2 * 10 + (date[num] - 48);
-			num++;
-		}
-		while ((uint)num < (uint)date.Length && char.IsAsciiDigit(date[num]));
-		ReadOnlySpan<int> daysToMonth = GregorianCalendar.DaysToMonth365;
-		if (num2 == 0 || num2 > daysToMonth[daysToMonth.Length - 1])
-		{
-			throw new InvalidTimeZoneException(SR.InvalidTimeZone_InvalidJulianDay);
-		}
-		int i;
-		for (i = 1; i < daysToMonth.Length && num2 > daysToMonth[i]; i++)
-		{
-		}
-		month = i;
-		day = num2 - daysToMonth[i - 1];
-	}
-
-	private static bool TZif_ParseMDateRule(ReadOnlySpan<char> dateRule, out int month, out int week, out DayOfWeek dayOfWeek)
-	{
-		if (dateRule[0] == 'M')
-		{
-			int num = dateRule.IndexOf('.');
-			if (num > 0)
-			{
-				ReadOnlySpan<char> span = dateRule.Slice(num + 1);
-				int num2 = span.IndexOf('.');
-				if (num2 > 0 && int.TryParse(dateRule.Slice(1, num - 1), out month) && int.TryParse(span.Slice(0, num2), out week) && int.TryParse(span.Slice(num2 + 1), out var result))
-				{
-					dayOfWeek = (DayOfWeek)result;
-					return true;
-				}
-			}
-		}
-		month = 0;
-		week = 0;
-		dayOfWeek = DayOfWeek.Sunday;
-		return false;
-	}
-
-	private static bool TZif_ParsePosixFormat(ReadOnlySpan<char> posixFormat, out ReadOnlySpan<char> standardName, out ReadOnlySpan<char> standardOffset, out ReadOnlySpan<char> daylightSavingsName, out ReadOnlySpan<char> daylightSavingsOffset, out ReadOnlySpan<char> start, out ReadOnlySpan<char> startTime, out ReadOnlySpan<char> end, out ReadOnlySpan<char> endTime)
-	{
-		daylightSavingsOffset = null;
-		start = null;
-		startTime = null;
-		end = null;
-		endTime = null;
-		int index = 0;
-		standardName = TZif_ParsePosixName(posixFormat, ref index);
-		standardOffset = TZif_ParsePosixOffset(posixFormat, ref index);
-		daylightSavingsName = TZif_ParsePosixName(posixFormat, ref index);
-		if (!daylightSavingsName.IsEmpty)
-		{
-			daylightSavingsOffset = TZif_ParsePosixOffset(posixFormat, ref index);
-			if (index < posixFormat.Length && posixFormat[index] == ',')
-			{
-				index++;
-				TZif_ParsePosixDateTime(posixFormat, ref index, out start, out startTime);
-				if (index < posixFormat.Length && posixFormat[index] == ',')
-				{
-					index++;
-					TZif_ParsePosixDateTime(posixFormat, ref index, out end, out endTime);
-				}
-			}
-		}
-		if (!standardName.IsEmpty)
-		{
-			return !standardOffset.IsEmpty;
-		}
-		return false;
-	}
-
-	private static ReadOnlySpan<char> TZif_ParsePosixName(ReadOnlySpan<char> posixFormat, scoped ref int index)
-	{
-		if (index < posixFormat.Length && posixFormat[index] == '<')
-		{
-			index++;
-			ReadOnlySpan<char> result = TZif_ParsePosixString(posixFormat, ref index, (char c) => c == '>');
-			if (index < posixFormat.Length && posixFormat[index] == '>')
-			{
-				index++;
-			}
-			return result;
-		}
-		return TZif_ParsePosixString(posixFormat, ref index, (char c) => char.IsDigit(c) || c == '+' || c == '-' || c == ',');
-	}
-
-	private static ReadOnlySpan<char> TZif_ParsePosixOffset(ReadOnlySpan<char> posixFormat, scoped ref int index)
-	{
-		return TZif_ParsePosixString(posixFormat, ref index, (char c) => !char.IsDigit(c) && c != '+' && c != '-' && c != ':');
-	}
-
-	private static void TZif_ParsePosixDateTime(ReadOnlySpan<char> posixFormat, scoped ref int index, out ReadOnlySpan<char> date, out ReadOnlySpan<char> time)
-	{
-		time = null;
-		date = TZif_ParsePosixDate(posixFormat, ref index);
-		if (index < posixFormat.Length && posixFormat[index] == '/')
-		{
-			index++;
-			time = TZif_ParsePosixTime(posixFormat, ref index);
-		}
-	}
-
-	private static ReadOnlySpan<char> TZif_ParsePosixDate(ReadOnlySpan<char> posixFormat, scoped ref int index)
-	{
-		return TZif_ParsePosixString(posixFormat, ref index, (char c) => c == '/' || c == ',');
-	}
-
-	private static ReadOnlySpan<char> TZif_ParsePosixTime(ReadOnlySpan<char> posixFormat, scoped ref int index)
-	{
-		return TZif_ParsePosixString(posixFormat, ref index, (char c) => c == ',');
-	}
-
-	private static ReadOnlySpan<char> TZif_ParsePosixString(ReadOnlySpan<char> posixFormat, scoped ref int index, Func<char, bool> breakCondition)
-	{
-		int num = index;
-		while (index < posixFormat.Length)
-		{
-			char arg = posixFormat[index];
-			if (breakCondition(arg))
-			{
-				break;
-			}
-			index++;
-		}
-		return posixFormat.Slice(num, index - num);
-	}
-
-	private static string TZif_GetZoneAbbreviation(string zoneAbbreviations, int index)
-	{
-		int num = zoneAbbreviations.IndexOf('\0', index);
-		if (num <= 0)
-		{
-			return zoneAbbreviations.Substring(index);
-		}
-		return zoneAbbreviations.Substring(index, num - index);
-	}
-
-	private static short TZif_ToInt16(ReadOnlySpan<byte> value)
-	{
-		return BinaryPrimitives.ReadInt16BigEndian(value);
-	}
-
-	private static int TZif_ToInt32(byte[] value, int startIndex)
-	{
-		return BinaryPrimitives.ReadInt32BigEndian(value.AsSpan(startIndex));
-	}
-
-	private static int TZif_ToInt32(ReadOnlySpan<byte> value)
-	{
-		return BinaryPrimitives.ReadInt32BigEndian(value);
-	}
-
-	private static long TZif_ToInt64(byte[] value, int startIndex)
-	{
-		return BinaryPrimitives.ReadInt64BigEndian(value.AsSpan(startIndex));
-	}
-
-	private static long TZif_ToUnixTime(byte[] value, int startIndex, TZVersion version)
-	{
-		if (version == TZVersion.V1)
-		{
-			return TZif_ToInt32(value, startIndex);
-		}
-		return TZif_ToInt64(value, startIndex);
-	}
-
-	private static DateTime TZif_UnixTimeToDateTime(long unixTime)
-	{
-		if (unixTime >= -62135596800L)
-		{
-			if (unixTime <= 253402300799L)
-			{
-				return DateTimeOffset.FromUnixTimeSeconds(unixTime).UtcDateTime;
-			}
-			return DateTime.MaxValue;
-		}
-		return DateTime.MinValue;
-	}
-
-	private static void TZif_ParseRaw(byte[] data, out DateTime[] dts, out byte[] typeOfLocalTime, out TZifType[] transitionType, out string zoneAbbreviations, out string futureTransitionsPosixFormat)
-	{
-		futureTransitionsPosixFormat = null;
-		int num = 0;
-		TZifHead tZifHead = new TZifHead(data, num);
-		num += 44;
-		int num2 = 4;
-		if (tZifHead.Version != TZVersion.V1)
-		{
-			num += (int)(num2 * tZifHead.TimeCount + tZifHead.TimeCount + 6 * tZifHead.TypeCount + (num2 + 4) * tZifHead.LeapCount + tZifHead.IsStdCount + tZifHead.IsGmtCount + tZifHead.CharCount);
-			tZifHead = new TZifHead(data, num);
-			num += 44;
-			num2 = 8;
-		}
-		dts = new DateTime[tZifHead.TimeCount];
-		typeOfLocalTime = new byte[tZifHead.TimeCount];
-		transitionType = new TZifType[tZifHead.TypeCount];
-		for (int i = 0; i < tZifHead.TimeCount; i++)
-		{
-			long unixTime = TZif_ToUnixTime(data, num, tZifHead.Version);
-			dts[i] = TZif_UnixTimeToDateTime(unixTime);
-			num += num2;
-		}
-		for (int j = 0; j < tZifHead.TimeCount; j++)
-		{
-			typeOfLocalTime[j] = data[num];
-			num++;
-		}
-		for (int k = 0; k < tZifHead.TypeCount; k++)
-		{
-			transitionType[k] = new TZifType(data, num);
-			num += 6;
-		}
-		Encoding uTF = Encoding.UTF8;
-		zoneAbbreviations = uTF.GetString(data, num, (int)tZifHead.CharCount);
-		num += (int)tZifHead.CharCount;
-		num += (int)(tZifHead.LeapCount * (num2 + 4));
-		num += (int)Math.Min(tZifHead.IsStdCount, tZifHead.TypeCount);
-		num += (int)Math.Min(tZifHead.IsGmtCount, tZifHead.TypeCount);
-		if (tZifHead.Version != TZVersion.V1 && data[num++] == 10 && data[^1] == 10)
-		{
-			futureTransitionsPosixFormat = uTF.GetString(data, num, data.Length - num - 1);
-		}
-	}
-
-	private static void NormalizeAdjustmentRuleOffset(TimeSpan baseUtcOffset, [NotNull] ref AdjustmentRule adjustmentRule)
-	{
-		TimeSpan utcOffset = GetUtcOffset(baseUtcOffset, adjustmentRule);
-		TimeSpan timeSpan = TimeSpan.Zero;
-		if (utcOffset > MaxOffset)
-		{
-			timeSpan = MaxOffset - utcOffset;
-		}
-		else if (utcOffset < MinOffset)
-		{
-			timeSpan = MinOffset - utcOffset;
-		}
-		if (timeSpan != TimeSpan.Zero)
-		{
-			adjustmentRule = AdjustmentRule.CreateAdjustmentRule(adjustmentRule.DateStart, adjustmentRule.DateEnd, adjustmentRule.DaylightDelta, adjustmentRule.DaylightTransitionStart, adjustmentRule.DaylightTransitionEnd, adjustmentRule.BaseUtcOffsetDelta + timeSpan, adjustmentRule.NoDaylightTransitions);
-		}
-	}
-
-	private static bool StringArrayContains(string value, string[] source, StringComparison comparison)
-	{
-		for (int i = 0; i < source.Length; i++)
-		{
-			if (string.Equals(source[i], value, comparison))
-			{
-				return true;
-			}
-		}
-		return false;
-	}
-
-	private static int ParseGMTNumericZone(string name)
-	{
-		int num;
-		if (name[3] == '+')
-		{
-			num = 1;
-		}
-		else
-		{
-			if (name[3] != '-')
-			{
-				return 0;
-			}
-			num = -1;
-		}
-		int num2 = 0;
-		bool flag = false;
-		int i;
-		for (i = 4; i < name.Length; i++)
-		{
-			char c = name[i];
-			if (c == ':')
-			{
-				i++;
-				flag = true;
-				break;
-			}
-			if (char.IsAsciiDigit(c))
-			{
-				num2 = num2 * 10 + c - 48;
-				continue;
-			}
-			return 0;
-		}
-		int num3 = 0;
-		for (; i < name.Length; i++)
-		{
-			char c2 = name[i];
-			if (char.IsAsciiDigit(c2))
-			{
-				num3 = num3 * 10 + c2 - 48;
-				continue;
-			}
-			return 0;
-		}
-		if (flag)
-		{
-			return num * (num2 * 60 + num3) * 60;
-		}
-		if (num2 >= 100)
-		{
-			return num * (num2 / 100 * 60 + num2 % 100) * 60;
-		}
-		return num * (num2 * 60) * 60;
-	}
-
-	private static TimeZoneInfo GetTimeZone(string id, string name)
-	{
-		if (name == "GMT" || name == "UTC")
-		{
-			return new TimeZoneInfo(id, TimeSpan.FromSeconds(0L), id, name, name, null, disableDaylightSavingTime: true);
-		}
-		if (name.Length >= 3 && name[0] == 'G' && name[1] == 'M' && name[2] == 'T')
-		{
-			return new TimeZoneInfo(id, TimeSpan.FromSeconds(ParseGMTNumericZone(name)), id, name, name, null, disableDaylightSavingTime: true);
-		}
+		e = null;
 		try
 		{
-			return GetTimeZoneFromTzData(AndroidTzDataInstance.GetTimeZoneData(name), id);
-		}
-		catch
-		{
-			return null;
-		}
-	}
-
-	private static TimeZoneInfo GetLocalTimeZoneCore()
-	{
-		string defaultTimeZone = Interop.Sys.GetDefaultTimeZone();
-		if (!string.IsNullOrEmpty(defaultTimeZone))
-		{
-			TimeZoneInfo timeZone = GetTimeZone(defaultTimeZone, defaultTimeZone);
-			if (timeZone != null)
+			using RegistryKey registryKey = Registry.LocalMachine.OpenSubKey("SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Time Zones\\" + id + "\\Dynamic DST", writable: false);
+			if (registryKey == null)
 			{
-				return timeZone;
+				AdjustmentRule adjustmentRule = CreateAdjustmentRuleFromTimeZoneInformation(in defaultTimeZoneInformation, DateTime.MinValue.Date, DateTime.MaxValue.Date, defaultBaseUtcOffset);
+				if (adjustmentRule != null)
+				{
+					rules = new AdjustmentRule[1] { adjustmentRule };
+				}
+				return true;
+			}
+			int num = (int)registryKey.GetValue("FirstEntry", -1);
+			int num2 = (int)registryKey.GetValue("LastEntry", -1);
+			if (num == -1 || num2 == -1 || num > num2)
+			{
+				return false;
+			}
+			if (!TryGetTimeZoneEntryFromRegistry(registryKey, num.ToString(CultureInfo.InvariantCulture), out var dtzi))
+			{
+				return false;
+			}
+			if (num == num2)
+			{
+				AdjustmentRule adjustmentRule2 = CreateAdjustmentRuleFromTimeZoneInformation(in dtzi, DateTime.MinValue.Date, DateTime.MaxValue.Date, defaultBaseUtcOffset);
+				if (adjustmentRule2 != null)
+				{
+					rules = new AdjustmentRule[1] { adjustmentRule2 };
+				}
+				return true;
+			}
+			List<AdjustmentRule> list = new List<AdjustmentRule>(1);
+			AdjustmentRule adjustmentRule3 = CreateAdjustmentRuleFromTimeZoneInformation(in dtzi, DateTime.MinValue.Date, new DateTime(num, 12, 31), defaultBaseUtcOffset);
+			if (adjustmentRule3 != null)
+			{
+				list.Add(adjustmentRule3);
+			}
+			for (int i = num + 1; i < num2; i++)
+			{
+				if (!TryGetTimeZoneEntryFromRegistry(registryKey, i.ToString(CultureInfo.InvariantCulture), out dtzi))
+				{
+					return false;
+				}
+				AdjustmentRule adjustmentRule4 = CreateAdjustmentRuleFromTimeZoneInformation(in dtzi, new DateTime(i, 1, 1), new DateTime(i, 12, 31), defaultBaseUtcOffset);
+				if (adjustmentRule4 != null)
+				{
+					list.Add(adjustmentRule4);
+				}
+			}
+			if (!TryGetTimeZoneEntryFromRegistry(registryKey, num2.ToString(CultureInfo.InvariantCulture), out dtzi))
+			{
+				return false;
+			}
+			AdjustmentRule adjustmentRule5 = CreateAdjustmentRuleFromTimeZoneInformation(in dtzi, new DateTime(num2, 1, 1), DateTime.MaxValue.Date, defaultBaseUtcOffset);
+			if (adjustmentRule5 != null)
+			{
+				list.Add(adjustmentRule5);
+			}
+			if (list.Count != 0)
+			{
+				rules = list.ToArray();
 			}
 		}
-		return Utc;
+		catch (InvalidCastException ex)
+		{
+			e = ex;
+			return false;
+		}
+		catch (ArgumentOutOfRangeException ex2)
+		{
+			e = ex2;
+			return false;
+		}
+		catch (ArgumentException ex3)
+		{
+			e = ex3;
+			return false;
+		}
+		return true;
 	}
 
-	private static TimeZoneInfoResult TryGetTimeZoneFromLocalMachineCore(string id, out TimeZoneInfo value, out Exception e)
+	private unsafe static bool TryGetTimeZoneEntryFromRegistry(RegistryKey key, string name, out Interop.Kernel32.REG_TZI_FORMAT dtzi)
 	{
-		value = ((id == "Local") ? GetLocalTimeZoneCore() : GetTimeZone(id, id));
-		if (value == null)
+		if (!(key.GetValue(name, null) is byte[] array) || array.Length != sizeof(Interop.Kernel32.REG_TZI_FORMAT))
 		{
-			e = new InvalidTimeZoneException(SR.Format(SR.InvalidTimeZone_InvalidFileData, id, AndroidTzDataInstance.GetTimeZoneDirectory() + "tzdata"));
+			dtzi = default;
+			return false;
+		}
+		fixed (byte* ptr = &array[0])
+		{
+			dtzi = *(Interop.Kernel32.REG_TZI_FORMAT*)ptr;
+		}
+		return true;
+	}
+
+	private static bool TryCompareStandardDate(in Interop.Kernel32.TIME_ZONE_INFORMATION timeZone, in Interop.Kernel32.REG_TZI_FORMAT registryTimeZoneInfo)
+	{
+		if (timeZone.Bias == registryTimeZoneInfo.Bias && timeZone.StandardBias == registryTimeZoneInfo.StandardBias)
+		{
+			return timeZone.StandardDate.Equals(in registryTimeZoneInfo.StandardDate);
+		}
+		return false;
+	}
+
+	private static bool TryCompareTimeZoneInformationToRegistry(in Interop.Kernel32.TIME_ZONE_INFORMATION timeZone, string id, out bool dstDisabled)
+	{
+		dstDisabled = false;
+		using RegistryKey registryKey = Registry.LocalMachine.OpenSubKey("SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Time Zones\\" + id, writable: false);
+		if (registryKey == null)
+		{
+			return false;
+		}
+		if (!TryGetTimeZoneEntryFromRegistry(registryKey, "TZI", out var dtzi))
+		{
+			return false;
+		}
+		if (!TryCompareStandardDate(in timeZone, in dtzi))
+		{
+			return false;
+		}
+		bool flag = dstDisabled || CheckDaylightSavingTimeNotSupported(in timeZone) || (timeZone.DaylightBias == dtzi.DaylightBias && timeZone.DaylightDate.Equals(in dtzi.DaylightDate));
+		if (flag)
+		{
+			flag = string.Equals(registryKey.GetValue("Std", string.Empty) as string, timeZone.GetStandardName(), StringComparison.Ordinal);
+		}
+		return flag;
+	}
+
+	private static string GetLocalizedNameByMuiNativeResource(string resource)
+	{
+		if (string.IsNullOrEmpty(resource) || (GlobalizationMode.Invariant && GlobalizationMode.PredefinedCulturesOnly))
+		{
+			return string.Empty;
+		}
+		ReadOnlySpan<char> source = resource;
+		Span<Range> destination = stackalloc Range[3];
+		destination = destination.Slice(0, source.Split(destination, ','));
+		if (destination.Length != 2)
+		{
+			return string.Empty;
+		}
+		Range range = destination[1];
+		if (!int.TryParse(source[range.Start..range.End], NumberStyles.Integer, CultureInfo.InvariantCulture, out var result))
+		{
+			return string.Empty;
+		}
+		result = -result;
+		CultureInfo cultureInfo = CultureInfo.CurrentUICulture;
+		string systemDirectory = Environment.SystemDirectory;
+		DefaultInterpolatedStringHandler defaultInterpolatedStringHandler = new DefaultInterpolatedStringHandler(4, 1);
+		range = destination[0];
+		defaultInterpolatedStringHandler.AppendFormatted(source[range.Start..range.End].TrimStart('@'));
+		defaultInterpolatedStringHandler.AppendLiteral(".mui");
+		string path = defaultInterpolatedStringHandler.ToStringAndClear();
+		try
+		{
+			while (cultureInfo.Name.Length != 0)
+			{
+				string text = Path.Join(systemDirectory, cultureInfo.Name, path);
+				if (File.Exists(text))
+				{
+					return GetLocalizedNameByNativeResource(text, result);
+				}
+				cultureInfo = cultureInfo.Parent;
+			}
+		}
+		catch (ArgumentException)
+		{
+		}
+		return string.Empty;
+	}
+
+	private static void GetLocalizedNamesByRegistryKey(RegistryKey key, out string displayName, out string standardName, out string daylightName)
+	{
+		displayName = string.Empty;
+		standardName = string.Empty;
+		daylightName = string.Empty;
+		string text = key.GetValue("MUI_Display", string.Empty) as string;
+		string text2 = key.GetValue("MUI_Std", string.Empty) as string;
+		string text3 = key.GetValue("MUI_Dlt", string.Empty) as string;
+		if (!string.IsNullOrEmpty(text))
+		{
+			displayName = GetLocalizedNameByMuiNativeResource(text);
+		}
+		if (!string.IsNullOrEmpty(text2))
+		{
+			standardName = GetLocalizedNameByMuiNativeResource(text2);
+		}
+		if (!string.IsNullOrEmpty(text3))
+		{
+			daylightName = GetLocalizedNameByMuiNativeResource(text3);
+		}
+		if (string.IsNullOrEmpty(displayName))
+		{
+			displayName = key.GetValue("Display", string.Empty) as string;
+		}
+		if (string.IsNullOrEmpty(standardName))
+		{
+			standardName = key.GetValue("Std", string.Empty) as string;
+		}
+		if (string.IsNullOrEmpty(daylightName))
+		{
+			daylightName = key.GetValue("Dlt", string.Empty) as string;
+		}
+	}
+
+	private static TimeZoneInfoResult TryGetTimeZoneFromLocalMachine(string id, out TimeZoneInfo value, out Exception e)
+	{
+		e = null;
+		using RegistryKey registryKey = Registry.LocalMachine.OpenSubKey("SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Time Zones\\" + id, writable: false);
+		if (registryKey == null)
+		{
+			value = null;
 			return TimeZoneInfoResult.TimeZoneNotFoundException;
 		}
-		e = null;
-		return TimeZoneInfoResult.Success;
-	}
-
-	private static string[] GetTimeZoneIds()
-	{
-		return AndroidTzDataInstance.GetTimeZoneIds();
+		if (!TryGetTimeZoneEntryFromRegistry(registryKey, "TZI", out var dtzi))
+		{
+			value = null;
+			return TimeZoneInfoResult.InvalidTimeZoneException;
+		}
+		if (!TryCreateAdjustmentRules(id, in dtzi, out var rules, out e, dtzi.Bias))
+		{
+			value = null;
+			return TimeZoneInfoResult.InvalidTimeZoneException;
+		}
+		GetLocalizedNamesByRegistryKey(registryKey, out var displayName, out var standardName, out var daylightName);
+		try
+		{
+			value = new TimeZoneInfo(id, new TimeSpan(0, -dtzi.Bias, 0), displayName ?? string.Empty, standardName ?? string.Empty, daylightName ?? string.Empty, rules, disableDaylightSavingTime: false);
+			return TimeZoneInfoResult.Success;
+		}
+		catch (ArgumentException ex)
+		{
+			value = null;
+			e = ex;
+			return TimeZoneInfoResult.InvalidTimeZoneException;
+		}
+		catch (InvalidTimeZoneException ex2)
+		{
+			value = null;
+			e = ex2;
+			return TimeZoneInfoResult.InvalidTimeZoneException;
+		}
 	}
 
 	private static string GetUtcStandardDisplayName()
 	{
 		CultureInfo currentUICulture = CultureInfo.CurrentUICulture;
-		if (GlobalizationMode.Invariant || currentUICulture.Name.Length == 0 || currentUICulture.TwoLetterISOLanguageName == "en")
+		if (currentUICulture.Name.Length == 0 || currentUICulture.TwoLetterISOLanguageName == "en")
 		{
 			return "Coordinated Universal Time";
 		}
-		string displayName = null;
-		GetDisplayName("UTC", Interop.Globalization.TimeZoneDisplayNameType.Standard, currentUICulture.Name, ref displayName);
-		switch (displayName)
+		string text = null;
+		using (RegistryKey registryKey = Registry.LocalMachine.OpenSubKey("SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Time Zones\\UTC", writable: false))
+		{
+			if (registryKey != null)
+			{
+				string text2 = registryKey.GetValue("MUI_Std", string.Empty) as string;
+				if (!string.IsNullOrEmpty(text2))
+				{
+					text = GetLocalizedNameByMuiNativeResource(text2);
+				}
+				if (string.IsNullOrEmpty(text))
+				{
+					text = registryKey.GetValue("Std", string.Empty) as string;
+				}
+			}
+		}
+		switch (text)
 		{
 		case null:
 		case "GMT":
 		case "UTC":
-			displayName = "Coordinated Universal Time";
+			text = "Coordinated Universal Time";
 			break;
 		}
-		return displayName;
+		return text;
 	}
 
-	private static string GetUtcFullDisplayName(string timeZoneId, string standardDisplayName)
+	private static string GetUtcFullDisplayName(string _, string standardDisplayName)
 	{
 		return "(UTC) " + standardDisplayName;
 	}
 
-	private static void GetStandardDisplayName(string timeZoneId, ref string displayName)
+	private unsafe static string GetLocalizedNameByNativeResource(string filePath, int resource)
 	{
-		GetDisplayName(timeZoneId, Interop.Globalization.TimeZoneDisplayNameType.Standard, UICulture.Name, ref displayName);
-	}
-
-	private static void GetDaylightDisplayName(string timeZoneId, ref string displayName)
-	{
-		GetDisplayName(timeZoneId, Interop.Globalization.TimeZoneDisplayNameType.DaylightSavings, UICulture.Name, ref displayName);
-	}
-
-	private unsafe static void GetDisplayName(string timeZoneId, Interop.Globalization.TimeZoneDisplayNameType nameType, string uiCulture, ref string displayName)
-	{
-		if (GlobalizationMode.Invariant)
+		nint num = IntPtr.Zero;
+		try
 		{
-			return;
-		}
-		bool flag = Interop.CallStringMethod((Span<char> buffer, string locale, string id, Interop.Globalization.TimeZoneDisplayNameType type) =>
-		{
-			fixed (char* result2 = buffer)
+			num = Interop.Kernel32.LoadLibraryEx(filePath, IntPtr.Zero, 2);
+			if (num != IntPtr.Zero)
 			{
-				return Interop.Globalization.GetTimeZoneDisplayName(locale, id, type, result2, buffer.Length);
-			}
-		}, uiCulture, timeZoneId, nameType, out var result);
-		if (!flag && uiCulture != "en-US")
-		{
-			flag = Interop.CallStringMethod((Span<char> buffer, string locale, string id, Interop.Globalization.TimeZoneDisplayNameType type) =>
-			{
-				fixed (char* result2 = buffer)
+				char* ptr = stackalloc char[500];
+				int num2 = Interop.User32.LoadString(num, (uint)resource, ptr, 500);
+				if (num2 != 0)
 				{
-					return Interop.Globalization.GetTimeZoneDisplayName(locale, id, type, result2, buffer.Length);
+					return new string(ptr, 0, num2);
 				}
-			}, "en-US", timeZoneId, nameType, out result);
-		}
-		if (flag && !string.IsNullOrEmpty(result))
-		{
-			displayName = result;
-		}
-	}
-
-	private static void GetFullValueForDisplayNameField(string timeZoneId, TimeSpan baseUtcOffset, ref string displayName)
-	{
-		CultureInfo uICulture = UICulture;
-		IFormatProvider formatProvider = null;
-		IFormatProvider provider = formatProvider;
-		Span<char> initialBuffer = stackalloc char[128];
-		DefaultInterpolatedStringHandler handler = new DefaultInterpolatedStringHandler(5, 2, formatProvider, initialBuffer);
-		handler.AppendLiteral("(UTC");
-		handler.AppendFormatted((baseUtcOffset >= TimeSpan.Zero) ? '+' : '-');
-		handler.AppendFormatted(baseUtcOffset, "hh\\:mm");
-		handler.AppendLiteral(")");
-		string text = string.Create(provider, initialBuffer, ref handler);
-		string displayName2 = null;
-		GetDisplayName(timeZoneId, Interop.Globalization.TimeZoneDisplayNameType.Generic, uICulture.Name, ref displayName2);
-		if (displayName2 == null)
-		{
-			return;
-		}
-		string displayName3 = null;
-		GetDisplayName(timeZoneId, Interop.Globalization.TimeZoneDisplayNameType.GenericLocation, uICulture.Name, ref displayName3);
-		if (baseUtcOffset == TimeSpan.Zero)
-		{
-			string displayName4 = null;
-			GetDisplayName("GMT", Interop.Globalization.TimeZoneDisplayNameType.GenericLocation, uICulture.Name, ref displayName4);
-			if (displayName3 == displayName4)
-			{
-				displayName = text + " " + displayName2;
-				return;
-			}
-			string displayName5 = null;
-			GetDisplayName("GMT", Interop.Globalization.TimeZoneDisplayNameType.Generic, uICulture.Name, ref displayName5);
-			if (displayName2 == displayName5)
-			{
-				displayName = text + " " + displayName3;
-				return;
 			}
 		}
-		if (displayName3 == displayName2)
+		finally
 		{
-			displayName = text + " " + displayName3;
-			return;
+			if (num != IntPtr.Zero)
+			{
+				Interop.Kernel32.FreeLibrary(num);
+			}
 		}
-		if (StringArrayContains(timeZoneId, s_ZonesThatUseLocationName, StringComparison.OrdinalIgnoreCase))
-		{
-			displayName = text + " " + displayName3;
-			return;
-		}
-		string exemplarCityName = GetExemplarCityName(timeZoneId, uICulture.Name);
-		if (uICulture.CompareInfo.IndexOf(displayName2, exemplarCityName, CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace) >= 0 && displayName3 != null)
-		{
-			displayName = text + " " + displayName2;
-			return;
-		}
-		handler = new DefaultInterpolatedStringHandler(4, 3);
-		handler.AppendFormatted(text);
-		handler.AppendLiteral(" ");
-		handler.AppendFormatted(displayName2);
-		handler.AppendLiteral(" (");
-		handler.AppendFormatted(exemplarCityName);
-		handler.AppendLiteral(")");
-		displayName = handler.ToStringAndClear();
-	}
-
-	private static string GetExemplarCityName(string timeZoneId, string uiCultureName)
-	{
-		string displayName = null;
-		GetDisplayName(timeZoneId, Interop.Globalization.TimeZoneDisplayNameType.ExemplarCity, uiCultureName, ref displayName);
-		if (!string.IsNullOrEmpty(displayName))
-		{
-			return displayName;
-		}
-		int num = timeZoneId.LastIndexOf('/');
-		return timeZoneId.Substring(num + 1).Replace('_', ' ');
-	}
-
-	private static string GetAlternativeId(string id, out bool idIsIana)
-	{
-		idIsIana = false;
-		if (!TryConvertWindowsIdToIanaId(id, null, out string ianaId))
-		{
-			return null;
-		}
-		return ianaId;
+		return string.Empty;
 	}
 }

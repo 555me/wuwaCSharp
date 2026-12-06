@@ -146,7 +146,7 @@ public static class Console
 			{
 				throw new InvalidOperationException(SR.InvalidOperation_ConsoleKeyAvailableOnFile);
 			}
-			return false;
+			return ConsolePal.KeyAvailable;
 		}
 	}
 
@@ -195,7 +195,7 @@ public static class Console
 			return (Volatile.Read(in _isStdInRedirected) ?? EnsureInitialized()).Value;
 			static StrongBox<bool> EnsureInitialized()
 			{
-				Volatile.Write(ref _isStdInRedirected, new StrongBox<bool>(value: false));
+				Volatile.Write(ref _isStdInRedirected, new StrongBox<bool>(ConsolePal.IsInputRedirectedCore()));
 				return _isStdInRedirected;
 			}
 		}
@@ -208,7 +208,7 @@ public static class Console
 			return (Volatile.Read(in _isStdOutRedirected) ?? EnsureInitialized()).Value;
 			static StrongBox<bool> EnsureInitialized()
 			{
-				Volatile.Write(ref _isStdOutRedirected, new StrongBox<bool>(value: false));
+				Volatile.Write(ref _isStdOutRedirected, new StrongBox<bool>(ConsolePal.IsOutputRedirectedCore()));
 				return _isStdOutRedirected;
 			}
 		}
@@ -221,7 +221,7 @@ public static class Console
 			return (Volatile.Read(in _isStdErrRedirected) ?? EnsureInitialized()).Value;
 			static StrongBox<bool> EnsureInitialized()
 			{
-				Volatile.Write(ref _isStdErrRedirected, new StrongBox<bool>(value: false));
+				Volatile.Write(ref _isStdErrRedirected, new StrongBox<bool>(ConsolePal.IsErrorRedirectedCore()));
 				return _isStdErrRedirected;
 			}
 		}
@@ -320,7 +320,7 @@ public static class Console
 	{
 		get
 		{
-			return 0;
+			return ConsolePal.WindowLeft;
 		}
 		[SupportedOSPlatform("windows")]
 		set
@@ -333,7 +333,7 @@ public static class Console
 	{
 		get
 		{
-			return 0;
+			return ConsolePal.WindowTop;
 		}
 		[SupportedOSPlatform("windows")]
 		set

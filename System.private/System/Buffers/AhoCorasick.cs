@@ -168,10 +168,14 @@ internal readonly struct AhoCorasick(AhoCorasickNode[] nodes, IndexOfAnyAsciiSea
 				char l;
 				if (char.IsHighSurrogate(hr) && (uint)(num3 + 1) < (uint)span.Length && char.IsLowSurrogate(l = Unsafe.Add(ref MemoryMarshal.GetReference(span), num3 + 1)))
 				{
-					if (false)
+					if (GlobalizationMode.UseNls)
 					{
+						SurrogateToUpperNLS(hr, l, out hr, out lr);
 					}
-					SurrogateCasing.ToUpper(hr, l, out hr, out lr);
+					else
+					{
+						SurrogateCasing.ToUpper(hr, l, out hr, out lr);
+					}
 				}
 				else
 				{
@@ -195,7 +199,7 @@ internal readonly struct AhoCorasick(AhoCorasickNode[] nodes, IndexOfAnyAsciiSea
 					}
 					continue;
 				}
-				goto IL_0135;
+				goto IL_0148;
 			}
 			num = index;
 			int matchLength = Unsafe.Add(ref arrayDataReference, (uint)num).MatchLength;
@@ -205,7 +209,7 @@ internal readonly struct AhoCorasick(AhoCorasickNode[] nodes, IndexOfAnyAsciiSea
 			}
 			num3++;
 			goto IL_0083;
-			IL_0135:
+			IL_0148:
 			if (num2 >= 0)
 			{
 				break;
@@ -223,5 +227,17 @@ internal readonly struct AhoCorasick(AhoCorasickNode[] nodes, IndexOfAnyAsciiSea
 			break;
 		}
 		return num2;
+	}
+
+	private static void SurrogateToUpperNLS(char h, char l, out char hr, out char lr)
+	{
+		_003C_003Ey__InlineArray2<char> buffer = default;
+		buffer[0] = h;
+		buffer[1] = l;
+		ReadOnlySpan<char> source = buffer;
+		Span<char> destination = stackalloc char[2];
+		Ordinal.ToUpperOrdinal(source, destination);
+		hr = destination[0];
+		lr = destination[1];
 	}
 }

@@ -546,17 +546,11 @@ internal static class Base64Helper
 					{
 					}
 					ptr3 = ptr2 - 66;
-					if (AdvSimd.Arm64.IsSupported && ptr3 >= srcBytes)
+					if (false)
 					{
-						AdvSimdDecode(decoder, ref srcBytes, ref destBytes, ptr3, num2, length, reference, reference2);
-						if (srcBytes == ptr)
-						{
-							goto IL_0381;
-						}
 					}
 					ptr3 = ptr2 - 24;
-					_ = 0;
-					if (AdvSimd.Arm64.IsSupported)
+					if (Ssse3.IsSupported ? true : false)
 					{
 						_ = BitConverter.IsLittleEndian;
 						if (ptr3 >= srcBytes)
@@ -564,7 +558,7 @@ internal static class Base64Helper
 							Vector128Decode(decoder, ref srcBytes, ref destBytes, ptr3, num2, length, reference, reference2);
 							if (srcBytes == ptr)
 							{
-								goto IL_0381;
+								goto IL_035d;
 							}
 						}
 					}
@@ -605,7 +599,7 @@ internal static class Base64Helper
 					{
 						if (num2 != num - num3)
 						{
-							goto IL_039d;
+							goto IL_0379;
 						}
 						if (srcBytes == ptr)
 						{
@@ -640,9 +634,9 @@ internal static class Base64Helper
 										WriteThreeLowOrderBytes(destBytes, num6);
 										destBytes += 3;
 										srcBytes += 4;
-										goto IL_0376;
+										goto IL_0352;
 									}
-									goto IL_039d;
+									goto IL_0379;
 								}
 							}
 							else
@@ -661,9 +655,9 @@ internal static class Base64Helper
 											destBytes[1] = (byte)(num6 >> 8);
 											destBytes += 2;
 											srcBytes += num5;
-											goto IL_0376;
+											goto IL_0352;
 										}
-										goto IL_039d;
+										goto IL_0379;
 									}
 								}
 								else if ((num6 & 0x8000F000u) == 0L)
@@ -673,29 +667,29 @@ internal static class Base64Helper
 										*destBytes = (byte)(num6 >> 16);
 										destBytes++;
 										srcBytes += num5;
-										goto IL_0376;
+										goto IL_0352;
 									}
-									goto IL_039d;
+									goto IL_0379;
 								}
 							}
 						}
 					}
-					goto IL_03e8;
-					IL_0376:
+					goto IL_03c4;
+					IL_0352:
 					if (num == source.Length)
 					{
 						break;
 					}
-					goto IL_03e8;
-					IL_039d:
+					goto IL_03c4;
+					IL_0379:
 					if (!((num != source.Length) & isFinalBlock))
 					{
 						bytesConsumed = (int)(srcBytes - reference);
 						bytesWritten = (int)(destBytes - reference2);
 						return OperationStatus.DestinationTooSmall;
 					}
-					goto IL_03e8;
-					IL_03e8:
+					goto IL_03c4;
+					IL_03c4:
 					bytesConsumed = (int)(srcBytes - reference);
 					bytesWritten = (int)(destBytes - reference2);
 					if (!ignoreWhiteSpace)
@@ -704,8 +698,8 @@ internal static class Base64Helper
 					}
 					return InvalidDataFallback(decoder, source, bytes, ref bytesConsumed, ref bytesWritten, isFinalBlock);
 				}
-				goto IL_0381;
-				IL_0381:
+				goto IL_035d;
+				IL_035d:
 				bytesConsumed = (int)(srcBytes - reference);
 				bytesWritten = (int)(destBytes - reference2);
 				return OperationStatus.Done;
@@ -1008,60 +1002,10 @@ internal static class Base64Helper
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	internal static Vector128<byte> SimdShuffle(Vector128<byte> left, Vector128<byte> right, Vector128<byte> mask8F)
 	{
-		if (AdvSimd.Arm64.IsSupported)
+		if (false)
 		{
-			right &= mask8F;
 		}
 		return Vector128.ShuffleUnsafe(left, right);
-	}
-
-	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	private unsafe static void AdvSimdDecode<TBase64Decoder, T>(TBase64Decoder decoder, ref T* srcBytes, ref byte* destBytes, T* srcEnd, int sourceLength, int destLength, T* srcStart, byte* destStart) where TBase64Decoder : IBase64Decoder<T> where T : unmanaged
-	{
-		(Vector128<byte>, Vector128<byte>, Vector128<byte>, Vector128<byte>) table = (Vector128<byte>.AllBitsSet, Vector128<byte>.AllBitsSet, Vector128.Create(decoder.AdvSimdLutOne3).AsByte(), Vector128.Create(926299444u, 993671480u, 4294917436u, uint.MaxValue).AsByte());
-		(Vector128<byte>, Vector128<byte>, Vector128<byte>, Vector128<byte>) table2 = (Vector128.Create(16842496, 84148994, 151521030, 218893066).AsByte(), Vector128.Create(286265102u, 353637138u, 421009174u, uint.MaxValue).AsByte(), Vector128.Create(decoder.AdvSimdLutTwo3Uint1, 522067228u, 589439264u, 656811300u).AsByte(), Vector128.Create(724183336u, 791555372u, 858927408u, uint.MaxValue).AsByte());
-		T* ptr = srcBytes;
-		byte* ptr2 = destBytes;
-		Vector128<byte> right = Vector128.Create<byte>((byte)63);
-		Vector128<byte> str;
-		Vector128<byte> str2;
-		Vector128<byte> str3;
-		Vector128<byte> str4;
-		while (decoder.TryLoadArmVector128x4(ptr, srcStart, sourceLength, out str, out str2, out str3, out str4))
-		{
-			Vector128<byte> vector = AdvSimd.Arm64.VectorTableLookup(table, str);
-			Vector128<byte> vector2 = AdvSimd.Arm64.VectorTableLookup(table, str2);
-			Vector128<byte> vector3 = AdvSimd.Arm64.VectorTableLookup(table, str3);
-			Vector128<byte> vector4 = AdvSimd.Arm64.VectorTableLookup(table, str4);
-			Vector128<byte> vector5 = AdvSimd.SubtractSaturate(str, right);
-			Vector128<byte> vector6 = AdvSimd.SubtractSaturate(str2, right);
-			Vector128<byte> vector7 = AdvSimd.SubtractSaturate(str3, right);
-			Vector128<byte> vector8 = AdvSimd.SubtractSaturate(str4, right);
-			vector5 = AdvSimd.Arm64.VectorTableLookupExtension(vector5, table2, vector5);
-			vector6 = AdvSimd.Arm64.VectorTableLookupExtension(vector6, table2, vector6);
-			vector7 = AdvSimd.Arm64.VectorTableLookupExtension(vector7, table2, vector7);
-			vector8 = AdvSimd.Arm64.VectorTableLookupExtension(vector8, table2, vector8);
-			str = vector | vector5;
-			str2 = vector2 | vector6;
-			str3 = vector3 | vector7;
-			str4 = vector4 | vector8;
-			if ((Vector128.GreaterThan(str, right) | Vector128.GreaterThan(str2, right) | Vector128.GreaterThan(str3, right) | Vector128.GreaterThan(str4, right)) != Vector128<byte>.Zero)
-			{
-				break;
-			}
-			Vector128<byte> item = (str << 2) | (str2 >> 4);
-			Vector128<byte> item2 = (str2 << 4) | (str3 >> 2);
-			Vector128<byte> item3 = (str3 << 6) | str4;
-			AdvSimd.Arm64.StoreVectorAndZip(ptr2, (Value1: item, Value2: item2, Value3: item3));
-			ptr += 64;
-			ptr2 += 48;
-			if (ptr > srcEnd)
-			{
-				break;
-			}
-		}
-		srcBytes = ptr;
-		destBytes = ptr2;
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1072,9 +1016,9 @@ internal static class Base64Helper
 		Vector128<sbyte> lutShift = Vector128.Create(decoder.Vector128LutShift).AsSByte();
 		Vector128<sbyte> vector = Vector128.Create(100663554u, 151651333u, 202182152u, uint.MaxValue).AsSByte();
 		Vector128<byte> vector2 = Vector128.Create(20971840).AsByte();
-		Vector128<short> vector3 = Vector128.Create(69632).AsInt16();
-		Vector128<byte> vector4 = Vector128.Create((byte)1);
-		Vector128<byte> vector5 = Vector128.Create(decoder.MaskSlashOrUnderscore);
+		Vector128<short> right = Vector128.Create(69632).AsInt16();
+		Vector128<byte> vector3 = Vector128.Create((byte)1);
+		Vector128<byte> vector4 = Vector128.Create(decoder.MaskSlashOrUnderscore);
 		Vector128<byte> mask8F = Vector128.Create((byte)143);
 		Vector128<byte> shiftForUnderscore = Vector128.Create((byte)33);
 		T* ptr = srcBytes;
@@ -1082,25 +1026,35 @@ internal static class Base64Helper
 		Vector128<byte> str;
 		while (decoder.TryLoadVector128(ptr, srcStart, sourceLength, out str))
 		{
-			Vector128<byte> hiNibbles = Vector128.ShiftRightLogical(str.AsInt32(), 4).AsByte() & vector5;
+			Vector128<byte> hiNibbles = Vector128.ShiftRightLogical(str.AsInt32(), 4).AsByte() & vector4;
 			Vector128<byte> str2 = str;
-			if (!decoder.TryDecode128Core(str2, hiNibbles, vector5, mask8F, lutLow, lutHigh, lutShift, shiftForUnderscore, out str))
+			if (!decoder.TryDecode128Core(str2, hiNibbles, vector4, mask8F, lutLow, lutHigh, lutShift, shiftForUnderscore, out str))
 			{
 				break;
 			}
-			if (false)
+			Vector128<short> left;
+			if (Ssse3.IsSupported)
 			{
+				left = Ssse3.MultiplyAddAdjacent(str.AsByte(), vector2.AsSByte());
 			}
-			Vector128<ushort> left = AdvSimd.ShiftLeftLogicalWideningLower(AdvSimd.Arm64.UnzipEven(str, vector4).GetLower(), 6);
-			Vector128<ushort> right = AdvSimd.Arm64.TransposeOdd(str, Vector128<byte>.Zero).AsUInt16();
-			Vector128<short> left2 = Vector128.Add(left, right).AsInt16();
-			if (false)
+			else
 			{
+				Vector128<ushort> left2 = AdvSimd.ShiftLeftLogicalWideningLower(AdvSimd.Arm64.UnzipEven(str, vector3).GetLower(), 6);
+				Vector128<ushort> right2 = AdvSimd.Arm64.TransposeOdd(str, Vector128<byte>.Zero).AsUInt16();
+				left = Vector128.Add(left2, right2).AsInt16();
 			}
-			Vector128<int> left3 = AdvSimd.ShiftLeftLogicalWideningLower(AdvSimd.Arm64.UnzipEven(left2, vector4.AsInt16()).GetLower(), 12);
-			Vector128<int> right2 = AdvSimd.Arm64.TransposeOdd(left2, Vector128<short>.Zero).AsInt32();
-			Vector128<int> vector6 = Vector128.Add(left3, right2).AsInt32();
-			str = SimdShuffle(vector6.AsByte(), vector.AsByte(), mask8F);
+			Vector128<int> vector5;
+			if (Ssse3.IsSupported)
+			{
+				vector5 = Sse2.MultiplyAddAdjacent(left, right);
+			}
+			else
+			{
+				Vector128<int> left3 = AdvSimd.ShiftLeftLogicalWideningLower(AdvSimd.Arm64.UnzipEven(left, vector3.AsInt16()).GetLower(), 12);
+				Vector128<int> right3 = AdvSimd.Arm64.TransposeOdd(left, Vector128<short>.Zero).AsInt32();
+				vector5 = Vector128.Add(left3, right3).AsInt32();
+			}
+			str = SimdShuffle(vector5.AsByte(), vector.AsByte(), mask8F);
 			str.Store(ptr2);
 			ptr += 16;
 			ptr2 += 12;
@@ -1234,17 +1188,11 @@ internal static class Base64Helper
 					{
 					}
 					ptr3 = ptr2 - 48;
-					if (AdvSimd.Arm64.IsSupported && ptr3 >= srcBytes)
+					if (false)
 					{
-						AdvSimdEncode(encoder, ref srcBytes, ref destBytes, ptr3, maxSrcLength, length2, reference, reference2);
-						if (srcBytes == ptr)
-						{
-							goto IL_01bd;
-						}
 					}
 					ptr3 = ptr2 - 16;
-					_ = 0;
-					if (AdvSimd.Arm64.IsSupported)
+					if (Ssse3.IsSupported ? true : false)
 					{
 						_ = BitConverter.IsLittleEndian;
 						if (ptr3 >= srcBytes)
@@ -1252,7 +1200,7 @@ internal static class Base64Helper
 							Vector128Encode(encoder, ref srcBytes, ref destBytes, ptr3, maxSrcLength, length2, reference, reference2);
 							if (srcBytes == ptr)
 							{
-								goto IL_01bd;
+								goto IL_0199;
 							}
 						}
 					}
@@ -1294,53 +1242,17 @@ internal static class Base64Helper
 						srcBytes += 2;
 						destBytes += encoder.IncrementPadOne;
 					}
-					goto IL_01bd;
+					goto IL_0199;
 				}
 				bytesConsumed = (int)(srcBytes - reference);
 				bytesWritten = (int)(destBytes - reference2);
 				return OperationStatus.DestinationTooSmall;
-				IL_01bd:
+				IL_0199:
 				bytesConsumed = (int)(srcBytes - reference);
 				bytesWritten = (int)(destBytes - reference2);
 				return OperationStatus.Done;
 			}
 		}
-	}
-
-	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	private unsafe static void AdvSimdEncode<TBase64Encoder, T>(TBase64Encoder encoder, ref byte* srcBytes, ref T* destBytes, byte* srcEnd, int sourceLength, int destLength, byte* srcStart, T* destStart) where TBase64Encoder : IBase64Encoder<T> where T : unmanaged
-	{
-		Vector128<byte> item = Vector128.Create("ABCDEFGHIJKLMNOP"u8).AsByte();
-		Vector128<byte> item2 = Vector128.Create("QRSTUVWXYZabcdef"u8).AsByte();
-		Vector128<byte> item3 = Vector128.Create("ghijklmnopqrstuv"u8).AsByte();
-		Vector128<byte> item4 = Vector128.Create(encoder.AdvSimdLut4).AsByte();
-		byte* ptr = srcBytes;
-		T* ptr2 = destBytes;
-		do
-		{
-			(Vector128<byte> Value1, Vector128<byte> Value2, Vector128<byte> Value3) tuple = AdvSimd.Arm64.Load3xVector128AndUnzip(ptr);
-			Vector128<byte> item5 = tuple.Value1;
-			Vector128<byte> item6 = tuple.Value2;
-			Vector128<byte> item7 = tuple.Value3;
-			Vector128<byte> byteIndexes = AdvSimd.ShiftRightLogical(item5, 2);
-			Vector128<byte> left = AdvSimd.ShiftRightLogical(item6, 4);
-			Vector128<byte> left2 = AdvSimd.ShiftRightLogical(item7, 6);
-			left = AdvSimd.ShiftLeftAndInsert(left, item5, 4);
-			left2 = AdvSimd.ShiftLeftAndInsert(left2, item6, 2);
-			left &= AdvSimd.DuplicateToVector128((byte)63);
-			left2 &= AdvSimd.DuplicateToVector128((byte)63);
-			Vector128<byte> byteIndexes2 = item7 & AdvSimd.DuplicateToVector128((byte)63);
-			byteIndexes = AdvSimd.Arm64.VectorTableLookup((item, item2, item3, item4), byteIndexes);
-			left = AdvSimd.Arm64.VectorTableLookup((item, item2, item3, item4), left);
-			left2 = AdvSimd.Arm64.VectorTableLookup((item, item2, item3, item4), left2);
-			byteIndexes2 = AdvSimd.Arm64.VectorTableLookup((item, item2, item3, item4), byteIndexes2);
-			encoder.StoreArmVector128x4ToDestination(ptr2, destStart, destLength, byteIndexes, left, left2, byteIndexes2);
-			ptr += 48;
-			ptr2 += 64;
-		}
-		while (ptr <= srcEnd);
-		srcBytes = ptr;
-		destBytes = ptr2;
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1350,10 +1262,10 @@ internal static class Base64Helper
 		Vector128<byte> left = Vector128.Create(4244391745u, 4244438268u, 4244438268u, encoder.Ssse3AdvSimdLutE3).AsByte();
 		Vector128<byte> vector = Vector128.Create(264305664).AsByte();
 		Vector128<byte> vector2 = Vector128.Create(4129776).AsByte();
-		Vector128<ushort> vector3 = Vector128.Create(67108928).AsUInt16();
-		Vector128<short> vector4 = Vector128.Create(16777232).AsInt16();
-		Vector128<byte> right2 = Vector128.Create((byte)51);
-		Vector128<sbyte> right3 = Vector128.Create((sbyte)25);
+		Vector128<ushort> right2 = Vector128.Create(67108928).AsUInt16();
+		Vector128<short> vector3 = Vector128.Create(16777232).AsInt16();
+		Vector128<byte> right3 = Vector128.Create((byte)51);
+		Vector128<sbyte> right4 = Vector128.Create((sbyte)25);
 		Vector128<byte> mask8F = Vector128.Create((byte)143);
 		byte* ptr = srcBytes;
 		T* ptr2 = destBytes;
@@ -1361,21 +1273,15 @@ internal static class Base64Helper
 		{
 			Vector128<byte> left2 = Vector128.LoadUnsafe(in *ptr);
 			left2 = SimdShuffle(left2, right, mask8F);
-			Vector128<byte> vector5 = left2 & vector;
-			Vector128<byte> vector6 = left2 & vector2;
-			if (false)
-			{
-			}
-			Vector128<ushort> vector7 = AdvSimd.Arm64.ZipLow(right: Vector128.ShiftRightLogical(AdvSimd.Arm64.UnzipOdd(vector5.AsUInt16(), vector5.AsUInt16()), 6), left: Vector128.ShiftRightLogical(AdvSimd.Arm64.UnzipEven(vector5.AsUInt16(), vector5.AsUInt16()), 10));
-			Vector128<short> vector8 = vector6.AsInt16() * vector4;
-			left2 = vector7.AsByte() | vector8.AsByte();
-			if (false)
-			{
-			}
-			Vector128<byte> vector9 = AdvSimd.SubtractSaturate(left2.AsByte(), right2);
-			Vector128<sbyte> vector10 = Vector128.GreaterThan(left2.AsSByte(), right3);
-			Vector128<sbyte> vector11 = vector9.AsSByte() - vector10;
-			left2 += SimdShuffle(left, vector11.AsByte(), mask8F);
+			Vector128<byte> vector4 = left2 & vector;
+			Vector128<byte> vector5 = left2 & vector2;
+			Vector128<ushort> vector6 = ((!Ssse3.IsSupported) ? AdvSimd.Arm64.ZipLow(right: Vector128.ShiftRightLogical(AdvSimd.Arm64.UnzipOdd(vector4.AsUInt16(), vector4.AsUInt16()), 6), left: Vector128.ShiftRightLogical(AdvSimd.Arm64.UnzipEven(vector4.AsUInt16(), vector4.AsUInt16()), 10)) : Sse2.MultiplyHigh(vector4.AsUInt16(), right2));
+			Vector128<short> vector7 = vector5.AsInt16() * vector3;
+			left2 = vector6.AsByte() | vector7.AsByte();
+			Vector128<byte> vector8 = ((!Ssse3.IsSupported) ? AdvSimd.SubtractSaturate(left2.AsByte(), right3) : Sse2.SubtractSaturate(left2.AsByte(), right3));
+			Vector128<sbyte> vector9 = Vector128.GreaterThan(left2.AsSByte(), right4);
+			Vector128<sbyte> vector10 = vector8.AsSByte() - vector9;
+			left2 += SimdShuffle(left, vector10.AsByte(), mask8F);
 			encoder.StoreVector128ToDestination(ptr2, destStart, destLength, left2);
 			ptr += 12;
 			ptr2 += 16;

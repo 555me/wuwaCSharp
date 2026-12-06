@@ -378,9 +378,9 @@ public class EventSource : IDisposable
 			{
 				return default;
 			}
-			Guid activityId = default;
-			EventPipeEventProvider.EventActivityIdControl(Interop.Advapi32.ActivityControl.EVENT_ACTIVITY_CTRL_GET_ID, ref activityId);
-			return activityId;
+			Guid ActivityId = default;
+			Interop.Advapi32.EventActivityIdControl(Interop.Advapi32.ActivityControl.EVENT_ACTIVITY_CTRL_GET_ID, ref ActivityId);
+			return ActivityId;
 		}
 	}
 
@@ -569,6 +569,7 @@ public class EventSource : IDisposable
 		{
 			TplEventSource.Log?.SetActivityId(activityId);
 			EventPipeEventProvider.EventActivityIdControl(Interop.Advapi32.ActivityControl.EVENT_ACTIVITY_CTRL_SET_ID, ref activityId);
+			Interop.Advapi32.EventActivityIdControl(Interop.Advapi32.ActivityControl.EVENT_ACTIVITY_CTRL_SET_ID, ref activityId);
 		}
 	}
 
@@ -580,7 +581,8 @@ public class EventSource : IDisposable
 			return;
 		}
 		oldActivityThatWillContinue = activityId;
-		EventPipeEventProvider.EventActivityIdControl(Interop.Advapi32.ActivityControl.EVENT_ACTIVITY_CTRL_GET_SET_ID, ref oldActivityThatWillContinue);
+		EventPipeEventProvider.EventActivityIdControl(Interop.Advapi32.ActivityControl.EVENT_ACTIVITY_CTRL_SET_ID, ref oldActivityThatWillContinue);
+		Interop.Advapi32.EventActivityIdControl(Interop.Advapi32.ActivityControl.EVENT_ACTIVITY_CTRL_GET_SET_ID, ref oldActivityThatWillContinue);
 		TplEventSource.Log?.SetActivityId(activityId);
 	}
 
@@ -1257,7 +1259,7 @@ public class EventSource : IDisposable
 		}
 	}
 
-	private void Initialize(Guid eventSourceGuid, string eventSourceName, string[] traits)
+	private unsafe void Initialize(Guid eventSourceGuid, string eventSourceName, string[] traits)
 	{
 		try
 		{
@@ -1287,6 +1289,14 @@ public class EventSource : IDisposable
 			{
 				overrideEventProvider = new OverrideEventProvider(eventSourceFactory, EventProviderType.ETW);
 				overrideEventProvider.Register(eventSourceGuid, eventSourceName);
+				if (Name != "System.Diagnostics.Eventing.FrameworkEventSource" || Environment.IsWindows8OrAbove)
+				{
+					ReadOnlySpan<byte> providerMetadata = ProviderMetadata;
+					fixed (byte* data = providerMetadata)
+					{
+						overrideEventProvider.SetInformation(Interop.Advapi32.EVENT_INFO_CLASS.SetTraits, data, (uint)providerMetadata.Length);
+					}
+				}
 			}
 			OverrideEventProvider overrideEventProvider2 = EventSourceInitHelper.TryGetPreregisteredEventPipeProvider(eventSourceName);
 			if (overrideEventProvider2 == null)
@@ -2544,7 +2554,7 @@ public class EventSource : IDisposable
 				{
 					if (!flag3)
 					{
-						text3 += "\n";
+						text3 += "\r\n";
 					}
 					flag3 = false;
 					text3 += error;
@@ -2870,7 +2880,7 @@ public class EventSource : IDisposable
 				m_outOfBandMessageCount = 16;
 				msg = "Reached message limit.   End of EventSource error messages.";
 			}
-			Debugger.Log(0, null, "EventSource Error: " + msg + "\n");
+			Debugger.Log(0, null, "EventSource Error: " + msg + "\r\n");
 			WriteEventString(msg);
 			WriteStringToAllListeners("EventSourceMessage", msg);
 		}

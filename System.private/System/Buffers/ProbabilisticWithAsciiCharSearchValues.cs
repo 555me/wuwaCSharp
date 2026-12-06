@@ -1,6 +1,7 @@
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Runtime.Intrinsics;
+using System.Runtime.Intrinsics.X86;
 
 namespace System.Buffers;
 
@@ -35,11 +36,7 @@ internal sealed class ProbabilisticWithAsciiCharSearchValues<TOptimizations> : S
 		int num = 0;
 		if (IndexOfAnyAsciiSearcher.IsVectorizationSupported && span.Length >= Vector128<short>.Count && char.IsAscii(span[0]))
 		{
-			_ = 0;
-			if (false)
-			{
-			}
-			num = IndexOfAnyAsciiSearcher.IndexOfAny<IndexOfAnyAsciiSearcher.Negate, IndexOfAnyAsciiSearcher.Default>(ref Unsafe.As<char, short>(ref MemoryMarshal.GetReference(span)), span.Length, ref _inverseAsciiState);
+			num = (((!Ssse3.IsSupported && 0 == 0) || !(typeof(TOptimizations) == typeof(IndexOfAnyAsciiSearcher.Default))) ? IndexOfAnyAsciiSearcher.IndexOfAny<IndexOfAnyAsciiSearcher.Negate, IndexOfAnyAsciiSearcher.Default>(ref Unsafe.As<char, short>(ref MemoryMarshal.GetReference(span)), span.Length, ref _inverseAsciiState) : IndexOfAnyAsciiSearcher.IndexOfAny<IndexOfAnyAsciiSearcher.Negate, IndexOfAnyAsciiSearcher.Ssse3AndWasmHandleZeroInNeedle>(ref Unsafe.As<char, short>(ref MemoryMarshal.GetReference(span)), span.Length, ref _inverseAsciiState));
 			if ((uint)num >= (uint)span.Length || char.IsAscii(span[num]))
 			{
 				return num;
@@ -80,11 +77,7 @@ internal sealed class ProbabilisticWithAsciiCharSearchValues<TOptimizations> : S
 		{
 			if (char.IsAscii(span[span.Length - 1]))
 			{
-				_ = 0;
-				if (false)
-				{
-				}
-				int num = IndexOfAnyAsciiSearcher.LastIndexOfAny<IndexOfAnyAsciiSearcher.Negate, IndexOfAnyAsciiSearcher.Default>(ref Unsafe.As<char, short>(ref MemoryMarshal.GetReference(span)), span.Length, ref _inverseAsciiState);
+				int num = (((!Ssse3.IsSupported && 0 == 0) || !(typeof(TOptimizations) == typeof(IndexOfAnyAsciiSearcher.Default))) ? IndexOfAnyAsciiSearcher.LastIndexOfAny<IndexOfAnyAsciiSearcher.Negate, IndexOfAnyAsciiSearcher.Default>(ref Unsafe.As<char, short>(ref MemoryMarshal.GetReference(span)), span.Length, ref _inverseAsciiState) : IndexOfAnyAsciiSearcher.LastIndexOfAny<IndexOfAnyAsciiSearcher.Negate, IndexOfAnyAsciiSearcher.Ssse3AndWasmHandleZeroInNeedle>(ref Unsafe.As<char, short>(ref MemoryMarshal.GetReference(span)), span.Length, ref _inverseAsciiState));
 				if ((uint)num >= (uint)span.Length || char.IsAscii(span[num]))
 				{
 					return num;

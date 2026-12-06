@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 using System.Text;
 
 namespace System.IO;
@@ -23,16 +24,18 @@ public static class Path
 		public byte NeedSeparator3;
 	}
 
-	public static readonly char DirectorySeparatorChar = '/';
+	public static readonly char DirectorySeparatorChar = '\\';
 
 	public static readonly char AltDirectorySeparatorChar = '/';
 
-	public static readonly char VolumeSeparatorChar = '/';
+	public static readonly char VolumeSeparatorChar = ':';
 
-	public static readonly char PathSeparator = ':';
+	public static readonly char PathSeparator = ';';
 
 	[Obsolete("Path.InvalidPathChars has been deprecated. Use GetInvalidPathChars or GetInvalidFileNameChars instead.")]
 	public static readonly char[] InvalidPathChars = GetInvalidPathChars();
+
+	private unsafe static volatile delegate* unmanaged<int, char*, uint> s_GetTempPathWFunc;
 
 	private static ReadOnlySpan<byte> Base32Char => "abcdefghijklmnopqrstuvwxyz012345"u8;
 
@@ -101,7 +104,7 @@ public static class Path
 
 	public static string? GetDirectoryName(string? path)
 	{
-		if (path == null || PathInternal.IsEffectivelyEmpty((ReadOnlySpan<char>)path))
+		if (path == null || PathInternal.IsEffectivelyEmpty(path))
 		{
 			return null;
 		}
@@ -195,7 +198,7 @@ public static class Path
 	public static ReadOnlySpan<char> GetFileName(ReadOnlySpan<char> path)
 	{
 		int length = GetPathRoot(path).Length;
-		int num = path.LastIndexOf('/');
+		int num = path.LastIndexOfAny('\\', '/');
 		return path.Slice((num < length) ? length : (num + 1));
 	}
 
@@ -343,7 +346,7 @@ public static class Path
 			}
 			if (!PathInternal.IsDirectorySeparator(valueStringBuilder[valueStringBuilder.Length - 1]))
 			{
-				valueStringBuilder.Append('/');
+				valueStringBuilder.Append('\\');
 			}
 			valueStringBuilder.Append(paths[j]);
 		}
@@ -488,7 +491,7 @@ public static class Path
 			}
 			if (!PathInternal.IsDirectorySeparator(valueStringBuilder[valueStringBuilder.Length - 1]) && !PathInternal.IsDirectorySeparator(text[0]))
 			{
-				valueStringBuilder.Append('/');
+				valueStringBuilder.Append('\\');
 			}
 			valueStringBuilder.Append(text);
 		}
@@ -648,7 +651,7 @@ public static class Path
 	{
 		if (!PathInternal.IsDirectorySeparator(first[first.Length - 1]) && !PathInternal.IsDirectorySeparator(second[0]))
 		{
-			return string.Concat(first, "/", second);
+			return string.Concat(first, "\\", second);
 		}
 		return string.Concat(first, second);
 	}
@@ -661,13 +664,13 @@ public static class Path
 		{
 			if (!flag)
 			{
-				return string.Concat(first, "/", second, "/", third);
+				return string.Concat(first, "\\", second, "\\", third);
 			}
-			return string.Concat(first, "/", second, third);
+			return string.Concat(first, "\\", second, third);
 		}
 		if (!flag)
 		{
-			return string.Concat(first, second, "/", third);
+			return string.Concat(first, second, "\\", third);
 		}
 		return string.Concat(first, second, third);
 	}
@@ -692,7 +695,7 @@ public static class Path
 			destination = destination.Slice(readOnlySpanPtr.Length);
 			if (joinInternalState2.NeedSeparator1 != 0)
 			{
-				destination[0] = '/';
+				destination[0] = '\\';
 				destination = destination.Slice(1);
 			}
 			ReadOnlySpan<char> readOnlySpanPtr2 = Unsafe.Read<ReadOnlySpan<char>>((void*)joinInternalState2.ReadOnlySpanPtr2);
@@ -700,7 +703,7 @@ public static class Path
 			destination = destination.Slice(readOnlySpanPtr2.Length);
 			if (joinInternalState2.NeedSeparator2 != 0)
 			{
-				destination[0] = '/';
+				destination[0] = '\\';
 				destination = destination.Slice(1);
 			}
 			ReadOnlySpan<char> readOnlySpanPtr3 = Unsafe.Read<ReadOnlySpan<char>>((void*)joinInternalState2.ReadOnlySpanPtr3);
@@ -708,7 +711,7 @@ public static class Path
 			destination = destination.Slice(readOnlySpanPtr3.Length);
 			if (joinInternalState2.NeedSeparator3 != 0)
 			{
-				destination[0] = '/';
+				destination[0] = '\\';
 				destination = destination.Slice(1);
 			}
 			ReadOnlySpan<char> readOnlySpanPtr4 = Unsafe.Read<ReadOnlySpan<char>>((void*)joinInternalState2.ReadOnlySpanPtr4);
@@ -748,18 +751,18 @@ public static class Path
 
 	public static string GetRelativePath(string relativeTo, string path)
 	{
-		return GetRelativePath(relativeTo, path, StringComparison.Ordinal);
+		return GetRelativePath(relativeTo, path, StringComparison.OrdinalIgnoreCase);
 	}
 
 	private static string GetRelativePath(string relativeTo, string path, StringComparison comparisonType)
 	{
 		ArgumentNullException.ThrowIfNull(relativeTo, "relativeTo");
 		ArgumentNullException.ThrowIfNull(path, "path");
-		if (PathInternal.IsEffectivelyEmpty((ReadOnlySpan<char>)relativeTo))
+		if (PathInternal.IsEffectivelyEmpty(relativeTo))
 		{
 			throw new ArgumentException(SR.Arg_PathEmpty, "relativeTo");
 		}
-		if (PathInternal.IsEffectivelyEmpty((ReadOnlySpan<char>)path))
+		if (PathInternal.IsEffectivelyEmpty(path))
 		{
 			throw new ArgumentException(SR.Arg_PathEmpty, "path");
 		}
@@ -846,24 +849,42 @@ public static class Path
 
 	public static char[] GetInvalidFileNameChars()
 	{
-		return new char[2] { '\0', '/' };
+		return new char[41]
+		{
+			'"', '<', '>', '|', '\0', '\u0001', '\u0002', '\u0003', '\u0004', '\u0005',
+			'\u0006', '\a', '\b', '\t', '\n', '\v', '\f', '\r', '\u000e', '\u000f',
+			'\u0010', '\u0011', '\u0012', '\u0013', '\u0014', '\u0015', '\u0016', '\u0017', '\u0018', '\u0019',
+			'\u001a', '\u001b', '\u001c', '\u001d', '\u001e', '\u001f', ':', '*', '?', '\\',
+			'/'
+		};
 	}
 
 	public static char[] GetInvalidPathChars()
 	{
-		return new char[1];
+		return new char[33]
+		{
+			'|', '\0', '\u0001', '\u0002', '\u0003', '\u0004', '\u0005', '\u0006', '\a', '\b',
+			'\t', '\n', '\v', '\f', '\r', '\u000e', '\u000f', '\u0010', '\u0011', '\u0012',
+			'\u0013', '\u0014', '\u0015', '\u0016', '\u0017', '\u0018', '\u0019', '\u001a', '\u001b', '\u001c',
+			'\u001d', '\u001e', '\u001f'
+		};
 	}
 
 	private static bool ExistsCore(string fullPath, out bool isDirectory)
 	{
-		bool flag = Interop.Sys.LStat(fullPath, out var output) == 0;
-		isDirectory = flag && (output.Mode & 0xF000) == 16384;
+		Interop.Kernel32.WIN32_FILE_ATTRIBUTE_DATA data = default;
+		bool flag = FileSystem.FillAttributeInfo(fullPath, ref data, returnErrorOnNotFound: true) == 0 && data.dwFileAttributes != -1;
+		isDirectory = flag && (data.dwFileAttributes & 0x10) != 0;
 		return flag;
 	}
 
 	public static string GetFullPath(string path)
 	{
-		ArgumentException.ThrowIfNullOrEmpty(path, "path");
+		ArgumentNullException.ThrowIfNull(path, "path");
+		if (PathInternal.IsEffectivelyEmpty(path))
+		{
+			throw new ArgumentException(SR.Arg_PathEmpty, "path");
+		}
 		if (path.Contains('\0'))
 		{
 			throw new ArgumentException(SR.Argument_NullCharInPath, "path");
@@ -887,66 +908,156 @@ public static class Path
 		{
 			return GetFullPathInternal(path);
 		}
-		return GetFullPathInternal(CombineInternal(basePath, path));
+		if (PathInternal.IsEffectivelyEmpty(path))
+		{
+			return basePath;
+		}
+		int length = path.Length;
+		string text;
+		if (length >= 1 && PathInternal.IsDirectorySeparator(path[0]))
+		{
+			text = Join(GetPathRoot((ReadOnlySpan<char>)basePath), path.AsSpan(1));
+		}
+		else if (length < 2 || !PathInternal.IsValidDriveChar(path[0]) || path[1] != ':')
+		{
+			text = JoinInternal(basePath, path);
+		}
+		else if (GetVolumeName(path).EqualsOrdinalIgnoreCase(GetVolumeName(basePath)))
+		{
+			text = Join(basePath, path.AsSpan(2));
+		}
+		else if (PathInternal.IsDevice(basePath))
+		{
+			text = ((length == 2) ? JoinInternal(basePath.AsSpan(0, 4), path, "\\") : JoinInternal(basePath.AsSpan(0, 4), path.AsSpan(0, 2), "\\", path.AsSpan(2)));
+		}
+		else
+		{
+			text = path.Insert(2, "\\");
+		}
+		if (!PathInternal.IsDevice(text))
+		{
+			return GetFullPathInternal(text);
+		}
+		return PathInternal.RemoveRelativeSegments(text, PathInternal.GetRootLength(text));
 	}
 
 	private static string GetFullPathInternal(string path)
 	{
-		if (!IsPathRooted(path))
+		if (PathInternal.IsExtended(path))
 		{
-			path = Combine(Interop.Sys.GetCwd(), path);
+			return path;
 		}
-		string text = PathInternal.RemoveRelativeSegments(path, PathInternal.GetRootLength(path));
-		if (text.Length != 0)
-		{
-			return text;
-		}
-		return "/";
+		return PathHelper.Normalize(path);
 	}
 
 	public static string GetTempPath()
 	{
-		string environmentVariable = Environment.GetEnvironmentVariable("TMPDIR");
-		if (!string.IsNullOrEmpty(environmentVariable))
+		Span<char> initialBuffer = stackalloc char[260];
+		ValueStringBuilder builder = new ValueStringBuilder(initialBuffer);
+		GetTempPath(ref builder);
+		string result = PathHelper.Normalize(ref builder);
+		builder.Dispose();
+		return result;
+	}
+
+	private unsafe static delegate* unmanaged<int, char*, uint> GetGetTempPathWFunc()
+	{
+		nint handle = Interop.Kernel32.LoadLibraryEx("kernel32.dll", 0, 2048);
+		if (!NativeLibrary.TryGetExport(handle, "GetTempPath2W", out var address))
 		{
-			if (!PathInternal.IsDirectorySeparator(environmentVariable[environmentVariable.Length - 1]))
-			{
-				return environmentVariable + "/";
-			}
-			return environmentVariable;
+			return (delegate* unmanaged<int, char*, uint>)NativeLibrary.GetExport(handle, "GetTempPathW");
 		}
-		return "/tmp/";
+		return (delegate* unmanaged<int, char*, uint>)address;
+	}
+
+	internal static void GetTempPath(ref ValueStringBuilder builder)
+	{
+		uint num;
+		while ((num = GetTempPathW(builder.Capacity, ref builder.GetPinnableReference())) > builder.Capacity)
+		{
+			builder.EnsureCapacity(checked((int)num));
+		}
+		if (num == 0)
+		{
+			throw Win32Marshal.GetExceptionForLastWin32Error();
+		}
+		builder.Length = (int)num;
+		unsafe static uint GetTempPathW(int bufferLen, ref char buffer)
+		{
+			delegate* unmanaged<int, char*, uint> obj = s_GetTempPathWFunc;
+			if (obj == (delegate* unmanaged<int, char*, uint>)null)
+			{
+				obj = (s_GetTempPathWFunc = GetGetTempPathWFunc());
+			}
+			uint result;
+			int lastSystemError;
+			fixed (char* ptr = &buffer)
+			{
+				Marshal.SetLastSystemError(0);
+				result = obj(bufferLen, ptr);
+				lastSystemError = Marshal.GetLastSystemError();
+			}
+			Marshal.SetLastPInvokeError(lastSystemError);
+			return result;
+		}
 	}
 
 	public unsafe static string GetTempFileName()
 	{
-		ReadOnlySpan<byte> readOnlySpan = "tmpXXXXXX.tmp"u8;
-		string tempPath = GetTempPath();
-		int num = Encoding.UTF8.GetByteCount(tempPath) + readOnlySpan.Length + 1;
-		Span<byte> span = ((num > 256) ? ((Span<byte>)new byte[num]) : stackalloc byte[256].Slice(0, num));
-		Span<byte> bytes = span;
-		int bytes2 = Encoding.UTF8.GetBytes(tempPath, bytes);
-		readOnlySpan.CopyTo(bytes.Slice(bytes2));
-		bytes[bytes.Length - 1] = 0;
-		fixed (byte* template = bytes)
+		byte* ptr = stackalloc byte[4];
+		Span<char> span = stackalloc char[13];
+		span[0] = (span[10] = 't');
+		span[1] = (span[11] = 'm');
+		span[2] = (span[12] = 'p');
+		span[9] = '.';
+		int num = 0;
+		while (true)
 		{
-			Interop.Sys.Close(Interop.CheckIo(Interop.Sys.MksTemps(template, 4), tempPath, isDirError: true));
+			Interop.GetRandomBytes(ptr, 4);
+			byte b = *ptr;
+			byte b2 = ptr[1];
+			byte b3 = ptr[2];
+			byte b4 = ptr[3];
+			span[3] = (char)Base32Char[b & 0x1F];
+			span[4] = (char)Base32Char[b2 & 0x1F];
+			span[5] = (char)Base32Char[b3 & 0x1F];
+			span[6] = (char)Base32Char[b4 & 0x1F];
+			span[7] = (char)Base32Char[((b & 0xE0) >> 5) | ((b2 & 0xC0) >> 3)];
+			span[8] = (char)Base32Char[((b3 & 0xE0) >> 5) | ((b4 & 0xC0) >> 3)];
+			string text = string.Concat(GetTempPath(), span);
+			try
+			{
+				File.OpenHandle(text, FileMode.CreateNew, FileAccess.Write, FileShare.Read, FileOptions.None, 0L).Dispose();
+				return text;
+			}
+			catch (IOException ex) when (num < 100 && Win32Marshal.TryMakeWin32ErrorCodeFromHR(ex.HResult) == 80)
+			{
+				num++;
+			}
 		}
-		return Encoding.UTF8.GetString(bytes.Slice(0, bytes.Length - 1));
 	}
 
 	public static bool IsPathRooted([NotNullWhen(true)] string? path)
 	{
-		if (path == null)
+		if (path != null)
 		{
-			return false;
+			return IsPathRooted((ReadOnlySpan<char>)path);
 		}
-		return IsPathRooted((ReadOnlySpan<char>)path);
+		return false;
 	}
 
 	public static bool IsPathRooted(ReadOnlySpan<char> path)
 	{
-		return path.StartsWith('/');
+		int length = path.Length;
+		if (length < 1 || !PathInternal.IsDirectorySeparator(path[0]))
+		{
+			if (length >= 2 && PathInternal.IsValidDriveChar(path[0]))
+			{
+				return path[1] == ':';
+			}
+			return false;
+		}
+		return true;
 	}
 
 	public static string? GetPathRoot(string? path)
@@ -955,19 +1066,59 @@ public static class Path
 		{
 			return null;
 		}
-		if (!IsPathRooted(path))
+		ReadOnlySpan<char> pathRoot = GetPathRoot((ReadOnlySpan<char>)path);
+		if (path.Length == pathRoot.Length)
 		{
-			return string.Empty;
+			return PathInternal.NormalizeDirectorySeparators(path);
 		}
-		return "/";
+		return PathInternal.NormalizeDirectorySeparators(pathRoot.ToString());
 	}
 
 	public static ReadOnlySpan<char> GetPathRoot(ReadOnlySpan<char> path)
 	{
-		if (!IsPathRooted(path))
+		if (PathInternal.IsEffectivelyEmpty(path))
 		{
 			return ReadOnlySpan<char>.Empty;
 		}
-		return "/";
+		int rootLength = PathInternal.GetRootLength(path);
+		if (rootLength > 0)
+		{
+			return path.Slice(0, rootLength);
+		}
+		return ReadOnlySpan<char>.Empty;
+	}
+
+	internal static ReadOnlySpan<char> GetVolumeName(ReadOnlySpan<char> path)
+	{
+		ReadOnlySpan<char> pathRoot = GetPathRoot(path);
+		if (pathRoot.Length == 0)
+		{
+			return pathRoot;
+		}
+		int num = GetUncRootLength(path);
+		if (num == -1)
+		{
+			num = (PathInternal.IsDevice(path) ? 4 : 0);
+		}
+		ReadOnlySpan<char> readOnlySpan = pathRoot.Slice(num);
+		if (!EndsInDirectorySeparator(readOnlySpan))
+		{
+			return readOnlySpan;
+		}
+		return readOnlySpan.Slice(0, readOnlySpan.Length - 1);
+	}
+
+	internal static int GetUncRootLength(ReadOnlySpan<char> path)
+	{
+		bool flag = PathInternal.IsDevice(path);
+		if (!flag && path.Slice(0, 2).EqualsOrdinal("\\\\"))
+		{
+			return 2;
+		}
+		if (flag && path.Length >= 8 && (path.Slice(0, 8).EqualsOrdinalIgnoreCase("\\\\?\\UNC\\") || path.Slice(5, 4).EqualsOrdinalIgnoreCase("UNC\\")))
+		{
+			return 8;
+		}
+		return -1;
 	}
 }

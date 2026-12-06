@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.IO.Enumeration;
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Text;
 
@@ -42,7 +43,7 @@ public static class Directory
 
 	private static void EnsureNoDirectorySeparators(string value, [CallerArgumentExpression("value")] string paramName = null)
 	{
-		if (value != null && value.ContainsAny<char>("/"))
+		if (value != null && value.ContainsAny<char>("\\/"))
 		{
 			throw new ArgumentException(SR.Argument_DirectorySeparatorInvalid, paramName);
 		}
@@ -323,38 +324,38 @@ public static class Directory
 
 	private static DirectoryInfo CreateDirectoryCore(string path, UnixFileMode unixCreateMode)
 	{
-		ArgumentException.ThrowIfNullOrEmpty(path, "path");
-		if ((unixCreateMode & ~(UnixFileMode.OtherExecute | UnixFileMode.OtherWrite | UnixFileMode.OtherRead | UnixFileMode.GroupExecute | UnixFileMode.GroupWrite | UnixFileMode.GroupRead | UnixFileMode.UserExecute | UnixFileMode.UserWrite | UnixFileMode.UserRead | UnixFileMode.StickyBit | UnixFileMode.SetGroup | UnixFileMode.SetUser)) != 0)
-		{
-			throw new ArgumentException(SR.Arg_InvalidUnixFileMode, "unixCreateMode");
-		}
-		string fullPath = Path.GetFullPath(path);
-		FileSystem.CreateDirectory(fullPath, unixCreateMode);
-		return new DirectoryInfo(path, fullPath, null, isNormalized: true);
+		throw new PlatformNotSupportedException(SR.PlatformNotSupported_UnixFileMode);
 	}
 
 	private unsafe static string CreateTempSubdirectoryCore(string prefix)
 	{
-		string tempPath = Path.GetTempPath();
-		int byteCount = Encoding.UTF8.GetByteCount(tempPath);
-		int num = ((prefix != null) ? Encoding.UTF8.GetByteCount(prefix) : 0);
-		int num2 = byteCount + num + 6 + 1;
-		Span<byte> span = ((num2 > 256) ? ((Span<byte>)new byte[num2]) : stackalloc byte[256].Slice(0, num2));
-		Span<byte> bytes = span;
-		int num3 = Encoding.UTF8.GetBytes(tempPath, bytes);
-		if (prefix != null)
+		Span<char> initialBuffer = stackalloc char[260];
+		ValueStringBuilder builder = new ValueStringBuilder(initialBuffer);
+		Path.GetTempPath(ref builder);
+		CreateDirectory(PathHelper.Normalize(ref builder));
+		builder.Append(prefix);
+		int length = builder.Length;
+		builder.EnsureCapacity(length + 12);
+		byte* ptr = stackalloc byte[8];
+		for (int i = 0; i < 65535; i++)
 		{
-			num3 += Encoding.UTF8.GetBytes(prefix, bytes.Slice(num3));
-		}
-		bytes.Slice(num3, 6).Fill(88);
-		bytes[num3 + 6] = 0;
-		fixed (byte* template = bytes)
-		{
-			if (Interop.Sys.MkdTemp(template) == null)
+			Interop.GetRandomBytes(ptr, 8);
+			Path.Populate83FileNameFromRandomBytes(ptr, 8, builder.RawChars.Slice(builder.Length, 12));
+			builder.Length += 12;
+			string text = PathHelper.Normalize(ref builder);
+			if (!Interop.Kernel32.CreateDirectory(text, null))
 			{
-				Interop.ThrowIOExceptionForLastError();
+				int lastPInvokeError = Marshal.GetLastPInvokeError();
+				if (lastPInvokeError == 183)
+				{
+					builder.Length = length;
+					continue;
+				}
+				throw Win32Marshal.GetExceptionForWin32Error(lastPInvokeError, text);
 			}
+			builder.Dispose();
+			return text;
 		}
-		return Encoding.UTF8.GetString(bytes.Slice(0, bytes.Length - 1));
+		throw new IOException(SR.IO_MaxAttemptsReached);
 	}
 }

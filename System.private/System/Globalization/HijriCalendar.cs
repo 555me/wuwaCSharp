@@ -1,3 +1,5 @@
+using Internal.Win32;
+
 namespace System.Globalization;
 
 public class HijriCalendar : Calendar
@@ -32,7 +34,7 @@ public class HijriCalendar : Calendar
 		{
 			if (_hijriAdvance == int.MinValue)
 			{
-				_hijriAdvance = 0;
+				_hijriAdvance = GetHijriDateAdjustment();
 			}
 			return _hijriAdvance;
 		}
@@ -334,5 +336,43 @@ public class HijriCalendar : Calendar
 			throw new ArgumentOutOfRangeException("year", year, SR.Format(SR.ArgumentOutOfRange_Range, 1, 9666));
 		}
 		return year;
+	}
+
+	private int GetHijriDateAdjustment()
+	{
+		if (_hijriAdvance == int.MinValue)
+		{
+			_hijriAdvance = GetAdvanceHijriDate();
+		}
+		return _hijriAdvance;
+	}
+
+	private static int GetAdvanceHijriDate()
+	{
+		using RegistryKey registryKey = Registry.CurrentUser.OpenSubKey("Control Panel\\International");
+		if (registryKey == null)
+		{
+			return 0;
+		}
+		object value = registryKey.GetValue("AddHijriDate");
+		if (value == null)
+		{
+			return 0;
+		}
+		int result = 0;
+		string text = value.ToString();
+		if (string.Compare(text, 0, "AddHijriDate", 0, "AddHijriDate".Length, StringComparison.OrdinalIgnoreCase) == 0)
+		{
+			int result2;
+			if (text.Length == "AddHijriDate".Length)
+			{
+				result = -1;
+			}
+			else if (int.TryParse(text.AsSpan("AddHijriDate".Length), CultureInfo.InvariantCulture, out result2) && result2 >= -2 && result2 <= 2)
+			{
+				result = result2;
+			}
+		}
+		return result;
 	}
 }

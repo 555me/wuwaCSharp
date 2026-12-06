@@ -22,7 +22,7 @@ internal sealed class FileBasedResourceGroveler : IResourceGroveler
 		{
 			if (tryParents && culture.HasInvariantCultureName)
 			{
-				throw new MissingManifestResourceException($"{SR.MissingManifestResource_NoNeutralDisk}{"\n"}baseName: {_mediator.BaseNameField}  fileName: {_mediator.GetResourceFileName(culture)}");
+				throw new MissingManifestResourceException($"{SR.MissingManifestResource_NoNeutralDisk}{"\r\n"}baseName: {_mediator.BaseNameField}  fileName: {_mediator.GetResourceFileName(culture)}");
 			}
 		}
 		else

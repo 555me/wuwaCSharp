@@ -1,6 +1,5 @@
 using System.Numerics;
 using System.Runtime.CompilerServices;
-using System.Runtime.Intrinsics.Arm;
 
 namespace System.Runtime.Intrinsics;
 
@@ -886,9 +885,8 @@ internal static class VectorMath
 		Unsafe.SkipInit<TVectorSingle>(out var value);
 		if (typeof(TVectorDouble) == typeof(Vector128<double>))
 		{
-			if (AdvSimd.Arm64.IsSupported)
+			if (false)
 			{
-				return (TVectorSingle)(object)AdvSimd.Arm64.ConvertToSingleLower((Vector128<double>)(object)vector);
 			}
 			Vector128<double> vector2 = (Vector128<double>)(object)vector;
 			return (TVectorSingle)(object)Vector64.Narrow(vector2.GetLower(), vector2.GetUpper());
@@ -992,9 +990,8 @@ internal static class VectorMath
 		Unsafe.SkipInit<TVectorDouble>(out var value);
 		if (typeof(TVectorSingle) == typeof(Vector64<float>))
 		{
-			if (AdvSimd.Arm64.IsSupported)
+			if (false)
 			{
-				return (TVectorDouble)(object)AdvSimd.Arm64.ConvertToDouble((Vector64<float>)(object)vector);
 			}
 			Vector64<float> source = (Vector64<float>)(object)vector;
 			Vector64<double> lower = Vector64.WidenLower(source);

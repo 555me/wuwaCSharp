@@ -199,7 +199,7 @@ public class AggregateException : Exception
 		{
 			if (_innerExceptions[i] != InnerException)
 			{
-				stringBuilder.Append("\n ---> ");
+				stringBuilder.Append("\r\n ---> ");
 				stringBuilder.AppendFormat(CultureInfo.InvariantCulture, SR.AggregateException_InnerException, i);
 				stringBuilder.Append(_innerExceptions[i].ToString());
 				stringBuilder.Append("<---");

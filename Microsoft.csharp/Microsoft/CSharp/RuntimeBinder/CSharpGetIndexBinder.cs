@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Dynamic;
+using Microsoft.CSharp.RuntimeBinder.ComInterop;
 using Microsoft.CSharp.RuntimeBinder.Semantics;
 
 namespace Microsoft.CSharp.RuntimeBinder;
@@ -68,7 +69,10 @@ internal sealed class CSharpGetIndexBinder : GetIndexBinder, ICSharpBinder
 	[UnconditionalSuppressMessage("ReflectionAnalysis", "IL2026:RequiresUnreferencedCode", Justification = "This whole class is unsafe. Constructors are marked as such.")]
 	public override DynamicMetaObject FallbackGetIndex(DynamicMetaObject target, DynamicMetaObject[] indexes, DynamicMetaObject errorSuggestion)
 	{
-		BinderHelper.ThrowIfUsingDynamicCom(target);
+		if (ComBinder.TryBindGetIndex(this, target, indexes, out var result))
+		{
+			return result;
+		}
 		BinderHelper.ValidateBindArgument(target, "target");
 		BinderHelper.ValidateBindArgument(indexes, "indexes");
 		return BinderHelper.Bind(this, _binder, BinderHelper.Cons(target, indexes), _argumentInfo, errorSuggestion);

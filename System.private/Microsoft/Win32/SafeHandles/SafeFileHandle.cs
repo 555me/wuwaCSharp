@@ -1,50 +1,75 @@
 using System;
-using System.Collections.Generic;
+using System.Buffers;
 using System.IO;
 using System.IO.Strategies;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
-using System.Threading.Tasks;
 using System.Threading.Tasks.Sources;
 
 namespace Microsoft.Win32.SafeHandles;
 
 public sealed class SafeFileHandle : SafeHandleZeroOrMinusOneIsInvalid
 {
-	internal sealed class ThreadPoolValueTaskSource : IThreadPoolWorkItem, IValueTaskSource<int>, IValueTaskSource<long>, IValueTaskSource
+	internal sealed class OverlappedValueTaskSource : IValueTaskSource<int>, IValueTaskSource
 	{
-		private enum Operation : byte
-		{
-			None,
-			Read,
-			Write,
-			ReadScatter,
-			WriteGather
-		}
+		internal unsafe static readonly IOCompletionCallback s_ioCallback = IOCallback;
 
-		private readonly SafeFileHandle _fileHandle;
+		internal readonly PreAllocatedOverlapped _preallocatedOverlapped;
 
-		private ManualResetValueTaskSourceCore<long> _source;
-
-		private Operation _operation;
-
-		private ExecutionContext _context;
+		internal readonly SafeFileHandle _fileHandle;
 
 		private OSFileStreamStrategy _strategy;
 
-		private long _fileOffset;
+		internal MemoryHandle _memoryHandle;
 
-		private CancellationToken _cancellationToken;
+		private int _bufferSize;
 
-		private ReadOnlyMemory<byte> _singleSegment;
+		internal ManualResetValueTaskSourceCore<int> _source;
 
-		private IReadOnlyList<Memory<byte>> _readScatterBuffers;
+		private unsafe NativeOverlapped* _overlapped;
 
-		private IReadOnlyList<ReadOnlyMemory<byte>> _writeGatherBuffers;
+		private CancellationTokenRegistration _cancellationRegistration;
 
-		internal ThreadPoolValueTaskSource(SafeFileHandle fileHandle)
+		internal ulong _result;
+
+		internal short Version => _source.Version;
+
+		internal OverlappedValueTaskSource(SafeFileHandle fileHandle)
 		{
 			_fileHandle = fileHandle;
+			_source.RunContinuationsAsynchronously = true;
+			_preallocatedOverlapped = PreAllocatedOverlapped.UnsafeCreate(s_ioCallback, this, null);
+		}
+
+		internal void Dispose()
+		{
+			ReleaseResources();
+			_preallocatedOverlapped.Dispose();
+		}
+
+		internal static Exception GetIOError(int errorCode, string path)
+		{
+			if (errorCode != 38)
+			{
+				return Win32Marshal.GetExceptionForWin32Error(errorCode, path);
+			}
+			return ThrowHelper.CreateEndOfFileException();
+		}
+
+		internal unsafe NativeOverlapped* PrepareForOperation(ReadOnlyMemory<byte> memory, long fileOffset, OSFileStreamStrategy strategy = null)
+		{
+			_result = 0uL;
+			_strategy = strategy;
+			_bufferSize = memory.Length;
+			_memoryHandle = memory.Pin();
+			_overlapped = _fileHandle.ThreadPoolBinding.AllocateNativeOverlapped(_preallocatedOverlapped);
+			if (_fileHandle.CanSeek)
+			{
+				_overlapped->OffsetLow = (int)fileOffset;
+				_overlapped->OffsetHigh = (int)(fileOffset >> 32);
+			}
+			return _overlapped;
 		}
 
 		public ValueTaskSourceStatus GetStatus(short token)
@@ -62,12 +87,7 @@ public sealed class SafeFileHandle : SafeHandleZeroOrMinusOneIsInvalid
 			GetResult(token);
 		}
 
-		int IValueTaskSource<int>.GetResult(short token)
-		{
-			return (int)GetResult(token);
-		}
-
-		public long GetResult(short token)
+		public int GetResult(short token)
 		{
 			try
 			{
@@ -75,167 +95,116 @@ public sealed class SafeFileHandle : SafeHandleZeroOrMinusOneIsInvalid
 			}
 			finally
 			{
-				_source.Reset();
-				Volatile.Write(ref _fileHandle._reusableThreadPoolValueTaskSource, this);
+				_fileHandle.TryToReuse(this);
 			}
 		}
 
-		private void ExecuteInternal()
+		internal unsafe void RegisterForCancellation(CancellationToken cancellationToken)
 		{
-			long num = 0L;
-			Exception ex = null;
-			try
+			if (!cancellationToken.CanBeCanceled)
 			{
-				if (_cancellationToken.IsCancellationRequested)
-				{
-					ex = new OperationCanceledException(_cancellationToken);
-				}
-				else
-				{
-					switch (_operation)
-					{
-					case Operation.Read:
-					{
-						Memory<byte> memory = MemoryMarshal.AsMemory(_singleSegment);
-						num = RandomAccess.ReadAtOffset(_fileHandle, memory.Span, _fileOffset);
-						break;
-					}
-					case Operation.Write:
-						RandomAccess.WriteAtOffset(_fileHandle, _singleSegment.Span, _fileOffset);
-						break;
-					case Operation.ReadScatter:
-						num = RandomAccess.ReadScatterAtOffset(_fileHandle, _readScatterBuffers, _fileOffset);
-						break;
-					case Operation.WriteGather:
-						RandomAccess.WriteGatherAtOffset(_fileHandle, _writeGatherBuffers, _fileOffset);
-						break;
-					}
-				}
-			}
-			catch (Exception ex2)
-			{
-				ex = ex2;
-			}
-			finally
-			{
-				if (_strategy != null)
-				{
-					if (ex != null)
-					{
-						_strategy.OnIncompleteOperation(_singleSegment.Length, 0);
-					}
-					else if (_operation == Operation.Read && num != _singleSegment.Length)
-					{
-						_strategy.OnIncompleteOperation(_singleSegment.Length, (int)num);
-					}
-				}
-				_operation = Operation.None;
-				_context = null;
-				_strategy = null;
-				_cancellationToken = default;
-				_singleSegment = default;
-				_readScatterBuffers = null;
-				_writeGatherBuffers = null;
-			}
-			if (ex == null)
-			{
-				_source.SetResult(num);
-			}
-			else
-			{
-				_source.SetException(ex);
-			}
-		}
-
-		void IThreadPoolWorkItem.Execute()
-		{
-			if (_context == null || _context.IsDefault)
-			{
-				ExecuteInternal();
 				return;
 			}
-			ExecutionContext.RunForThreadPoolUnsafe(_context, (ThreadPoolValueTaskSource x) =>
+			try
 			{
-				x.ExecuteInternal();
-			}, this);
+				_cancellationRegistration = cancellationToken.UnsafeRegister((object s, CancellationToken token) =>
+				{
+					OverlappedValueTaskSource overlappedValueTaskSource = (OverlappedValueTaskSource)s;
+					if (!overlappedValueTaskSource._fileHandle.IsInvalid)
+					{
+						try
+						{
+							Interop.Kernel32.CancelIoEx(overlappedValueTaskSource._fileHandle, overlappedValueTaskSource._overlapped);
+						}
+						catch (ObjectDisposedException)
+						{
+						}
+					}
+				}, this);
+			}
+			catch (OutOfMemoryException)
+			{
+			}
 		}
 
-		private void QueueToThreadPool()
+		private unsafe void ReleaseResources()
 		{
-			_context = ExecutionContext.Capture();
-			ThreadPool.UnsafeQueueUserWorkItem(this, preferLocal: true);
+			_strategy = null;
+			_cancellationRegistration.Dispose();
+			_memoryHandle.Dispose();
+			if (_overlapped != null)
+			{
+				_fileHandle.ThreadPoolBinding.FreeNativeOverlapped(_overlapped);
+				_overlapped = null;
+			}
 		}
 
-		public ValueTask<int> QueueRead(Memory<byte> buffer, long fileOffset, CancellationToken cancellationToken, OSFileStreamStrategy strategy)
+		internal void FinishedScheduling()
 		{
-			_operation = Operation.Read;
-			_singleSegment = buffer;
-			_fileOffset = fileOffset;
-			_cancellationToken = cancellationToken;
-			_strategy = strategy;
-			QueueToThreadPool();
-			return new ValueTask<int>(this, _source.Version);
+			ulong num = Interlocked.Exchange(ref _result, 1uL);
+			if (num != 0L)
+			{
+				Complete((uint)num, (uint)((int)(num >> 32) & 0x7FFFFFFF));
+			}
 		}
 
-		public ValueTask QueueWrite(ReadOnlyMemory<byte> buffer, long fileOffset, CancellationToken cancellationToken, OSFileStreamStrategy strategy)
+		private unsafe static void IOCallback(uint errorCode, uint numBytes, NativeOverlapped* pOverlapped)
 		{
-			_operation = Operation.Write;
-			_singleSegment = buffer;
-			_fileOffset = fileOffset;
-			_cancellationToken = cancellationToken;
-			_strategy = strategy;
-			QueueToThreadPool();
-			return new ValueTask(this, _source.Version);
+			OverlappedValueTaskSource overlappedValueTaskSource = (OverlappedValueTaskSource)ThreadPoolBoundHandle.GetNativeOverlappedState(pOverlapped);
+			if (Interlocked.Exchange(ref overlappedValueTaskSource._result, 0x8000000000000000uL | ((ulong)numBytes << 32) | errorCode) != 0L)
+			{
+				overlappedValueTaskSource.Complete(errorCode, numBytes);
+			}
 		}
 
-		public ValueTask<long> QueueReadScatter(IReadOnlyList<Memory<byte>> buffers, long fileOffset, CancellationToken cancellationToken)
+		internal void Complete(uint errorCode, uint numBytes)
 		{
-			_operation = Operation.ReadScatter;
-			_readScatterBuffers = buffers;
-			_fileOffset = fileOffset;
-			_cancellationToken = cancellationToken;
-			QueueToThreadPool();
-			return new ValueTask<long>(this, _source.Version);
+			OSFileStreamStrategy strategy = _strategy;
+			ReleaseResources();
+			switch (errorCode)
+			{
+			case 0u:
+			case 38u:
+			case 109u:
+			case 232u:
+				if (_bufferSize != numBytes)
+				{
+					strategy?.OnIncompleteOperation(_bufferSize, (int)numBytes);
+				}
+				_source.SetResult((int)numBytes);
+				break;
+			case 995u:
+			{
+				strategy?.OnIncompleteOperation(_bufferSize, 0);
+				CancellationToken token = _cancellationRegistration.Token;
+				_source.SetException(token.IsCancellationRequested ? new OperationCanceledException(token) : new OperationCanceledException());
+				break;
+			}
+			default:
+				strategy?.OnIncompleteOperation(_bufferSize, 0);
+				_source.SetException(Win32Marshal.GetExceptionForWin32Error((int)errorCode));
+				break;
+			}
 		}
-
-		public ValueTask QueueWriteGather(IReadOnlyList<ReadOnlyMemory<byte>> buffers, long fileOffset, CancellationToken cancellationToken)
-		{
-			_operation = Operation.WriteGather;
-			_writeGatherBuffers = buffers;
-			_fileOffset = fileOffset;
-			_cancellationToken = cancellationToken;
-			QueueToThreadPool();
-			return new ValueTask(this, _source.Version);
-		}
-	}
-
-	private enum NullableBool
-	{
-		Undefined = 0,
-		False = -1,
-		True = 1
 	}
 
 	private string _path;
 
-	private ThreadPoolValueTaskSource _reusableThreadPoolValueTaskSource;
+	private long _length = -1L;
 
-	private volatile NullableBool _canSeek;
+	private bool _lengthCanBeCached;
 
-	private volatile NullableBool _supportsRandomAccess;
+	private volatile FileOptions _fileOptions = (FileOptions)(-1);
 
-	private bool _deleteOnClose;
+	private volatile int _fileType = -1;
 
-	private bool _isLocked;
-
-	[ThreadStatic]
-	internal static Interop.ErrorInfo? t_lastCloseErrorInfo;
+	private OverlappedValueTaskSource _reusableOverlappedValueTaskSource;
 
 	internal string? Path => _path;
 
-	internal static bool DisableFileLocking { get; }
+	public bool IsAsync => (GetFileOptions() & FileOptions.Asynchronous) != 0;
 
-	public bool IsAsync { get; private set; }
+	internal bool IsNoBuffering => (GetFileOptions() & (FileOptions)0x20000000) != 0;
 
 	internal bool CanSeek
 	{
@@ -243,43 +212,13 @@ public sealed class SafeFileHandle : SafeHandleZeroOrMinusOneIsInvalid
 		{
 			if (!IsClosed)
 			{
-				return GetCanSeek();
+				return GetFileType() == 1;
 			}
 			return false;
 		}
 	}
 
-	internal bool SupportsRandomAccess
-	{
-		get
-		{
-			NullableBool nullableBool = _supportsRandomAccess;
-			if (nullableBool == NullableBool.Undefined)
-			{
-				nullableBool = (_supportsRandomAccess = (GetCanSeek() ? NullableBool.True : NullableBool.False));
-			}
-			return nullableBool == NullableBool.True;
-		}
-		set
-		{
-			_supportsRandomAccess = (value ? NullableBool.True : NullableBool.False);
-		}
-	}
-
-	internal ThreadPoolBoundHandle? ThreadPoolBinding => null;
-
-	public override bool IsInvalid
-	{
-		get
-		{
-			long num = handle;
-			if (num >= 0)
-			{
-				return num > int.MaxValue;
-			}
-			return true;
-		}
-	}
+	internal ThreadPoolBoundHandle? ThreadPoolBinding { get; set; }
 
 	public SafeFileHandle(nint preexistingHandle, bool ownsHandle)
 		: base(ownsHandle)
@@ -287,311 +226,236 @@ public sealed class SafeFileHandle : SafeHandleZeroOrMinusOneIsInvalid
 		SetHandle(preexistingHandle);
 	}
 
-	internal ThreadPoolValueTaskSource GetThreadPoolValueTaskSource()
-	{
-		return Interlocked.Exchange(ref _reusableThreadPoolValueTaskSource, null) ?? new ThreadPoolValueTaskSource(this);
-	}
-
 	public SafeFileHandle()
-		: this(ownsHandle: true)
-	{
-	}
-
-	private SafeFileHandle(bool ownsHandle)
-		: base(ownsHandle)
-	{
-		SetHandle(new IntPtr(-1));
-	}
-
-	internal void EnsureThreadPoolBindingInitialized()
+		: base(ownsHandle: true)
 	{
 	}
 
 	internal bool TryGetCachedLength(out long cachedLength)
 	{
-		cachedLength = -1L;
+		cachedLength = _length;
+		if (_lengthCanBeCached)
+		{
+			return cachedLength >= 0;
+		}
 		return false;
 	}
 
-	private static SafeFileHandle Open(string path, Interop.Sys.OpenFlags flags, int mode, bool failForSymlink, out bool wasSymlink, Func<Interop.ErrorInfo, Interop.Sys.OpenFlags, string, Exception> createOpenException)
+	internal static SafeFileHandle Open(string fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, long preallocationSize, UnixFileMode? unixCreateMode = null)
 	{
-		wasSymlink = false;
-		SafeFileHandle safeFileHandle = Interop.Sys.Open(path, flags, mode);
-		safeFileHandle._path = path;
-		if (safeFileHandle.IsInvalid)
+		using (DisableMediaInsertionPrompt.Create())
 		{
-			Interop.ErrorInfo arg = Interop.Sys.GetLastErrorInfo();
-			safeFileHandle.Dispose();
-			if (failForSymlink && arg.Error == Interop.Error.ELOOP)
+			SafeFileHandle safeFileHandle = CreateFile(fullPath, mode, access, share, options);
+			if (preallocationSize > 0)
 			{
-				wasSymlink = true;
-				return safeFileHandle;
+				Preallocate(fullPath, preallocationSize, safeFileHandle);
 			}
-			Exception ex = createOpenException?.Invoke(arg, flags, path);
-			if (ex != null)
+			if ((options & FileOptions.Asynchronous) != 0)
 			{
-				throw ex;
-			}
-			if (arg.Error == Interop.Error.EISDIR)
-			{
-				arg = Interop.Error.EACCES.Info();
-			}
-			Interop.CheckIo(arg.Error, path);
-		}
-		return safeFileHandle;
-	}
-
-	protected override bool ReleaseHandle()
-	{
-		if (_deleteOnClose)
-		{
-			Interop.Sys.Unlink(_path);
-		}
-		if (_isLocked)
-		{
-			Interop.Sys.FLock(handle, Interop.Sys.LockOperations.LOCK_UN);
-			_isLocked = false;
-		}
-		int num = Interop.Sys.Close(handle);
-		if (num != 0)
-		{
-			t_lastCloseErrorInfo = Interop.Sys.GetLastErrorInfo();
-		}
-		return num == 0;
-	}
-
-	internal static SafeFileHandle OpenReadOnly(string fullPath, FileOptions options, out long fileLength, out UnixFileMode filePermissions)
-	{
-		bool wasSymlink;
-		return Open(fullPath, FileMode.Open, FileAccess.Read, FileShare.Read, options, 0L, UnixFileMode.OtherWrite | UnixFileMode.OtherRead | UnixFileMode.GroupWrite | UnixFileMode.GroupRead | UnixFileMode.UserWrite | UnixFileMode.UserRead, out fileLength, out filePermissions, failForSymlink: false, out wasSymlink);
-	}
-
-	internal static SafeFileHandle Open(string fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, long preallocationSize, UnixFileMode? unixCreateMode = null, Func<Interop.ErrorInfo, Interop.Sys.OpenFlags, string, Exception> createOpenException = null)
-	{
-		long fileLength;
-		UnixFileMode filePermissions;
-		bool wasSymlink;
-		return Open(fullPath, mode, access, share, options, preallocationSize, unixCreateMode ?? (UnixFileMode.OtherWrite | UnixFileMode.OtherRead | UnixFileMode.GroupWrite | UnixFileMode.GroupRead | UnixFileMode.UserWrite | UnixFileMode.UserRead), out fileLength, out filePermissions, failForSymlink: false, out wasSymlink, createOpenException);
-	}
-
-	private static SafeFileHandle Open(string fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, long preallocationSize, UnixFileMode openPermissions, out long fileLength, out UnixFileMode filePermissions, bool failForSymlink, out bool wasSymlink, Func<Interop.ErrorInfo, Interop.Sys.OpenFlags, string, Exception> createOpenException = null)
-	{
-		Interop.Sys.OpenFlags flags = PreOpenConfigurationFromOptions(mode, access, share, options, failForSymlink);
-		SafeFileHandle safeFileHandle = null;
-		try
-		{
-			while (true)
-			{
-				safeFileHandle = Open(fullPath, flags, (int)openPermissions, failForSymlink, out wasSymlink, createOpenException);
-				if (failForSymlink & wasSymlink)
-				{
-					fileLength = 0L;
-					filePermissions = UnixFileMode.None;
-					return safeFileHandle;
-				}
-				if (safeFileHandle.Init(fullPath, mode, access, share, options, preallocationSize, out fileLength, out filePermissions))
-				{
-					break;
-				}
-				safeFileHandle.Dispose();
+				safeFileHandle.InitThreadPoolBinding();
 			}
 			return safeFileHandle;
 		}
-		catch (Exception)
+	}
+
+	private unsafe static SafeFileHandle CreateFile(string fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)
+	{
+		Interop.Kernel32.SECURITY_ATTRIBUTES sECURITY_ATTRIBUTES = default;
+		if ((share & FileShare.Inheritable) != 0)
 		{
-			safeFileHandle?.Dispose();
-			throw;
+			sECURITY_ATTRIBUTES = new Interop.Kernel32.SECURITY_ATTRIBUTES
+			{
+				nLength = (uint)sizeof(Interop.Kernel32.SECURITY_ATTRIBUTES),
+				bInheritHandle = Interop.BOOL.TRUE
+			};
+		}
+		int dwDesiredAccess = (((access & FileAccess.Read) == FileAccess.Read) ? int.MinValue : 0) | (((access & FileAccess.Write) == FileAccess.Write) ? 1073741824 : 0);
+		share &= ~FileShare.Inheritable;
+		if (mode == FileMode.Append)
+		{
+			mode = FileMode.OpenOrCreate;
+		}
+		int num = (int)options;
+		num |= 0x100000;
+		SafeFileHandle safeFileHandle = Interop.Kernel32.CreateFile(fullPath, dwDesiredAccess, share, &sECURITY_ATTRIBUTES, mode, num, IntPtr.Zero);
+		if (safeFileHandle.IsInvalid)
+		{
+			int num2 = Marshal.GetLastPInvokeError();
+			if (num2 == 3 && fullPath.Length == PathInternal.GetRootLength(fullPath))
+			{
+				num2 = 5;
+			}
+			safeFileHandle.Dispose();
+			throw Win32Marshal.GetExceptionForWin32Error(num2, fullPath);
+		}
+		safeFileHandle._path = fullPath;
+		safeFileHandle._fileOptions = options;
+		safeFileHandle._lengthCanBeCached = (share & FileShare.Write) == 0 && (access & FileAccess.Write) == 0;
+		return safeFileHandle;
+	}
+
+	private unsafe static void Preallocate(string fullPath, long preallocationSize, SafeFileHandle fileHandle)
+	{
+		Interop.Kernel32.FILE_ALLOCATION_INFO fILE_ALLOCATION_INFO = new Interop.Kernel32.FILE_ALLOCATION_INFO
+		{
+			AllocationSize = preallocationSize
+		};
+		if (!Interop.Kernel32.SetFileInformationByHandle(fileHandle, 5, &fILE_ALLOCATION_INFO, (uint)sizeof(Interop.Kernel32.FILE_ALLOCATION_INFO)))
+		{
+			int lastPInvokeError = Marshal.GetLastPInvokeError();
+			if (lastPInvokeError == 112 || lastPInvokeError == 223)
+			{
+				fileHandle.Dispose();
+				Interop.Kernel32.DeleteFile(fullPath);
+				throw new IOException(SR.Format((lastPInvokeError == 112) ? SR.IO_DiskFull_Path_AllocationSize : SR.IO_FileTooLarge_Path_AllocationSize, fullPath, preallocationSize));
+			}
 		}
 	}
 
-	private static Interop.Sys.OpenFlags PreOpenConfigurationFromOptions(FileMode mode, FileAccess access, FileShare share, FileOptions options, bool failForSymlink)
+	internal void EnsureThreadPoolBindingInitialized()
 	{
-		Interop.Sys.OpenFlags openFlags = Interop.Sys.OpenFlags.O_RDONLY;
-		if (failForSymlink)
+		if (IsAsync && ThreadPoolBinding == null)
 		{
-			openFlags |= Interop.Sys.OpenFlags.O_NOFOLLOW;
+			Init();
 		}
-		switch (mode)
+		void Init()
 		{
-		case FileMode.Truncate:
-			if (DisableFileLocking)
+			lock (this)
 			{
-				openFlags |= Interop.Sys.OpenFlags.O_TRUNC;
-			}
-			break;
-		case FileMode.OpenOrCreate:
-		case FileMode.Append:
-			openFlags |= Interop.Sys.OpenFlags.O_CREAT;
-			break;
-		case FileMode.Create:
-			openFlags |= Interop.Sys.OpenFlags.O_CREAT;
-			if (DisableFileLocking)
-			{
-				openFlags |= Interop.Sys.OpenFlags.O_TRUNC;
-			}
-			break;
-		case FileMode.CreateNew:
-			openFlags |= Interop.Sys.OpenFlags.O_CREAT | Interop.Sys.OpenFlags.O_EXCL;
-			break;
-		}
-		switch (access)
-		{
-		case FileAccess.Read:
-			openFlags |= Interop.Sys.OpenFlags.O_RDONLY;
-			break;
-		case FileAccess.ReadWrite:
-			openFlags |= Interop.Sys.OpenFlags.O_RDWR;
-			break;
-		case FileAccess.Write:
-			openFlags |= Interop.Sys.OpenFlags.O_WRONLY;
-			break;
-		}
-		if ((share & FileShare.Inheritable) == 0)
-		{
-			openFlags |= Interop.Sys.OpenFlags.O_CLOEXEC;
-		}
-		if ((options & FileOptions.WriteThrough) != 0)
-		{
-			openFlags |= Interop.Sys.OpenFlags.O_SYNC;
-		}
-		return openFlags;
-	}
-
-	private bool Init(string path, FileMode mode, FileAccess access, FileShare share, FileOptions options, long preallocationSize, out long fileLength, out UnixFileMode filePermissions)
-	{
-		Interop.Sys.FileStatus status = default;
-		bool statusHasValue = false;
-		fileLength = -1L;
-		filePermissions = UnixFileMode.None;
-		if ((access & FileAccess.Write) == 0)
-		{
-			FStatCheckIO(path, ref status, ref statusHasValue);
-			if ((status.Mode & 0xF000) == 16384)
-			{
-				throw Interop.GetExceptionForIoErrno(Interop.Error.EACCES.Info(), path);
-			}
-			if ((status.Mode & 0xF000) == 32768)
-			{
-				_canSeek = NullableBool.True;
-			}
-			fileLength = status.Size;
-			filePermissions = (UnixFileMode)(status.Mode & 0x1FF);
-		}
-		IsAsync = (options & FileOptions.Asynchronous) != 0;
-		Interop.Sys.LockOperations lockOperations = ((share != FileShare.None) ? Interop.Sys.LockOperations.LOCK_SH : Interop.Sys.LockOperations.LOCK_EX);
-		if (CanLockTheFile(lockOperations, access) && !(_isLocked = Interop.Sys.FLock(this, lockOperations | Interop.Sys.LockOperations.LOCK_NB) >= 0))
-		{
-			Interop.ErrorInfo lastErrorInfo = Interop.Sys.GetLastErrorInfo();
-			if (lastErrorInfo.Error == Interop.Error.EAGAIN)
-			{
-				throw Interop.GetExceptionForIoErrno(lastErrorInfo, path);
-			}
-		}
-		if (_isLocked && (options & FileOptions.DeleteOnClose) != 0 && share == FileShare.None && mode == FileMode.OpenOrCreate)
-		{
-			FStatCheckIO(path, ref status, ref statusHasValue);
-			if (Interop.Sys.Stat(path, out var output) < 0)
-			{
-				Interop.ErrorInfo lastErrorInfo2 = Interop.Sys.GetLastErrorInfo();
-				if (lastErrorInfo2.Error == Interop.Error.ENOENT)
+				if (ThreadPoolBinding == null)
 				{
-					return false;
+					InitThreadPoolBinding();
 				}
-				throw Interop.GetExceptionForIoErrno(lastErrorInfo2, path);
-			}
-			if (output.Ino != status.Ino || output.Dev != status.Dev)
-			{
-				return false;
 			}
 		}
-		_deleteOnClose = (options & FileOptions.DeleteOnClose) != 0;
-		Interop.Sys.FileAdvice fileAdvice = (((options & FileOptions.RandomAccess) != 0) ? Interop.Sys.FileAdvice.POSIX_FADV_RANDOM : (((options & FileOptions.SequentialScan) != 0) ? Interop.Sys.FileAdvice.POSIX_FADV_SEQUENTIAL : Interop.Sys.FileAdvice.POSIX_FADV_NORMAL));
-		if (fileAdvice != Interop.Sys.FileAdvice.POSIX_FADV_NORMAL)
+	}
+
+	private void InitThreadPoolBinding()
+	{
+		try
 		{
-			FileStreamHelpers.CheckFileCall(Interop.Sys.PosixFAdvise(this, 0L, 0L, fileAdvice), path, ignoreNotSupported: true);
+			ThreadPoolBinding = ThreadPoolBoundHandle.BindHandle(this);
 		}
-		if ((mode == FileMode.Create || mode == FileMode.Truncate) && !DisableFileLocking && Interop.Sys.FTruncate(this, 0L) < 0)
+		catch (ArgumentException innerException)
 		{
-			Interop.ErrorInfo lastErrorInfo3 = Interop.Sys.GetLastErrorInfo();
-			if (lastErrorInfo3.Error != Interop.Error.EBADF && lastErrorInfo3.Error != Interop.Error.EINVAL)
-			{
-				throw Interop.GetExceptionForIoErrno(lastErrorInfo3, path);
-			}
-		}
-		if (preallocationSize > 0 && Interop.Sys.FAllocate(this, 0L, preallocationSize) < 0)
-		{
-			Interop.ErrorInfo lastErrorInfo4 = Interop.Sys.GetLastErrorInfo();
-			if (lastErrorInfo4.Error == Interop.Error.EFBIG || lastErrorInfo4.Error == Interop.Error.ENOSPC)
+			if (OwnsHandle)
 			{
 				Dispose();
-				Interop.Sys.Unlink(path);
-				throw new IOException(SR.Format((lastErrorInfo4.Error == Interop.Error.EFBIG) ? SR.IO_FileTooLarge_Path_AllocationSize : SR.IO_DiskFull_Path_AllocationSize, path, preallocationSize));
 			}
-		}
-		return true;
-	}
-
-	private bool CanLockTheFile(Interop.Sys.LockOperations lockOperation, FileAccess access)
-	{
-		if (DisableFileLocking)
-		{
-			return false;
-		}
-		if (lockOperation == Interop.Sys.LockOperations.LOCK_EX)
-		{
-			return true;
-		}
-		if ((access & FileAccess.Write) == 0)
-		{
-			return true;
-		}
-		if (!Interop.Sys.TryGetFileSystemType(this, out var fileSystemType))
-		{
-			return false;
-		}
-		switch (fileSystemType)
-		{
-		case Interop.Sys.UnixFileSystemTypes.smb2:
-		case Interop.Sys.UnixFileSystemTypes.cifs:
-		case Interop.Sys.UnixFileSystemTypes.samba:
-		case Interop.Sys.UnixFileSystemTypes.nfs:
-			return false;
-		default:
-			return true;
+			throw new IOException(SR.IO_BindHandleFailed, innerException);
 		}
 	}
 
-	private void FStatCheckIO(string path, ref Interop.Sys.FileStatus status, ref bool statusHasValue)
+	internal unsafe FileOptions GetFileOptions()
 	{
-		if (!statusHasValue)
+		FileOptions fileOptions = _fileOptions;
+		if (fileOptions != (FileOptions)(-1))
 		{
-			if (Interop.Sys.FStat(this, out status) != 0)
-			{
-				throw Interop.GetExceptionForIoErrno(Interop.Sys.GetLastErrorInfo(), path);
-			}
-			statusHasValue = true;
+			return fileOptions;
 		}
+		Unsafe.SkipInit(out Interop.NtDll.CreateOptions createOptions);
+		int num = Interop.NtDll.NtQueryInformationFile(this, out var _, &createOptions, 4u, 16u);
+		if (num != 0L)
+		{
+			throw Win32Marshal.GetExceptionForWin32Error((int)Interop.NtDll.RtlNtStatusToDosError(num));
+		}
+		FileOptions fileOptions2 = FileOptions.None;
+		if ((createOptions & (Interop.NtDll.CreateOptions)0x30u) == 0)
+		{
+			fileOptions2 |= FileOptions.Asynchronous;
+		}
+		if ((createOptions & Interop.NtDll.CreateOptions.FILE_WRITE_THROUGH) != 0)
+		{
+			fileOptions2 |= FileOptions.WriteThrough;
+		}
+		if ((createOptions & Interop.NtDll.CreateOptions.FILE_RANDOM_ACCESS) != 0)
+		{
+			fileOptions2 |= FileOptions.RandomAccess;
+		}
+		if ((createOptions & Interop.NtDll.CreateOptions.FILE_SEQUENTIAL_ONLY) != 0)
+		{
+			fileOptions2 |= FileOptions.SequentialScan;
+		}
+		if ((createOptions & Interop.NtDll.CreateOptions.FILE_DELETE_ON_CLOSE) != 0)
+		{
+			fileOptions2 |= FileOptions.DeleteOnClose;
+		}
+		if ((createOptions & Interop.NtDll.CreateOptions.FILE_NO_INTERMEDIATE_BUFFERING) != 0)
+		{
+			fileOptions2 |= (FileOptions)0x20000000;
+		}
+		return _fileOptions = fileOptions2;
 	}
 
-	private bool GetCanSeek()
+	internal int GetFileType()
 	{
-		NullableBool nullableBool = _canSeek;
-		if (nullableBool == NullableBool.Undefined)
+		int num = _fileType;
+		if (num == -1)
 		{
-			nullableBool = (_canSeek = ((Interop.Sys.LSeek(this, 0L, Interop.Sys.SeekWhence.SEEK_CUR) >= 0) ? NullableBool.True : NullableBool.False));
+			num = (_fileType = Interop.Kernel32.GetFileType(this));
 		}
-		return nullableBool == NullableBool.True;
+		return num;
 	}
 
 	internal long GetFileLength()
 	{
-		FileStreamHelpers.CheckFileCall(Interop.Sys.FStat(this, out var output), Path);
-		return output.Size;
+		if (!_lengthCanBeCached)
+		{
+			return GetFileLengthCore();
+		}
+		if (_length < 0)
+		{
+			_length = GetFileLengthCore();
+		}
+		return _length;
+		unsafe long GetFileLengthCore()
+		{
+			Unsafe.SkipInit(out Interop.Kernel32.FILE_STANDARD_INFO fILE_STANDARD_INFO);
+			if (Interop.Kernel32.GetFileInformationByHandleEx(this, 1, &fILE_STANDARD_INFO, (uint)sizeof(Interop.Kernel32.FILE_STANDARD_INFO)))
+			{
+				return fILE_STANDARD_INFO.EndOfFile;
+			}
+			int lastPInvokeError = Marshal.GetLastPInvokeError();
+			if (Path == null || !PathInternal.IsDevice(Path))
+			{
+				throw Win32Marshal.GetExceptionForWin32Error(lastPInvokeError, Path);
+			}
+			Unsafe.SkipInit(out Interop.Kernel32.STORAGE_READ_CAPACITY sTORAGE_READ_CAPACITY);
+			if (!Interop.Kernel32.DeviceIoControl(this, 2969920u, null, 0u, &sTORAGE_READ_CAPACITY, (uint)sizeof(Interop.Kernel32.STORAGE_READ_CAPACITY), out var lpBytesReturned, IntPtr.Zero))
+			{
+				throw Win32Marshal.GetExceptionForLastWin32Error(Path);
+			}
+			if (lpBytesReturned != sizeof(Interop.Kernel32.STORAGE_READ_CAPACITY))
+			{
+				throw Win32Marshal.GetExceptionForWin32Error(lastPInvokeError, Path);
+			}
+			return sTORAGE_READ_CAPACITY.DiskLength;
+		}
 	}
 
-	static SafeFileHandle()
+	internal OverlappedValueTaskSource GetOverlappedValueTaskSource()
 	{
-		_ = 0;
-		DisableFileLocking = AppContextConfigHelper.GetBooleanConfig("System.IO.DisableFileLocking", "DOTNET_SYSTEM_IO_DISABLEFILELOCKING");
+		return Interlocked.Exchange(ref _reusableOverlappedValueTaskSource, null) ?? new OverlappedValueTaskSource(this);
+	}
+
+	protected override bool ReleaseHandle()
+	{
+		bool result = Interop.Kernel32.CloseHandle(handle);
+		OverlappedValueTaskSource overlappedValueTaskSource = Interlocked.Exchange(ref _reusableOverlappedValueTaskSource, null);
+		if (overlappedValueTaskSource != null)
+		{
+			overlappedValueTaskSource.Dispose();
+			return result;
+		}
+		return result;
+	}
+
+	private void TryToReuse(OverlappedValueTaskSource source)
+	{
+		source._source.Reset();
+		if (Interlocked.CompareExchange(ref _reusableOverlappedValueTaskSource, source, null) != null)
+		{
+			source._preallocatedOverlapped.Dispose();
+		}
 	}
 }

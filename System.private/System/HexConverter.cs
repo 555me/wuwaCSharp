@@ -2,6 +2,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Runtime.Intrinsics;
 using System.Runtime.Intrinsics.Arm;
+using System.Runtime.Intrinsics.X86;
 using System.Text;
 using System.Text.Unicode;
 
@@ -87,7 +88,8 @@ internal static class HexConverter
 
 	public static void EncodeToUtf16(ReadOnlySpan<byte> bytes, Span<char> chars, Casing casing = Casing.Upper)
 	{
-		if ((AdvSimd.Arm64.IsSupported ? true : false) && bytes.Length >= 4)
+		_ = 0;
+		if (Ssse3.IsSupported && bytes.Length >= 4)
 		{
 			EncodeToUtf16_Vector128(bytes, chars, casing);
 			return;
@@ -133,8 +135,7 @@ internal static class HexConverter
 	public static bool TryDecodeFromUtf16(ReadOnlySpan<char> chars, Span<byte> bytes, out int charsProcessed)
 	{
 		_ = BitConverter.IsLittleEndian;
-		_ = 0;
-		if (AdvSimd.Arm64.IsSupported && chars.Length >= Vector128<ushort>.Count * 2)
+		if ((Ssse3.IsSupported ? true : false) && chars.Length >= Vector128<ushort>.Count * 2)
 		{
 			return TryDecodeFromUtf16_Vector128(chars, bytes, out charsProcessed);
 		}
@@ -159,13 +160,18 @@ internal static class HexConverter
 			{
 				break;
 			}
-			if (false)
+			Vector128<byte> vector5;
+			if (Ssse3.IsSupported)
 			{
+				vector5 = Ssse3.MultiplyAddAdjacent(left, Vector128.Create((short)272).AsSByte()).AsByte();
 			}
-			Vector128<short> value = AdvSimd.Arm64.TransposeEven(left, Vector128<byte>.Zero).AsInt16();
-			Vector128<short> right2 = AdvSimd.Arm64.TransposeOdd(left, Vector128<byte>.Zero).AsInt16();
-			value = AdvSimd.ShiftLeftLogical(value, 4).AsInt16();
-			Vector128<byte> vector5 = AdvSimd.AddSaturate(value, right2).AsByte();
+			else
+			{
+				Vector128<short> value = AdvSimd.Arm64.TransposeEven(left, Vector128<byte>.Zero).AsInt16();
+				Vector128<short> right2 = AdvSimd.Arm64.TransposeOdd(left, Vector128<byte>.Zero).AsInt16();
+				value = AdvSimd.ShiftLeftLogical(value, 4).AsInt16();
+				vector5 = AdvSimd.AddSaturate(value, right2).AsByte();
+			}
 			vector5 = Vector128.Shuffle(vector5, Vector128.Create((byte)0, (byte)2, (byte)4, (byte)6, (byte)8, (byte)10, (byte)12, (byte)14, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0));
 			Unsafe.WriteUnaligned(ref Unsafe.Add(ref reference, num / 2), vector5.AsUInt64().ToScalar());
 			num += (nuint)((nint)Vector128<ushort>.Count * (nint)2);

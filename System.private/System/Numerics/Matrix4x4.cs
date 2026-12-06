@@ -1,7 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
 using System.Runtime.Intrinsics;
-using System.Runtime.Intrinsics.Arm;
+using System.Runtime.Intrinsics.X86;
 
 namespace System.Numerics;
 
@@ -797,8 +797,9 @@ public struct Matrix4x4 : IEquatable<Matrix4x4>
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static bool Invert(in Impl matrix, out Impl result)
 		{
-			if (false)
+			if (Sse.IsSupported)
 			{
+				return SseImpl(in matrix, out result);
 			}
 			return SoftwareFallback(in matrix, out result);
 			static bool SoftwareFallback(in Impl reference, out Impl reference2)
@@ -866,6 +867,115 @@ public struct Matrix4x4 : IEquatable<Matrix4x4>
 				reference2.W.W = (x * num21 - y * num23 + z * num24) * num12;
 				return true;
 			}
+			static bool SseImpl(in Impl reference, out Impl reference2)
+			{
+				if (!Sse.IsSupported)
+				{
+					ThrowPlatformNotSupportedException();
+				}
+				Vector128<float> left = reference.X.AsVector128();
+				Vector128<float> right = reference.Y.AsVector128();
+				Vector128<float> left2 = reference.Z.AsVector128();
+				Vector128<float> right2 = reference.W.AsVector128();
+				Vector128<float> left3 = Sse.Shuffle(left, right, 68);
+				Vector128<float> left4 = Sse.Shuffle(left, right, 238);
+				Vector128<float> right3 = Sse.Shuffle(left2, right2, 68);
+				Vector128<float> right4 = Sse.Shuffle(left2, right2, 238);
+				left = Sse.Shuffle(left3, right3, 136);
+				right = Sse.Shuffle(left3, right3, 221);
+				left2 = Sse.Shuffle(left4, right4, 136);
+				right2 = Sse.Shuffle(left4, right4, 221);
+				Vector128<float> vector = Vector128.Shuffle(left2, Vector128.Create(0, 0, 1, 1));
+				Vector128<float> vector2 = Vector128.Shuffle(right2, Vector128.Create(2, 3, 2, 3));
+				Vector128<float> vector3 = Vector128.Shuffle(left, Vector128.Create(0, 0, 1, 1));
+				Vector128<float> vector4 = Vector128.Shuffle(right, Vector128.Create(2, 3, 2, 3));
+				Vector128<float> vector5 = Sse.Shuffle(left2, left, 136);
+				Vector128<float> vector6 = Sse.Shuffle(right2, right, 221);
+				Vector128<float> addend = vector * vector2;
+				Vector128<float> addend2 = vector3 * vector4;
+				Vector128<float> addend3 = vector5 * vector6;
+				vector = Vector128.Shuffle(left2, Vector128.Create(2, 3, 2, 3));
+				vector2 = Vector128.Shuffle(right2, Vector128.Create(0, 0, 1, 1));
+				vector3 = Vector128.Shuffle(left, Vector128.Create(2, 3, 2, 3));
+				vector4 = Vector128.Shuffle(right, Vector128.Create(0, 0, 1, 1));
+				vector5 = Sse.Shuffle(left2, left, 221);
+				vector6 = Sse.Shuffle(right2, right, 136);
+				addend = Vector128.MultiplyAddEstimate(-vector, vector2, addend);
+				addend2 = Vector128.MultiplyAddEstimate(-vector3, vector4, addend2);
+				addend3 = Vector128.MultiplyAddEstimate(-vector5, vector6, addend3);
+				vector4 = Sse.Shuffle(addend, addend3, 93);
+				vector = Vector128.Shuffle(right, Vector128.Create(1, 2, 0, 1));
+				vector2 = Sse.Shuffle(vector4, addend, 50);
+				vector3 = Vector128.Shuffle(left, Vector128.Create(2, 0, 1, 0));
+				vector4 = Sse.Shuffle(vector4, addend, 153);
+				Vector128<float> left5 = Sse.Shuffle(addend2, addend3, 253);
+				vector5 = Vector128.Shuffle(right2, Vector128.Create(1, 2, 0, 1));
+				vector6 = Sse.Shuffle(left5, addend2, 50);
+				Vector128<float> vector7 = Vector128.Shuffle(left2, Vector128.Create(2, 0, 1, 0));
+				left5 = Sse.Shuffle(left5, addend2, 153);
+				Vector128<float> addend4 = vector * vector2;
+				Vector128<float> addend5 = vector3 * vector4;
+				Vector128<float> addend6 = vector5 * vector6;
+				Vector128<float> addend7 = vector7 * left5;
+				vector4 = Sse.Shuffle(addend, addend3, 4);
+				vector = Vector128.Shuffle(right, Vector128.Create(2, 3, 1, 2));
+				vector2 = Sse.Shuffle(addend, vector4, 147);
+				vector3 = Vector128.Shuffle(left, Vector128.Create(3, 2, 3, 1));
+				vector4 = Sse.Shuffle(addend, vector4, 38);
+				left5 = Sse.Shuffle(addend2, addend3, 164);
+				vector5 = Vector128.Shuffle(right2, Vector128.Create(2, 3, 1, 2));
+				vector6 = Sse.Shuffle(addend2, left5, 147);
+				vector7 = Vector128.Shuffle(left2, Vector128.Create(3, 2, 3, 1));
+				left5 = Sse.Shuffle(addend2, left5, 38);
+				addend4 = Vector128.MultiplyAddEstimate(-vector, vector2, addend4);
+				addend5 = Vector128.MultiplyAddEstimate(-vector3, vector4, addend5);
+				addend6 = Vector128.MultiplyAddEstimate(-vector5, vector6, addend6);
+				addend7 = Vector128.MultiplyAddEstimate(-vector7, left5, addend7);
+				vector = Vector128.Shuffle(right, Vector128.Create(3, 0, 3, 0));
+				vector2 = Sse.Shuffle(addend, addend3, 74);
+				vector2 = Vector128.Shuffle(vector2, Vector128.Create(0, 3, 2, 0));
+				vector3 = Vector128.Shuffle(left, Vector128.Create(1, 3, 0, 2));
+				vector4 = Sse.Shuffle(addend, addend3, 76);
+				vector4 = Vector128.Shuffle(vector4, Vector128.Create(3, 0, 1, 2));
+				vector5 = Vector128.Shuffle(right2, Vector128.Create(3, 0, 3, 0));
+				vector6 = Sse.Shuffle(addend2, addend3, 234);
+				vector6 = Vector128.Shuffle(vector6, Vector128.Create(0, 3, 2, 0));
+				vector7 = Vector128.Shuffle(left2, Vector128.Create(1, 3, 0, 2));
+				left5 = Sse.Shuffle(addend2, addend3, 236);
+				left5 = Vector128.Shuffle(left5, Vector128.Create(3, 0, 1, 2));
+				vector *= vector2;
+				vector3 *= vector4;
+				vector5 *= vector6;
+				vector7 *= left5;
+				Vector128<float> right5 = addend4 - vector;
+				addend4 += vector;
+				Vector128<float> right6 = addend5 + vector3;
+				addend5 -= vector3;
+				Vector128<float> right7 = addend6 - vector5;
+				addend6 += vector5;
+				Vector128<float> right8 = addend7 + vector7;
+				addend7 -= vector7;
+				addend4 = Sse.Shuffle(addend4, right5, 216);
+				addend5 = Sse.Shuffle(addend5, right6, 216);
+				addend6 = Sse.Shuffle(addend6, right7, 216);
+				addend7 = Sse.Shuffle(addend7, right8, 216);
+				addend4 = Vector128.Shuffle(addend4, Vector128.Create(0, 2, 1, 3));
+				addend5 = Vector128.Shuffle(addend5, Vector128.Create(0, 2, 1, 3));
+				addend6 = Vector128.Shuffle(addend6, Vector128.Create(0, 2, 1, 3));
+				addend7 = Vector128.Shuffle(addend7, Vector128.Create(0, 2, 1, 3));
+				float num = Vector4.Dot(addend4.AsVector4(), left.AsVector4());
+				if (float.Abs(num) < float.Epsilon)
+				{
+					reference2.W = (reference2.Z = (reference2.Y = (reference2.X = Vector4.Create(float.NaN))));
+					return false;
+				}
+				Vector128<float> vector8 = Vector128<float>.One / num;
+				reference2.X = (addend4 * vector8).AsVector4();
+				reference2.Y = (addend5 * vector8).AsVector4();
+				reference2.Z = (addend6 * vector8).AsVector4();
+				reference2.W = (addend7 * vector8).AsVector4();
+				return true;
+			}
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -914,27 +1024,27 @@ public struct Matrix4x4 : IEquatable<Matrix4x4>
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Impl Transpose(in Impl matrix)
 		{
+			if (false)
+			{
+			}
 			Unsafe.SkipInit(out Impl result);
-			if (AdvSimd.Arm64.IsSupported)
+			if (Sse.IsSupported)
 			{
 				Vector128<float> left = matrix.X.AsVector128();
 				Vector128<float> left2 = matrix.Y.AsVector128();
 				Vector128<float> right = matrix.Z.AsVector128();
 				Vector128<float> right2 = matrix.W.AsVector128();
-				Vector128<float> left3 = AdvSimd.Arm64.ZipLow(left, right);
-				Vector128<float> right3 = AdvSimd.Arm64.ZipLow(left2, right2);
-				Vector128<float> left4 = AdvSimd.Arm64.ZipHigh(left, right);
-				Vector128<float> right4 = AdvSimd.Arm64.ZipHigh(left2, right2);
-				result.X = AdvSimd.Arm64.ZipLow(left3, right3).AsVector4();
-				result.Y = AdvSimd.Arm64.ZipHigh(left3, right3).AsVector4();
-				result.Z = AdvSimd.Arm64.ZipLow(left4, right4).AsVector4();
-				result.W = AdvSimd.Arm64.ZipHigh(left4, right4).AsVector4();
+				Vector128<float> left3 = Sse.UnpackLow(left, right);
+				Vector128<float> right3 = Sse.UnpackLow(left2, right2);
+				Vector128<float> left4 = Sse.UnpackHigh(left, right);
+				Vector128<float> right4 = Sse.UnpackHigh(left2, right2);
+				result.X = Sse.UnpackLow(left3, right3).AsVector4();
+				result.Y = Sse.UnpackHigh(left3, right3).AsVector4();
+				result.Z = Sse.UnpackLow(left4, right4).AsVector4();
+				result.W = Sse.UnpackHigh(left4, right4).AsVector4();
 			}
 			else
 			{
-				if (false)
-				{
-				}
 				result.X = Vector4.Create(matrix.X.X, matrix.Y.X, matrix.Z.X, matrix.W.X);
 				result.Y = Vector4.Create(matrix.X.Y, matrix.Y.Y, matrix.Z.Y, matrix.W.Y);
 				result.Z = Vector4.Create(matrix.X.Z, matrix.Y.Z, matrix.Z.Z, matrix.W.Z);
@@ -1000,6 +1110,11 @@ public struct Matrix4x4 : IEquatable<Matrix4x4>
 		readonly bool IEquatable<Impl>.Equals(Impl other)
 		{
 			return Equals(in other);
+		}
+
+		private static void ThrowPlatformNotSupportedException()
+		{
+			throw new PlatformNotSupportedException();
 		}
 	}
 

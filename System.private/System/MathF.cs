@@ -1,7 +1,6 @@
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Runtime.Intrinsics;
-using System.Runtime.Intrinsics.Arm;
 
 namespace System;
 
@@ -317,9 +316,8 @@ public static class MathF
 		switch (mode)
 		{
 		case MidpointRounding.AwayFromZero:
-			if (AdvSimd.IsSupported)
+			if (false)
 			{
-				return AdvSimd.RoundAwayFromZeroScalar(Vector64.CreateScalarUnsafe(x)).ToScalar();
 			}
 			return Truncate(x + CopySign(0.49999997f, x));
 		case MidpointRounding.ToEven:

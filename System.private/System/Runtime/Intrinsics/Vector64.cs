@@ -15,7 +15,7 @@ public static class Vector64
 		[Intrinsic]
 		get
 		{
-			return IsHardwareAccelerated;
+			return false;
 		}
 	}
 
@@ -364,9 +364,8 @@ public static class Vector64
 		{
 			return value;
 		}
-		if (IsHardwareAccelerated)
+		if (false)
 		{
-			return VectorMath.CopySign<Vector64<T>, T>(value, sign);
 		}
 		Unsafe.SkipInit<Vector64<T>>(out var value2);
 		for (int i = 0; i < Vector64<T>.Count; i++)
@@ -425,9 +424,8 @@ public static class Vector64
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector64<double> Cos(Vector64<double> vector)
 	{
-		if (IsHardwareAccelerated)
+		if (false)
 		{
-			return VectorMath.CosDouble<Vector64<double>, Vector64<long>>(vector);
 		}
 		return Vector64.Cos<double>(vector);
 	}
@@ -435,13 +433,8 @@ public static class Vector64
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector64<float> Cos(Vector64<float> vector)
 	{
-		if (IsHardwareAccelerated)
+		if (false)
 		{
-			if (Vector128.IsHardwareAccelerated)
-			{
-				return VectorMath.CosSingle<Vector64<float>, Vector64<int>, Vector128<double>, Vector128<long>>(vector);
-			}
-			return VectorMath.CosSingle<Vector64<float>, Vector64<int>, Vector64<double>, Vector64<long>>(vector);
 		}
 		return Vector64.Cos<float>(vector);
 	}
@@ -849,9 +842,8 @@ public static class Vector64
 	[Intrinsic]
 	public static Vector64<double> DegreesToRadians(Vector64<double> degrees)
 	{
-		if (IsHardwareAccelerated)
+		if (false)
 		{
-			return VectorMath.DegreesToRadians<Vector64<double>, double>(degrees);
 		}
 		return Vector64.DegreesToRadians<double>(degrees);
 	}
@@ -860,9 +852,8 @@ public static class Vector64
 	[Intrinsic]
 	public static Vector64<float> DegreesToRadians(Vector64<float> degrees)
 	{
-		if (IsHardwareAccelerated)
+		if (false)
 		{
-			return VectorMath.DegreesToRadians<Vector64<float>, float>(degrees);
 		}
 		return Vector64.DegreesToRadians<float>(degrees);
 	}
@@ -932,9 +923,8 @@ public static class Vector64
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector64<double> Exp(Vector64<double> vector)
 	{
-		if (IsHardwareAccelerated)
+		if (false)
 		{
-			return VectorMath.ExpDouble<Vector64<double>, Vector64<ulong>>(vector);
 		}
 		return Vector64.Exp<double>(vector);
 	}
@@ -942,13 +932,8 @@ public static class Vector64
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector64<float> Exp(Vector64<float> vector)
 	{
-		if (IsHardwareAccelerated)
+		if (false)
 		{
-			if (Vector128.IsHardwareAccelerated)
-			{
-				return VectorMath.ExpSingle<Vector64<float>, Vector64<uint>, Vector128<double>, Vector128<ulong>>(vector);
-			}
-			return VectorMath.ExpSingle<Vector64<float>, Vector64<uint>, Vector64<double>, Vector64<ulong>>(vector);
 		}
 		return Vector64.Exp<float>(vector);
 	}
@@ -1129,9 +1114,8 @@ public static class Vector64
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector64<double> Hypot(Vector64<double> x, Vector64<double> y)
 	{
-		if (IsHardwareAccelerated)
+		if (false)
 		{
-			return VectorMath.HypotDouble<Vector64<double>, Vector64<ulong>>(x, y);
 		}
 		return Vector64.Hypot<double>(x, y);
 	}
@@ -1139,13 +1123,8 @@ public static class Vector64
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector64<float> Hypot(Vector64<float> x, Vector64<float> y)
 	{
-		if (IsHardwareAccelerated)
+		if (false)
 		{
-			if (Vector128.IsHardwareAccelerated)
-			{
-				return VectorMath.HypotSingle<Vector64<float>, Vector128<double>>(x, y);
-			}
-			return VectorMath.HypotSingle<Vector64<float>, Vector64<double>>(x, y);
 		}
 		return Vector64.Hypot<float>(x, y);
 	}
@@ -1236,9 +1215,8 @@ public static class Vector64
 	[Intrinsic]
 	public static Vector64<double> Lerp(Vector64<double> x, Vector64<double> y, Vector64<double> amount)
 	{
-		if (IsHardwareAccelerated)
+		if (false)
 		{
-			return VectorMath.Lerp<Vector64<double>, double>(x, y, amount);
 		}
 		return Vector64.Lerp<double>(x, y, amount);
 	}
@@ -1247,9 +1225,8 @@ public static class Vector64
 	[Intrinsic]
 	public static Vector64<float> Lerp(Vector64<float> x, Vector64<float> y, Vector64<float> amount)
 	{
-		if (IsHardwareAccelerated)
+		if (false)
 		{
-			return VectorMath.Lerp<Vector64<float>, float>(x, y, amount);
 		}
 		return Vector64.Lerp<float>(x, y, amount);
 	}
@@ -1394,9 +1371,8 @@ public static class Vector64
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector64<double> Log(Vector64<double> vector)
 	{
-		if (IsHardwareAccelerated)
+		if (false)
 		{
-			return VectorMath.LogDouble<Vector64<double>, Vector64<long>, Vector64<ulong>>(vector);
 		}
 		return Vector64.Log<double>(vector);
 	}
@@ -1404,9 +1380,8 @@ public static class Vector64
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector64<float> Log(Vector64<float> vector)
 	{
-		if (IsHardwareAccelerated)
+		if (false)
 		{
-			return VectorMath.LogSingle<Vector64<float>, Vector64<int>, Vector64<uint>>(vector);
 		}
 		return Vector64.Log<float>(vector);
 	}
@@ -1425,9 +1400,8 @@ public static class Vector64
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector64<double> Log2(Vector64<double> vector)
 	{
-		if (IsHardwareAccelerated)
+		if (false)
 		{
-			return VectorMath.Log2Double<Vector64<double>, Vector64<long>, Vector64<ulong>>(vector);
 		}
 		return Vector64.Log2<double>(vector);
 	}
@@ -1435,9 +1409,8 @@ public static class Vector64
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector64<float> Log2(Vector64<float> vector)
 	{
-		if (IsHardwareAccelerated)
+		if (false)
 		{
-			return VectorMath.Log2Single<Vector64<float>, Vector64<int>, Vector64<uint>>(vector);
 		}
 		return Vector64.Log2<float>(vector);
 	}
@@ -1446,9 +1419,8 @@ public static class Vector64
 	[Intrinsic]
 	public static Vector64<T> Max<T>(Vector64<T> left, Vector64<T> right)
 	{
-		if (IsHardwareAccelerated)
+		if (false)
 		{
-			return VectorMath.Max<Vector64<T>, T>(left, right);
 		}
 		Unsafe.SkipInit<Vector64<T>>(out var value);
 		for (int i = 0; i < Vector64<T>.Count; i++)
@@ -1463,9 +1435,8 @@ public static class Vector64
 	[Intrinsic]
 	public static Vector64<T> MaxMagnitude<T>(Vector64<T> left, Vector64<T> right)
 	{
-		if (IsHardwareAccelerated)
+		if (false)
 		{
-			return VectorMath.MaxMagnitude<Vector64<T>, T>(left, right);
 		}
 		Unsafe.SkipInit<Vector64<T>>(out var value);
 		for (int i = 0; i < Vector64<T>.Count; i++)
@@ -1480,9 +1451,8 @@ public static class Vector64
 	[Intrinsic]
 	public static Vector64<T> MaxMagnitudeNumber<T>(Vector64<T> left, Vector64<T> right)
 	{
-		if (IsHardwareAccelerated)
+		if (false)
 		{
-			return VectorMath.MaxMagnitudeNumber<Vector64<T>, T>(left, right);
 		}
 		Unsafe.SkipInit<Vector64<T>>(out var value);
 		for (int i = 0; i < Vector64<T>.Count; i++)
@@ -1497,9 +1467,8 @@ public static class Vector64
 	[Intrinsic]
 	public static Vector64<T> MaxNative<T>(Vector64<T> left, Vector64<T> right)
 	{
-		if (IsHardwareAccelerated)
+		if (false)
 		{
-			return ConditionalSelect(GreaterThan(left, right), left, right);
 		}
 		Unsafe.SkipInit<Vector64<T>>(out var value);
 		for (int i = 0; i < Vector64<T>.Count; i++)
@@ -1514,9 +1483,8 @@ public static class Vector64
 	[Intrinsic]
 	public static Vector64<T> MaxNumber<T>(Vector64<T> left, Vector64<T> right)
 	{
-		if (IsHardwareAccelerated)
+		if (false)
 		{
-			return VectorMath.MaxNumber<Vector64<T>, T>(left, right);
 		}
 		Unsafe.SkipInit<Vector64<T>>(out var value);
 		for (int i = 0; i < Vector64<T>.Count; i++)
@@ -1531,9 +1499,8 @@ public static class Vector64
 	[Intrinsic]
 	public static Vector64<T> Min<T>(Vector64<T> left, Vector64<T> right)
 	{
-		if (IsHardwareAccelerated)
+		if (false)
 		{
-			return VectorMath.Min<Vector64<T>, T>(left, right);
 		}
 		Unsafe.SkipInit<Vector64<T>>(out var value);
 		for (int i = 0; i < Vector64<T>.Count; i++)
@@ -1548,9 +1515,8 @@ public static class Vector64
 	[Intrinsic]
 	public static Vector64<T> MinMagnitude<T>(Vector64<T> left, Vector64<T> right)
 	{
-		if (IsHardwareAccelerated)
+		if (false)
 		{
-			return VectorMath.MinMagnitude<Vector64<T>, T>(left, right);
 		}
 		Unsafe.SkipInit<Vector64<T>>(out var value);
 		for (int i = 0; i < Vector64<T>.Count; i++)
@@ -1565,9 +1531,8 @@ public static class Vector64
 	[Intrinsic]
 	public static Vector64<T> MinMagnitudeNumber<T>(Vector64<T> left, Vector64<T> right)
 	{
-		if (IsHardwareAccelerated)
+		if (false)
 		{
-			return VectorMath.MinMagnitudeNumber<Vector64<T>, T>(left, right);
 		}
 		Unsafe.SkipInit<Vector64<T>>(out var value);
 		for (int i = 0; i < Vector64<T>.Count; i++)
@@ -1582,9 +1547,8 @@ public static class Vector64
 	[Intrinsic]
 	public static Vector64<T> MinNative<T>(Vector64<T> left, Vector64<T> right)
 	{
-		if (IsHardwareAccelerated)
+		if (false)
 		{
-			return ConditionalSelect(LessThan(left, right), left, right);
 		}
 		Unsafe.SkipInit<Vector64<T>>(out var value);
 		for (int i = 0; i < Vector64<T>.Count; i++)
@@ -1599,9 +1563,8 @@ public static class Vector64
 	[Intrinsic]
 	public static Vector64<T> MinNumber<T>(Vector64<T> left, Vector64<T> right)
 	{
-		if (IsHardwareAccelerated)
+		if (false)
 		{
-			return VectorMath.MinNumber<Vector64<T>, T>(left, right);
 		}
 		Unsafe.SkipInit<Vector64<T>>(out var value);
 		for (int i = 0; i < Vector64<T>.Count; i++)
@@ -1826,9 +1789,8 @@ public static class Vector64
 	[Intrinsic]
 	public static Vector64<double> RadiansToDegrees(Vector64<double> radians)
 	{
-		if (IsHardwareAccelerated)
+		if (false)
 		{
-			return VectorMath.RadiansToDegrees<Vector64<double>, double>(radians);
 		}
 		return Vector64.RadiansToDegrees<double>(radians);
 	}
@@ -1837,9 +1799,8 @@ public static class Vector64
 	[Intrinsic]
 	public static Vector64<float> RadiansToDegrees(Vector64<float> radians)
 	{
-		if (IsHardwareAccelerated)
+		if (false)
 		{
-			return VectorMath.RadiansToDegrees<Vector64<float>, float>(radians);
 		}
 		return Vector64.RadiansToDegrees<float>(radians);
 	}
@@ -2182,9 +2143,8 @@ public static class Vector64
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector64<double> Sin(Vector64<double> vector)
 	{
-		if (IsHardwareAccelerated)
+		if (false)
 		{
-			return VectorMath.SinDouble<Vector64<double>, Vector64<long>>(vector);
 		}
 		return Vector64.Sin<double>(vector);
 	}
@@ -2192,13 +2152,8 @@ public static class Vector64
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector64<float> Sin(Vector64<float> vector)
 	{
-		if (IsHardwareAccelerated)
+		if (false)
 		{
-			if (Vector128.IsHardwareAccelerated)
-			{
-				return VectorMath.SinSingle<Vector64<float>, Vector64<int>, Vector128<double>, Vector128<long>>(vector);
-			}
-			return VectorMath.SinSingle<Vector64<float>, Vector64<int>, Vector64<double>, Vector64<long>>(vector);
 		}
 		return Vector64.Sin<float>(vector);
 	}
@@ -2219,9 +2174,8 @@ public static class Vector64
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static (Vector64<double> Sin, Vector64<double> Cos) SinCos(Vector64<double> vector)
 	{
-		if (IsHardwareAccelerated)
+		if (false)
 		{
-			return VectorMath.SinCosDouble<Vector64<double>, Vector64<long>>(vector);
 		}
 		return Vector64.SinCos<double>(vector);
 	}
@@ -2229,13 +2183,8 @@ public static class Vector64
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static (Vector64<float> Sin, Vector64<float> Cos) SinCos(Vector64<float> vector)
 	{
-		if (IsHardwareAccelerated)
+		if (false)
 		{
-			if (Vector128.IsHardwareAccelerated)
-			{
-				return VectorMath.SinCosSingle<Vector64<float>, Vector64<int>, Vector128<double>, Vector128<long>>(vector);
-			}
-			return VectorMath.SinCosSingle<Vector64<float>, Vector64<int>, Vector64<double>, Vector64<long>>(vector);
 		}
 		return Vector64.SinCos<float>(vector);
 	}
@@ -2742,7 +2691,7 @@ public readonly struct Vector64<T> : ISimdVector<Vector64<T>, T>, IAdditionOpera
 
 	static int ISimdVector<Vector64<T>, T>.Alignment => 8;
 
-	static bool ISimdVector<Vector64<T>, T>.IsHardwareAccelerated => Vector64.IsHardwareAccelerated;
+	static bool ISimdVector<Vector64<T>, T>.IsHardwareAccelerated => false;
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	[Intrinsic]
@@ -2961,13 +2910,8 @@ public readonly struct Vector64<T> : ISimdVector<Vector64<T>, T>, IAdditionOpera
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public bool Equals(Vector64<T> other)
 	{
-		if (Vector64.IsHardwareAccelerated)
+		if (false)
 		{
-			if (typeof(T) == typeof(double) || typeof(T) == typeof(float))
-			{
-				return (Vector64.Equals(this, other) | ~(Vector64.Equals(this, this) | Vector64.Equals(other, other))).AsInt32() == Vector64<int>.AllBitsSet;
-			}
-			return this == other;
 		}
 		return SoftwareFallback(this, other);
 		static bool SoftwareFallback(in Vector64<T> self, Vector64<T> vector)

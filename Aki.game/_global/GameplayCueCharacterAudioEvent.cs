@@ -88,18 +88,18 @@ public class GameplayCueCharacterAudioEvent : GameplayCueBase
 		{
 			return false;
 		}
-		WorldEntity? entity = EntityHandle.Entity;
-		CharacterAudioComponent characterAudioComponent = ((entity != null) ? ((Entity)entity).GetComponent<CharacterAudioComponent>() : null);
-		if (characterAudioComponent == null)
-		{
-			return false;
-		}
 		if (IsForbidTeammate)
 		{
 			AudioSystem.Instance.PostEvent(text);
 		}
 		else
 		{
+			WorldEntity? entity = EntityHandle.Entity;
+			CharacterAudioComponent characterAudioComponent = ((entity != null) ? ((Entity)entity).GetComponent<CharacterAudioComponent>() : null);
+			if (characterAudioComponent == null)
+			{
+				return false;
+			}
 			AudioSystem.Instance.PostEvent(text, characterAudioComponent.GetAkComponent(), (Nullable)null);
 		}
 		return true;

@@ -22,7 +22,7 @@ using System.Runtime.Versioning;
 [assembly: AssemblyProduct("Microsoft® .NET")]
 [assembly: AssemblyTitle("System.Console")]
 [assembly: AssemblyMetadata("RepositoryUrl", "https://github.com/dotnet/runtime")]
-[assembly: SupportedOSPlatform("android")]
+[assembly: SupportedOSPlatform("Windows")]
 [assembly: AssemblyVersion("9.0.0.0")]
 [module: NullablePublicOnly(false)]
 [module: SkipLocalsInit]

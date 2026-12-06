@@ -1,437 +1,183 @@
 using System;
 using System.CodeDom.Compiler;
 using System.IO;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.Marshalling;
 using Microsoft.Win32.SafeHandles;
 
 internal static class Interop
 {
-	internal enum Error
+	internal static class Kernel32
 	{
-		SUCCESS = 0,
-		E2BIG = 65537,
-		EACCES = 65538,
-		EADDRINUSE = 65539,
-		EADDRNOTAVAIL = 65540,
-		EAFNOSUPPORT = 65541,
-		EAGAIN = 65542,
-		EALREADY = 65543,
-		EBADF = 65544,
-		EBADMSG = 65545,
-		EBUSY = 65546,
-		ECANCELED = 65547,
-		ECHILD = 65548,
-		ECONNABORTED = 65549,
-		ECONNREFUSED = 65550,
-		ECONNRESET = 65551,
-		EDEADLK = 65552,
-		EDESTADDRREQ = 65553,
-		EDOM = 65554,
-		EDQUOT = 65555,
-		EEXIST = 65556,
-		EFAULT = 65557,
-		EFBIG = 65558,
-		EHOSTUNREACH = 65559,
-		EIDRM = 65560,
-		EILSEQ = 65561,
-		EINPROGRESS = 65562,
-		EINTR = 65563,
-		EINVAL = 65564,
-		EIO = 65565,
-		EISCONN = 65566,
-		EISDIR = 65567,
-		ELOOP = 65568,
-		EMFILE = 65569,
-		EMLINK = 65570,
-		EMSGSIZE = 65571,
-		EMULTIHOP = 65572,
-		ENAMETOOLONG = 65573,
-		ENETDOWN = 65574,
-		ENETRESET = 65575,
-		ENETUNREACH = 65576,
-		ENFILE = 65577,
-		ENOBUFS = 65578,
-		ENODEV = 65580,
-		ENOENT = 65581,
-		ENOEXEC = 65582,
-		ENOLCK = 65583,
-		ENOLINK = 65584,
-		ENOMEM = 65585,
-		ENOMSG = 65586,
-		ENOPROTOOPT = 65587,
-		ENOSPC = 65588,
-		ENOSYS = 65591,
-		ENOTCONN = 65592,
-		ENOTDIR = 65593,
-		ENOTEMPTY = 65594,
-		ENOTRECOVERABLE = 65595,
-		ENOTSOCK = 65596,
-		ENOTSUP = 65597,
-		ENOTTY = 65598,
-		ENXIO = 65599,
-		EOVERFLOW = 65600,
-		EOWNERDEAD = 65601,
-		EPERM = 65602,
-		EPIPE = 65603,
-		EPROTO = 65604,
-		EPROTONOSUPPORT = 65605,
-		EPROTOTYPE = 65606,
-		ERANGE = 65607,
-		EROFS = 65608,
-		ESPIPE = 65609,
-		ESRCH = 65610,
-		ESTALE = 65611,
-		ETIMEDOUT = 65613,
-		ETXTBSY = 65614,
-		EXDEV = 65615,
-		ESOCKTNOSUPPORT = 65630,
-		EPFNOSUPPORT = 65632,
-		ESHUTDOWN = 65644,
-		EHOSTDOWN = 65648,
-		ENODATA = 65649,
-		EHOSTNOTFOUND = 131073,
-		ESOCKETERROR = 131074,
-		EOPNOTSUPP = ENOTSUP,
-		EWOULDBLOCK = EAGAIN
-	}
-
-	internal struct ErrorInfo
-	{
-		private readonly Error _error;
-
-		private int _rawErrno;
-
-		internal Error Error => _error;
-
-		internal int RawErrno
+		internal struct SECURITY_ATTRIBUTES
 		{
-			get
-			{
-				if (_rawErrno != -1)
-				{
-					return _rawErrno;
-				}
-				return _rawErrno = Sys.ConvertErrorPalToPlatform(_error);
-			}
+			internal uint nLength;
+
+			internal unsafe void* lpSecurityDescriptor;
+
+			internal BOOL bInheritHandle;
 		}
 
-		internal ErrorInfo(int errno)
+		internal struct SYSTEM_INFO
 		{
-			_error = Sys.ConvertErrorPlatformToPal(errno);
-			_rawErrno = errno;
+			internal ushort wProcessorArchitecture;
+
+			internal ushort wReserved;
+
+			internal int dwPageSize;
+
+			internal nint lpMinimumApplicationAddress;
+
+			internal nint lpMaximumApplicationAddress;
+
+			internal nint dwActiveProcessorMask;
+
+			internal int dwNumberOfProcessors;
+
+			internal int dwProcessorType;
+
+			internal int dwAllocationGranularity;
+
+			internal short wProcessorLevel;
+
+			internal short wProcessorRevision;
 		}
 
-		internal string GetErrorMessage()
+		internal struct MEMORY_BASIC_INFORMATION
 		{
-			return Sys.StrError(RawErrno);
+			internal unsafe void* BaseAddress;
+
+			internal unsafe void* AllocationBase;
+
+			internal uint AllocationProtect;
+
+			internal nuint RegionSize;
+
+			internal uint State;
+
+			internal uint Protect;
+
+			internal uint Type;
 		}
 
-		public override string ToString()
+		internal struct MEMORYSTATUSEX
 		{
-			return $"RawErrno: {RawErrno} Error: {Error} GetErrorMessage: {GetErrorMessage()}";
-		}
-	}
+			internal uint dwLength;
 
-	internal static class Sys
-	{
-		internal static class Fcntl
-		{
-			[LibraryImport("libSystem.Native", EntryPoint = "SystemNative_FcntlSetFD", SetLastError = true)]
-			[GeneratedCode("Microsoft.Interop.LibraryImportGenerator", "42.42.42.42")]
-			internal static int SetFD(SafeHandle fd, int flags)
-			{
-				int result = 0;
-				SafeHandleMarshaller<SafeHandle>.ManagedToUnmanagedIn managedToUnmanagedIn = default;
-				int lastSystemError;
-				try
-				{
-					managedToUnmanagedIn.FromManaged(fd);
-					nint _fd_native = managedToUnmanagedIn.ToUnmanaged();
-					Marshal.SetLastSystemError(0);
-					result = __PInvoke(_fd_native, flags);
-					lastSystemError = Marshal.GetLastSystemError();
-				}
-				finally
-				{
-					managedToUnmanagedIn.Free();
-				}
-				Marshal.SetLastPInvokeError(lastSystemError);
-				return result;
-				[DllImport("libSystem.Native", EntryPoint = "SystemNative_FcntlSetFD", ExactSpelling = true)]
-				static extern int __PInvoke(nint __fd_native, int __flags_native);
-			}
+			internal uint dwMemoryLoad;
+
+			internal ulong ullTotalPhys;
+
+			internal ulong ullAvailPhys;
+
+			internal ulong ullTotalPageFile;
+
+			internal ulong ullAvailPageFile;
+
+			internal ulong ullTotalVirtual;
+
+			internal ulong ullAvailVirtual;
+
+			internal ulong ullAvailExtendedVirtual;
 		}
 
-		[Flags]
-		internal enum MemoryMappedProtections
-		{
-			PROT_NONE = 0,
-			PROT_READ = 1,
-			PROT_WRITE = 2,
-			PROT_EXEC = 4
-		}
-
-		[Flags]
-		internal enum MemoryMappedFlags
-		{
-			MAP_SHARED = 1,
-			MAP_PRIVATE = 2,
-			MAP_ANONYMOUS = 0x10
-		}
-
-		[Flags]
-		internal enum MemoryMappedSyncFlags
-		{
-			MS_ASYNC = 1,
-			MS_SYNC = 2,
-			MS_INVALIDATE = 0x10
-		}
-
-		[Flags]
-		internal enum OpenFlags
-		{
-			O_RDONLY = 0,
-			O_WRONLY = 1,
-			O_RDWR = 2,
-			O_CLOEXEC = 0x10,
-			O_CREAT = 0x20,
-			O_EXCL = 0x40,
-			O_TRUNC = 0x80,
-			O_SYNC = 0x100,
-			O_NOFOLLOW = 0x200
-		}
-
-		internal struct FileStatus
-		{
-			internal FileStatusFlags Flags;
-
-			internal int Mode;
-
-			internal uint Uid;
-
-			internal uint Gid;
-
-			internal long Size;
-
-			internal long ATime;
-
-			internal long ATimeNsec;
-
-			internal long MTime;
-
-			internal long MTimeNsec;
-
-			internal long CTime;
-
-			internal long CTimeNsec;
-
-			internal long BirthTime;
-
-			internal long BirthTimeNsec;
-
-			internal long Dev;
-
-			internal long RDev;
-
-			internal long Ino;
-
-			internal uint UserFlags;
-		}
-
-		[Flags]
-		internal enum FileStatusFlags
-		{
-			None = 0,
-			HasBirthTime = 1
-		}
-
-		internal enum SysConfName
-		{
-			_SC_CLK_TCK = 1,
-			_SC_PAGESIZE
-		}
-
-		internal enum MemoryAdvice
-		{
-			MADV_DONTFORK = 1
-		}
-
-		internal static ErrorInfo GetLastErrorInfo()
-		{
-			return new ErrorInfo(Marshal.GetLastPInvokeError());
-		}
-
-		internal unsafe static string StrError(int platformErrno)
-		{
-			byte* ptr = stackalloc byte[1024];
-			byte* ptr2 = StrErrorR(platformErrno, ptr, 1024);
-			if (ptr2 == null)
-			{
-				ptr2 = ptr;
-			}
-			return Marshal.PtrToStringUTF8((nint)ptr2);
-		}
-
-		[DllImport("libSystem.Native", EntryPoint = "SystemNative_ConvertErrorPlatformToPal", ExactSpelling = true)]
-		[LibraryImport("libSystem.Native", EntryPoint = "SystemNative_ConvertErrorPlatformToPal")]
-		[SuppressGCTransition]
-		internal static extern Error ConvertErrorPlatformToPal(int platformErrno);
-
-		[DllImport("libSystem.Native", EntryPoint = "SystemNative_ConvertErrorPalToPlatform", ExactSpelling = true)]
-		[LibraryImport("libSystem.Native", EntryPoint = "SystemNative_ConvertErrorPalToPlatform")]
-		[SuppressGCTransition]
-		internal static extern int ConvertErrorPalToPlatform(Error error);
-
-		[DllImport("libSystem.Native", EntryPoint = "SystemNative_StrErrorR", ExactSpelling = true)]
-		[LibraryImport("libSystem.Native", EntryPoint = "SystemNative_StrErrorR")]
-		private unsafe static extern byte* StrErrorR(int platformErrno, byte* buffer, int bufferSize);
-
-		[LibraryImport("libSystem.Native", EntryPoint = "SystemNative_MMap", SetLastError = true)]
+		[LibraryImport("kernel32.dll", EntryPoint = "CreateFileMappingW", SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
 		[GeneratedCode("Microsoft.Interop.LibraryImportGenerator", "42.42.42.42")]
-		internal static nint MMap(nint addr, ulong len, MemoryMappedProtections prot, MemoryMappedFlags flags, SafeFileHandle fd, long offset)
-		{
-			nint num = 0;
-			nint result = 0;
-			SafeHandleMarshaller<SafeFileHandle>.ManagedToUnmanagedIn managedToUnmanagedIn = default;
-			int lastSystemError;
-			try
-			{
-				managedToUnmanagedIn.FromManaged(fd);
-				num = managedToUnmanagedIn.ToUnmanaged();
-				Marshal.SetLastSystemError(0);
-				result = __PInvoke(addr, len, prot, flags, num, offset);
-				lastSystemError = Marshal.GetLastSystemError();
-			}
-			finally
-			{
-				managedToUnmanagedIn.Free();
-			}
-			Marshal.SetLastPInvokeError(lastSystemError);
-			return result;
-			[DllImport("libSystem.Native", EntryPoint = "SystemNative_MMap", ExactSpelling = true)]
-			static extern nint __PInvoke(nint __addr_native, ulong __len_native, MemoryMappedProtections __prot_native, MemoryMappedFlags __flags_native, nint __fd_native, long __offset_native);
-		}
-
-		[LibraryImport("libSystem.Native", EntryPoint = "SystemNative_MUnmap", SetLastError = true)]
-		[GeneratedCode("Microsoft.Interop.LibraryImportGenerator", "42.42.42.42")]
-		internal static int MUnmap(nint addr, ulong len)
-		{
-			Marshal.SetLastSystemError(0);
-			int result = __PInvoke(addr, len);
-			Marshal.SetLastPInvokeError(Marshal.GetLastSystemError());
-			return result;
-			[DllImport("libSystem.Native", EntryPoint = "SystemNative_MUnmap", ExactSpelling = true)]
-			static extern int __PInvoke(nint __addr_native, ulong __len_native);
-		}
-
-		[LibraryImport("libSystem.Native", EntryPoint = "SystemNative_MSync", SetLastError = true)]
-		[GeneratedCode("Microsoft.Interop.LibraryImportGenerator", "42.42.42.42")]
-		internal static int MSync(nint addr, ulong len, MemoryMappedSyncFlags flags)
-		{
-			Marshal.SetLastSystemError(0);
-			int result = __PInvoke(addr, len, flags);
-			Marshal.SetLastPInvokeError(Marshal.GetLastSystemError());
-			return result;
-			[DllImport("libSystem.Native", EntryPoint = "SystemNative_MSync", ExactSpelling = true)]
-			static extern int __PInvoke(nint __addr_native, ulong __len_native, MemoryMappedSyncFlags __flags_native);
-		}
-
-		[LibraryImport("libSystem.Native", EntryPoint = "SystemNative_FStat", SetLastError = true)]
-		[GeneratedCode("Microsoft.Interop.LibraryImportGenerator", "42.42.42.42")]
-		internal unsafe static int FStat(SafeHandle fd, out FileStatus output)
-		{
-			output = default;
-			int result = 0;
-			SafeHandleMarshaller<SafeHandle>.ManagedToUnmanagedIn managedToUnmanagedIn = default;
-			int lastSystemError;
-			try
-			{
-				managedToUnmanagedIn.FromManaged(fd);
-				fixed (FileStatus* _output_native = &output)
-				{
-					nint _fd_native = managedToUnmanagedIn.ToUnmanaged();
-					Marshal.SetLastSystemError(0);
-					result = __PInvoke(_fd_native, _output_native);
-					lastSystemError = Marshal.GetLastSystemError();
-				}
-			}
-			finally
-			{
-				managedToUnmanagedIn.Free();
-			}
-			Marshal.SetLastPInvokeError(lastSystemError);
-			return result;
-			[DllImport("libSystem.Native", EntryPoint = "SystemNative_FStat", ExactSpelling = true)]
-			unsafe static extern int __PInvoke(nint __fd_native, FileStatus* __output_native);
-		}
-
-		[LibraryImport("libSystem.Native", EntryPoint = "SystemNative_SysConf", SetLastError = true)]
-		[GeneratedCode("Microsoft.Interop.LibraryImportGenerator", "42.42.42.42")]
-		internal static long SysConf(SysConfName name)
-		{
-			Marshal.SetLastSystemError(0);
-			long result = __PInvoke(name);
-			Marshal.SetLastPInvokeError(Marshal.GetLastSystemError());
-			return result;
-			[DllImport("libSystem.Native", EntryPoint = "SystemNative_SysConf", ExactSpelling = true)]
-			static extern long __PInvoke(SysConfName __name_native);
-		}
-
-		[LibraryImport("libSystem.Native", EntryPoint = "SystemNative_FTruncate", SetLastError = true)]
-		[GeneratedCode("Microsoft.Interop.LibraryImportGenerator", "42.42.42.42")]
-		internal static int FTruncate(SafeFileHandle fd, long length)
-		{
-			int result = 0;
-			SafeHandleMarshaller<SafeFileHandle>.ManagedToUnmanagedIn managedToUnmanagedIn = default;
-			int lastSystemError;
-			try
-			{
-				managedToUnmanagedIn.FromManaged(fd);
-				nint _fd_native = managedToUnmanagedIn.ToUnmanaged();
-				Marshal.SetLastSystemError(0);
-				result = __PInvoke(_fd_native, length);
-				lastSystemError = Marshal.GetLastSystemError();
-			}
-			finally
-			{
-				managedToUnmanagedIn.Free();
-			}
-			Marshal.SetLastPInvokeError(lastSystemError);
-			return result;
-			[DllImport("libSystem.Native", EntryPoint = "SystemNative_FTruncate", ExactSpelling = true)]
-			static extern int __PInvoke(nint __fd_native, long __length_native);
-		}
-
-		[LibraryImport("libSystem.Native", EntryPoint = "SystemNative_MAdvise", SetLastError = true)]
-		[GeneratedCode("Microsoft.Interop.LibraryImportGenerator", "42.42.42.42")]
-		internal static int MAdvise(nint addr, ulong length, MemoryAdvice advice)
-		{
-			Marshal.SetLastSystemError(0);
-			int result = __PInvoke(addr, length, advice);
-			Marshal.SetLastPInvokeError(Marshal.GetLastSystemError());
-			return result;
-			[DllImport("libSystem.Native", EntryPoint = "SystemNative_MAdvise", ExactSpelling = true)]
-			static extern int __PInvoke(nint __addr_native, ulong __length_native, MemoryAdvice __advice_native);
-		}
-
-		[LibraryImport("libSystem.Native", EntryPoint = "SystemNative_ShmOpen", StringMarshalling = StringMarshalling.Utf8, SetLastError = true)]
-		[GeneratedCode("Microsoft.Interop.LibraryImportGenerator", "42.42.42.42")]
-		internal unsafe static SafeFileHandle ShmOpen(string name, OpenFlags flags, int mode)
+		internal unsafe static SafeMemoryMappedFileHandle CreateFileMapping(SafeFileHandle hFile, ref SECURITY_ATTRIBUTES lpFileMappingAttributes, int flProtect, int dwMaximumSizeHigh, int dwMaximumSizeLow, string lpName)
 		{
 			bool flag = false;
-			SafeFileHandle result = null;
-			nint num = 0;
-			SafeHandleMarshaller<SafeFileHandle>.ManagedToUnmanagedOut managedToUnmanagedOut = new SafeHandleMarshaller<SafeFileHandle>.ManagedToUnmanagedOut();
-			scoped Utf8StringMarshaller.ManagedToUnmanagedIn managedToUnmanagedIn = default;
+			SafeMemoryMappedFileHandle result = null;
+			nint value = 0;
+			SafeHandleMarshaller<SafeMemoryMappedFileHandle>.ManagedToUnmanagedOut managedToUnmanagedOut = new SafeHandleMarshaller<SafeMemoryMappedFileHandle>.ManagedToUnmanagedOut();
+			SafeHandleMarshaller<SafeFileHandle>.ManagedToUnmanagedIn managedToUnmanagedIn = default;
 			int lastSystemError;
 			try
 			{
-				Span<byte> buffer = stackalloc byte[Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize];
-				managedToUnmanagedIn.FromManaged(name, buffer);
-				byte* _name_native = managedToUnmanagedIn.ToUnmanaged();
+				managedToUnmanagedIn.FromManaged(hFile);
+				fixed (char* ptr = &Utf16StringMarshaller.GetPinnableReference(lpName))
+				{
+					void* _lpName_native = ptr;
+					fixed (SECURITY_ATTRIBUTES* _lpFileMappingAttributes_native = &lpFileMappingAttributes)
+					{
+						nint _hFile_native = managedToUnmanagedIn.ToUnmanaged();
+						Marshal.SetLastSystemError(0);
+						value = __PInvoke(_hFile_native, _lpFileMappingAttributes_native, flProtect, dwMaximumSizeHigh, dwMaximumSizeLow, (ushort*)_lpName_native);
+						lastSystemError = Marshal.GetLastSystemError();
+					}
+				}
+				flag = true;
+				managedToUnmanagedOut.FromUnmanaged(value);
+				result = managedToUnmanagedOut.ToManaged();
+			}
+			finally
+			{
+				if (flag)
+				{
+					managedToUnmanagedOut.Free();
+				}
+				managedToUnmanagedIn.Free();
+			}
+			Marshal.SetLastPInvokeError(lastSystemError);
+			return result;
+			[DllImport("kernel32.dll", EntryPoint = "CreateFileMappingW", ExactSpelling = true)]
+			unsafe static extern nint __PInvoke(nint __hFile_native, SECURITY_ATTRIBUTES* __lpFileMappingAttributes_native, int __flProtect_native, int __dwMaximumSizeHigh_native, int __dwMaximumSizeLow_native, ushort* __lpName_native);
+		}
+
+		[LibraryImport("kernel32.dll", EntryPoint = "CreateFileMappingW", SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
+		[GeneratedCode("Microsoft.Interop.LibraryImportGenerator", "42.42.42.42")]
+		internal unsafe static SafeMemoryMappedFileHandle CreateFileMapping(nint hFile, ref SECURITY_ATTRIBUTES lpFileMappingAttributes, int flProtect, int dwMaximumSizeHigh, int dwMaximumSizeLow, string lpName)
+		{
+			bool flag = false;
+			SafeMemoryMappedFileHandle result = null;
+			nint value = 0;
+			SafeHandleMarshaller<SafeMemoryMappedFileHandle>.ManagedToUnmanagedOut managedToUnmanagedOut = new SafeHandleMarshaller<SafeMemoryMappedFileHandle>.ManagedToUnmanagedOut();
+			int lastSystemError;
+			try
+			{
+				fixed (char* ptr = &Utf16StringMarshaller.GetPinnableReference(lpName))
+				{
+					void* _lpName_native = ptr;
+					fixed (SECURITY_ATTRIBUTES* _lpFileMappingAttributes_native = &lpFileMappingAttributes)
+					{
+						Marshal.SetLastSystemError(0);
+						value = __PInvoke(hFile, _lpFileMappingAttributes_native, flProtect, dwMaximumSizeHigh, dwMaximumSizeLow, (ushort*)_lpName_native);
+						lastSystemError = Marshal.GetLastSystemError();
+					}
+				}
+				flag = true;
+				managedToUnmanagedOut.FromUnmanaged(value);
+				result = managedToUnmanagedOut.ToManaged();
+			}
+			finally
+			{
+				if (flag)
+				{
+					managedToUnmanagedOut.Free();
+				}
+			}
+			Marshal.SetLastPInvokeError(lastSystemError);
+			return result;
+			[DllImport("kernel32.dll", EntryPoint = "CreateFileMappingW", ExactSpelling = true)]
+			unsafe static extern nint __PInvoke(nint __hFile_native, SECURITY_ATTRIBUTES* __lpFileMappingAttributes_native, int __flProtect_native, int __dwMaximumSizeHigh_native, int __dwMaximumSizeLow_native, ushort* __lpName_native);
+		}
+
+		[LibraryImport("kernel32.dll", EntryPoint = "MapViewOfFile", SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
+		[GeneratedCode("Microsoft.Interop.LibraryImportGenerator", "42.42.42.42")]
+		internal static SafeMemoryMappedViewHandle MapViewOfFile(SafeMemoryMappedFileHandle hFileMappingObject, int dwDesiredAccess, int dwFileOffsetHigh, int dwFileOffsetLow, nuint dwNumberOfBytesToMap)
+		{
+			bool flag = false;
+			SafeMemoryMappedViewHandle result = null;
+			nint num = 0;
+			SafeHandleMarshaller<SafeMemoryMappedViewHandle>.ManagedToUnmanagedOut managedToUnmanagedOut = new SafeHandleMarshaller<SafeMemoryMappedViewHandle>.ManagedToUnmanagedOut();
+			SafeHandleMarshaller<SafeMemoryMappedFileHandle>.ManagedToUnmanagedIn managedToUnmanagedIn = default;
+			int lastSystemError;
+			try
+			{
+				managedToUnmanagedIn.FromManaged(hFileMappingObject);
+				nint _hFileMappingObject_native = managedToUnmanagedIn.ToUnmanaged();
 				Marshal.SetLastSystemError(0);
-				num = __PInvoke(_name_native, flags, mode);
+				num = __PInvoke(_hFileMappingObject_native, dwDesiredAccess, dwFileOffsetHigh, dwFileOffsetLow, dwNumberOfBytesToMap);
 				lastSystemError = Marshal.GetLastSystemError();
 				flag = true;
 				managedToUnmanagedOut.FromUnmanaged(num);
@@ -447,24 +193,60 @@ internal static class Interop
 			}
 			Marshal.SetLastPInvokeError(lastSystemError);
 			return result;
-			[DllImport("libSystem.Native", EntryPoint = "SystemNative_ShmOpen", ExactSpelling = true)]
-			unsafe static extern nint __PInvoke(byte* __name_native, OpenFlags __flags_native, int __mode_native);
+			[DllImport("kernel32.dll", EntryPoint = "MapViewOfFile", ExactSpelling = true)]
+			static extern nint __PInvoke(nint __hFileMappingObject_native, int __dwDesiredAccess_native, int __dwFileOffsetHigh_native, int __dwFileOffsetLow_native, nuint __dwNumberOfBytesToMap_native);
 		}
 
-		[LibraryImport("libSystem.Native", EntryPoint = "SystemNative_ShmUnlink", StringMarshalling = StringMarshalling.Utf8, SetLastError = true)]
+		[LibraryImport("kernel32.dll", EntryPoint = "OpenFileMappingW", SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
 		[GeneratedCode("Microsoft.Interop.LibraryImportGenerator", "42.42.42.42")]
-		internal unsafe static int ShmUnlink(string name)
+		internal unsafe static SafeMemoryMappedFileHandle OpenFileMapping(int dwDesiredAccess, [MarshalAs(UnmanagedType.Bool)] bool bInheritHandle, string lpName)
 		{
-			int result = 0;
-			scoped Utf8StringMarshaller.ManagedToUnmanagedIn managedToUnmanagedIn = default;
+			bool flag = false;
+			int num = 0;
+			SafeMemoryMappedFileHandle result = null;
+			nint value = 0;
+			SafeHandleMarshaller<SafeMemoryMappedFileHandle>.ManagedToUnmanagedOut managedToUnmanagedOut = new SafeHandleMarshaller<SafeMemoryMappedFileHandle>.ManagedToUnmanagedOut();
 			int lastSystemError;
 			try
 			{
-				Span<byte> buffer = stackalloc byte[Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize];
-				managedToUnmanagedIn.FromManaged(name, buffer);
-				byte* _name_native = managedToUnmanagedIn.ToUnmanaged();
+				num = (bInheritHandle ? 1 : 0);
+				fixed (char* ptr = &Utf16StringMarshaller.GetPinnableReference(lpName))
+				{
+					void* _lpName_native = ptr;
+					Marshal.SetLastSystemError(0);
+					value = __PInvoke(dwDesiredAccess, num, (ushort*)_lpName_native);
+					lastSystemError = Marshal.GetLastSystemError();
+				}
+				flag = true;
+				managedToUnmanagedOut.FromUnmanaged(value);
+				result = managedToUnmanagedOut.ToManaged();
+			}
+			finally
+			{
+				if (flag)
+				{
+					managedToUnmanagedOut.Free();
+				}
+			}
+			Marshal.SetLastPInvokeError(lastSystemError);
+			return result;
+			[DllImport("kernel32.dll", EntryPoint = "OpenFileMappingW", ExactSpelling = true)]
+			unsafe static extern nint __PInvoke(int __dwDesiredAccess_native, int __bInheritHandle_native, ushort* __lpName_native);
+		}
+
+		[LibraryImport("kernel32.dll", SetLastError = true)]
+		[GeneratedCode("Microsoft.Interop.LibraryImportGenerator", "42.42.42.42")]
+		internal static nint VirtualAlloc(SafeHandle lpAddress, nuint dwSize, int flAllocationType, int flProtect)
+		{
+			nint result = 0;
+			SafeHandleMarshaller<SafeHandle>.ManagedToUnmanagedIn managedToUnmanagedIn = default;
+			int lastSystemError;
+			try
+			{
+				managedToUnmanagedIn.FromManaged(lpAddress);
+				nint _lpAddress_native = managedToUnmanagedIn.ToUnmanaged();
 				Marshal.SetLastSystemError(0);
-				result = __PInvoke(_name_native);
+				result = __PInvoke(_lpAddress_native, dwSize, flAllocationType, flProtect);
 				lastSystemError = Marshal.GetLastSystemError();
 			}
 			finally
@@ -473,25 +255,80 @@ internal static class Interop
 			}
 			Marshal.SetLastPInvokeError(lastSystemError);
 			return result;
-			[DllImport("libSystem.Native", EntryPoint = "SystemNative_ShmUnlink", ExactSpelling = true)]
-			unsafe static extern int __PInvoke(byte* __name_native);
+			[DllImport("kernel32.dll", EntryPoint = "VirtualAlloc", ExactSpelling = true)]
+			static extern nint __PInvoke(nint __lpAddress_native, nuint __dwSize_native, int __flAllocationType_native, int __flProtect_native);
 		}
 
-		[LibraryImport("libSystem.Native", EntryPoint = "SystemNative_Unlink", StringMarshalling = StringMarshalling.Utf8, SetLastError = true)]
+		[DllImport("kernel32.dll", ExactSpelling = true)]
+		[LibraryImport("kernel32.dll")]
+		internal unsafe static extern BOOL GlobalMemoryStatusEx(MEMORYSTATUSEX* lpBuffer);
+
+		[LibraryImport("kernel32.dll", SetLastError = true)]
 		[GeneratedCode("Microsoft.Interop.LibraryImportGenerator", "42.42.42.42")]
-		internal unsafe static int Unlink(string pathname)
+		[return: MarshalAs(UnmanagedType.Bool)]
+		internal static bool CloseHandle(nint handle)
 		{
-			int result = 0;
-			scoped Utf8StringMarshaller.ManagedToUnmanagedIn managedToUnmanagedIn = default;
+			Marshal.SetLastSystemError(0);
+			int num = __PInvoke(handle);
+			int lastSystemError = Marshal.GetLastSystemError();
+			bool result = num != 0;
+			Marshal.SetLastPInvokeError(lastSystemError);
+			return result;
+			[DllImport("kernel32.dll", EntryPoint = "CloseHandle", ExactSpelling = true)]
+			static extern int __PInvoke(nint __handle_native);
+		}
+
+		[LibraryImport("kernel32.dll", SetLastError = true)]
+		[GeneratedCode("Microsoft.Interop.LibraryImportGenerator", "42.42.42.42")]
+		[return: MarshalAs(UnmanagedType.Bool)]
+		internal static bool FlushViewOfFile(nint lpBaseAddress, nuint dwNumberOfBytesToFlush)
+		{
+			Marshal.SetLastSystemError(0);
+			int num = __PInvoke(lpBaseAddress, dwNumberOfBytesToFlush);
+			int lastSystemError = Marshal.GetLastSystemError();
+			bool result = num != 0;
+			Marshal.SetLastPInvokeError(lastSystemError);
+			return result;
+			[DllImport("kernel32.dll", EntryPoint = "FlushViewOfFile", ExactSpelling = true)]
+			static extern int __PInvoke(nint __lpBaseAddress_native, nuint __dwNumberOfBytesToFlush_native);
+		}
+
+		[DllImport("kernel32.dll", ExactSpelling = true)]
+		[LibraryImport("kernel32.dll")]
+		internal unsafe static extern void GetSystemInfo(SYSTEM_INFO* lpSystemInfo);
+
+		[LibraryImport("kernel32.dll", SetLastError = true)]
+		[GeneratedCode("Microsoft.Interop.LibraryImportGenerator", "42.42.42.42")]
+		[return: MarshalAs(UnmanagedType.Bool)]
+		internal static bool UnmapViewOfFile(nint lpBaseAddress)
+		{
+			Marshal.SetLastSystemError(0);
+			int num = __PInvoke(lpBaseAddress);
+			int lastSystemError = Marshal.GetLastSystemError();
+			bool result = num != 0;
+			Marshal.SetLastPInvokeError(lastSystemError);
+			return result;
+			[DllImport("kernel32.dll", EntryPoint = "UnmapViewOfFile", ExactSpelling = true)]
+			static extern int __PInvoke(nint __lpBaseAddress_native);
+		}
+
+		[LibraryImport("kernel32.dll", SetLastError = true)]
+		[GeneratedCode("Microsoft.Interop.LibraryImportGenerator", "42.42.42.42")]
+		internal unsafe static nuint VirtualQuery(SafeHandle lpAddress, ref MEMORY_BASIC_INFORMATION lpBuffer, nuint dwLength)
+		{
+			nuint result = 0u;
+			SafeHandleMarshaller<SafeHandle>.ManagedToUnmanagedIn managedToUnmanagedIn = default;
 			int lastSystemError;
 			try
 			{
-				Span<byte> buffer = stackalloc byte[Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize];
-				managedToUnmanagedIn.FromManaged(pathname, buffer);
-				byte* _pathname_native = managedToUnmanagedIn.ToUnmanaged();
-				Marshal.SetLastSystemError(0);
-				result = __PInvoke(_pathname_native);
-				lastSystemError = Marshal.GetLastSystemError();
+				managedToUnmanagedIn.FromManaged(lpAddress);
+				fixed (MEMORY_BASIC_INFORMATION* _lpBuffer_native = &lpBuffer)
+				{
+					nint _lpAddress_native = managedToUnmanagedIn.ToUnmanaged();
+					Marshal.SetLastSystemError(0);
+					result = __PInvoke(_lpAddress_native, _lpBuffer_native, dwLength);
+					lastSystemError = Marshal.GetLastSystemError();
+				}
 			}
 			finally
 			{
@@ -499,130 +336,65 @@ internal static class Interop
 			}
 			Marshal.SetLastPInvokeError(lastSystemError);
 			return result;
-			[DllImport("libSystem.Native", EntryPoint = "SystemNative_Unlink", ExactSpelling = true)]
-			unsafe static extern int __PInvoke(byte* __pathname_native);
+			[DllImport("kernel32.dll", EntryPoint = "VirtualQuery", ExactSpelling = true)]
+			unsafe static extern nuint __PInvoke(nint __lpAddress_native, MEMORY_BASIC_INFORMATION* __lpBuffer_native, nuint __dwLength_native);
 		}
 	}
 
-	private static void ThrowExceptionForIoErrno(ErrorInfo errorInfo, string path, bool isDirError)
+	internal enum BOOL
 	{
-		throw GetExceptionForIoErrno(errorInfo, path, isDirError);
+		FALSE,
+		TRUE
 	}
 
-	internal static long CheckIo(long result, string path = null, bool isDirError = false)
+	public unsafe static void CheckForAvailableVirtualMemory(ulong nativeSize)
 	{
-		if (result < 0)
+		Kernel32.MEMORYSTATUSEX mEMORYSTATUSEX = new Kernel32.MEMORYSTATUSEX
 		{
-			ThrowExceptionForIoErrno(Sys.GetLastErrorInfo(), path, isDirError);
-		}
-		return result;
-	}
-
-	internal static int CheckIo(int result, string path = null, bool isDirError = false)
-	{
-		CheckIo((long)result, path, isDirError);
-		return result;
-	}
-
-	internal static Exception GetExceptionForIoErrno(ErrorInfo errorInfo, string path = null, bool isDirError = false)
-	{
-		Error error = errorInfo.Error;
-		if (error <= Error.EEXIST)
+			dwLength = (uint)sizeof(Kernel32.MEMORYSTATUSEX)
+		};
+		if (Kernel32.GlobalMemoryStatusEx(&mEMORYSTATUSEX) != BOOL.FALSE)
 		{
-			if (error <= Error.EAGAIN)
+			ulong ullTotalVirtual = mEMORYSTATUSEX.ullTotalVirtual;
+			if (nativeSize >= ullTotalVirtual)
 			{
-				if (error == Error.EACCES)
-				{
-					goto IL_00f0;
-				}
-				if (error == Error.EAGAIN)
-				{
-					if (string.IsNullOrEmpty(path))
-					{
-						return new IOException(SR.IO_SharingViolation_NoFileName, errorInfo.RawErrno);
-					}
-					return new IOException(SR.Format(SR.IO_SharingViolation_File, path), errorInfo.RawErrno);
-				}
-			}
-			else
-			{
-				if (error == Error.EBADF)
-				{
-					goto IL_00f0;
-				}
-				switch (error)
-				{
-				case Error.ECANCELED:
-					return new OperationCanceledException();
-				case Error.EEXIST:
-					if (!string.IsNullOrEmpty(path))
-					{
-						return new IOException(SR.Format(SR.IO_FileExists_Name, path), errorInfo.RawErrno);
-					}
-					break;
-				}
+				throw new IOException(SR.IO_NotEnoughMemory);
 			}
 		}
-		else
-		{
-			if (error > Error.ENAMETOOLONG)
-			{
-				if (error != Error.ENOENT)
-				{
-					if (error != Error.ENOTDIR)
-					{
-						if (error == Error.EPERM)
-						{
-							goto IL_00f0;
-						}
-						goto IL_01aa;
-					}
-				}
-				else if (!isDirError && (path == null || ParentDirectoryExists(path)))
-				{
-					if (string.IsNullOrEmpty(path))
-					{
-						return new FileNotFoundException(SR.IO_FileNotFound);
-					}
-					return new FileNotFoundException(SR.Format(SR.IO_FileNotFound_FileName, path), path);
-				}
-				if (string.IsNullOrEmpty(path))
-				{
-					return new DirectoryNotFoundException(SR.IO_PathNotFound_NoPathName);
-				}
-				return new DirectoryNotFoundException(SR.Format(SR.IO_PathNotFound_Path, path));
-			}
-			switch (error)
-			{
-			case Error.ENAMETOOLONG:
-				if (string.IsNullOrEmpty(path))
-				{
-					return new PathTooLongException(SR.IO_PathTooLong);
-				}
-				return new PathTooLongException(SR.Format(SR.IO_PathTooLong_Path, path));
-			case Error.EFBIG:
-				return new ArgumentOutOfRangeException("value", SR.ArgumentOutOfRange_FileLengthTooBig);
-			}
-		}
-		goto IL_01aa;
-		IL_00f0:
-		Exception iOException = GetIOException(errorInfo);
-		if (string.IsNullOrEmpty(path))
-		{
-			return new UnauthorizedAccessException(SR.UnauthorizedAccess_IODenied_NoPathName, iOException);
-		}
-		return new UnauthorizedAccessException(SR.Format(SR.UnauthorizedAccess_IODenied_Path, path), iOException);
-		IL_01aa:
-		return GetIOException(errorInfo, path);
-		static bool ParentDirectoryExists(string fullPath)
-		{
-			return Directory.Exists(Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(fullPath)));
-		}
 	}
 
-	internal static Exception GetIOException(ErrorInfo errorInfo, string path = null)
+	public static SafeMemoryMappedFileHandle CreateFileMapping(SafeFileHandle hFile, ref Kernel32.SECURITY_ATTRIBUTES securityAttributes, int pageProtection, long maximumSize, string name)
 	{
-		string errorMessage = errorInfo.GetErrorMessage();
-		return new IOException(string.IsNullOrEmpty(path) ? errorMessage : (errorMessage + " : '" + path + "'"), errorInfo.RawErrno);
+		SplitLong(maximumSize, out var high, out var low);
+		return Kernel32.CreateFileMapping(hFile, ref securityAttributes, pageProtection, high, low, name);
+	}
+
+	public static SafeMemoryMappedFileHandle CreateFileMapping(nint hFile, ref Kernel32.SECURITY_ATTRIBUTES securityAttributes, int pageProtection, long maximumSize, string name)
+	{
+		SplitLong(maximumSize, out var high, out var low);
+		return Kernel32.CreateFileMapping(hFile, ref securityAttributes, pageProtection, high, low, name);
+	}
+
+	public static SafeMemoryMappedViewHandle MapViewOfFile(SafeMemoryMappedFileHandle hFileMappingObject, int desiredAccess, long fileOffset, nuint numberOfBytesToMap)
+	{
+		SplitLong(fileOffset, out var high, out var low);
+		return Kernel32.MapViewOfFile(hFileMappingObject, desiredAccess, high, low, numberOfBytesToMap);
+	}
+
+	public static SafeMemoryMappedFileHandle OpenFileMapping(int desiredAccess, bool inheritHandle, string name)
+	{
+		return Kernel32.OpenFileMapping(desiredAccess, inheritHandle, name);
+	}
+
+	public static nint VirtualAlloc(SafeHandle baseAddress, nuint size, int allocationType, int protection)
+	{
+		return Kernel32.VirtualAlloc(baseAddress, size, allocationType, protection);
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	private static void SplitLong(long number, out int high, out int low)
+	{
+		high = (int)(number >> 32);
+		low = (int)(number & 0xFFFFFFFFu);
 	}
 }

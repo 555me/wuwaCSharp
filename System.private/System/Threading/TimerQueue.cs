@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Runtime.InteropServices;
 
 namespace System.Threading;
 
@@ -47,6 +48,10 @@ internal sealed class TimerQueue : IThreadPoolWorkItem
 
 	private long _scheduledDueTimeMs;
 
+	private nint _nativeTimer;
+
+	private readonly int _id;
+
 	public static TimerQueue[] Instances { get; } = CreateTimerQueues();
 
 	private int CountForDebugger
@@ -67,7 +72,18 @@ internal sealed class TimerQueue : IThreadPoolWorkItem
 
 	public long ActiveCount { get; private set; }
 
-	public static long TickCount64 => Environment.TickCount64;
+	public static long TickCount64
+	{
+		get
+		{
+			if (Environment.IsWindows8OrAbove)
+			{
+				Interop.Kernel32.QueryUnbiasedInterruptTime(out var UnbiasedTime);
+				return (long)(UnbiasedTime / 10000);
+			}
+			return Environment.TickCount64;
+		}
+	}
 
 	private static TimerQueue[] CreateTimerQueues()
 	{
@@ -379,10 +395,40 @@ internal sealed class TimerQueue : IThreadPoolWorkItem
 
 	private TimerQueue(int id)
 	{
+		_id = id;
 	}
 
 	private bool SetTimer(uint actualDuration)
 	{
-		return SetTimerPortable(actualDuration);
+		if (!ThreadPool.UseWindowsThreadPool)
+		{
+			return SetTimerPortable(actualDuration);
+		}
+		return SetTimerWindowsThreadPool(actualDuration);
+	}
+
+	[UnmanagedCallersOnly]
+	private unsafe static void TimerCallbackWindowsThreadPool(void* instance, void* context, void* timer)
+	{
+		int num = (int)context;
+		ThreadPoolCallbackWrapper threadPoolCallbackWrapper = ThreadPoolCallbackWrapper.Enter();
+		Instances[num].FireNextTimers();
+		ThreadPool.IncrementCompletedWorkItemCount();
+		threadPoolCallbackWrapper.Exit();
+	}
+
+	private unsafe bool SetTimerWindowsThreadPool(uint actualDuration)
+	{
+		if (_nativeTimer == IntPtr.Zero)
+		{
+			_nativeTimer = Interop.Kernel32.CreateThreadpoolTimer((delegate* unmanaged<void*, void*, void*, void>)(&TimerCallbackWindowsThreadPool), (nint)_id, IntPtr.Zero);
+			if (_nativeTimer == IntPtr.Zero)
+			{
+				throw new OutOfMemoryException();
+			}
+		}
+		long num = -10000 * actualDuration;
+		Interop.Kernel32.SetThreadpoolTimer(_nativeTimer, &num, 0u, 0u);
+		return true;
 	}
 }

@@ -52,11 +52,11 @@ public class ExternalException : SystemException
 		Exception innerException = InnerException;
 		if (innerException != null)
 		{
-			text = text + "\n ---> " + innerException.ToString();
+			text = text + "\r\n ---> " + innerException.ToString();
 		}
 		if (StackTrace != null)
 		{
-			text = text + "\n" + StackTrace;
+			text = text + "\r\n" + StackTrace;
 		}
 		return text;
 	}

@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Runtime.Serialization;
+using System.Threading;
 
 namespace System;
 
@@ -12,6 +13,19 @@ namespace System;
 [TypeForwardedFrom("mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089")]
 public readonly struct DateTime : IComparable, ISpanFormattable, IFormattable, IConvertible, IComparable<DateTime>, IEquatable<DateTime>, ISerializable, ISpanParsable<DateTime>, IParsable<DateTime>, IUtf8SpanFormattable
 {
+	private sealed class LeapSecondCache
+	{
+		internal ulong OSFileTimeTicksAtStartOfValidityWindow;
+
+		internal ulong DotnetDateDataAtStartOfValidityWindow;
+
+		internal static LeapSecondCache s_leapSecondCache = new LeapSecondCache();
+
+		internal static readonly bool s_systemSupportsLeapSeconds = GetSystemSupportsLeapSeconds();
+
+		internal unsafe static readonly delegate* unmanaged[SuppressGCTransition]<ulong*, void> s_pfnGetSystemTimeAsFileTime = GetGetSystemTimeAsFileTimeFnPtr();
+	}
+
 	private const int DaysPerYear = 365;
 
 	private const int DaysPer4Years = 1461;
@@ -213,7 +227,28 @@ public readonly struct DateTime : IComparable, ISpanFormattable, IFormattable, I
 		}
 	}
 
-	public static DateTime UtcNow => new DateTime((ulong)((Interop.Sys.GetSystemTimeAsTicks() + 621355968000000000L) | 0x4000000000000000L));
+	internal static bool SystemSupportsLeapSeconds => LeapSecondCache.s_systemSupportsLeapSeconds;
+
+	public unsafe static DateTime UtcNow
+	{
+		get
+		{
+			Unsafe.SkipInit(out ulong num);
+			LeapSecondCache.s_pfnGetSystemTimeAsFileTime(&num);
+			ulong num2 = num;
+			if (LeapSecondCache.s_systemSupportsLeapSeconds)
+			{
+				LeapSecondCache s_leapSecondCache = LeapSecondCache.s_leapSecondCache;
+				ulong num3 = num2 - s_leapSecondCache.OSFileTimeTicksAtStartOfValidityWindow;
+				if (num3 < 3000000000u)
+				{
+					return new DateTime(s_leapSecondCache.DotnetDateDataAtStartOfValidityWindow + num3);
+				}
+				return UpdateLeapSecondCacheAndReturnUtcNow();
+			}
+			return new DateTime(num2 + 5116597250427387904L);
+		}
+	}
 
 	public DateTime(long ticks)
 	{
@@ -326,21 +361,27 @@ public readonly struct DateTime : IComparable, ISpanFormattable, IFormattable, I
 		{
 			ThrowInvalidKind();
 		}
-		if (second == 60)
+		if (second != 60 || !SystemSupportsLeapSeconds)
 		{
-			_ = 0;
+			ulong uTicks = calendar.ToDateTime(year, month, day, hour, minute, second, millisecond).UTicks;
+			_dateData = uTicks | (ulong)((long)kind << 62);
 		}
-		ulong uTicks = calendar.ToDateTime(year, month, day, hour, minute, second, millisecond).UTicks;
-		_dateData = uTicks | (ulong)((long)kind << 62);
+		else
+		{
+			this = new DateTime(year, month, day, hour, minute, 59, millisecond, calendar, kind);
+			ValidateLeapSecond();
+		}
 	}
 
 	public DateTime(int year, int month, int day, int hour, int minute, int second)
 	{
-		if (second == 60)
+		if (second != 60 || !SystemSupportsLeapSeconds)
 		{
-			_ = 0;
+			_dateData = DateToTicks(year, month, day) + TimeToTicks(hour, minute, second);
+			return;
 		}
-		_dateData = DateToTicks(year, month, day) + TimeToTicks(hour, minute, second);
+		this = new DateTime(year, month, day, hour, minute, 59);
+		ValidateLeapSecond();
 	}
 
 	public DateTime(int year, int month, int day, int hour, int minute, int second, DateTimeKind kind)
@@ -349,22 +390,28 @@ public readonly struct DateTime : IComparable, ISpanFormattable, IFormattable, I
 		{
 			ThrowInvalidKind();
 		}
-		if (second == 60)
+		if (second != 60 || !SystemSupportsLeapSeconds)
 		{
-			_ = 0;
+			ulong num = DateToTicks(year, month, day) + TimeToTicks(hour, minute, second);
+			_dateData = num | (ulong)((long)kind << 62);
 		}
-		ulong num = DateToTicks(year, month, day) + TimeToTicks(hour, minute, second);
-		_dateData = num | (ulong)((long)kind << 62);
+		else
+		{
+			this = new DateTime(year, month, day, hour, minute, 59, kind);
+			ValidateLeapSecond();
+		}
 	}
 
 	public DateTime(int year, int month, int day, int hour, int minute, int second, Calendar calendar)
 	{
 		ArgumentNullException.ThrowIfNull(calendar, "calendar");
-		if (second == 60)
+		if (second != 60 || !SystemSupportsLeapSeconds)
 		{
-			_ = 0;
+			_dateData = calendar.ToDateTime(year, month, day, hour, minute, second, 0).UTicks;
+			return;
 		}
-		_dateData = calendar.ToDateTime(year, month, day, hour, minute, second, 0).UTicks;
+		this = new DateTime(year, month, day, hour, minute, 59, calendar);
+		ValidateLeapSecond();
 	}
 
 	public DateTime(int year, int month, int day, int hour, int minute, int second, int millisecond)
@@ -380,11 +427,13 @@ public readonly struct DateTime : IComparable, ISpanFormattable, IFormattable, I
 	public DateTime(int year, int month, int day, int hour, int minute, int second, int millisecond, Calendar calendar)
 	{
 		ArgumentNullException.ThrowIfNull(calendar, "calendar");
-		if (second == 60)
+		if (second != 60 || !SystemSupportsLeapSeconds)
 		{
-			_ = 0;
+			_dateData = calendar.ToDateTime(year, month, day, hour, minute, second, millisecond).UTicks;
+			return;
 		}
-		_dateData = calendar.ToDateTime(year, month, day, hour, minute, second, millisecond).UTicks;
+		this = new DateTime(year, month, day, hour, minute, 59, millisecond, calendar);
+		ValidateLeapSecond();
 	}
 
 	public DateTime(int year, int month, int day, int hour, int minute, int second, int millisecond, int microsecond)
@@ -429,11 +478,24 @@ public readonly struct DateTime : IComparable, ISpanFormattable, IFormattable, I
 		{
 			ThrowInvalidKind();
 		}
-		if (second == 60)
+		if (second != 60 || !SystemSupportsLeapSeconds)
 		{
-			_ = 0;
+			return (DateToTicks(year, month, day) + TimeToTicks(hour, minute, second) + (uint)(millisecond * 10000)) | (ulong)((long)kind << 62);
 		}
-		return (DateToTicks(year, month, day) + TimeToTicks(hour, minute, second) + (uint)(millisecond * 10000)) | (ulong)((long)kind << 62);
+		DateTime dateTime = new DateTime(year, month, day, hour, minute, 59, millisecond, kind);
+		if (!IsValidTimeWithLeapSeconds(year, month, day, hour, 59, kind))
+		{
+			ThrowHelper.ThrowArgumentOutOfRange_BadHourMinuteSecond();
+		}
+		return dateTime._dateData;
+	}
+
+	private void ValidateLeapSecond()
+	{
+		if (!IsValidTimeWithLeapSeconds(Year, Month, Day, Hour, Minute, Kind))
+		{
+			ThrowHelper.ThrowArgumentOutOfRange_BadHourMinuteSecond();
+		}
 	}
 
 	private DateTime(SerializationInfo info, StreamingContext context)
@@ -786,8 +848,9 @@ public readonly struct DateTime : IComparable, ISpanFormattable, IFormattable, I
 		{
 			throw new ArgumentOutOfRangeException("fileTime", SR.ArgumentOutOfRange_FileTimeInvalid);
 		}
-		if (false)
+		if (SystemSupportsLeapSeconds)
 		{
+			return FromFileTimeLeapSecondsAware((ulong)fileTime);
 		}
 		return new DateTime((ulong)((fileTime + 504911232000000000L) | 0x4000000000000000L));
 	}
@@ -1061,8 +1124,9 @@ public readonly struct DateTime : IComparable, ISpanFormattable, IFormattable, I
 	public long ToFileTimeUtc()
 	{
 		long num = (((_dateData & 0x8000000000000000uL) != 0L) ? ToUniversalTime().Ticks : Ticks);
-		if (false)
+		if (SystemSupportsLeapSeconds)
 		{
+			return (long)ToFileTimeLeapSecondsAware(num);
 		}
 		num -= 504911232000000000L;
 		if (num < 0)
@@ -1402,78 +1466,20 @@ public readonly struct DateTime : IComparable, ISpanFormattable, IFormattable, I
 			return false;
 		}
 		ulong num = (ulong)(uint)((int)(DaysToYear((uint)year) + readOnlySpan[month - 1]) + day - 1) * 864000000000uL;
-		switch (second)
+		if ((uint)second < 60u)
 		{
-		case 0:
-		case 1:
-		case 2:
-		case 3:
-		case 4:
-		case 5:
-		case 6:
-		case 7:
-		case 8:
-		case 9:
-		case 10:
-		case 11:
-		case 12:
-		case 13:
-		case 14:
-		case 15:
-		case 16:
-		case 17:
-		case 18:
-		case 19:
-		case 20:
-		case 21:
-		case 22:
-		case 23:
-		case 24:
-		case 25:
-		case 26:
-		case 27:
-		case 28:
-		case 29:
-		case 30:
-		case 31:
-		case 32:
-		case 33:
-		case 34:
-		case 35:
-		case 36:
-		case 37:
-		case 38:
-		case 39:
-		case 40:
-		case 41:
-		case 42:
-		case 43:
-		case 44:
-		case 45:
-		case 46:
-		case 47:
-		case 48:
-		case 49:
-		case 50:
-		case 51:
-		case 52:
-		case 53:
-		case 54:
-		case 55:
-		case 56:
-		case 57:
-		case 58:
-		case 59:
 			num += TimeToTicks(hour, minute, second) + (uint)(millisecond * 10000);
-			result = new DateTime(num);
-			return true;
-		case 60:
-			if (0 == 0)
-			{
-			}
-			break;
 		}
-		return false;
+		else
+		{
+			if (second != 60 || !SystemSupportsLeapSeconds || !IsValidTimeWithLeapSeconds(year, month, day, hour, minute, DateTimeKind.Unspecified))
+			{
+				return false;
+			}
+			num += TimeToTicks(hour, minute, 59) + 9990000;
+		}
+		result = new DateTime(num);
+		return true;
 	}
 
 	public static bool TryParse([NotNullWhen(true)] string? s, IFormatProvider? provider, out DateTime result)
@@ -1491,8 +1497,171 @@ public readonly struct DateTime : IComparable, ISpanFormattable, IFormattable, I
 		return TryParse(s, provider, DateTimeStyles.None, out result);
 	}
 
-	internal static bool IsValidTimeWithLeapSeconds(int year, int month, int day, int hour, int minute, DateTimeKind kind)
+	[MethodImpl(MethodImplOptions.NoInlining)]
+	internal unsafe static bool IsValidTimeWithLeapSeconds(int year, int month, int day, int hour, int minute, DateTimeKind kind)
 	{
+		Unsafe.SkipInit(out Interop.Kernel32.SYSTEMTIME sYSTEMTIME);
+		sYSTEMTIME.Year = (ushort)year;
+		sYSTEMTIME.Month = (ushort)month;
+		sYSTEMTIME.DayOfWeek = 0;
+		sYSTEMTIME.Day = (ushort)day;
+		sYSTEMTIME.Hour = (ushort)hour;
+		sYSTEMTIME.Minute = (ushort)minute;
+		sYSTEMTIME.Second = 60;
+		sYSTEMTIME.Milliseconds = 0;
+		Unsafe.SkipInit(out Interop.Kernel32.SYSTEMTIME sYSTEMTIME2);
+		if (kind != DateTimeKind.Utc && Interop.Kernel32.TzSpecificLocalTimeToSystemTime(IntPtr.Zero, &sYSTEMTIME, &sYSTEMTIME2) != Interop.BOOL.FALSE)
+		{
+			return true;
+		}
+		Unsafe.SkipInit(out ulong num);
+		if (kind != DateTimeKind.Local && Interop.Kernel32.SystemTimeToFileTime(&sYSTEMTIME, &num) != Interop.BOOL.FALSE)
+		{
+			return true;
+		}
 		return false;
+	}
+
+	private unsafe static DateTime FromFileTimeLeapSecondsAware(ulong fileTime)
+	{
+		Unsafe.SkipInit(out Interop.Kernel32.SYSTEMTIME time);
+		if (Interop.Kernel32.FileTimeToSystemTime(&fileTime, &time) == Interop.BOOL.FALSE)
+		{
+			throw new ArgumentOutOfRangeException("fileTime", SR.ArgumentOutOfRange_DateTimeBadTicks);
+		}
+		return CreateDateTimeFromSystemTime(in time, fileTime % 10000);
+	}
+
+	private unsafe static ulong ToFileTimeLeapSecondsAware(long ticks)
+	{
+		DateTime dateTime = new DateTime(ticks);
+		dateTime.GetDate(out var year, out var month, out var day);
+		Unsafe.SkipInit(out Interop.Kernel32.SYSTEMTIME sYSTEMTIME);
+		sYSTEMTIME.Year = (ushort)year;
+		sYSTEMTIME.Month = (ushort)month;
+		sYSTEMTIME.DayOfWeek = 0;
+		sYSTEMTIME.Day = (ushort)day;
+		dateTime.GetTimePrecise(out var hour, out var minute, out var second, out var tick);
+		sYSTEMTIME.Hour = (ushort)hour;
+		sYSTEMTIME.Minute = (ushort)minute;
+		sYSTEMTIME.Second = (ushort)second;
+		sYSTEMTIME.Milliseconds = 0;
+		Unsafe.SkipInit(out ulong num);
+		if (Interop.Kernel32.SystemTimeToFileTime(&sYSTEMTIME, &num) == Interop.BOOL.FALSE)
+		{
+			throw new ArgumentOutOfRangeException(null, SR.ArgumentOutOfRange_FileTimeInvalid);
+		}
+		return num + (uint)tick;
+	}
+
+	private static DateTime CreateDateTimeFromSystemTime(in Interop.Kernel32.SYSTEMTIME time, ulong hundredNanoSecond)
+	{
+		ushort year = time.Year;
+		ReadOnlySpan<uint> readOnlySpan = (IsLeapYear(year) ? DaysToMonth366 : DaysToMonth365);
+		int index = time.Month - 1;
+		ulong num = (ulong)(DaysToYear(year) + readOnlySpan[index] + time.Day - 1) * 864000000000uL;
+		num += (ulong)(time.Hour * 36000000000L);
+		num += (ulong)((long)time.Minute * 600000000L);
+		uint second = time.Second;
+		if (second <= 59)
+		{
+			ulong num2 = (uint)((int)(second * 10000000) + time.Milliseconds * 10000) + hundredNanoSecond;
+			return new DateTime((num + num2) | 0x4000000000000000L);
+		}
+		num += 4611686019027387903L;
+		return new DateTime(num);
+	}
+
+	private unsafe static bool GetSystemSupportsLeapSeconds()
+	{
+		Unsafe.SkipInit(out Interop.NtDll.SYSTEM_LEAP_SECOND_INFORMATION sYSTEM_LEAP_SECOND_INFORMATION);
+		if (Interop.NtDll.NtQuerySystemInformation(206, &sYSTEM_LEAP_SECOND_INFORMATION, (uint)sizeof(Interop.NtDll.SYSTEM_LEAP_SECOND_INFORMATION), null) == 0)
+		{
+			return sYSTEM_LEAP_SECOND_INFORMATION.Enabled != Interop.BOOLEAN.FALSE;
+		}
+		return false;
+	}
+
+	private unsafe static delegate* unmanaged[SuppressGCTransition]<ulong*, void> GetGetSystemTimeAsFileTimeFnPtr()
+	{
+		nint handle = Interop.Kernel32.LoadLibraryEx("kernel32.dll", IntPtr.Zero, 2048);
+		nint num = NativeLibrary.GetExport(handle, "GetSystemTimeAsFileTime");
+		if (NativeLibrary.TryGetExport(handle, "GetSystemTimePreciseAsFileTime", out var address))
+		{
+			Unsafe.SkipInit(out long num2);
+			Unsafe.SkipInit(out long num3);
+			for (int i = 0; i < 10; i++)
+			{
+				((delegate* unmanaged[SuppressGCTransition]<long*, void>)num)(&num2);
+				((delegate* unmanaged[SuppressGCTransition]<long*, void>)address)(&num3);
+				if (Math.Abs(num3 - num2) <= 1000000)
+				{
+					num = address;
+					break;
+				}
+			}
+		}
+		return (delegate* unmanaged[SuppressGCTransition]<ulong*, void>)num;
+	}
+
+	private unsafe static DateTime UpdateLeapSecondCacheAndReturnUtcNow()
+	{
+		Unsafe.SkipInit(out ulong num);
+		LeapSecondCache.s_pfnGetSystemTimeAsFileTime(&num);
+		ulong hundredNanoSecond = num % 10000;
+		Unsafe.SkipInit(out Interop.Kernel32.SYSTEMTIME time);
+		if (Interop.Kernel32.FileTimeToSystemTime(&num, &time) == Interop.BOOL.FALSE)
+		{
+			return LowGranularityNonCachedFallback();
+		}
+		if (time.Second >= 60)
+		{
+			return CreateDateTimeFromSystemTime(in time, hundredNanoSecond);
+		}
+		ulong num2 = num + 3000000000u;
+		Unsafe.SkipInit(out Interop.Kernel32.SYSTEMTIME sYSTEMTIME);
+		if (Interop.Kernel32.FileTimeToSystemTime(&num2, &sYSTEMTIME) == Interop.BOOL.FALSE)
+		{
+			return LowGranularityNonCachedFallback();
+		}
+		ulong num3;
+		ulong num4;
+		if (sYSTEMTIME.Second == time.Second)
+		{
+			num3 = num;
+			num4 = CreateDateTimeFromSystemTime(in time, hundredNanoSecond)._dateData;
+		}
+		else
+		{
+			Interop.Kernel32.SYSTEMTIME time2 = time;
+			time2.Hour = 0;
+			time2.Minute = 0;
+			time2.Second = 0;
+			time2.Milliseconds = 0;
+			Unsafe.SkipInit(out ulong num5);
+			if (Interop.Kernel32.SystemTimeToFileTime(&time2, &num5) == Interop.BOOL.FALSE)
+			{
+				return LowGranularityNonCachedFallback();
+			}
+			num3 = num5 + 863990000000L - 3000000000u;
+			if (num - num3 >= 3000000000u)
+			{
+				return CreateDateTimeFromSystemTime(in time, hundredNanoSecond);
+			}
+			num4 = CreateDateTimeFromSystemTime(in time2, 0uL)._dateData + 863990000000L - 3000000000u;
+		}
+		Volatile.Write(ref LeapSecondCache.s_leapSecondCache, new LeapSecondCache
+		{
+			OSFileTimeTicksAtStartOfValidityWindow = num3,
+			DotnetDateDataAtStartOfValidityWindow = num4
+		});
+		return new DateTime(num4 + num - num3);
+		[MethodImpl(MethodImplOptions.NoInlining)]
+		unsafe static DateTime LowGranularityNonCachedFallback()
+		{
+			Unsafe.SkipInit(out Interop.Kernel32.SYSTEMTIME time3);
+			Interop.Kernel32.GetSystemTime(&time3);
+			return CreateDateTimeFromSystemTime(in time3, 0uL);
+		}
 	}
 }

@@ -1,53 +1,8 @@
-using System.Runtime.InteropServices;
-
 namespace System.IO.Enumeration;
 
 public ref struct FileSystemEntry
 {
-	private struct FileNameBuffer
-	{
-		internal unsafe fixed char _buffer[256];
-	}
-
-	private Interop.Sys.DirectoryEntry _directoryEntry;
-
-	private bool _isDirectory;
-
-	private FileStatus _status;
-
-	private Span<char> _pathBuffer;
-
-	private ReadOnlySpan<char> _fullPath;
-
-	private ReadOnlySpan<char> _fileName;
-
-	private FileNameBuffer _fileNameBuffer;
-
-	private ReadOnlySpan<char> FullPath
-	{
-		get
-		{
-			if (_fullPath.Length == 0)
-			{
-				Path.TryJoin(Directory, FileName, _pathBuffer, out var charsWritten);
-				_fullPath = _pathBuffer.Slice(0, charsWritten);
-			}
-			return _fullPath;
-		}
-	}
-
-	public unsafe ReadOnlySpan<char> FileName
-	{
-		get
-		{
-			if (_directoryEntry.NameLength != 0 && _fileName.Length == 0)
-			{
-				Span<char> buffer = MemoryMarshal.CreateSpan(ref _fileNameBuffer._buffer[0], 256);
-				_fileName = _directoryEntry.GetName(buffer);
-			}
-			return _fileName;
-		}
-	}
+	internal unsafe Interop.NtDll.FILE_FULL_DIR_INFORMATION* _info;
 
 	public ReadOnlySpan<char> Directory { get; private set; }
 
@@ -55,51 +10,21 @@ public ref struct FileSystemEntry
 
 	public ReadOnlySpan<char> OriginalRootDirectory { get; private set; }
 
-	public FileAttributes Attributes
-	{
-		get
-		{
-			FileAttributes attributes = _status.GetAttributes(FullPath, FileName, continueOnError: true);
-			if (attributes != (FileAttributes)(-1))
-			{
-				return attributes;
-			}
-			attributes = FileAttributes.None;
-			if (IsSymbolicLink)
-			{
-				attributes |= FileAttributes.ReparsePoint;
-			}
-			if (IsDirectory)
-			{
-				attributes |= FileAttributes.Directory;
-			}
-			if (FileStatus.IsNameHidden(FileName))
-			{
-				attributes |= FileAttributes.Hidden;
-			}
-			if (attributes == FileAttributes.None)
-			{
-				return FileAttributes.Normal;
-			}
-			return attributes;
-		}
-	}
+	public unsafe ReadOnlySpan<char> FileName => _info->FileName;
 
-	public long Length => _status.GetLength(FullPath, continueOnError: true);
+	public unsafe FileAttributes Attributes => _info->FileAttributes;
 
-	public DateTimeOffset CreationTimeUtc => _status.GetCreationTime(FullPath, continueOnError: true);
+	public unsafe long Length => _info->EndOfFile;
 
-	public DateTimeOffset LastAccessTimeUtc => _status.GetLastAccessTime(FullPath, continueOnError: true);
+	public unsafe DateTimeOffset CreationTimeUtc => _info->CreationTime.ToDateTimeOffset();
 
-	public DateTimeOffset LastWriteTimeUtc => _status.GetLastWriteTime(FullPath, continueOnError: true);
+	public unsafe DateTimeOffset LastAccessTimeUtc => _info->LastAccessTime.ToDateTimeOffset();
 
-	public bool IsHidden => _status.IsFileSystemEntryHidden(FullPath, FileName);
+	public unsafe DateTimeOffset LastWriteTimeUtc => _info->LastWriteTime.ToDateTimeOffset();
 
-	internal bool IsReadOnly => _status.IsReadOnly(FullPath, continueOnError: true);
+	public bool IsDirectory => (Attributes & FileAttributes.Directory) != 0;
 
-	public bool IsDirectory => _isDirectory;
-
-	internal bool IsSymbolicLink => _directoryEntry.InodeType == Interop.Sys.NodeType.DT_LNK;
+	public bool IsHidden => (Attributes & FileAttributes.Hidden) != 0;
 
 	public string ToSpecifiedFullPath()
 	{
@@ -111,60 +36,30 @@ public ref struct FileSystemEntry
 		return Join(OriginalRootDirectory, readOnlySpan, FileName);
 	}
 
-	internal static FileAttributes Initialize(ref FileSystemEntry entry, Interop.Sys.DirectoryEntry directoryEntry, ReadOnlySpan<char> directory, ReadOnlySpan<char> rootDirectory, ReadOnlySpan<char> originalRootDirectory, Span<char> pathBuffer)
+	internal unsafe static void Initialize(ref FileSystemEntry entry, Interop.NtDll.FILE_FULL_DIR_INFORMATION* info, ReadOnlySpan<char> directory, ReadOnlySpan<char> rootDirectory, ReadOnlySpan<char> originalRootDirectory)
 	{
-		entry._directoryEntry = directoryEntry;
+		entry._info = info;
 		entry.Directory = directory;
 		entry.RootDirectory = rootDirectory;
 		entry.OriginalRootDirectory = originalRootDirectory;
-		entry._pathBuffer = pathBuffer;
-		entry._fullPath = ReadOnlySpan<char>.Empty;
-		entry._fileName = ReadOnlySpan<char>.Empty;
-		entry._isDirectory = false;
-		entry._status.InvalidateCaches();
-		bool flag = directoryEntry.InodeType == Interop.Sys.NodeType.DT_DIR;
-		bool flag2 = directoryEntry.InodeType == Interop.Sys.NodeType.DT_LNK;
-		bool flag3 = directoryEntry.InodeType == Interop.Sys.NodeType.DT_UNKNOWN;
-		if (flag)
-		{
-			entry._isDirectory = true;
-		}
-		else if (flag2)
-		{
-			entry._isDirectory = entry._status.IsDirectory(entry.FullPath, continueOnError: true);
-		}
-		else if (flag3)
-		{
-			entry._isDirectory = entry._status.IsDirectory(entry.FullPath, continueOnError: true);
-			if (entry._status.IsSymbolicLink(entry.FullPath, continueOnError: true))
-			{
-				entry._directoryEntry.InodeType = Interop.Sys.NodeType.DT_LNK;
-			}
-		}
-		FileAttributes fileAttributes = FileAttributes.None;
-		if (entry.IsSymbolicLink)
-		{
-			fileAttributes |= FileAttributes.ReparsePoint;
-		}
-		if (entry.IsDirectory)
-		{
-			fileAttributes |= FileAttributes.Directory;
-		}
-		return fileAttributes;
 	}
 
 	public FileSystemInfo ToFileSystemInfo()
 	{
-		return FileSystemInfo.Create(ToFullPath(), new string(FileName), _isDirectory, ref _status);
+		return FileSystemInfo.Create(Path.Join(Directory, FileName), ref this);
 	}
 
 	public string ToFullPath()
 	{
-		return new string(FullPath);
+		return Path.Join(Directory, FileName);
 	}
 
 	private static string Join(ReadOnlySpan<char> originalRootDirectory, ReadOnlySpan<char> relativePath, ReadOnlySpan<char> fileName)
 	{
+		if (originalRootDirectory.Length == 2 && originalRootDirectory[1] == Path.VolumeSeparatorChar)
+		{
+			return string.Concat(originalRootDirectory, Path.Join(relativePath, fileName));
+		}
 		return Path.Join(originalRootDirectory, relativePath, fileName);
 	}
 }

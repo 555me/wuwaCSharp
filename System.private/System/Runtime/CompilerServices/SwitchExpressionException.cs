@@ -18,7 +18,7 @@ public sealed class SwitchExpressionException : InvalidOperationException
 				return base.Message;
 			}
 			string text = SR.Format(SR.SwitchExpressionException_UnmatchedValue, UnmatchedValue);
-			return base.Message + "\n" + text;
+			return base.Message + "\r\n" + text;
 		}
 	}
 

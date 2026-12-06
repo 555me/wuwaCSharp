@@ -1,7 +1,6 @@
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using System.Runtime.Intrinsics;
-using System.Runtime.Intrinsics.Arm;
+using System.Runtime.Intrinsics.X86;
 
 namespace System.Numerics;
 
@@ -128,38 +127,44 @@ public static class BitOperations
 	[CLSCompliant(false)]
 	public static uint RoundUpToPowerOf2(uint value)
 	{
-		_ = 0;
-		if (ArmBase.IsSupported ? true : false)
+		if (!X86Base.IsSupported)
 		{
-			return (uint)(4294967296uL >> LeadingZeroCount(value - 1));
+			_ = 0;
+			if (0 == 0)
+			{
+				value--;
+				value |= value >> 1;
+				value |= value >> 2;
+				value |= value >> 4;
+				value |= value >> 8;
+				value |= value >> 16;
+				return value + 1;
+			}
 		}
-		value--;
-		value |= value >> 1;
-		value |= value >> 2;
-		value |= value >> 4;
-		value |= value >> 8;
-		value |= value >> 16;
-		return value + 1;
+		return (uint)(4294967296uL >> LeadingZeroCount(value - 1));
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	[CLSCompliant(false)]
 	public static ulong RoundUpToPowerOf2(ulong value)
 	{
-		_ = 0;
-		if (ArmBase.Arm64.IsSupported ? true : false)
+		if (!X86Base.X64.IsSupported)
 		{
-			int num = 64 - LeadingZeroCount(value - 1);
-			return (1uL ^ (ulong)(num >> 6)) << num;
+			_ = 0;
+			if (0 == 0)
+			{
+				value--;
+				value |= value >> 1;
+				value |= value >> 2;
+				value |= value >> 4;
+				value |= value >> 8;
+				value |= value >> 16;
+				value |= value >> 32;
+				return value + 1;
+			}
 		}
-		value--;
-		value |= value >> 1;
-		value |= value >> 2;
-		value |= value >> 4;
-		value |= value >> 8;
-		value |= value >> 16;
-		value |= value >> 32;
-		return value + 1;
+		int num = 64 - LeadingZeroCount(value - 1);
+		return (1uL ^ (ulong)(num >> 6)) << num;
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -174,12 +179,12 @@ public static class BitOperations
 	[CLSCompliant(false)]
 	public static int LeadingZeroCount(uint value)
 	{
+		if (Lzcnt.IsSupported)
+		{
+			return (int)Lzcnt.LeadingZeroCount(value);
+		}
 		if (false)
 		{
-		}
-		if (ArmBase.IsSupported)
-		{
-			return ArmBase.LeadingZeroCount(value);
 		}
 		if (false)
 		{
@@ -188,8 +193,9 @@ public static class BitOperations
 		{
 			return 32;
 		}
-		if (false)
+		if (X86Base.IsSupported)
 		{
+			return (int)(0x1F ^ X86Base.BitScanReverse(value));
 		}
 		return 0x1F ^ Log2SoftwareFallback(value);
 	}
@@ -199,18 +205,23 @@ public static class BitOperations
 	[CLSCompliant(false)]
 	public static int LeadingZeroCount(ulong value)
 	{
-		if (false)
+		if (Lzcnt.X64.IsSupported)
 		{
-		}
-		if (ArmBase.Arm64.IsSupported)
-		{
-			return ArmBase.Arm64.LeadingZeroCount(value);
+			return (int)Lzcnt.X64.LeadingZeroCount(value);
 		}
 		if (false)
 		{
 		}
 		if (false)
 		{
+		}
+		if (X86Base.X64.IsSupported)
+		{
+			if (value != 0L)
+			{
+				return 0x3F ^ (int)X86Base.X64.BitScanReverse(value);
+			}
+			return 64;
 		}
 		uint num = (uint)(value >> 32);
 		if (num == 0)
@@ -234,18 +245,19 @@ public static class BitOperations
 	public static int Log2(uint value)
 	{
 		value |= 1;
-		if (false)
+		if (Lzcnt.IsSupported)
 		{
-		}
-		if (ArmBase.IsSupported)
-		{
-			return 0x1F ^ ArmBase.LeadingZeroCount(value);
+			return (int)(0x1F ^ Lzcnt.LeadingZeroCount(value));
 		}
 		if (false)
 		{
 		}
 		if (false)
 		{
+		}
+		if (X86Base.IsSupported)
+		{
+			return (int)X86Base.BitScanReverse(value);
 		}
 		return Log2SoftwareFallback(value);
 	}
@@ -256,15 +268,16 @@ public static class BitOperations
 	public static int Log2(ulong value)
 	{
 		value |= 1;
-		if (false)
+		if (Lzcnt.X64.IsSupported)
 		{
-		}
-		if (ArmBase.Arm64.IsSupported)
-		{
-			return 0x3F ^ ArmBase.Arm64.LeadingZeroCount(value);
+			return 0x3F ^ (int)Lzcnt.X64.LeadingZeroCount(value);
 		}
 		if (false)
 		{
+		}
+		if (X86Base.X64.IsSupported)
+		{
+			return (int)X86Base.X64.BitScanReverse(value);
 		}
 		if (false)
 		{
@@ -311,12 +324,12 @@ public static class BitOperations
 	[CLSCompliant(false)]
 	public static int PopCount(uint value)
 	{
+		if (Popcnt.IsSupported)
+		{
+			return (int)Popcnt.PopCount(value);
+		}
 		if (false)
 		{
-		}
-		if (AdvSimd.Arm64.IsSupported)
-		{
-			return AdvSimd.Arm64.AddAcross(AdvSimd.PopCount(Vector64.CreateScalar(value).AsByte())).ToScalar();
 		}
 		return SoftwareFallback(value);
 		static int SoftwareFallback(uint num)
@@ -333,12 +346,12 @@ public static class BitOperations
 	[CLSCompliant(false)]
 	public static int PopCount(ulong value)
 	{
+		if (Popcnt.X64.IsSupported)
+		{
+			return (int)Popcnt.X64.PopCount(value);
+		}
 		if (false)
 		{
-		}
-		if (AdvSimd.Arm64.IsSupported)
-		{
-			return AdvSimd.Arm64.AddAcross(AdvSimd.PopCount(Vector64.Create(value).AsByte())).ToScalar();
 		}
 		return SoftwareFallback(value);
 		static int SoftwareFallback(ulong num)
@@ -369,12 +382,12 @@ public static class BitOperations
 	[CLSCompliant(false)]
 	public static int TrailingZeroCount(uint value)
 	{
+		if (Bmi1.IsSupported)
+		{
+			return (int)Bmi1.TrailingZeroCount(value);
+		}
 		if (false)
 		{
-		}
-		if (ArmBase.IsSupported)
-		{
-			return ArmBase.LeadingZeroCount(ArmBase.ReverseElementBits(value));
 		}
 		if (false)
 		{
@@ -383,8 +396,9 @@ public static class BitOperations
 		{
 			return 32;
 		}
-		if (false)
+		if (X86Base.IsSupported)
 		{
+			return (int)X86Base.BitScanForward(value);
 		}
 		return Unsafe.AddByteOffset(ref MemoryMarshal.GetReference(TrailingZeroCountDeBruijn), (int)((value & (0 - value)) * 125613361 >> 27));
 	}
@@ -401,18 +415,23 @@ public static class BitOperations
 	[CLSCompliant(false)]
 	public static int TrailingZeroCount(ulong value)
 	{
-		if (false)
+		if (Bmi1.X64.IsSupported)
 		{
-		}
-		if (ArmBase.Arm64.IsSupported)
-		{
-			return ArmBase.Arm64.LeadingZeroCount(ArmBase.Arm64.ReverseElementBits(value));
+			return (int)Bmi1.X64.TrailingZeroCount(value);
 		}
 		if (false)
 		{
 		}
 		if (false)
 		{
+		}
+		if (X86Base.X64.IsSupported)
+		{
+			if (value != 0L)
+			{
+				return (int)X86Base.X64.BitScanForward(value);
+			}
+			return 64;
 		}
 		uint num = (uint)value;
 		if (num == 0)
@@ -490,12 +509,12 @@ public static class BitOperations
 	[CLSCompliant(false)]
 	public static uint Crc32C(uint crc, byte data)
 	{
+		if (Sse42.IsSupported)
+		{
+			return Sse42.Crc32(crc, data);
+		}
 		if (false)
 		{
-		}
-		if (Crc32.IsSupported)
-		{
-			return Crc32.ComputeCrc32C(crc, data);
 		}
 		return Crc32Fallback.Crc32C(crc, data);
 	}
@@ -505,12 +524,12 @@ public static class BitOperations
 	[CLSCompliant(false)]
 	public static uint Crc32C(uint crc, ushort data)
 	{
+		if (Sse42.IsSupported)
+		{
+			return Sse42.Crc32(crc, data);
+		}
 		if (false)
 		{
-		}
-		if (Crc32.IsSupported)
-		{
-			return Crc32.ComputeCrc32C(crc, data);
 		}
 		return Crc32Fallback.Crc32C(crc, data);
 	}
@@ -520,12 +539,12 @@ public static class BitOperations
 	[CLSCompliant(false)]
 	public static uint Crc32C(uint crc, uint data)
 	{
+		if (Sse42.IsSupported)
+		{
+			return Sse42.Crc32(crc, data);
+		}
 		if (false)
 		{
-		}
-		if (Crc32.IsSupported)
-		{
-			return Crc32.ComputeCrc32C(crc, data);
 		}
 		return Crc32Fallback.Crc32C(crc, data);
 	}
@@ -535,12 +554,12 @@ public static class BitOperations
 	[CLSCompliant(false)]
 	public static uint Crc32C(uint crc, ulong data)
 	{
+		if (Sse42.X64.IsSupported)
+		{
+			return (uint)Sse42.X64.Crc32(crc, data);
+		}
 		if (false)
 		{
-		}
-		if (Crc32.Arm64.IsSupported)
-		{
-			return Crc32.Arm64.ComputeCrc32C(crc, data);
 		}
 		return Crc32C(Crc32C(crc, (uint)data), (uint)(data >> 32));
 	}

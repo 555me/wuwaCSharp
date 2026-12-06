@@ -683,11 +683,8 @@ public class AssemblyLoadContext
 		}
 		string text = Path.Combine(directoryName, assemblyName.CultureName, assemblyName.Name + ".dll");
 		bool flag = FileSystem.FileExists(text);
-		if (!flag)
+		if (flag ? true : false)
 		{
-			_ = 1;
-			text = Path.Combine(directoryName, assemblyName.CultureName.ToLowerInvariant(), assemblyName.Name + ".dll");
-			flag = FileSystem.FileExists(text);
 		}
 		if (!flag)
 		{

@@ -797,9 +797,9 @@ internal static class SpanHelpers
 			{
 				if (len > 64)
 				{
-					if ((ulong)len > ulong.MaxValue)
+					if (len > 2048)
 					{
-						goto IL_01cf;
+						goto IL_01d2;
 					}
 					if (len >= 256)
 					{
@@ -861,8 +861,8 @@ internal static class SpanHelpers
 			Unsafe.ReadUnaligned<byte>(in dest);
 			return;
 		}
-		goto IL_01cf;
-		IL_01cf:
+		goto IL_01d2;
+		IL_01d2:
 		Unsafe.ReadUnaligned<byte>(in dest);
 		Unsafe.ReadUnaligned<byte>(in src);
 		Buffer._Memmove(ref dest, ref src, len);
@@ -3028,8 +3028,9 @@ internal static class SpanHelpers
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	internal static bool ContainsValueType<T>(ref T searchSpace, T value, int length) where T : struct, INumber<T>
 	{
-		if (false)
+		if (PackedSpanHelpers.PackedIndexOfIsSupported && typeof(T) == typeof(short) && PackedSpanHelpers.CanUsePackedIndexOf(value))
 		{
+			return PackedSpanHelpers.Contains(ref Unsafe.As<T, short>(ref searchSpace), Unsafe.BitCast<T, short>(value), length);
 		}
 		return NonPackedContainsValueType(ref searchSpace, value, length);
 	}
@@ -3123,8 +3124,13 @@ internal static class SpanHelpers
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	private static int IndexOfValueType<TValue, TNegator>(ref TValue searchSpace, TValue value, int length) where TValue : struct, INumber<TValue> where TNegator : struct, INegator<TValue>
 	{
-		if (false)
+		if (PackedSpanHelpers.PackedIndexOfIsSupported && typeof(TValue) == typeof(short) && PackedSpanHelpers.CanUsePackedIndexOf(value))
 		{
+			if (!(typeof(TNegator) == typeof(DontNegate<short>)))
+			{
+				return PackedSpanHelpers.IndexOfAnyExcept(ref Unsafe.As<TValue, char>(ref searchSpace), Unsafe.BitCast<TValue, char>(value), length);
+			}
+			return PackedSpanHelpers.IndexOf(ref Unsafe.As<TValue, char>(ref searchSpace), Unsafe.BitCast<TValue, char>(value), length);
 		}
 		return NonPackedIndexOfValueType<TValue, TNegator>(ref searchSpace, value, length);
 	}
@@ -3271,8 +3277,24 @@ internal static class SpanHelpers
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	private static int IndexOfAnyValueType<TValue, TNegator>(ref TValue searchSpace, TValue value0, TValue value1, int length) where TValue : struct, INumber<TValue> where TNegator : struct, INegator<TValue>
 	{
-		if (false)
+		if (PackedSpanHelpers.PackedIndexOfIsSupported && typeof(TValue) == typeof(short) && PackedSpanHelpers.CanUsePackedIndexOf(value0) && PackedSpanHelpers.CanUsePackedIndexOf(value1))
 		{
+			char c = Unsafe.BitCast<TValue, char>(value0);
+			char c2 = Unsafe.BitCast<TValue, char>(value1);
+			if (RuntimeHelpers.IsKnownConstant(value0) && RuntimeHelpers.IsKnownConstant(value1) && (c ^ c2) == 32)
+			{
+				char value2 = (char)Math.Max(c, c2);
+				if (!(typeof(TNegator) == typeof(DontNegate<short>)))
+				{
+					return PackedSpanHelpers.IndexOfAnyExceptIgnoreCase(ref Unsafe.As<TValue, char>(ref searchSpace), value2, length);
+				}
+				return PackedSpanHelpers.IndexOfAnyIgnoreCase(ref Unsafe.As<TValue, char>(ref searchSpace), value2, length);
+			}
+			if (!(typeof(TNegator) == typeof(DontNegate<short>)))
+			{
+				return PackedSpanHelpers.IndexOfAnyExcept(ref Unsafe.As<TValue, char>(ref searchSpace), c, c2, length);
+			}
+			return PackedSpanHelpers.IndexOfAny(ref Unsafe.As<TValue, char>(ref searchSpace), c, c2, length);
 		}
 		return NonPackedIndexOfAnyValueType<TValue, TNegator>(ref searchSpace, value0, value1, length);
 	}
@@ -3438,8 +3460,13 @@ internal static class SpanHelpers
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	private static int IndexOfAnyValueType<TValue, TNegator>(ref TValue searchSpace, TValue value0, TValue value1, TValue value2, int length) where TValue : struct, INumber<TValue> where TNegator : struct, INegator<TValue>
 	{
-		if (false)
+		if (PackedSpanHelpers.PackedIndexOfIsSupported && typeof(TValue) == typeof(short) && PackedSpanHelpers.CanUsePackedIndexOf(value0) && PackedSpanHelpers.CanUsePackedIndexOf(value1) && PackedSpanHelpers.CanUsePackedIndexOf(value2))
 		{
+			if (!(typeof(TNegator) == typeof(DontNegate<short>)))
+			{
+				return PackedSpanHelpers.IndexOfAnyExcept(ref Unsafe.As<TValue, char>(ref searchSpace), Unsafe.BitCast<TValue, char>(value0), Unsafe.BitCast<TValue, char>(value1), Unsafe.BitCast<TValue, char>(value2), length);
+			}
+			return PackedSpanHelpers.IndexOfAny(ref Unsafe.As<TValue, char>(ref searchSpace), Unsafe.BitCast<TValue, char>(value0), Unsafe.BitCast<TValue, char>(value1), Unsafe.BitCast<TValue, char>(value2), length);
 		}
 		return NonPackedIndexOfAnyValueType<TValue, TNegator>(ref searchSpace, value0, value1, value2, length);
 	}
@@ -4527,8 +4554,16 @@ internal static class SpanHelpers
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	private static int IndexOfAnyInRangeUnsignedNumber<T, TNegator>(ref T searchSpace, T lowInclusive, T highInclusive, int length) where T : struct, IUnsignedNumber<T>, IComparisonOperators<T, T, bool> where TNegator : struct, INegator<T>
 	{
-		if (false)
+		if (PackedSpanHelpers.PackedIndexOfIsSupported && typeof(T) == typeof(ushort) && PackedSpanHelpers.CanUsePackedIndexOf(lowInclusive) && PackedSpanHelpers.CanUsePackedIndexOf(highInclusive) && highInclusive >= lowInclusive)
 		{
+			ref char searchSpace2 = ref Unsafe.As<T, char>(ref searchSpace);
+			char c = Unsafe.BitCast<T, char>(lowInclusive);
+			char rangeInclusive = (char)(Unsafe.BitCast<T, char>(highInclusive) - c);
+			if (!(typeof(TNegator) == typeof(DontNegate<ushort>)))
+			{
+				return PackedSpanHelpers.IndexOfAnyExceptInRange(ref searchSpace2, c, rangeInclusive, length);
+			}
+			return PackedSpanHelpers.IndexOfAnyInRange(ref searchSpace2, c, rangeInclusive, length);
 		}
 		return NonPackedIndexOfAnyInRangeUnsignedNumber<T, TNegator>(ref searchSpace, lowInclusive, highInclusive, length);
 	}

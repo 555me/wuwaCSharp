@@ -46,6 +46,8 @@ public sealed class TextInfo : ICloneable, IDeserializationCallback
 
 	private Tristate _needsTurkishCasing;
 
+	private nint _sortHandle;
+
 	private bool HasEmptyCultureName => _cultureName.Length == 0;
 
 	public int ANSICodePage => _cultureData.ANSICodePage;
@@ -96,8 +98,9 @@ public sealed class TextInfo : ICloneable, IDeserializationCallback
 		_cultureData = cultureData;
 		_cultureName = _cultureData.CultureName;
 		_textInfoName = _cultureData.TextInfoName;
-		if (0 == 0)
+		if (GlobalizationMode.UseNls)
 		{
+			_sortHandle = CompareInfo.NlsGetSortHandle(_textInfoName);
 		}
 	}
 
@@ -195,8 +198,13 @@ public sealed class TextInfo : ICloneable, IDeserializationCallback
 		{
 			return InvariantModeCasing.ToUpper(c);
 		}
-		if (false)
+		if (GlobalizationMode.UseNls)
 		{
+			if (!char.IsAscii(c))
+			{
+				return Invariant.ChangeCase(c, toUpper: true);
+			}
+			return ToUpperAsciiInvariant(c);
 		}
 		return OrdinalCasing.ToUpper(c);
 	}
@@ -596,10 +604,14 @@ public sealed class TextInfo : ICloneable, IDeserializationCallback
 
 	private unsafe void ChangeCaseCore(char* src, int srcLen, char* dstBuffer, int dstBufferCapacity, bool bToUpper)
 	{
-		if (false)
+		if (GlobalizationMode.UseNls)
 		{
+			NlsChangeCase(src, srcLen, dstBuffer, dstBufferCapacity, bToUpper);
 		}
-		IcuChangeCase(src, srcLen, dstBuffer, dstBufferCapacity, bToUpper);
+		else
+		{
+			IcuChangeCase(src, srcLen, dstBuffer, dstBufferCapacity, bToUpper);
+		}
 	}
 
 	private static bool IsWordSeparator(UnicodeCategory category)
@@ -640,5 +652,19 @@ public sealed class TextInfo : ICloneable, IDeserializationCallback
 		{
 			Interop.Globalization.ChangeCase(src, srcLen, dstBuffer, dstBufferCapacity, bToUpper);
 		}
+	}
+
+	private unsafe void NlsChangeCase(char* pSource, int pSourceLen, char* pResult, int pResultLen, bool toUpper)
+	{
+		uint num = ((!IsInvariantLocale(_textInfoName)) ? 16777216u : 0u);
+		if (Interop.Kernel32.LCMapStringEx((_sortHandle != IntPtr.Zero) ? null : _textInfoName, num | (uint)(toUpper ? 512 : 256), pSource, pSourceLen, pResult, pSourceLen, null, null, _sortHandle) == 0)
+		{
+			throw new InvalidOperationException(SR.InvalidOperation_ReadOnly);
+		}
+	}
+
+	private static bool IsInvariantLocale(string localeName)
+	{
+		return localeName == "";
 	}
 }

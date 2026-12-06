@@ -3,9 +3,11 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Dynamic;
+using System.Linq;
 using System.Linq.Expressions;
 using System.Runtime.CompilerServices;
 using System.Runtime.Serialization;
+using Microsoft.CSharp.RuntimeBinder.ComInterop;
 
 namespace Microsoft.CSharp.RuntimeBinder;
 
@@ -55,6 +57,9 @@ internal sealed class DynamicMetaObjectProviderDebugView
 
 	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	private static readonly ParameterExpression parameter = Expression.Parameter(typeof(object), "debug");
+
+	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
+	private static readonly Type ComObjectType = Type.GetType("System.__ComObject, System.Private.CoreLib");
 
 	[DebuggerBrowsable(DebuggerBrowsableState.RootHidden)]
 	internal DynamicProperty[] Items
@@ -233,6 +238,11 @@ internal sealed class DynamicMetaObjectProviderDebugView
 				}
 				return list2;
 			}
+		}
+		if (obj != null && ComObjectType.IsAssignableFrom(obj.GetType()))
+		{
+			IList<string> dynamicDataMemberNames = ComBinder.GetDynamicDataMemberNames(obj);
+			return ComBinder.GetDynamicDataMembers(obj, dynamicDataMemberNames.OrderBy((string n) => n));
 		}
 		return Array.Empty<KeyValuePair<string, object>>();
 	}

@@ -7,35 +7,9 @@ internal static class GlobalizationMode
 {
 	private static class Settings
 	{
-		internal static bool Invariant { get; }
+		internal static bool Invariant { get; } = AppContextConfigHelper.GetBooleanConfig("System.Globalization.Invariant", "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT");
 
-		internal static bool PredefinedCulturesOnly { get; }
-
-		static Settings()
-		{
-			Invariant = AppContextConfigHelper.GetBooleanConfig("System.Globalization.Invariant", "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT");
-			PredefinedCulturesOnly = AppContextConfigHelper.GetBooleanConfig("System.Globalization.PredefinedCulturesOnly", "DOTNET_SYSTEM_GLOBALIZATION_PREDEFINED_CULTURES_ONLY", GlobalizationMode.Invariant);
-			if (!GlobalizationMode.Invariant)
-			{
-				if (TryGetAppLocalIcuSwitchValue(out var value))
-				{
-					LoadAppLocalIcu(value);
-				}
-				else if (LoadICU() == 0)
-				{
-					Environment.FailFast(GetIcuLoadFailureMessage());
-				}
-			}
-		}
-
-		private static string GetIcuLoadFailureMessage()
-		{
-			_ = 0;
-			if (1 == 0)
-			{
-			}
-			return "Unable to load required ICU Globalization data. Please see https://aka.ms/dotnet-missing-libicu for more information";
-		}
+		internal static bool PredefinedCulturesOnly { get; } = AppContextConfigHelper.GetBooleanConfig("System.Globalization.PredefinedCulturesOnly", "DOTNET_SYSTEM_GLOBALIZATION_PREDEFINED_CULTURES_ONLY", GlobalizationMode.Invariant);
 	}
 
 	internal static bool Invariant => Settings.Invariant;
@@ -43,6 +17,8 @@ internal static class GlobalizationMode
 	internal static bool InvariantNoLoad => Settings.Invariant;
 
 	internal static bool PredefinedCulturesOnly => Settings.PredefinedCulturesOnly;
+
+	internal static bool UseNls { get; } = !Invariant && (AppContextConfigHelper.GetBooleanConfig("System.Globalization.UseNls", "DOTNET_SYSTEM_GLOBALIZATION_USENLS") || !LoadIcu());
 
 	private static bool TryGetAppLocalIcuSwitchValue([NotNullWhen(true)] out string value)
 	{
@@ -98,19 +74,38 @@ internal static class GlobalizationMode
 		return handle;
 	}
 
-	private static void LoadAppLocalIcuCore(ReadOnlySpan<char> version, ReadOnlySpan<char> suffix)
+	private static bool LoadIcu()
 	{
-		string text = ((version.Length > 0) ? "so." : "so");
-		bool versionAtEnd = true;
-		ReadOnlySpan<char> suffix2 = string.Concat(suffix, ".");
-		LoadLibrary(CreateLibraryName("libicudata", suffix2, text, version, versionAtEnd), failOnLoadFailure: true);
-		nint icuuc = LoadLibrary(CreateLibraryName("libicuuc", suffix2, text, version, versionAtEnd), failOnLoadFailure: true);
-		nint icuin = LoadLibrary(CreateLibraryName("libicui18n", suffix2, text, version, versionAtEnd), failOnLoadFailure: true);
-		Interop.Globalization.InitICUFunctions(icuuc, icuin, version, suffix);
+		if (!TryGetAppLocalIcuSwitchValue(out var value))
+		{
+			return Interop.Globalization.LoadICU() != 0;
+		}
+		LoadAppLocalIcu(value);
+		return true;
 	}
 
-	private static int LoadICU()
+	private static void LoadAppLocalIcuCore(ReadOnlySpan<char> version, ReadOnlySpan<char> suffix)
 	{
-		return Interop.Globalization.LoadICU();
+		nint num = IntPtr.Zero;
+		nint num2 = IntPtr.Zero;
+		int num3 = version.IndexOf('.');
+		if (num3 > 0)
+		{
+			ReadOnlySpan<char> version2 = version.Slice(0, num3);
+			num = LoadLibrary(CreateLibraryName("icuuc", suffix, ".dll", version2), failOnLoadFailure: false);
+			if (num != IntPtr.Zero)
+			{
+				num2 = LoadLibrary(CreateLibraryName("icuin", suffix, ".dll", version2), failOnLoadFailure: false);
+			}
+		}
+		if (num == IntPtr.Zero)
+		{
+			num = LoadLibrary(CreateLibraryName("icuuc", suffix, ".dll", version), failOnLoadFailure: true);
+		}
+		if (num2 == IntPtr.Zero)
+		{
+			num2 = LoadLibrary(CreateLibraryName("icuin", suffix, ".dll", version), failOnLoadFailure: true);
+		}
+		Interop.Globalization.InitICUFunctions(num, num2, version, suffix);
 	}
 }

@@ -157,175 +157,73 @@
     </type>
   </assembly>
   <assembly fullname="System.Private.CoreLib">
-    <type fullname="System.Runtime.Intrinsics.Vector256">
+    <type fullname="System.Runtime.Intrinsics.Vector64">
       <method signature="System.Boolean get_IsHardwareAccelerated()" body="stub" value="false" />
     </type>
-    <type fullname="System.Runtime.Intrinsics.Vector512">
-      <method signature="System.Boolean get_IsHardwareAccelerated()" body="stub" value="false" />
-    </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Aes">
+    <type fullname="System.Runtime.Intrinsics.Arm.AdvSimd">
       <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
     </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Aes/X64">
+    <type fullname="System.Runtime.Intrinsics.Arm.AdvSimd/Arm64">
       <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
     </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Avx">
+    <type fullname="System.Runtime.Intrinsics.Arm.Aes">
       <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
     </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Avx/X64">
+    <type fullname="System.Runtime.Intrinsics.Arm.Aes/Arm64">
       <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
     </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Avx2">
+    <type fullname="System.Runtime.Intrinsics.Arm.ArmBase">
       <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
     </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Avx2/X64">
+    <type fullname="System.Runtime.Intrinsics.Arm.ArmBase/Arm64">
       <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
     </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Avx10v1">
+    <type fullname="System.Runtime.Intrinsics.Arm.Crc32">
       <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
     </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Avx10v1/V512">
+    <type fullname="System.Runtime.Intrinsics.Arm.Crc32/Arm64">
       <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
     </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Avx512BW">
+    <type fullname="System.Runtime.Intrinsics.Arm.Dp">
       <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
     </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Avx512BW/VL">
+    <type fullname="System.Runtime.Intrinsics.Arm.Dp/Arm64">
       <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
     </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Avx512BW/X64">
+    <type fullname="System.Runtime.Intrinsics.Arm.Rdm">
       <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
     </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Avx512CD">
+    <type fullname="System.Runtime.Intrinsics.Arm.Rdm/Arm64">
       <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
     </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Avx512CD/VL">
+    <type fullname="System.Runtime.Intrinsics.Arm.Sha1">
       <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
     </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Avx512CD/X64">
+    <type fullname="System.Runtime.Intrinsics.Arm.Sha1/Arm64">
       <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
     </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Avx512DQ">
+    <type fullname="System.Runtime.Intrinsics.Arm.Sha256">
       <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
     </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Avx512DQ/VL">
+    <type fullname="System.Runtime.Intrinsics.Arm.Sha256/Arm64">
       <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
     </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Avx512DQ/X64">
+    <type fullname="System.Runtime.Intrinsics.Arm.Sve">
       <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
     </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Avx512F">
-      <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
-    </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Avx512F/VL">
-      <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
-    </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Avx512F/X64">
-      <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
-    </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Avx512Vbmi">
-      <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
-    </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Avx512Vbmi/VL">
-      <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
-    </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Avx512Vbmi/X64">
-      <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
-    </type>
-    <type fullname="System.Runtime.Intrinsics.X86.AvxVnni">
-      <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
-    </type>
-    <type fullname="System.Runtime.Intrinsics.X86.AvxVnni/X64">
-      <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
-    </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Bmi1">
-      <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
-    </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Bmi1/X64">
-      <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
-    </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Bmi2">
-      <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
-    </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Bmi2/X64">
-      <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
-    </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Fma">
-      <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
-    </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Fma/X64">
-      <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
-    </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Lzcnt">
-      <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
-    </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Lzcnt/X64">
-      <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
-    </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Pclmulqdq">
-      <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
-    </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Pclmulqdq/X64">
-      <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
-    </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Popcnt">
-      <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
-    </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Popcnt/X64">
-      <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
-    </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Sse">
-      <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
-    </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Sse/X64">
-      <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
-    </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Sse2">
-      <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
-    </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Sse2/X64">
-      <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
-    </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Sse3">
-      <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
-    </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Sse3/X64">
-      <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
-    </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Sse41">
-      <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
-    </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Sse41/X64">
-      <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
-    </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Sse42">
-      <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
-    </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Sse42/X64">
-      <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
-    </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Ssse3">
-      <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
-    </type>
-    <type fullname="System.Runtime.Intrinsics.X86.Ssse3/X64">
-      <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
-    </type>
-    <type fullname="System.Runtime.Intrinsics.X86.X86Base">
-      <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
-    </type>
-    <type fullname="System.Runtime.Intrinsics.X86.X86Base/X64">
-      <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
-    </type>
-    <type fullname="System.Runtime.Intrinsics.X86.X86Serialize">
-      <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
-    </type>
-    <type fullname="System.Runtime.Intrinsics.X86.X86Serialize/X64">
+    <type fullname="System.Runtime.Intrinsics.Arm.Sve/Arm64">
       <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
     </type>
   </assembly>
   <assembly fullname="System.Private.CoreLib">
     <type fullname="System.Runtime.Intrinsics.Wasm.PackedSimd">
       <method signature="System.Boolean get_IsSupported()" body="stub" value="false" />
+    </type>
+  </assembly>
+  <assembly fullname="System.Private.CoreLib">
+    <type fullname="System.Threading.ThreadPool">
+      <method signature="System.Boolean get_UseWindowsThreadPool()" body="stub" value="true" feature="System.Threading.ThreadPool.UseWindowsThreadPool" featurevalue="true" />
+      <method signature="System.Boolean get_UseWindowsThreadPool()" body="stub" value="false" feature="System.Threading.ThreadPool.UseWindowsThreadPool" featurevalue="false" />
     </type>
   </assembly>
   <assembly fullname="System.Private.CoreLib" feature="System.Resources.UseSystemResourceKeys" featurevalue="true">

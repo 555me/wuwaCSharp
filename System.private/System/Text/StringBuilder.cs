@@ -809,13 +809,13 @@ public sealed class StringBuilder : ISerializable
 
 	public StringBuilder AppendLine()
 	{
-		return Append("\n");
+		return Append("\r\n");
 	}
 
 	public StringBuilder AppendLine(string? value)
 	{
 		Append(value);
-		return Append("\n");
+		return Append("\r\n");
 	}
 
 	public void CopyTo(int sourceIndex, char[] destination, int destinationIndex, int count)

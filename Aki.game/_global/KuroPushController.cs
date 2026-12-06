@@ -1,10 +1,8 @@
-#define KURO_PUSH_SDK
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using CSharpScript.Core.Common;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Launcher.HotPatchPushSdk;
 using CSharpScript.Launcher.Util;
@@ -135,15 +133,15 @@ public class KuroPushController : ControllerBase
 
 		private void MoveNext()
 		{
-			//IL_009b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005b: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0060: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0069: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0083: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0085: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0067: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0022: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0045: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			KuroPushController kuroPushController = _003C_003E4__this;
 			bool result;
@@ -155,19 +153,11 @@ public class KuroPushController : ControllerBase
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_00b7;
+					goto IL_0076;
 				}
-				UniTaskCompletionSource<bool> utcs;
 				if (kuroPushController.IfCanUsePush())
 				{
-					utcs = new UniTaskCompletionSource<bool>();
-					UKuroPushObject pushObject = UKuroPushSdkStaticLibrary.GetPushObject();
-					if (pushObject != null)
-					{
-						pushObject.AllowedNotificationsDelegate.Add((Action<bool>)PassCallback);
-					}
-					UKuroPushSdkStaticLibrary.AreNotificationEnable();
-					val = utcs.Task.GetAwaiter();
+					val = new UniTaskCompletionSource<bool>().Task.GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -175,22 +165,13 @@ public class KuroPushController : ControllerBase
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CGetPushNotiPermissionEnableState_003Ed__17>(ref val, ref this);
 						return;
 					}
-					goto IL_00b7;
+					goto IL_0076;
 				}
 				result = false;
 				goto end_IL_000e;
-				IL_00b7:
+				IL_0076:
 				result = val.GetResult();
-				end_IL_000e:
-				void PassCallback(bool flag)
-				{
-					UKuroPushObject pushObject2 = UKuroPushSdkStaticLibrary.GetPushObject();
-					if (pushObject2 != null)
-					{
-						pushObject2.AllowedNotificationsDelegate.Remove((Action<bool>)PassCallback);
-					}
-					utcs.TrySetResult(flag);
-				}
+				end_IL_000e:;
 			}
 			catch (Exception exception)
 			{
@@ -566,15 +547,15 @@ public class KuroPushController : ControllerBase
 
 		private void MoveNext()
 		{
+			//IL_0060: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0025: Unknown result type (might be due to invalid IL or missing references)
 			//IL_002a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0037: Unknown result type (might be due to invalid IL or missing references)
-			//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0047: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			KuroPushController kuroPushController = _003C_003E4__this;
 			try
@@ -585,9 +566,8 @@ public class KuroPushController : ControllerBase
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0080;
+					goto IL_007b;
 				}
-				HotPatchPushSdk.TurnOnPush();
 				kuroPushController.RefreshSettingByPushMode();
 				if (checkPermissionState)
 				{
@@ -599,10 +579,10 @@ public class KuroPushController : ControllerBase
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CTurnOnPush_003Ed__19>(ref val, ref this);
 						return;
 					}
-					goto IL_0080;
+					goto IL_007b;
 				}
 				goto end_IL_000e;
-				IL_0080:
+				IL_007b:
 				if (!val.GetResult())
 				{
 					ConfirmBoxDataNew confirmBoxDataNew = new ConfirmBoxDataNew(EConfirmBoxConfigId.OpenPushNotification)
@@ -655,20 +635,16 @@ public class KuroPushController : ControllerBase
 
 	public bool IfCanUsePush()
 	{
-		bool flag = Info.Instance.IsMobilePlatform();
-		return UKuroStaticLibrary.IsModuleLoaded("KuroPushSdk") & flag;
+		return false;
 	}
 
 	protected override bool OnInit()
 	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
 		if (UKuroLauncherLibrary.IsFirstIntoLauncher())
 		{
-			InitListener();
-			BindCurrentLanguageTag();
 			FirstLaunchInitPush();
 		}
-		BindCurrentLanguageTag();
 		RefreshSettingByPushMode();
 		Log.Instance.Info((ELogModule)233, (ELogAuthor)28, "current push clientId", new ReadOnlySpan<(string, object)>(("clientId", (object)GetClientId())));
 		return true;
@@ -790,10 +766,7 @@ public class KuroPushController : ControllerBase
 
 	public void OpenNotification()
 	{
-		if (IfCanUsePush())
-		{
-			UKuroPushSdkStaticLibrary.OpenNotification();
-		}
+		IfCanUsePush();
 	}
 
 	[AsyncStateMachine(typeof(_003CGetPushNotiPermissionEnableState_003Ed__17))]
@@ -812,11 +785,8 @@ public class KuroPushController : ControllerBase
 
 	public string GetClientId()
 	{
-		if (!IfCanUsePush())
-		{
-			return "";
-		}
-		return UKuroPushSdkStaticLibrary.GetClientId();
+		IfCanUsePush();
+		return "";
 	}
 
 	[AsyncStateMachine(typeof(_003CTurnOnPush_003Ed__19))]
@@ -836,7 +806,6 @@ public class KuroPushController : ControllerBase
 
 	public void TurnOffPush()
 	{
-		HotPatchPushSdk.TurnOffPush();
 		RefreshSettingByPushMode();
 	}
 
@@ -847,7 +816,6 @@ public class KuroPushController : ControllerBase
 
 	protected override bool OnClear()
 	{
-		RemovePushDelegate();
 		return true;
 	}
 

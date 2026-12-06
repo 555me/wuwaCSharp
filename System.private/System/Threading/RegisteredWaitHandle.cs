@@ -1,3 +1,5 @@
+using System.Diagnostics.Tracing;
+using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using Microsoft.Win32.SafeHandles;
 
@@ -6,9 +8,19 @@ namespace System.Threading;
 [UnsupportedOSPlatform("browser")]
 public sealed class RegisteredWaitHandle : MarshalByRefObject
 {
+	private readonly Lock _lock;
+
+	private bool _unregistering;
+
+	private GCHandle _gcHandle;
+
+	private nint _tpWait;
+
 	private SafeWaitHandle _waitHandle;
 
 	private readonly _ThreadPoolWaitOrTimerCallback _callbackHelper;
+
+	private readonly uint _millisecondsTimeout;
 
 	private readonly int _signedMillisecondsTimeout;
 
@@ -52,14 +64,167 @@ public sealed class RegisteredWaitHandle : MarshalByRefObject
 
 	internal PortableThreadPool.WaitThread? WaitThread { get; set; }
 
+	internal unsafe RegisteredWaitHandle(SafeWaitHandle waitHandle, _ThreadPoolWaitOrTimerCallback callbackHelper, uint millisecondsTimeout, bool repeating)
+	{
+		_lock = new Lock();
+		waitHandle.DangerousAddRef();
+		_waitHandle = waitHandle;
+		_callbackHelper = callbackHelper;
+		_millisecondsTimeout = millisecondsTimeout;
+		_repeating = repeating;
+		_gcHandle = GCHandle.Alloc(this);
+		_tpWait = Interop.Kernel32.CreateThreadpoolWait((delegate* unmanaged<nint, nint, nint, uint, void>)(&RegisteredWaitCallback), (nint)_gcHandle, IntPtr.Zero);
+		if (_tpWait == IntPtr.Zero)
+		{
+			_gcHandle.Free();
+			throw new OutOfMemoryException();
+		}
+		if (NativeRuntimeEventSource.Log.IsEnabled())
+		{
+			NativeRuntimeEventSource.Log.ThreadPoolIOEnqueue(this);
+		}
+	}
+
+	[UnmanagedCallersOnly]
+	internal static void RegisteredWaitCallback(nint instance, nint context, nint wait, uint waitResult)
+	{
+		ThreadPoolCallbackWrapper threadPoolCallbackWrapper = ThreadPoolCallbackWrapper.Enter();
+		RegisteredWaitHandle registeredWaitHandle = (RegisteredWaitHandle)((GCHandle)context).Target;
+		bool timedOut = waitResult == 258;
+		registeredWaitHandle.PerformCallbackWindowsThreadPool(timedOut);
+		ThreadPool.IncrementCompletedWorkItemCount();
+		threadPoolCallbackWrapper.Exit();
+	}
+
+	private void PerformCallbackWindowsThreadPool(bool timedOut)
+	{
+		using (_lock.EnterScope())
+		{
+			if (!_unregistering)
+			{
+				if (_repeating)
+				{
+					RestartWait();
+				}
+				else
+				{
+					_gcHandle.Free();
+				}
+			}
+		}
+		if (NativeRuntimeEventSource.Log.IsEnabled())
+		{
+			NativeRuntimeEventSource.Log.ThreadPoolIODequeue(this);
+		}
+		_ThreadPoolWaitOrTimerCallback.PerformWaitOrTimerCallback(_callbackHelper, timedOut);
+	}
+
+	internal unsafe void RestartWait()
+	{
+		long* pftTimeout = null;
+		if (_millisecondsTimeout != uint.MaxValue)
+		{
+			long num = -10000 * _millisecondsTimeout;
+			pftTimeout = &num;
+		}
+		Interop.Kernel32.SetThreadpoolWait(_tpWait, _waitHandle.DangerousGetHandle(), (nint)pftTimeout);
+	}
+
+	private bool UnregisterWindowsThreadPool(WaitHandle waitObject)
+	{
+		using (_lock.EnterScope())
+		{
+			if (!_unregistering)
+			{
+				_unregistering = true;
+				Interop.Kernel32.SetThreadpoolWait(_tpWait, IntPtr.Zero, IntPtr.Zero);
+				SafeWaitHandle safeWaitHandle = waitObject?.SafeWaitHandle;
+				if (safeWaitHandle != null && safeWaitHandle.DangerousGetHandle() == new IntPtr(-1))
+				{
+					FinishUnregistering();
+				}
+				else
+				{
+					ThreadPool.QueueUserWorkItem(FinishUnregisteringAsync, safeWaitHandle);
+				}
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private void FinishUnregistering()
+	{
+		Interop.Kernel32.WaitForThreadpoolWaitCallbacks(_tpWait, fCancelPendingCallbacks: false);
+		Interop.Kernel32.CloseThreadpoolWait(_tpWait);
+		_tpWait = IntPtr.Zero;
+		if (_gcHandle.IsAllocated)
+		{
+			_gcHandle.Free();
+		}
+		_waitHandle.DangerousRelease();
+		_waitHandle = null;
+		GC.SuppressFinalize(this);
+	}
+
+	private void FinishUnregisteringAsync(object waitObject)
+	{
+		FinishUnregistering();
+		SafeWaitHandle safeWaitHandle = (SafeWaitHandle)waitObject;
+		if (safeWaitHandle != null && !safeWaitHandle.IsInvalid)
+		{
+			Interop.Kernel32.SetEvent(safeWaitHandle);
+		}
+	}
+
+	~RegisteredWaitHandle()
+	{
+		if (_lock == null || !_lock.TryEnter())
+		{
+			return;
+		}
+		try
+		{
+			if (!_unregistering)
+			{
+				_unregistering = true;
+				if (_tpWait != IntPtr.Zero)
+				{
+					Interop.Kernel32.CloseThreadpoolWait(_tpWait);
+					_tpWait = IntPtr.Zero;
+				}
+				if (_waitHandle != null)
+				{
+					_waitHandle.DangerousRelease();
+					_waitHandle = null;
+				}
+			}
+		}
+		finally
+		{
+			_lock.Exit();
+		}
+	}
+
 	public bool Unregister(WaitHandle waitObject)
 	{
-		return UnregisterPortableCore(waitObject);
+		if (!ThreadPool.UseWindowsThreadPool)
+		{
+			return UnregisterPortableCore(waitObject);
+		}
+		return UnregisterWindowsThreadPool(waitObject);
 	}
 
 	internal void PerformCallback(bool timedOut)
 	{
-		PerformCallbackPortableCore(timedOut);
+		if (ThreadPool.UseWindowsThreadPool)
+		{
+			PerformCallbackWindowsThreadPool(timedOut);
+		}
+		else
+		{
+			PerformCallbackPortableCore(timedOut);
+		}
 	}
 
 	internal RegisteredWaitHandle(WaitHandle waitHandle, _ThreadPoolWaitOrTimerCallback callbackHelper, int millisecondsTimeout, bool repeating)

@@ -1200,7 +1200,7 @@ public static class Vector512
 	public unsafe static Vector512<T> LoadAligned<T>(T* source)
 	{
 		ThrowHelper.ThrowForUnsupportedIntrinsicsVector512BaseType<T>();
-		if ((nuint)source % (nuint)16u != 0)
+		if ((nuint)source % (nuint)64u != 0)
 		{
 			ThrowHelper.ThrowAccessViolationException();
 		}
@@ -1920,7 +1920,7 @@ public static class Vector512
 	public unsafe static void StoreAligned<T>(this Vector512<T> source, T* destination)
 	{
 		ThrowHelper.ThrowForUnsupportedIntrinsicsVector512BaseType<T>();
-		if ((nuint)destination % (nuint)16u != 0)
+		if ((nuint)destination % (nuint)64u != 0)
 		{
 			ThrowHelper.ThrowAccessViolationException();
 		}
@@ -2323,7 +2323,7 @@ public readonly struct Vector512<T> : ISimdVector<Vector512<T>, T>, IAdditionOpe
 
 	public T this[int index] => this.GetElement(index);
 
-	static int ISimdVector<Vector512<T>, T>.Alignment => 16;
+	static int ISimdVector<Vector512<T>, T>.Alignment => 64;
 
 	static bool ISimdVector<Vector512<T>, T>.IsHardwareAccelerated
 	{

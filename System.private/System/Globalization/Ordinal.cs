@@ -51,8 +51,9 @@ internal static class Ordinal
 		{
 			return InvariantModeCasing.CompareStringIgnoreCase(ref strA, lengthA, ref strB, lengthB);
 		}
-		if (false)
+		if (GlobalizationMode.UseNls)
 		{
+			return CompareInfo.NlsCompareStringOrdinalIgnoreCase(ref strA, lengthA, ref strB, lengthB);
 		}
 		return OrdinalCasing.CompareStringIgnoreCase(ref strA, lengthA, ref strB, lengthB);
 	}
@@ -253,8 +254,9 @@ internal static class Ordinal
 		{
 			return InvariantModeCasing.IndexOfIgnoreCase(source, value);
 		}
-		if (false)
+		if (GlobalizationMode.UseNls)
 		{
+			return CompareInfo.NlsIndexOfOrdinalCore(source, value, ignoreCase: true, fromBeginning: true);
 		}
 		ref char reference = ref MemoryMarshal.GetReference(value);
 		char c = reference;
@@ -266,7 +268,7 @@ internal static class Ordinal
 		int num2 = source.Length - num;
 		ref char reference2 = ref MemoryMarshal.GetReference(source);
 		char c2 = '\0';
-		char value2 = '\0';
+		char c3 = '\0';
 		nint num3 = 0;
 		bool flag = false;
 		if (Vector128.IsHardwareAccelerated && num != 0 && num2 >= Vector128<ushort>.Count)
@@ -279,13 +281,13 @@ internal static class Ordinal
 				nint num4 = num;
 				while (c2 == c && num4 > 1)
 				{
-					char c3 = Unsafe.Add(ref reference, num4 - 1);
-					if (!char.IsAscii(c3))
+					char c4 = Unsafe.Add(ref reference, num4 - 1);
+					if (!char.IsAscii(c4))
 					{
 						break;
 					}
 					num4--;
-					c2 = (char)(c3 | 0x20);
+					c2 = (char)(c4 | 0x20);
 				}
 				if (false)
 				{
@@ -327,32 +329,30 @@ internal static class Ordinal
 		if (char.IsAsciiLetter(c))
 		{
 			c2 = (char)(c & -33);
-			value2 = (char)(c | 0x20);
+			c3 = (char)(c | 0x20);
 			flag = true;
 		}
 		do
 		{
 			int num8;
-			if (!flag)
+			if (flag)
 			{
-				num8 = SpanHelpers.IndexOfChar(ref Unsafe.Add(ref reference2, num3), c, num2);
+				num8 = (PackedSpanHelpers.PackedIndexOfIsSupported ? PackedSpanHelpers.IndexOfAnyIgnoreCase(ref Unsafe.Add(ref reference2, num3), c3, num2) : SpanHelpers.IndexOfAnyChar(ref Unsafe.Add(ref reference2, num3), c2, c3, num2));
 			}
 			else
 			{
-				_ = 0;
-				num8 = SpanHelpers.IndexOfAnyChar(ref Unsafe.Add(ref reference2, num3), c2, value2, num2);
+				num8 = SpanHelpers.IndexOfChar(ref Unsafe.Add(ref reference2, num3), c, num2);
 			}
-			int num9 = num8;
-			if (num9 < 0)
+			if (num8 < 0)
 			{
 				break;
 			}
-			num2 -= num9;
+			num2 -= num8;
 			if (num2 <= 0)
 			{
 				break;
 			}
-			num3 += num9;
+			num3 += num8;
 			if (num == 0 || EqualsIgnoreCase(ref Unsafe.Add(ref reference2, (nuint)(num3 + 1)), ref Unsafe.Add(ref reference, 1), num))
 			{
 				return (int)num3;
@@ -378,8 +378,9 @@ internal static class Ordinal
 		{
 			return InvariantModeCasing.LastIndexOfIgnoreCase(source, value);
 		}
-		if (false)
+		if (GlobalizationMode.UseNls)
 		{
+			return CompareInfo.NlsIndexOfOrdinalCore(source, value, ignoreCase: true, fromBeginning: false);
 		}
 		return OrdinalCasing.LastIndexOf(source, value);
 	}
@@ -399,8 +400,10 @@ internal static class Ordinal
 			InvariantModeCasing.ToUpper(source, destination);
 			return source.Length;
 		}
-		if (false)
+		if (GlobalizationMode.UseNls)
 		{
+			TextInfo.Invariant.ChangeCaseToUpper(source, destination);
+			return source.Length;
 		}
 		OrdinalCasing.ToUpperOrdinal(source, destination);
 		return source.Length;

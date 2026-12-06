@@ -594,6 +594,11 @@ public class SpecialEnergyBarAnna : SpecialEnergyBarBase
 		BarSlotScythe?.SetKeyAction(newLevel == 5, isForced);
 		if (curRoseLevel == 5 && newLevel == 0)
 		{
+			BattleUiTweenAnimPlayer? tweenAnimPlayer = TweenAnimPlayer;
+			if (tweenAnimPlayer != null && tweenAnimPlayer.CheckIsPlaying(7))
+			{
+				TweenAnimPlayer.ForceCompleteTweenAnim(7);
+			}
 			StopAllRoseTweenAnim();
 			PlayTweenAnim(8);
 			return;

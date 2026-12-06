@@ -54,6 +54,32 @@ internal sealed class ThreadInt64PersistentCounter
 			}
 		}
 
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public void Decrement()
+		{
+			if (_count != 0)
+			{
+				_count--;
+			}
+			else
+			{
+				OnAddOverflow(-1L);
+			}
+		}
+
+		public void Add(uint count)
+		{
+			uint num = _count + count;
+			if (num >= count)
+			{
+				_count = num;
+			}
+			else
+			{
+				OnAddOverflow(count);
+			}
+		}
+
 		[MethodImpl(MethodImplOptions.NoInlining)]
 		private void OnAddOverflow(long count)
 		{
@@ -137,6 +163,18 @@ internal sealed class ThreadInt64PersistentCounter
 	public static void Increment(object threadLocalCountObject)
 	{
 		Unsafe.As<ThreadLocalNode>(threadLocalCountObject).Increment();
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static void Decrement(object threadLocalCountObject)
+	{
+		Unsafe.As<ThreadLocalNode>(threadLocalCountObject).Decrement();
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static void Add(object threadLocalCountObject, uint count)
+	{
+		Unsafe.As<ThreadLocalNode>(threadLocalCountObject).Add(count);
 	}
 
 	public object CreateThreadLocalCountObject()

@@ -5,7 +5,7 @@ using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Runtime.Intrinsics;
-using System.Runtime.Intrinsics.Arm;
+using System.Runtime.Intrinsics.X86;
 using System.Runtime.Versioning;
 
 namespace System;
@@ -1076,8 +1076,7 @@ public readonly struct Guid : ISpanFormattable, IFormattable, IComparable, IComp
 				*(ptr++) = TChar.CastFrom((byte)flags);
 			}
 			flags >>= 8;
-			_ = 0;
-			if (AdvSimd.Arm64.IsSupported)
+			if (Ssse3.IsSupported ? true : false)
 			{
 				_ = BitConverter.IsLittleEndian;
 				var (source, source2, source3) = FormatGuidVector128Utf8(this, flags < 0);
@@ -1214,17 +1213,12 @@ public readonly struct Guid : ISpanFormattable, IFormattable, IComparable, IComp
 			Vector128<byte> item3 = Vector128.Shuffle(item, Vector128.Create(506097522914230528L, 940406845091678463L).AsByte());
 			Vector128<byte> item4 = Vector128.Shuffle(item2, Vector128.Create(506097527142154753L, 1084818905618843912L).AsByte());
 			Vector128<byte> vector = Vector128.Create(49478023249965L, 3242591731709706240L).AsByte();
-			Vector128<byte> item5;
-			if (AdvSimd.Arm64.IsSupported)
+			if (false)
 			{
-				item5 = AdvSimd.Arm64.VectorTableLookup((item, item2), Vector128.Create(940406845091678463uL, 18380054368738021134uL).AsByte()) | vector;
 			}
-			else
-			{
-				Vector128<byte> vector2 = Vector128.Shuffle(item, Vector128.Create(940406845091678463uL, 18446744073709489934uL).AsByte());
-				Vector128<byte> vector3 = Vector128.Shuffle(item2, Vector128.Create(ulong.MaxValue, 18375533107936755711uL).AsByte());
-				item5 = vector2 | vector3 | vector;
-			}
+			Vector128<byte> vector2 = Vector128.Shuffle(item, Vector128.Create(940406845091678463uL, 18446744073709489934uL).AsByte());
+			Vector128<byte> vector3 = Vector128.Shuffle(item2, Vector128.Create(ulong.MaxValue, 18375533107936755711uL).AsByte());
+			Vector128<byte> item5 = vector2 | vector3 | vector;
 			return (item3, item4, item5);
 		}
 		return (item, item2, default);
@@ -1455,9 +1449,19 @@ public readonly struct Guid : ISpanFormattable, IFormattable, IComparable, IComp
 	public unsafe static Guid NewGuid()
 	{
 		Unsafe.SkipInit(out Guid result);
-		Interop.GetCryptographicallySecureRandomBytes((byte*)(&result), sizeof(Guid));
-		Unsafe.AsRef(in result._c) = (short)((result._c & -61441) | 0x4000);
-		Unsafe.AsRef(in result._d) = (byte)((result._d & -193) | 0x80);
+		int num = Interop.Ole32.CoCreateGuid(&result);
+		if (num != 0)
+		{
+			ThrowForHr(num);
+		}
 		return result;
+	}
+
+	private static void ThrowForHr(int hr)
+	{
+		throw new Exception
+		{
+			HResult = hr
+		};
 	}
 }

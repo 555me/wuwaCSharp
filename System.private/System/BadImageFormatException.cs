@@ -96,7 +96,7 @@ public class BadImageFormatException : SystemException
 		string text = GetType().ToString() + ": " + Message;
 		if (!string.IsNullOrEmpty(_fileName))
 		{
-			text = text + "\n" + SR.Format(SR.IO_FileName_Name, _fileName);
+			text = text + "\r\n" + SR.Format(SR.IO_FileName_Name, _fileName);
 		}
 		if (InnerException != null)
 		{
@@ -104,7 +104,7 @@ public class BadImageFormatException : SystemException
 		}
 		if (StackTrace != null)
 		{
-			text = text + "\n" + StackTrace;
+			text = text + "\r\n" + StackTrace;
 		}
 		if (_fusionLog != null)
 		{
@@ -112,7 +112,7 @@ public class BadImageFormatException : SystemException
 			{
 				text = " ";
 			}
-			text = text + "\n\n" + _fusionLog;
+			text = text + "\r\n\r\n" + _fusionLog;
 		}
 		return text;
 	}

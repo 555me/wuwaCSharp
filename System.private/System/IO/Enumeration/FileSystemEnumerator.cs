@@ -1,7 +1,8 @@
-using System.Buffers;
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Runtime.ConstrainedExecution;
+using System.Runtime.InteropServices;
 using System.Threading;
 
 namespace System.IO.Enumeration;
@@ -18,21 +19,21 @@ public abstract class FileSystemEnumerator<TResult> : CriticalFinalizerObject, I
 
 	private readonly object _lock = new object();
 
-	private string _currentPath;
-
-	private nint _directoryHandle;
-
-	private bool _lastEntryFound;
-
-	private Queue<(string Path, int RemainingDepth)> _pending;
-
-	private Interop.Sys.DirectoryEntry _entry;
+	private unsafe Interop.NtDll.FILE_FULL_DIR_INFORMATION* _entry;
 
 	private TResult _current;
 
-	private char[] _pathBuffer;
+	private nint _buffer;
 
-	private byte[] _entryBuffer;
+	private int _bufferLength;
+
+	private nint _directoryHandle;
+
+	private string _currentPath;
+
+	private bool _lastEntryFound;
+
+	private Queue<(nint Handle, string Path, int RemainingDepth)> _pending;
 
 	public TResult Current => _current;
 
@@ -74,7 +75,7 @@ public abstract class FileSystemEnumerator<TResult> : CriticalFinalizerObject, I
 		return false;
 	}
 
-	private void DirectoryFinished()
+	private unsafe void DirectoryFinished()
 	{
 		_entry = default;
 		CloseDirectoryHandle();
@@ -111,17 +112,20 @@ public abstract class FileSystemEnumerator<TResult> : CriticalFinalizerObject, I
 
 	private void Init()
 	{
-		_directoryHandle = CreateDirectoryHandle(_rootDirectory);
-		if (_directoryHandle == IntPtr.Zero)
+		using (default(DisableMediaInsertionPrompt))
 		{
-			_lastEntryFound = true;
+			_directoryHandle = CreateDirectoryHandle(_rootDirectory);
+			if (_directoryHandle == IntPtr.Zero)
+			{
+				_lastEntryFound = true;
+			}
 		}
 		_currentPath = _rootDirectory;
+		int bufferSize = _options.BufferSize;
+		_bufferLength = ((bufferSize <= 0) ? 4096 : Math.Max(1024, bufferSize));
 		try
 		{
-			_pathBuffer = ArrayPool<char>.Shared.Rent(4096);
-			int readDirRBufferSize = Interop.Sys.GetReadDirRBufferSize();
-			_entryBuffer = ((readDirRBufferSize > 0) ? ArrayPool<byte>.Shared.Rent(readDirRBufferSize) : null);
+			_buffer = Marshal.AllocHGlobal(_bufferLength);
 		}
 		catch
 		{
@@ -130,46 +134,47 @@ public abstract class FileSystemEnumerator<TResult> : CriticalFinalizerObject, I
 		}
 	}
 
-	private bool InternalContinueOnError(Interop.ErrorInfo info, bool ignoreNotFound = false)
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	private unsafe bool GetData()
 	{
-		if ((!ignoreNotFound || !IsDirectoryNotFound(info)) && (!_options.IgnoreInaccessible || !IsAccessError(info)))
+		Unsafe.SkipInit(out Interop.NtDll.IO_STATUS_BLOCK iO_STATUS_BLOCK);
+		int num = Interop.NtDll.NtQueryDirectoryFile(_directoryHandle, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, &iO_STATUS_BLOCK, _buffer, (uint)_bufferLength, Interop.NtDll.FILE_INFORMATION_CLASS.FileFullDirectoryInformation, Interop.BOOLEAN.FALSE, null, Interop.BOOLEAN.FALSE);
+		switch ((uint)num)
 		{
-			return ContinueOnError(info.RawErrno);
-		}
-		return true;
-	}
-
-	private static bool IsDirectoryNotFound(Interop.ErrorInfo info)
-	{
-		if (info.Error != Interop.Error.ENOTDIR)
+		case 2147483654u:
+			DirectoryFinished();
+			return false;
+		case 0u:
+			return true;
+		case 3221225487u:
+			DirectoryFinished();
+			return false;
+		default:
 		{
-			return info.Error == Interop.Error.ENOENT;
-		}
-		return true;
-	}
-
-	private static bool IsAccessError(Interop.ErrorInfo info)
-	{
-		if (info.Error != Interop.Error.EACCES && info.Error != Interop.Error.EBADF)
-		{
-			return info.Error == Interop.Error.EPERM;
-		}
-		return true;
-	}
-
-	private nint CreateDirectoryHandle(string path, bool ignoreNotFound = false)
-	{
-		nint num = Interop.Sys.OpenDir(path);
-		if (num == IntPtr.Zero)
-		{
-			Interop.ErrorInfo lastErrorInfo = Interop.Sys.GetLastErrorInfo();
-			if (InternalContinueOnError(lastErrorInfo, ignoreNotFound))
+			int num2 = (int)Interop.NtDll.RtlNtStatusToDosError(num);
+			if ((num2 == 5 && _options.IgnoreInaccessible) || ContinueOnError(num2))
 			{
-				return IntPtr.Zero;
+				DirectoryFinished();
+				return false;
 			}
-			throw Interop.GetExceptionForIoErrno(lastErrorInfo, path, isDirError: true);
+			throw Win32Marshal.GetExceptionForWin32Error(num2, _currentPath);
 		}
-		return num;
+		}
+	}
+
+	private unsafe nint CreateRelativeDirectoryHandle(ReadOnlySpan<char> relativePath, string fullPath)
+	{
+		var (num, result) = Interop.NtDll.CreateFile(relativePath, _directoryHandle, Interop.NtDll.CreateDisposition.FILE_OPEN, Interop.NtDll.DesiredAccess.FILE_READ_DATA | Interop.NtDll.DesiredAccess.SYNCHRONIZE, FileShare.ReadWrite | FileShare.Delete, FileAttributes.None, (Interop.NtDll.CreateOptions)16417u, Interop.ObjectAttributes.OBJ_CASE_INSENSITIVE, null, 0u, null, null);
+		if (num == 0)
+		{
+			return result;
+		}
+		int num2 = (int)Interop.NtDll.RtlNtStatusToDosError((int)num);
+		if (ContinueOnDirectoryError(num2, ignoreNotFound: true))
+		{
+			return IntPtr.Zero;
+		}
+		throw Win32Marshal.GetExceptionForWin32Error(num2, fullPath);
 	}
 
 	private void CloseDirectoryHandle()
@@ -177,8 +182,36 @@ public abstract class FileSystemEnumerator<TResult> : CriticalFinalizerObject, I
 		nint num = Interlocked.Exchange(ref _directoryHandle, IntPtr.Zero);
 		if (num != IntPtr.Zero)
 		{
-			Interop.Sys.CloseDir(num);
+			Interop.Kernel32.CloseHandle(num);
 		}
+	}
+
+	private nint CreateDirectoryHandle(string path, bool ignoreNotFound = false)
+	{
+		nint num = Interop.Kernel32.CreateFile_IntPtr(path, 1, FileShare.ReadWrite | FileShare.Delete, FileMode.Open, 33554432);
+		if (num == IntPtr.Zero || num == -1)
+		{
+			int num2 = Marshal.GetLastPInvokeError();
+			if (ContinueOnDirectoryError(num2, ignoreNotFound))
+			{
+				return IntPtr.Zero;
+			}
+			if (num2 == 2)
+			{
+				num2 = 3;
+			}
+			throw Win32Marshal.GetExceptionForWin32Error(num2, path);
+		}
+		return num;
+	}
+
+	private bool ContinueOnDirectoryError(int error, bool ignoreNotFound)
+	{
+		if ((!ignoreNotFound || (error != 2 && error != 3 && error != 267)) && (error != 5 || !_options.IgnoreInaccessible))
+		{
+			return ContinueOnError(error);
+		}
+		return true;
 	}
 
 	public unsafe bool MoveNext()
@@ -194,97 +227,75 @@ public abstract class FileSystemEnumerator<TResult> : CriticalFinalizerObject, I
 			{
 				return false;
 			}
-			fixed (byte* entryBuffer = _entryBuffer)
+			while (true)
 			{
-				while (true)
+				FindNextEntry();
+				if (_lastEntryFound)
 				{
-					FindNextEntry(entryBuffer, (_entryBuffer != null) ? _entryBuffer.Length : 0);
-					if (_lastEntryFound)
-					{
-						return false;
-					}
-					FileAttributes fileAttributes = FileSystemEntry.Initialize(ref entry, _entry, _currentPath, _rootDirectory, _originalRootDirectory, new Span<char>(_pathBuffer));
-					bool flag = (fileAttributes & FileAttributes.Directory) != 0;
-					bool flag2 = (fileAttributes & FileAttributes.ReparsePoint) != 0;
-					bool flag3 = false;
-					if (flag && *_entry.Name == 46 && (_entry.Name[1] == 0 || (_entry.Name[1] == 46 && _entry.Name[2] == 0)))
+					return false;
+				}
+				FileSystemEntry.Initialize(ref entry, _entry, _currentPath, _rootDirectory, _originalRootDirectory);
+				if ((_entry->FileAttributes & _options.AttributesToSkip) != 0)
+				{
+					continue;
+				}
+				if ((_entry->FileAttributes & FileAttributes.Directory) != 0)
+				{
+					if (_entry->FileName.Length <= 2 && _entry->FileName[0] == '.' && (_entry->FileName.Length != 2 || _entry->FileName[1] == '.'))
 					{
 						if (!_options.ReturnSpecialDirectories)
 						{
 							continue;
 						}
-						flag3 = true;
 					}
-					if (!flag3 && _options.AttributesToSkip != FileAttributes.None && ((ShouldSkip(FileAttributes.Directory) & flag) || (ShouldSkip(FileAttributes.ReparsePoint) & flag2) || (ShouldSkip(FileAttributes.Hidden) && entry.IsHidden) || (ShouldSkip(FileAttributes.ReadOnly) && entry.IsReadOnly)))
+					else if (_options.RecurseSubdirectories && _remainingRecursionDepth > 0 && ShouldRecurseIntoEntry(ref entry))
 					{
-						continue;
-					}
-					if (flag && !flag3 && _options.RecurseSubdirectories && _remainingRecursionDepth > 0 && ShouldRecurseIntoEntry(ref entry))
-					{
-						if (_pending == null)
+						string text = Path.Join(_currentPath, _entry->FileName);
+						nint num = CreateRelativeDirectoryHandle(_entry->FileName, text);
+						if (num != IntPtr.Zero)
 						{
-							_pending = new Queue<(string, int)>();
+							try
+							{
+								if (_pending == null)
+								{
+									_pending = new Queue<(nint, string, int)>();
+								}
+								_pending.Enqueue((num, text, _remainingRecursionDepth - 1));
+							}
+							catch
+							{
+								Interop.Kernel32.CloseHandle(num);
+								throw;
+							}
 						}
-						_pending.Enqueue((Path.Join(_currentPath, entry.FileName), _remainingRecursionDepth - 1));
-					}
-					if (ShouldIncludeEntry(ref entry))
-					{
-						break;
 					}
 				}
-				_current = TransformEntry(ref entry);
-				return true;
+				if (ShouldIncludeEntry(ref entry))
+				{
+					break;
+				}
 			}
-		}
-		bool ShouldSkip(FileAttributes attributeToSkip)
-		{
-			return (_options.AttributesToSkip & attributeToSkip) != 0;
+			_current = TransformEntry(ref entry);
+			return true;
 		}
 	}
 
 	private unsafe void FindNextEntry()
 	{
-		fixed (byte* entryBuffer = _entryBuffer)
+		_entry = Interop.NtDll.FILE_FULL_DIR_INFORMATION.GetNextInfo(_entry);
+		if (_entry == null && GetData())
 		{
-			FindNextEntry(entryBuffer, (_entryBuffer != null) ? _entryBuffer.Length : 0);
+			_entry = (Interop.NtDll.FILE_FULL_DIR_INFORMATION*)_buffer;
 		}
-	}
-
-	private unsafe void FindNextEntry(byte* entryBufferPtr, int bufferLength)
-	{
-		int num;
-		fixed (Interop.Sys.DirectoryEntry* entry = &_entry)
-		{
-			num = Interop.Sys.ReadDirR(_directoryHandle, entryBufferPtr, bufferLength, entry);
-		}
-		switch (num)
-		{
-		case -1:
-			DirectoryFinished();
-			return;
-		case 0:
-			return;
-		}
-		if (InternalContinueOnError(new Interop.ErrorInfo(num)))
-		{
-			DirectoryFinished();
-			return;
-		}
-		throw Interop.GetExceptionForIoErrno(new Interop.ErrorInfo(num), _currentPath, isDirError: true);
 	}
 
 	private bool DequeueNextDirectory()
 	{
-		for (_directoryHandle = IntPtr.Zero; _directoryHandle == IntPtr.Zero; _directoryHandle = CreateDirectoryHandle(_currentPath, ignoreNotFound: true))
+		if (_pending == null || _pending.Count == 0)
 		{
-			if (_pending == null || _pending.Count == 0)
-			{
-				return false;
-			}
-			(string, int) tuple = _pending.Dequeue();
-			_currentPath = tuple.Item1;
-			_remainingRecursionDepth = tuple.Item2;
+			return false;
 		}
+		(_directoryHandle, _currentPath, _remainingRecursionDepth) = _pending.Dequeue();
 		return true;
 	}
 
@@ -295,20 +306,20 @@ public abstract class FileSystemEnumerator<TResult> : CriticalFinalizerObject, I
 			lock (_lock)
 			{
 				_lastEntryFound = true;
-				_pending = null;
 				CloseDirectoryHandle();
-				char[] pathBuffer = _pathBuffer;
-				if (pathBuffer != null)
+				if (_pending != null)
 				{
-					_pathBuffer = null;
-					ArrayPool<char>.Shared.Return(pathBuffer);
+					while (_pending.Count > 0)
+					{
+						Interop.Kernel32.CloseHandle(_pending.Dequeue().Handle);
+					}
+					_pending = null;
 				}
-				byte[] entryBuffer = _entryBuffer;
-				if (entryBuffer != null)
+				if (_buffer != 0)
 				{
-					_entryBuffer = null;
-					ArrayPool<byte>.Shared.Return(entryBuffer);
+					Marshal.FreeHGlobal(_buffer);
 				}
+				_buffer = 0;
 			}
 		}
 		Dispose(disposing);

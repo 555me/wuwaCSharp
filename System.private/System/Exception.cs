@@ -301,11 +301,11 @@ public class Exception : ISerializable
 			}
 			if (_innerException != null)
 			{
-				num += "\n".Length + " ---> ".Length + text.Length + "\n".Length + 3 + exception_EndOfInnerExceptionStack.Length;
+				num += "\r\n".Length + " ---> ".Length + text.Length + "\r\n".Length + 3 + exception_EndOfInnerExceptionStack.Length;
 			}
 			if (stackTrace != null)
 			{
-				num += "\n".Length + stackTrace.Length;
+				num += "\r\n".Length + stackTrace.Length;
 			}
 			string text2 = string.FastAllocateString(num);
 			Span<char> dest = new Span<char>(ref text2.GetRawStringData(), text2.Length);
@@ -317,16 +317,16 @@ public class Exception : ISerializable
 			}
 			if (_innerException != null)
 			{
-				Write("\n", ref dest);
+				Write("\r\n", ref dest);
 				Write(" ---> ", ref dest);
 				Write(text, ref dest);
-				Write("\n", ref dest);
+				Write("\r\n", ref dest);
 				Write("   ", ref dest);
 				Write(exception_EndOfInnerExceptionStack, ref dest);
 			}
 			if (stackTrace != null)
 			{
-				Write("\n", ref dest);
+				Write("\r\n", ref dest);
 				Write(stackTrace, ref dest);
 			}
 			return text2;
@@ -364,7 +364,7 @@ public class Exception : ISerializable
 	{
 		if (CanSetRemoteStackTrace())
 		{
-			_remoteStackTraceString = stackTrace + "\n" + SR.Exception_EndStackTraceFromPreviousThrow + "\n";
+			_remoteStackTraceString = stackTrace + "\r\n" + SR.Exception_EndStackTraceFromPreviousThrow + "\r\n";
 		}
 	}
 }

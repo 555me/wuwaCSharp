@@ -4,13 +4,13 @@ namespace System.Net;
 
 public class SocketAddress : IEquatable<SocketAddress>
 {
-	internal static readonly int IPv6AddressSize = SocketAddressPal.IPv6AddressSize;
+	internal static readonly int IPv6AddressSize = 28;
 
-	internal static readonly int IPv4AddressSize = SocketAddressPal.IPv4AddressSize;
+	internal static readonly int IPv4AddressSize = 16;
 
-	internal static readonly int UdsAddressSize = SocketAddressPal.UdsAddressSize;
+	internal static readonly int UdsAddressSize = 110;
 
-	internal static readonly int MaxAddressSize = SocketAddressPal.MaxAddressSize;
+	internal static readonly int MaxAddressSize = 128;
 
 	private int _size;
 

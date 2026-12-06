@@ -15,6 +15,8 @@ internal static class SR
 
 	internal static string IO_FileNotFound_FileName => GetResourceString("IO_FileNotFound_FileName");
 
+	internal static string IO_AlreadyExists_Name => GetResourceString("IO_AlreadyExists_Name");
+
 	internal static string IO_FileExists_Name => GetResourceString("IO_FileExists_Name");
 
 	internal static string IO_SharingViolation_File => GetResourceString("IO_SharingViolation_File");
@@ -45,21 +47,21 @@ internal static class SR
 
 	internal static string ArgumentOutOfRange_CapacityLargerThanLogicalAddressSpaceNotAllowed => GetResourceString("ArgumentOutOfRange_CapacityLargerThanLogicalAddressSpaceNotAllowed");
 
-	internal static string ArgumentOutOfRange_FileLengthTooBig => GetResourceString("ArgumentOutOfRange_FileLengthTooBig");
-
 	internal static string ArgumentOutOfRange_PositiveOrDefaultCapacityRequired => GetResourceString("ArgumentOutOfRange_PositiveOrDefaultCapacityRequired");
 
 	internal static string ArgumentOutOfRange_PositiveOrDefaultSizeRequired => GetResourceString("ArgumentOutOfRange_PositiveOrDefaultSizeRequired");
 
 	internal static string ArgumentOutOfRange_CapacityGEFileSizeRequired => GetResourceString("ArgumentOutOfRange_CapacityGEFileSizeRequired");
 
+	internal static string IO_NotEnoughMemory => GetResourceString("IO_NotEnoughMemory");
+
+	internal static string InvalidOperation_CantCreateFileMapping => GetResourceString("InvalidOperation_CantCreateFileMapping");
+
 	internal static string NotSupported_MMViewStreamsFixedLength => GetResourceString("NotSupported_MMViewStreamsFixedLength");
 
 	internal static string ObjectDisposed_ViewAccessorClosed => GetResourceString("ObjectDisposed_ViewAccessorClosed");
 
 	internal static string ObjectDisposed_StreamIsClosed => GetResourceString("ObjectDisposed_StreamIsClosed");
-
-	internal static string PlatformNotSupported_NamedMaps => GetResourceString("PlatformNotSupported_NamedMaps");
 
 	internal static string IO_PathTooLong_Path => GetResourceString("IO_PathTooLong_Path");
 

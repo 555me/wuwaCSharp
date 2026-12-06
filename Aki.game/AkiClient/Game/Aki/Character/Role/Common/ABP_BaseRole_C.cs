@@ -235,6 +235,10 @@ public class ABP_BaseRole_C : UKuroAnimInstanceRole, IUnrealUObject, IUnrealObje
 
 	internal static int __PropertyOffset_起步转走混合时间;
 
+	internal static int __PropertyOffset_LastAirVelocity;
+
+	internal static int __PropertyOffset_LastFallingSpeed;
+
 	private static nint __InterfaceJumpPressed_NativeFunctionPtr;
 
 	private static nint __更新载具信息_NativeFunctionPtr;
@@ -776,6 +780,33 @@ public class ABP_BaseRole_C : UKuroAnimInstanceRole, IUnrealUObject, IUnrealObje
 		set
 		{
 			*(float*)(((UnrealObject)this).NativePtr + __PropertyOffset_起步转走混合时间) = value;
+		}
+	}
+
+	public unsafe FVector LastAirVelocity
+	{
+		get
+		{
+			//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+			return Unsafe.Read<FVector>((void*)(((UnrealObject)this).NativePtr + __PropertyOffset_LastAirVelocity));
+		}
+		set
+		{
+			//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+			Unsafe.Write((void*)(((UnrealObject)this).NativePtr + __PropertyOffset_LastAirVelocity), value);
+		}
+	}
+
+	public unsafe float LastFallingSpeed
+	{
+		get
+		{
+			return *(float*)(((UnrealObject)this).NativePtr + __PropertyOffset_LastFallingSpeed);
+		}
+		set
+		{
+			*(float*)(((UnrealObject)this).NativePtr + __PropertyOffset_LastFallingSpeed) = value;
 		}
 	}
 

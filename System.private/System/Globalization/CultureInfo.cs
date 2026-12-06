@@ -239,15 +239,15 @@ public class CultureInfo : IFormatProvider, ICloneable
 		get
 		{
 			CultureTypes cultureTypes = (_cultureData.IsNeutralCulture ? CultureTypes.NeutralCultures : CultureTypes.SpecificCultures);
-			if (false)
-			{
-			}
+			_ = 1;
+			cultureTypes |= CultureTypes.InstalledWin32Cultures;
 			if (_cultureData.IsSupplementalCustomCulture)
 			{
 				cultureTypes |= CultureTypes.UserCustomCulture;
 			}
 			if (_cultureData.IsReplacementCulture)
 			{
+				cultureTypes |= CultureTypes.ReplacementCultures;
 			}
 			return cultureTypes;
 		}
@@ -362,6 +362,8 @@ public class CultureInfo : IFormatProvider, ICloneable
 			return dictionary;
 		}
 	}
+
+	internal static string? UserDefaultLocaleName { get; set; } = GetUserDefaultLocaleName();
 
 	private static void AsyncLocalSetCurrentCulture(AsyncLocalValueChangedArgs<CultureInfo> args)
 	{
@@ -594,6 +596,7 @@ public class CultureInfo : IFormatProvider, ICloneable
 
 	public void ClearCachedData()
 	{
+		UserDefaultLocaleName = GetUserDefaultLocaleName();
 		s_userDefaultCulture = GetUserDefaultCulture();
 		s_userDefaultUICulture = GetUserDefaultUICulture();
 		RegionInfo.s_currentRegionInfo = null;
@@ -829,13 +832,9 @@ public class CultureInfo : IFormatProvider, ICloneable
 	public static CultureInfo GetCultureInfo(string name, bool predefinedOnly)
 	{
 		ArgumentNullException.ThrowIfNull(name, "name");
-		if (predefinedOnly && !GlobalizationMode.Invariant)
+		if (predefinedOnly && !GlobalizationMode.Invariant && (GlobalizationMode.UseNls ? (!CultureData.NlsIsEnsurePredefinedLocaleName(name)) : (!CultureData.IcuIsEnsurePredefinedLocaleName(name))))
 		{
-			_ = 0;
-			if (!CultureData.IcuIsEnsurePredefinedLocaleName(name))
-			{
-				throw new CultureNotFoundException("name", name, SR.Format(SR.Argument_InvalidPredefinedCultureName, name));
-			}
+			throw new CultureNotFoundException("name", name, SR.Format(SR.Argument_InvalidPredefinedCultureName, name));
 		}
 		return GetCultureInfo(name);
 	}
@@ -860,15 +859,52 @@ public class CultureInfo : IFormatProvider, ICloneable
 		{
 			return InvariantCulture;
 		}
-		if (CultureData.GetDefaultLocaleName(out var windowsName))
+		string userDefaultLocaleName = UserDefaultLocaleName;
+		if (userDefaultLocaleName == null)
 		{
-			return GetCultureByName(windowsName);
+			return InvariantCulture;
 		}
-		return InvariantCulture;
+		return GetCultureByName(userDefaultLocaleName);
 	}
 
-	private static CultureInfo GetUserDefaultUICulture()
+	private unsafe static CultureInfo GetUserDefaultUICulture()
 	{
+		if (GlobalizationMode.Invariant)
+		{
+			return InvariantCulture;
+		}
+		uint num = 0u;
+		uint num2 = 0u;
+		if (Interop.Kernel32.GetUserPreferredUILanguages(8u, &num, null, &num2) != Interop.BOOL.FALSE)
+		{
+			Span<char> span = ((num2 > 256) ? ((Span<char>)new char[num2]) : stackalloc char[(int)num2]);
+			Span<char> span2 = span;
+			fixed (char* pwszLanguagesBuffer = span2)
+			{
+				if (Interop.Kernel32.GetUserPreferredUILanguages(8u, &num, pwszLanguagesBuffer, &num2) != Interop.BOOL.FALSE)
+				{
+					return GetCultureByName(span2.ToString());
+				}
+			}
+		}
 		return InitializeUserDefaultCulture();
+	}
+
+	private static string GetUserDefaultLocaleName()
+	{
+		string text;
+		if (!GlobalizationMode.Invariant)
+		{
+			text = CultureData.GetLocaleInfoEx(null, 92u);
+			if (text == null)
+			{
+				return CultureData.GetLocaleInfoEx("!x-sys-default-locale", 92u);
+			}
+		}
+		else
+		{
+			text = InvariantCulture.Name;
+		}
+		return text;
 	}
 }

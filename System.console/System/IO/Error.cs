@@ -2,6 +2,11 @@ namespace System.IO;
 
 internal static class Error
 {
+	internal static Exception GetFileNotOpen()
+	{
+		return new ObjectDisposedException(null, SR.ObjectDisposed_FileClosed);
+	}
+
 	internal static Exception GetReadNotSupported()
 	{
 		return new NotSupportedException(SR.NotSupported_UnreadableStream);

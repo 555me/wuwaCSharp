@@ -78,7 +78,7 @@ public sealed class DirectoryInfo : FileSystemInfo
 	public DirectoryInfo CreateSubdirectory(string path)
 	{
 		ArgumentNullException.ThrowIfNull(path, "path");
-		if (PathInternal.IsEffectivelyEmpty((ReadOnlySpan<char>)path))
+		if (PathInternal.IsEffectivelyEmpty(path))
 		{
 			throw new ArgumentException(SR.Argument_PathEmpty, "path");
 		}
@@ -89,7 +89,7 @@ public sealed class DirectoryInfo : FileSystemInfo
 		string fullPath = Path.GetFullPath(Path.Combine(FullPath, path));
 		ReadOnlySpan<char> span = Path.TrimEndingDirectorySeparator((ReadOnlySpan<char>)fullPath);
 		ReadOnlySpan<char> value = Path.TrimEndingDirectorySeparator((ReadOnlySpan<char>)FullPath);
-		if (span.StartsWith(value, StringComparison.Ordinal) && (span.Length == value.Length || PathInternal.IsDirectorySeparator(fullPath[value.Length])))
+		if (span.StartsWith(value, StringComparison.OrdinalIgnoreCase) && (span.Length == value.Length || PathInternal.IsDirectorySeparator(fullPath[value.Length])))
 		{
 			FileSystem.CreateDirectory(fullPath);
 			return new DirectoryInfo(fullPath);

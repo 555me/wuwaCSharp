@@ -3,7 +3,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Runtime.Intrinsics;
-using System.Runtime.Intrinsics.Arm;
+using System.Runtime.Intrinsics.X86;
 using System.Runtime.Versioning;
 
 namespace System;
@@ -212,37 +212,37 @@ public static class Math
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	[CLSCompliant(false)]
-	public static ulong BigMul(ulong a, ulong b, out ulong low)
+	public unsafe static ulong BigMul(ulong a, ulong b, out ulong low)
 	{
+		if (Bmi2.X64.IsSupported)
+		{
+			Unsafe.SkipInit(out ulong num);
+			ulong result = Bmi2.X64.MultiplyNoFlags(a, b, &num);
+			low = num;
+			return result;
+		}
 		if (false)
 		{
 		}
-		if (ArmBase.Arm64.IsSupported)
-		{
-			low = a * b;
-			return ArmBase.Arm64.MultiplyHigh(a, b);
-		}
 		return SoftwareFallback(a, b, out low);
-		static ulong SoftwareFallback(ulong num2, ulong num5, out ulong reference)
+		static ulong SoftwareFallback(ulong num3, ulong num6, out ulong reference)
 		{
-			uint num = (uint)num2;
-			uint num3 = (uint)(num2 >> 32);
-			uint num4 = (uint)num5;
-			uint num6 = (uint)(num5 >> 32);
-			ulong num7 = (ulong)num * (ulong)num4;
-			ulong num8 = (ulong)((long)num3 * (long)num4) + (num7 >> 32);
-			ulong num9 = (ulong)((long)num * (long)num6 + (uint)num8);
-			reference = (num9 << 32) | (uint)num7;
-			return (ulong)((long)num3 * (long)num6 + (long)(num8 >> 32)) + (num9 >> 32);
+			uint num2 = (uint)num3;
+			uint num4 = (uint)(num3 >> 32);
+			uint num5 = (uint)num6;
+			uint num7 = (uint)(num6 >> 32);
+			ulong num8 = (ulong)num2 * (ulong)num5;
+			ulong num9 = (ulong)((long)num4 * (long)num5) + (num8 >> 32);
+			ulong num10 = (ulong)((long)num2 * (long)num7 + (uint)num9);
+			reference = (num10 << 32) | (uint)num8;
+			return (ulong)((long)num4 * (long)num7 + (long)(num9 >> 32)) + (num10 >> 32);
 		}
 	}
 
 	public static long BigMul(long a, long b, out long low)
 	{
-		if (ArmBase.Arm64.IsSupported)
+		if (false)
 		{
-			low = a * b;
-			return ArmBase.Arm64.MultiplyHigh(a, b);
 		}
 		ulong num = BigMul((ulong)a, (ulong)b, out var low2);
 		low = (long)low2;
@@ -1154,9 +1154,8 @@ public static class Math
 		switch (mode)
 		{
 		case MidpointRounding.AwayFromZero:
-			if (AdvSimd.IsSupported)
+			if (false)
 			{
-				return AdvSimd.RoundAwayFromZeroScalar(Vector64.CreateScalarUnsafe(value)).ToScalar();
 			}
 			return Truncate(value + CopySign(0.49999999999999994, value));
 		case MidpointRounding.ToEven:

@@ -5,7 +5,14 @@ namespace System.Threading;
 [StructLayout(LayoutKind.Auto)]
 internal struct LowLevelMonitor
 {
-	private nint _nativeMonitor;
+	internal struct Monitor
+	{
+		public Interop.Kernel32.CRITICAL_SECTION _criticalSection;
+
+		public Interop.Kernel32.CONDITION_VARIABLE _conditionVariable;
+	}
+
+	private unsafe Monitor* _pMonitor;
 
 	public void Dispose()
 	{
@@ -27,61 +34,51 @@ internal struct LowLevelMonitor
 		WaitCore();
 	}
 
-	public bool Wait(int timeoutMilliseconds)
-	{
-		return WaitCore(timeoutMilliseconds);
-	}
-
 	public void Signal_Release()
 	{
 		Signal_ReleaseCore();
 	}
 
-	public void Initialize()
+	public unsafe void Initialize()
 	{
-		_nativeMonitor = Interop.Sys.LowLevelMonitor_Create();
-		if (_nativeMonitor == IntPtr.Zero)
+		_pMonitor = (Monitor*)Marshal.AllocHGlobal(sizeof(Monitor));
+		Interop.Kernel32.InitializeCriticalSection(&_pMonitor->_criticalSection);
+		Interop.Kernel32.InitializeConditionVariable(&_pMonitor->_conditionVariable);
+	}
+
+	private unsafe void DisposeCore()
+	{
+		if (_pMonitor != null)
 		{
-			throw new OutOfMemoryException();
+			Interop.Kernel32.DeleteCriticalSection(&_pMonitor->_criticalSection);
+			Marshal.FreeHGlobal((nint)_pMonitor);
+			_pMonitor = null;
 		}
 	}
 
-	private void DisposeCore()
+	private unsafe void AcquireCore()
 	{
-		if (_nativeMonitor != IntPtr.Zero)
-		{
-			Interop.Sys.LowLevelMonitor_Destroy(_nativeMonitor);
-			_nativeMonitor = IntPtr.Zero;
-		}
+		Interop.Kernel32.EnterCriticalSection(&_pMonitor->_criticalSection);
 	}
 
-	private void AcquireCore()
+	private unsafe void ReleaseCore()
 	{
-		Interop.Sys.LowLevelMonitor_Acquire(_nativeMonitor);
-	}
-
-	private void ReleaseCore()
-	{
-		Interop.Sys.LowLevelMonitor_Release(_nativeMonitor);
+		Interop.Kernel32.LeaveCriticalSection(&_pMonitor->_criticalSection);
 	}
 
 	private void WaitCore()
 	{
-		Interop.Sys.LowLevelMonitor_Wait(_nativeMonitor);
+		WaitCore(-1);
 	}
 
-	private bool WaitCore(int timeoutMilliseconds)
+	private unsafe bool WaitCore(int timeoutMilliseconds)
 	{
-		if (timeoutMilliseconds < 0)
-		{
-			WaitCore();
-			return true;
-		}
-		return Interop.Sys.LowLevelMonitor_TimedWait(_nativeMonitor, timeoutMilliseconds);
+		return Interop.Kernel32.SleepConditionVariableCS(&_pMonitor->_conditionVariable, &_pMonitor->_criticalSection, timeoutMilliseconds);
 	}
 
-	private void Signal_ReleaseCore()
+	private unsafe void Signal_ReleaseCore()
 	{
-		Interop.Sys.LowLevelMonitor_Signal_Release(_nativeMonitor);
+		Interop.Kernel32.WakeConditionVariable(&_pMonitor->_conditionVariable);
+		Interop.Kernel32.LeaveCriticalSection(&_pMonitor->_criticalSection);
 	}
 }

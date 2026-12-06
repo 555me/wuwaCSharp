@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Runtime.Intrinsics;
-using System.Runtime.Intrinsics.Arm;
+using System.Runtime.Intrinsics.X86;
 using System.Text;
 
 namespace System.Buffers;
@@ -88,8 +88,7 @@ internal static class StringSearchValues
 		{
 			return CreateForSingleValue(values[0], uniqueValues, ignoreCase, allAscii, asciiLettersOnly);
 		}
-		_ = 0;
-		if (AdvSimd.Arm64.IsSupported)
+		if (Ssse3.IsSupported ? true : false)
 		{
 			SearchValues<string> searchValues = TryGetTeddyAcceleratedValues(values, uniqueValues, ignoreCase, allAscii, asciiLettersOnly, nonAsciiAffectedByCaseConversion, minLength);
 			if (searchValues != null)
@@ -136,10 +135,18 @@ internal static class StringSearchValues
 			return null;
 		}
 		int num = ((minLength == 2) ? 2 : 3);
-		if (false)
-		{
-		}
 		ReadOnlySpan<string> readOnlySpan;
+		if (Ssse3.IsSupported)
+		{
+			readOnlySpan = values;
+			for (int i = 0; i < readOnlySpan.Length; i++)
+			{
+				if (readOnlySpan[i].AsSpan(0, num).Contains('\0'))
+				{
+					return null;
+				}
+			}
+		}
 		if (!allAscii)
 		{
 			readOnlySpan = values;

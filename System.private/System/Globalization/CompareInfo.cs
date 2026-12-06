@@ -95,8 +95,7 @@ public sealed class CompareInfo : IDeserializationCallback
 				}
 				else
 				{
-					_ = 0;
-					m_SortVersion = IcuGetSortVersion();
+					m_SortVersion = (GlobalizationMode.UseNls ? NlsGetSortVersion() : IcuGetSortVersion());
 				}
 			}
 			return m_SortVersion;
@@ -185,8 +184,11 @@ public sealed class CompareInfo : IDeserializationCallback
 		{
 			return true;
 		}
-		_ = 0;
-		return IcuIsSortable(text);
+		if (!GlobalizationMode.UseNls)
+		{
+			return IcuIsSortable(text);
+		}
+		return NlsIsSortable(text);
 	}
 
 	public static bool IsSortable(Rune value)
@@ -199,10 +201,14 @@ public sealed class CompareInfo : IDeserializationCallback
 	private void InitSort(CultureInfo culture)
 	{
 		_sortName = culture.SortName;
-		if (false)
+		if (GlobalizationMode.UseNls)
 		{
+			NlsInitSortHandle();
 		}
-		IcuInitSortHandle(culture.InteropName);
+		else
+		{
+			IcuInitSortHandle(culture.InteropName);
+		}
 	}
 
 	[OnDeserializing]
@@ -395,8 +401,11 @@ public sealed class CompareInfo : IDeserializationCallback
 
 	private int CompareStringCore(ReadOnlySpan<char> string1, ReadOnlySpan<char> string2, CompareOptions options)
 	{
-		_ = 0;
-		return IcuCompareString(string1, string2, options);
+		if (!GlobalizationMode.UseNls)
+		{
+			return IcuCompareString(string1, string2, options);
+		}
+		return NlsCompareString(string1, string2, options);
 	}
 
 	public bool IsPrefix(string source, string prefix, CompareOptions options)
@@ -461,8 +470,11 @@ public sealed class CompareInfo : IDeserializationCallback
 
 	private unsafe bool StartsWithCore(ReadOnlySpan<char> source, ReadOnlySpan<char> prefix, CompareOptions options, int* matchLengthPtr)
 	{
-		_ = 0;
-		return IcuStartsWith(source, prefix, options, matchLengthPtr);
+		if (!GlobalizationMode.UseNls)
+		{
+			return IcuStartsWith(source, prefix, options, matchLengthPtr);
+		}
+		return NlsStartsWith(source, prefix, options, matchLengthPtr);
 	}
 
 	public bool IsPrefix(string source, string prefix)
@@ -537,8 +549,11 @@ public sealed class CompareInfo : IDeserializationCallback
 
 	private unsafe bool EndsWithCore(ReadOnlySpan<char> source, ReadOnlySpan<char> suffix, CompareOptions options, int* matchLengthPtr)
 	{
-		_ = 0;
-		return IcuEndsWith(source, suffix, options, matchLengthPtr);
+		if (!GlobalizationMode.UseNls)
+		{
+			return IcuEndsWith(source, suffix, options, matchLengthPtr);
+		}
+		return NlsEndsWith(source, suffix, options, matchLengthPtr);
 	}
 
 	public int IndexOf(string source, char value)
@@ -760,8 +775,11 @@ public sealed class CompareInfo : IDeserializationCallback
 
 	private unsafe int IndexOfCore(ReadOnlySpan<char> source, ReadOnlySpan<char> target, CompareOptions options, int* matchLengthPtr, bool fromBeginning)
 	{
-		_ = 0;
-		return IcuIndexOfCore(source, target, options, matchLengthPtr, fromBeginning);
+		if (!GlobalizationMode.UseNls)
+		{
+			return IcuIndexOfCore(source, target, options, matchLengthPtr, fromBeginning);
+		}
+		return NlsIndexOfCore(source, target, options, matchLengthPtr, fromBeginning);
 	}
 
 	public int LastIndexOf(string source, char value)
@@ -966,8 +984,11 @@ public sealed class CompareInfo : IDeserializationCallback
 
 	private SortKey CreateSortKeyCore(string source, CompareOptions options)
 	{
-		_ = 0;
-		return IcuCreateSortKey(source, options);
+		if (!GlobalizationMode.UseNls)
+		{
+			return IcuCreateSortKey(source, options);
+		}
+		return NlsCreateSortKey(source, options);
 	}
 
 	public int GetSortKey(ReadOnlySpan<char> source, Span<byte> destination, CompareOptions options = CompareOptions.None)
@@ -985,8 +1006,11 @@ public sealed class CompareInfo : IDeserializationCallback
 
 	private int GetSortKeyCore(ReadOnlySpan<char> source, Span<byte> destination, CompareOptions options)
 	{
-		_ = 0;
-		return IcuGetSortKey(source, destination, options);
+		if (!GlobalizationMode.UseNls)
+		{
+			return IcuGetSortKey(source, destination, options);
+		}
+		return NlsGetSortKey(source, destination, options);
 	}
 
 	public int GetSortKeyLength(ReadOnlySpan<char> source, CompareOptions options = CompareOptions.None)
@@ -1004,8 +1028,11 @@ public sealed class CompareInfo : IDeserializationCallback
 
 	private int GetSortKeyLengthCore(ReadOnlySpan<char> source, CompareOptions options)
 	{
-		_ = 0;
-		return IcuGetSortKeyLength(source, options);
+		if (!GlobalizationMode.UseNls)
+		{
+			return IcuGetSortKeyLength(source, options);
+		}
+		return NlsGetSortKeyLength(source, options);
 	}
 
 	public override bool Equals([NotNullWhen(true)] object? value)
@@ -1055,8 +1082,11 @@ public sealed class CompareInfo : IDeserializationCallback
 
 	private int GetHashCodeOfStringCore(ReadOnlySpan<char> source, CompareOptions options)
 	{
-		_ = 0;
-		return IcuGetHashCodeOfString(source, options);
+		if (!GlobalizationMode.UseNls)
+		{
+			return IcuGetHashCodeOfString(source, options);
+		}
+		return NlsGetHashCodeOfString(source, options);
 	}
 
 	public override string ToString()
@@ -1848,6 +1878,339 @@ public sealed class CompareInfo : IDeserializationCallback
 			return string.GetHashCode(source);
 		}
 		return string.GetHashCodeOrdinalIgnoreCase(source);
+	}
+
+	private void NlsInitSortHandle()
+	{
+		_sortHandle = NlsGetSortHandle(_sortName);
+	}
+
+	internal unsafe static nint NlsGetSortHandle(string cultureName)
+	{
+		if (GlobalizationMode.Invariant)
+		{
+			return IntPtr.Zero;
+		}
+		Unsafe.SkipInit(out nint num);
+		if (Interop.Kernel32.LCMapStringEx(cultureName, 536870912u, null, 0, &num, 8, null, null, IntPtr.Zero) > 0)
+		{
+			int num2 = 0;
+			char c = 'a';
+			if (Interop.Kernel32.LCMapStringEx(null, 262144u, &c, 1, &num2, 4, null, null, num) > 1)
+			{
+				return num;
+			}
+		}
+		return IntPtr.Zero;
+	}
+
+	private unsafe static int FindStringOrdinal(uint dwFindStringOrdinalFlags, ReadOnlySpan<char> source, ReadOnlySpan<char> value, bool bIgnoreCase)
+	{
+		fixed (char* reference = &MemoryMarshal.GetReference(source))
+		{
+			fixed (char* reference2 = &MemoryMarshal.GetReference(value))
+			{
+				return Interop.Kernel32.FindStringOrdinal(dwFindStringOrdinalFlags, reference, source.Length, reference2, value.Length, bIgnoreCase ? Interop.BOOL.TRUE : Interop.BOOL.FALSE);
+			}
+		}
+	}
+
+	internal static int NlsIndexOfOrdinalCore(ReadOnlySpan<char> source, ReadOnlySpan<char> value, bool ignoreCase, bool fromBeginning)
+	{
+		return FindStringOrdinal(fromBeginning ? 4194304u : 8388608u, source, value, ignoreCase);
+	}
+
+	private unsafe int NlsGetHashCodeOfString(ReadOnlySpan<char> source, CompareOptions options)
+	{
+		if (!Environment.IsWindows8OrAbove)
+		{
+			source = source.ToString();
+		}
+		int num = source.Length;
+		if (num == 0)
+		{
+			source = string.Empty;
+			num = -1;
+		}
+		uint dwMapFlags = (uint)(0x400 | GetNativeCompareFlags(options));
+		fixed (char* reference = &MemoryMarshal.GetReference(source))
+		{
+			int num2 = Interop.Kernel32.LCMapStringEx((_sortHandle != IntPtr.Zero) ? null : _sortName, dwMapFlags, reference, num, null, 0, null, null, _sortHandle);
+			if (num2 == 0)
+			{
+				throw new ArgumentException(SR.Arg_ExternalException);
+			}
+			byte[] array = null;
+			Span<byte> span = ((num2 > 512) ? ((Span<byte>)(array = ArrayPool<byte>.Shared.Rent(num2))) : stackalloc byte[512]);
+			Span<byte> span2 = span;
+			fixed (byte* reference2 = &MemoryMarshal.GetReference(span2))
+			{
+				if (Interop.Kernel32.LCMapStringEx((_sortHandle != IntPtr.Zero) ? null : _sortName, dwMapFlags, reference, num, reference2, num2, null, null, _sortHandle) != num2)
+				{
+					throw new ArgumentException(SR.Arg_ExternalException);
+				}
+			}
+			int result = Marvin.ComputeHash32(span2.Slice(0, num2), Marvin.DefaultSeed);
+			if (array != null)
+			{
+				ArrayPool<byte>.Shared.Return(array);
+			}
+			return result;
+		}
+	}
+
+	internal unsafe static int NlsCompareStringOrdinalIgnoreCase(ref char string1, int count1, ref char string2, int count2)
+	{
+		fixed (char* lpString = &string1)
+		{
+			fixed (char* lpString2 = &string2)
+			{
+				int num = Interop.Kernel32.CompareStringOrdinal(lpString, count1, lpString2, count2, bIgnoreCase: true);
+				if (num == 0)
+				{
+					throw new ArgumentException(SR.Arg_ExternalException);
+				}
+				return num - 2;
+			}
+		}
+	}
+
+	private unsafe int NlsCompareString(ReadOnlySpan<char> string1, ReadOnlySpan<char> string2, CompareOptions options)
+	{
+		string obj = ((_sortHandle != IntPtr.Zero) ? null : _sortName);
+		if (string1.IsEmpty)
+		{
+			string1 = string.Empty;
+		}
+		if (string2.IsEmpty)
+		{
+			string2 = string.Empty;
+		}
+		fixed (char* lpLocaleName = obj)
+		{
+			fixed (char* reference = &MemoryMarshal.GetReference(string1))
+			{
+				fixed (char* reference2 = &MemoryMarshal.GetReference(string2))
+				{
+					int num = Interop.Kernel32.CompareStringEx(lpLocaleName, (uint)GetNativeCompareFlags(options), reference, string1.Length, reference2, string2.Length, null, null, _sortHandle);
+					if (num == 0)
+					{
+						throw new ArgumentException(SR.Arg_ExternalException);
+					}
+					return num - 2;
+				}
+			}
+		}
+	}
+
+	private unsafe int FindString(uint dwFindNLSStringFlags, ReadOnlySpan<char> lpStringSource, ReadOnlySpan<char> lpStringValue, int* pcchFound)
+	{
+		string obj = ((_sortHandle != IntPtr.Zero) ? null : _sortName);
+		int num = lpStringSource.Length;
+		if (num == 0)
+		{
+			lpStringSource = string.Empty;
+			num = -1;
+		}
+		fixed (char* lpLocaleName = obj)
+		{
+			fixed (char* reference = &MemoryMarshal.GetReference(lpStringSource))
+			{
+				fixed (char* reference2 = &MemoryMarshal.GetReference(lpStringValue))
+				{
+					return Interop.Kernel32.FindNLSStringEx(lpLocaleName, dwFindNLSStringFlags, reference, num, reference2, lpStringValue.Length, pcchFound, null, null, _sortHandle);
+				}
+			}
+		}
+	}
+
+	private unsafe int NlsIndexOfCore(ReadOnlySpan<char> source, ReadOnlySpan<char> target, CompareOptions options, int* matchLengthPtr, bool fromBeginning)
+	{
+		uint num = (fromBeginning ? 4194304u : 8388608u);
+		return FindString(num | (uint)GetNativeCompareFlags(options), source, target, matchLengthPtr);
+	}
+
+	private unsafe bool NlsStartsWith(ReadOnlySpan<char> source, ReadOnlySpan<char> prefix, CompareOptions options, int* matchLengthPtr)
+	{
+		int num = FindString((uint)(0x100000 | GetNativeCompareFlags(options)), source, prefix, matchLengthPtr);
+		if (num >= 0)
+		{
+			if (matchLengthPtr != null)
+			{
+				*matchLengthPtr += num;
+			}
+			return true;
+		}
+		return false;
+	}
+
+	private unsafe bool NlsEndsWith(ReadOnlySpan<char> source, ReadOnlySpan<char> suffix, CompareOptions options, int* matchLengthPtr)
+	{
+		int num = FindString((uint)(0x200000 | GetNativeCompareFlags(options)), source, suffix, null);
+		if (num >= 0)
+		{
+			if (matchLengthPtr != null)
+			{
+				*matchLengthPtr = source.Length - num;
+			}
+			return true;
+		}
+		return false;
+	}
+
+	private unsafe SortKey NlsCreateSortKey(string source, CompareOptions options)
+	{
+		ArgumentNullException.ThrowIfNull(source, "source");
+		if ((options & ~(CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace | CompareOptions.IgnoreSymbols | CompareOptions.IgnoreKanaType | CompareOptions.IgnoreWidth | CompareOptions.StringSort)) != 0)
+		{
+			throw new ArgumentException(SR.Argument_InvalidFlag, "options");
+		}
+		uint dwMapFlags = (uint)(0x400 | GetNativeCompareFlags(options));
+		int num = source.Length;
+		if (num == 0)
+		{
+			num = -1;
+		}
+		byte[] array;
+		fixed (char* lpSrcStr = source)
+		{
+			int num2 = Interop.Kernel32.LCMapStringEx((_sortHandle != IntPtr.Zero) ? null : _sortName, dwMapFlags, lpSrcStr, num, null, 0, null, null, _sortHandle);
+			if (num2 == 0)
+			{
+				throw new ArgumentException(SR.Arg_ExternalException);
+			}
+			array = new byte[num2];
+			fixed (byte* lpDestStr = array)
+			{
+				if (Interop.Kernel32.LCMapStringEx((_sortHandle != IntPtr.Zero) ? null : _sortName, dwMapFlags, lpSrcStr, num, lpDestStr, array.Length, null, null, _sortHandle) != num2)
+				{
+					throw new ArgumentException(SR.Arg_ExternalException);
+				}
+			}
+		}
+		return new SortKey(this, source, options, array);
+	}
+
+	private unsafe int NlsGetSortKey(ReadOnlySpan<char> source, Span<byte> destination, CompareOptions options)
+	{
+		if (destination.IsEmpty)
+		{
+			ThrowHelper.ThrowArgumentException_DestinationTooShort();
+		}
+		if (!Environment.IsWindows8OrAbove)
+		{
+			source = source.ToString();
+		}
+		uint dwMapFlags = (uint)(0x400 | GetNativeCompareFlags(options));
+		int num = source.Length;
+		if (num == 0)
+		{
+			source = string.Empty;
+			num = -1;
+		}
+		int num3;
+		fixed (char* reference = &MemoryMarshal.GetReference(source))
+		{
+			fixed (byte* reference2 = &MemoryMarshal.GetReference(destination))
+			{
+				if (!Environment.IsWindows8OrAbove)
+				{
+					int num2 = Interop.Kernel32.LCMapStringEx((_sortHandle != IntPtr.Zero) ? null : _sortName, dwMapFlags, reference, num, null, 0, null, null, _sortHandle);
+					if (num2 > destination.Length)
+					{
+						ThrowHelper.ThrowArgumentException_DestinationTooShort();
+					}
+					if (num2 <= 0)
+					{
+						throw new ArgumentException(SR.Arg_ExternalException);
+					}
+				}
+				num3 = Interop.Kernel32.LCMapStringEx((_sortHandle != IntPtr.Zero) ? null : _sortName, dwMapFlags, reference, num, reference2, destination.Length, null, null, _sortHandle);
+			}
+		}
+		if (num3 <= 0)
+		{
+			if (Marshal.GetLastPInvokeError() == 122)
+			{
+				ThrowHelper.ThrowArgumentException_DestinationTooShort();
+				return num3;
+			}
+			throw new ArgumentException(SR.Arg_ExternalException);
+		}
+		return num3;
+	}
+
+	private unsafe int NlsGetSortKeyLength(ReadOnlySpan<char> source, CompareOptions options)
+	{
+		uint dwMapFlags = (uint)(0x400 | GetNativeCompareFlags(options));
+		int num = source.Length;
+		if (num == 0)
+		{
+			source = string.Empty;
+			num = -1;
+		}
+		int num2;
+		fixed (char* reference = &MemoryMarshal.GetReference(source))
+		{
+			num2 = Interop.Kernel32.LCMapStringEx((_sortHandle != IntPtr.Zero) ? null : _sortName, dwMapFlags, reference, num, null, 0, null, null, _sortHandle);
+		}
+		if (num2 <= 0)
+		{
+			throw new ArgumentException(SR.Arg_ExternalException);
+		}
+		return num2;
+	}
+
+	private unsafe static bool NlsIsSortable(ReadOnlySpan<char> text)
+	{
+		fixed (char* reference = &MemoryMarshal.GetReference(text))
+		{
+			return Interop.Kernel32.IsNLSDefinedString(1, 0u, IntPtr.Zero, reference, text.Length);
+		}
+	}
+
+	private static int GetNativeCompareFlags(CompareOptions options)
+	{
+		int num = 134217728;
+		if ((options & CompareOptions.IgnoreCase) != 0)
+		{
+			num |= 1;
+		}
+		if ((options & CompareOptions.IgnoreKanaType) != 0)
+		{
+			num |= 0x10000;
+		}
+		if ((options & CompareOptions.IgnoreNonSpace) != 0)
+		{
+			num |= 2;
+		}
+		if ((options & CompareOptions.IgnoreSymbols) != 0)
+		{
+			num |= 4;
+		}
+		if ((options & CompareOptions.IgnoreWidth) != 0)
+		{
+			num |= 0x20000;
+		}
+		if ((options & CompareOptions.StringSort) != 0)
+		{
+			num |= 0x1000;
+		}
+		if (options == CompareOptions.Ordinal)
+		{
+			num = 1073741824;
+		}
+		return num;
+	}
+
+	private unsafe SortVersion NlsGetSortVersion()
+	{
+		Interop.Kernel32.NlsVersionInfoEx nlsVersionInfoEx = new Interop.Kernel32.NlsVersionInfoEx
+		{
+			dwNLSVersionInfoSize = sizeof(Interop.Kernel32.NlsVersionInfoEx)
+		};
+		Interop.Kernel32.GetNLSVersionEx(1, _sortName, &nlsVersionInfoEx);
+		return new SortVersion(nlsVersionInfoEx.dwNLSVersion, (nlsVersionInfoEx.dwEffectiveId == 0) ? LCID : nlsVersionInfoEx.dwEffectiveId, nlsVersionInfoEx.guidCustomVersion);
 	}
 
 	internal bool IsPrefixUtf8(ReadOnlySpan<byte> source, ReadOnlySpan<byte> prefix, CompareOptions options = CompareOptions.None)

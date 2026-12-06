@@ -1,5 +1,6 @@
 using System.Buffers;
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 
 namespace System.Text;
 
@@ -23,7 +24,11 @@ internal ref struct ValueStringBuilder
 		}
 	}
 
+	public int Capacity => _chars.Length;
+
 	public ref char this[int index] => ref _chars[index];
+
+	public Span<char> RawChars => _chars;
 
 	internal void AppendFormatHelper(IFormatProvider provider, string format, ReadOnlySpan<object> args)
 	{
@@ -229,6 +234,21 @@ internal ref struct ValueStringBuilder
 		}
 	}
 
+	public ref char GetPinnableReference()
+	{
+		return ref MemoryMarshal.GetReference(_chars);
+	}
+
+	public ref char GetPinnableReference(bool terminate)
+	{
+		if (terminate)
+		{
+			EnsureCapacity(Length + 1);
+			_chars[Length] = '\0';
+		}
+		return ref MemoryMarshal.GetReference(_chars);
+	}
+
 	public override string ToString()
 	{
 		string result = _chars.Slice(0, _pos).ToString();
@@ -236,9 +256,24 @@ internal ref struct ValueStringBuilder
 		return result;
 	}
 
+	public ReadOnlySpan<char> AsSpan(bool terminate)
+	{
+		if (terminate)
+		{
+			EnsureCapacity(Length + 1);
+			_chars[Length] = '\0';
+		}
+		return _chars.Slice(0, _pos);
+	}
+
 	public ReadOnlySpan<char> AsSpan()
 	{
 		return _chars.Slice(0, _pos);
+	}
+
+	public ReadOnlySpan<char> AsSpan(int start)
+	{
+		return _chars.Slice(start, _pos - start);
 	}
 
 	public ReadOnlySpan<char> AsSpan(int start, int length)

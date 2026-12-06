@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using System.Security.Cryptography;
 using System.Threading;
 
 namespace System.Security;
@@ -388,16 +389,24 @@ public sealed class SecureString : IDisposable
 
 	private static int GetAlignedByteSize(int length)
 	{
-		return Math.Max(length, 1) * 2;
+		return (Math.Max(length, 1) * 2 + 15) / 16 * 16;
 	}
 
 	private void ProtectMemory()
 	{
+		if (_decryptedLength != 0 && !_encrypted && !Interop.Crypt32.CryptProtectMemory(_buffer, (uint)_buffer.ByteLength, 0u))
+		{
+			throw new CryptographicException(Marshal.GetLastPInvokeError());
+		}
 		_encrypted = true;
 	}
 
 	private void UnprotectMemory()
 	{
+		if (_decryptedLength != 0 && _encrypted && !Interop.Crypt32.CryptUnprotectMemory(_buffer, (uint)_buffer.ByteLength, 0u))
+		{
+			throw new CryptographicException(Marshal.GetLastPInvokeError());
+		}
 		_encrypted = false;
 	}
 }

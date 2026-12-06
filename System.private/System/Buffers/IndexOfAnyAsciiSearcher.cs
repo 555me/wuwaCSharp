@@ -2,7 +2,6 @@ using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Runtime.Intrinsics;
-using System.Runtime.Intrinsics.Arm;
 using System.Runtime.Intrinsics.Wasm;
 using System.Runtime.Intrinsics.X86;
 
@@ -121,10 +120,13 @@ internal static class IndexOfAnyAsciiSearcher
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Vector128<byte> PackSources(Vector128<ushort> lower, Vector128<ushort> upper)
 		{
-			Vector128<short> lower2 = Vector128.Min(lower, Vector128.Create((ushort)255)).AsInt16();
-			Vector128<short> upper2 = Vector128.Min(upper, Vector128.Create((ushort)255)).AsInt16();
-			_ = 0;
-			return PackedSimd.ConvertNarrowingSaturateUnsigned(lower2, upper2);
+			Vector128<short> vector = Vector128.Min(lower, Vector128.Create((ushort)255)).AsInt16();
+			Vector128<short> vector2 = Vector128.Min(upper, Vector128.Create((ushort)255)).AsInt16();
+			if (!Sse2.IsSupported)
+			{
+				return PackedSimd.ConvertNarrowingSaturateUnsigned(vector, vector2);
+			}
+			return Sse2.PackUnsignedSaturate(vector, vector2);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -140,12 +142,12 @@ internal static class IndexOfAnyAsciiSearcher
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Vector128<byte> PackSources(Vector128<ushort> lower, Vector128<ushort> upper)
 		{
-			_ = 0;
-			if (!AdvSimd.IsSupported)
+			if (!Sse2.IsSupported)
 			{
+				_ = 0;
 				return PackedSimd.ConvertNarrowingSaturateUnsigned(lower.AsInt16(), upper.AsInt16());
 			}
-			return AdvSimd.ExtractNarrowingSaturateUpper(AdvSimd.ExtractNarrowingSaturateLower(lower), upper);
+			return Sse2.PackUnsignedSaturate(lower.AsInt16(), upper.AsInt16());
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -261,9 +263,9 @@ internal static class IndexOfAnyAsciiSearcher
 	{
 		get
 		{
-			_ = 0;
-			if (!AdvSimd.Arm64.IsSupported)
+			if (!Ssse3.IsSupported)
 			{
+				_ = 0;
 				return false;
 			}
 			return true;
@@ -373,8 +375,7 @@ internal static class IndexOfAnyAsciiSearcher
 			if (TryComputeBitmap(asciiValues, (byte*)(&state.Bitmap._lower), out var needleContainsZero))
 			{
 				state.Bitmap = Vector256.Create(state.Bitmap.GetLower());
-				_ = 0;
-				index = (((0u & (needleContainsZero ? 1u : 0u)) != 0) ? IndexOfAny<TNegator, Ssse3AndWasmHandleZeroInNeedle>(ref searchSpace, searchSpaceLength, ref state) : IndexOfAny<TNegator, Default>(ref searchSpace, searchSpaceLength, ref state));
+				index = ((((uint)(Ssse3.IsSupported ? 1 : 0) & (needleContainsZero ? 1u : 0u)) != 0) ? IndexOfAny<TNegator, Ssse3AndWasmHandleZeroInNeedle>(ref searchSpace, searchSpaceLength, ref state) : IndexOfAny<TNegator, Default>(ref searchSpace, searchSpaceLength, ref state));
 				return true;
 			}
 		}
@@ -391,8 +392,7 @@ internal static class IndexOfAnyAsciiSearcher
 			if (TryComputeBitmap(asciiValues, (byte*)(&state.Bitmap._lower), out var needleContainsZero))
 			{
 				state.Bitmap = Vector256.Create(state.Bitmap.GetLower());
-				_ = 0;
-				index = (((0u & (needleContainsZero ? 1u : 0u)) != 0) ? LastIndexOfAny<TNegator, Ssse3AndWasmHandleZeroInNeedle>(ref searchSpace, searchSpaceLength, ref state) : LastIndexOfAny<TNegator, Default>(ref searchSpace, searchSpaceLength, ref state));
+				index = ((((uint)(Ssse3.IsSupported ? 1 : 0) & (needleContainsZero ? 1u : 0u)) != 0) ? LastIndexOfAny<TNegator, Ssse3AndWasmHandleZeroInNeedle>(ref searchSpace, searchSpaceLength, ref state) : LastIndexOfAny<TNegator, Default>(ref searchSpace, searchSpaceLength, ref state));
 				return true;
 			}
 		}
@@ -730,9 +730,9 @@ internal static class IndexOfAnyAsciiSearcher
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	private static Vector128<byte> IndexOfAnyLookupCore(Vector128<byte> source, Vector128<byte> bitmapLookup)
 	{
+		Vector128<byte> indices = (Ssse3.IsSupported ? source : (source & Vector128.Create((byte)15)));
 		_ = 0;
-		Vector128<byte> indices = source & Vector128.Create((byte)15);
-		Vector128<byte> indices2 = (AdvSimd.IsSupported ? AdvSimd.ShiftRightArithmetic(source.AsSByte(), 4).AsByte() : (source >>> 4));
+		Vector128<byte> indices2 = source >>> 4;
 		Vector128<byte> vector = Vector128.ShuffleUnsafe(bitmapLookup, indices);
 		Vector128<byte> vector2 = Vector128.ShuffleUnsafe(Vector128.Create(9241421688590303745uL, 0uL).AsByte(), indices2);
 		return vector & vector2;

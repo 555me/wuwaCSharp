@@ -42,7 +42,7 @@ public class CultureNotFoundException : ArgumentException
 				{
 					return text;
 				}
-				return message + "\n" + text;
+				return message + "\r\n" + text;
 			}
 			return message;
 		}

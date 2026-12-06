@@ -22,7 +22,13 @@ public struct FTransform : IEquatable<FTransform>, IEqualityOperators<FTransform
 	public FVector Translation;
 
 	[FieldOffset(28)]
+	public float _Unused0;
+
+	[FieldOffset(32)]
 	public FVector Scale3D;
+
+	[FieldOffset(44)]
+	public float _Unused1;
 
 	public const string __ObjectPath = "/Script/CoreUObject.Transform";
 
@@ -75,6 +81,8 @@ public struct FTransform : IEquatable<FTransform>, IEqualityOperators<FTransform
 	{
 		Rotation = default;
 		Translation = default;
+		_Unused0 = 0f;
+		_Unused1 = 0f;
 		Rotation.W = 1f;
 		Scale3D.X = 1f;
 		Scale3D.Y = 1f;

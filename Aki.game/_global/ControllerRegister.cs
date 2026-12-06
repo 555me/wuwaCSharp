@@ -212,7 +212,7 @@ using Kuro.Game.Module.Audio;
 
 public class ControllerRegister
 {
-	private static List<ControllerBase> Controllers = new List<ControllerBase>(539);
+	private static List<ControllerBase> Controllers = new List<ControllerBase>(540);
 
 	private static List<ControllerBase> TickControllers = new List<ControllerBase>(94);
 
@@ -2631,6 +2631,12 @@ public class ControllerRegister
 			return false;
 		}
 		Controllers.Add((ControllerBase)(object)GamepadLogReportController.Instance);
+		if (!GamepadWirelessTipController.CreateInstance())
+		{
+			Log.Instance.Error((ELogModule)13, (ELogAuthor)64, "global::GamepadWirelessTipController 创建控制器单例失败", default(ReadOnlySpan<(string, object)>));
+			return false;
+		}
+		Controllers.Add((ControllerBase)(object)GamepadWirelessTipController.Instance);
 		if (!GeneralLogicTreeController.CreateInstance())
 		{
 			Log.Instance.Error((ELogModule)13, (ELogAuthor)64, "global::GeneralLogicTreeController 创建控制器单例失败", default(ReadOnlySpan<(string, object)>));

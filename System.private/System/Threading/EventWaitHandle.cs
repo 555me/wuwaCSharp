@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using Microsoft.Win32.SafeHandles;
 
@@ -45,71 +46,81 @@ public class EventWaitHandle : WaitHandle
 		return OpenExistingWorker(name, out result) == OpenExistingResult.Success;
 	}
 
+	private EventWaitHandle(SafeWaitHandle handle)
+	{
+		SafeWaitHandle = handle;
+	}
+
 	private void CreateEventCore(bool initialState, EventResetMode mode, string name, out bool createdNew)
 	{
-		if (name != null)
+		uint num = (initialState ? 2u : 0u);
+		if (mode == EventResetMode.ManualReset)
 		{
-			throw new PlatformNotSupportedException(SR.PlatformNotSupported_NamedSynchronizationPrimitives);
+			num |= 1;
 		}
-		SafeWaitHandle = WaitSubsystem.NewEvent(initialState, mode);
-		createdNew = true;
+		SafeWaitHandle safeWaitHandle = Interop.Kernel32.CreateEventEx(IntPtr.Zero, name, num, 34603010u);
+		int lastPInvokeError = Marshal.GetLastPInvokeError();
+		if (safeWaitHandle.IsInvalid)
+		{
+			safeWaitHandle.SetHandleAsInvalid();
+			if (!string.IsNullOrEmpty(name) && lastPInvokeError == 6)
+			{
+				throw new WaitHandleCannotBeOpenedException(SR.Format(SR.Threading_WaitHandleCannotBeOpenedException_InvalidHandle, name));
+			}
+			throw Win32Marshal.GetExceptionForWin32Error(lastPInvokeError, name);
+		}
+		createdNew = lastPInvokeError != 183;
+		SafeWaitHandle = safeWaitHandle;
 	}
 
 	private static OpenExistingResult OpenExistingWorker(string name, out EventWaitHandle result)
 	{
-		throw new PlatformNotSupportedException(SR.PlatformNotSupported_NamedSynchronizationPrimitives);
+		ArgumentException.ThrowIfNullOrEmpty(name, "name");
+		result = null;
+		SafeWaitHandle safeWaitHandle = Interop.Kernel32.OpenEvent(34603010u, inheritHandle: false, name);
+		if (safeWaitHandle.IsInvalid)
+		{
+			int lastPInvokeError = Marshal.GetLastPInvokeError();
+			safeWaitHandle.Dispose();
+			switch (lastPInvokeError)
+			{
+			case 2:
+			case 123:
+				return OpenExistingResult.NameNotFound;
+			case 3:
+				return OpenExistingResult.PathNotFound;
+			case 6:
+				return OpenExistingResult.NameInvalid;
+			default:
+				throw Win32Marshal.GetExceptionForWin32Error(lastPInvokeError, name);
+			}
+		}
+		result = new EventWaitHandle(safeWaitHandle);
+		return OpenExistingResult.Success;
 	}
 
 	public bool Reset()
 	{
-		SafeWaitHandle safeWaitHandle = ValidateHandle();
-		try
+		bool flag = Interop.Kernel32.ResetEvent(SafeWaitHandle);
+		if (!flag)
 		{
-			WaitSubsystem.ResetEvent(safeWaitHandle.DangerousGetHandle());
-			return true;
+			throw Win32Marshal.GetExceptionForLastWin32Error();
 		}
-		finally
-		{
-			safeWaitHandle.DangerousRelease();
-		}
+		return flag;
 	}
 
 	public bool Set()
 	{
-		SafeWaitHandle safeWaitHandle = ValidateHandle();
-		try
+		bool flag = Interop.Kernel32.SetEvent(SafeWaitHandle);
+		if (!flag)
 		{
-			WaitSubsystem.SetEvent(safeWaitHandle.DangerousGetHandle());
-			return true;
+			throw Win32Marshal.GetExceptionForLastWin32Error();
 		}
-		finally
-		{
-			safeWaitHandle.DangerousRelease();
-		}
+		return flag;
 	}
 
 	internal static bool Set(SafeWaitHandle waitHandle)
 	{
-		waitHandle.DangerousAddRef();
-		try
-		{
-			WaitSubsystem.SetEvent(waitHandle.DangerousGetHandle());
-			return true;
-		}
-		finally
-		{
-			waitHandle.DangerousRelease();
-		}
-	}
-
-	private SafeWaitHandle ValidateHandle()
-	{
-		SafeWaitHandle safeWaitHandle = SafeWaitHandle;
-		if (safeWaitHandle.IsInvalid)
-		{
-			WaitHandle.ThrowInvalidHandleException();
-		}
-		safeWaitHandle.DangerousAddRef();
-		return safeWaitHandle;
+		return Interop.Kernel32.SetEvent(waitHandle);
 	}
 }

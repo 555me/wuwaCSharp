@@ -4,6 +4,6 @@ internal static class InterfaceInfoPal
 {
 	public static uint InterfaceNameToIndex(string interfaceName)
 	{
-		return Interop.Sys.InterfaceNameToIndex(interfaceName);
+		return Interop.IpHlpApi.if_nametoindex(interfaceName);
 	}
 }

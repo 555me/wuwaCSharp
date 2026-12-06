@@ -1235,11 +1235,11 @@ public abstract class TextWriter : MarshalByRefObject, IDisposable, IAsyncDispos
 
 	public static readonly TextWriter Null = new NullTextWriter();
 
-	private static readonly char[] s_coreNewLine = "\n".ToCharArray();
+	private static readonly char[] s_coreNewLine = "\r\n".ToCharArray();
 
 	protected char[] CoreNewLine = s_coreNewLine;
 
-	private string CoreNewLineStr = "\n";
+	private string CoreNewLineStr = "\r\n";
 
 	private readonly IFormatProvider _internalFormatProvider;
 
@@ -1258,7 +1258,7 @@ public abstract class TextWriter : MarshalByRefObject, IDisposable, IAsyncDispos
 		{
 			if (value == null)
 			{
-				value = "\n";
+				value = "\r\n";
 			}
 			CoreNewLineStr = value;
 			CoreNewLine = value.ToCharArray();

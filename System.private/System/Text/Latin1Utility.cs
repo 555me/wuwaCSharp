@@ -1,5 +1,7 @@
 using System.Numerics;
 using System.Runtime.CompilerServices;
+using System.Runtime.Intrinsics;
+using System.Runtime.Intrinsics.X86;
 
 namespace System.Text;
 
@@ -8,8 +10,11 @@ internal static class Latin1Utility
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public unsafe static nuint GetIndexOfFirstNonLatin1Char(char* pBuffer, nuint bufferLength)
 	{
-		_ = 0;
-		return GetIndexOfFirstNonLatin1Char_Default(pBuffer, bufferLength);
+		if (!Sse2.IsSupported)
+		{
+			return GetIndexOfFirstNonLatin1Char_Default(pBuffer, bufferLength);
+		}
+		return GetIndexOfFirstNonLatin1Char_Sse2(pBuffer, bufferLength);
 	}
 
 	private unsafe static nuint GetIndexOfFirstNonLatin1Char_Default(char* pBuffer, nuint bufferLength)
@@ -79,16 +84,217 @@ internal static class Latin1Utility
 		return (nuint)(pBuffer - ptr);
 	}
 
+	private unsafe static nuint GetIndexOfFirstNonLatin1Char_Sse2(char* pBuffer, nuint bufferLength)
+	{
+		if (bufferLength == 0)
+		{
+			return 0u;
+		}
+		uint num = (uint)sizeof(Vector128<byte>);
+		uint num2 = num / 2;
+		char* ptr = pBuffer;
+		Vector128<ushort> right;
+		Vector128<ushort> right2;
+		Vector128<ushort> left;
+		uint num3;
+		if (bufferLength >= num2)
+		{
+			right = Vector128.Create((ushort)65280);
+			right2 = Vector128.Create((ushort)32512);
+			left = Sse2.LoadVector128((ushort*)pBuffer);
+			num3 = (uint)Sse2.MoveMask(Sse2.AddSaturate(left, right2).AsByte());
+			if ((num3 & 0xAAAA) == 0)
+			{
+				bufferLength <<= 1;
+				if (bufferLength < 2 * num)
+				{
+					goto IL_013f;
+				}
+				pBuffer = (char*)((nuint)((byte*)pBuffer + num) & ~(nuint)(num - 1));
+				bufferLength = (nuint)(bufferLength + (byte*)ptr);
+				bufferLength -= (nuint)pBuffer;
+				if (bufferLength < 2 * num)
+				{
+					goto IL_00fb;
+				}
+				char* ptr2 = (char*)((byte*)pBuffer + bufferLength - 2 * num);
+				Vector128<ushort> vector;
+				while (true)
+				{
+					left = Sse2.LoadAlignedVector128((ushort*)pBuffer);
+					vector = Sse2.LoadAlignedVector128((ushort*)(pBuffer + num2));
+					Vector128<ushort> left2 = Sse2.Or(left, vector);
+					if (Sse41.IsSupported)
+					{
+						if (!Sse41.TestZ(left2, right))
+						{
+							break;
+						}
+					}
+					else
+					{
+						num3 = (uint)Sse2.MoveMask(Sse2.AddSaturate(left2, right2).AsByte());
+						if ((num3 & 0xAAAA) != 0)
+						{
+							break;
+						}
+					}
+					pBuffer += 2 * num2;
+					if (pBuffer <= ptr2)
+					{
+						continue;
+					}
+					goto IL_00fb;
+				}
+				if (Sse41.IsSupported)
+				{
+					if (!Sse41.TestZ(left, right))
+					{
+						goto IL_01e7;
+					}
+				}
+				else
+				{
+					num3 = (uint)Sse2.MoveMask(Sse2.AddSaturate(left, right2).AsByte());
+					if ((num3 & 0xAAAA) != 0)
+					{
+						goto IL_01fb;
+					}
+				}
+				pBuffer += num2;
+				left = vector;
+				goto IL_01e7;
+			}
+			goto IL_01fb;
+		}
+		uint num5;
+		if ((bufferLength & 4) != 0)
+		{
+			if (Bmi1.X64.IsSupported)
+			{
+				ulong num4 = Unsafe.ReadUnaligned<ulong>(pBuffer);
+				if (!AllCharsInUInt64AreLatin1(num4))
+				{
+					num4 &= 0xFF00FF00FF00FF00uL;
+					pBuffer = (char*)((byte*)pBuffer + (nuint)((nint)(Bmi1.X64.TrailingZeroCount(num4) / 8) & ~(nint)1));
+					goto IL_01a2;
+				}
+			}
+			else
+			{
+				num5 = Unsafe.ReadUnaligned<uint>(pBuffer);
+				uint num6 = Unsafe.ReadUnaligned<uint>(pBuffer + 2);
+				if (!AllCharsInUInt32AreLatin1(num5 | num6))
+				{
+					if (AllCharsInUInt32AreLatin1(num5))
+					{
+						num5 = num6;
+						pBuffer += 2;
+					}
+					goto IL_0215;
+				}
+			}
+			pBuffer += 4;
+		}
+		if ((bufferLength & 2) != 0)
+		{
+			num5 = Unsafe.ReadUnaligned<uint>(pBuffer);
+			if (!AllCharsInUInt32AreLatin1(num5))
+			{
+				goto IL_0215;
+			}
+			pBuffer += 2;
+		}
+		if ((bufferLength & 1) != 0 && *pBuffer <= 'ÿ')
+		{
+			pBuffer++;
+		}
+		goto IL_01a2;
+		IL_01e7:
+		num3 = (uint)Sse2.MoveMask(Sse2.AddSaturate(left, right2).AsByte());
+		goto IL_01fb;
+		IL_0215:
+		if (FirstCharInUInt32IsLatin1(num5))
+		{
+			pBuffer++;
+		}
+		goto IL_01a2;
+		IL_01a2:
+		return (nuint)(pBuffer - ptr);
+		IL_0149:
+		if (((byte)bufferLength & (num - 1)) != 0)
+		{
+			pBuffer = (char*)((byte*)pBuffer + (bufferLength & (num - 1)) - num);
+			left = Sse2.LoadVector128((ushort*)pBuffer);
+			if (Sse41.IsSupported)
+			{
+				if (!Sse41.TestZ(left, right))
+				{
+					goto IL_01e7;
+				}
+			}
+			else
+			{
+				num3 = (uint)Sse2.MoveMask(Sse2.AddSaturate(left, right2).AsByte());
+				if ((num3 & 0xAAAA) != 0)
+				{
+					goto IL_01fb;
+				}
+			}
+			pBuffer += num2;
+		}
+		goto IL_01a2;
+		IL_00fb:
+		if ((bufferLength & num) != 0)
+		{
+			left = Sse2.LoadAlignedVector128((ushort*)pBuffer);
+			if (Sse41.IsSupported)
+			{
+				if (!Sse41.TestZ(left, right))
+				{
+					goto IL_01e7;
+				}
+			}
+			else
+			{
+				num3 = (uint)Sse2.MoveMask(Sse2.AddSaturate(left, right2).AsByte());
+				if ((num3 & 0xAAAA) != 0)
+				{
+					goto IL_01fb;
+				}
+			}
+			goto IL_013f;
+		}
+		goto IL_0149;
+		IL_01fb:
+		num3 &= 0xAAAA;
+		pBuffer = (char*)((byte*)pBuffer + (uint)BitOperations.TrailingZeroCount(num3) - 1);
+		goto IL_01a2;
+		IL_013f:
+		pBuffer += num2;
+		goto IL_0149;
+	}
+
 	public unsafe static nuint NarrowUtf16ToLatin1(char* pUtf16Buffer, byte* pLatin1Buffer, nuint elementCount)
 	{
 		nuint num = 0u;
 		uint num2 = 0u;
 		uint num3 = 0u;
 		ulong num4 = 0uL;
-		if (false)
+		if (Sse2.IsSupported)
 		{
+			if (elementCount >= (uint)(2 * sizeof(Vector128<byte>)))
+			{
+				_ = 8;
+				num4 = Unsafe.ReadUnaligned<ulong>(pUtf16Buffer);
+				if (!AllCharsInUInt64AreLatin1(num4))
+				{
+					goto IL_0193;
+				}
+				num = NarrowUtf16ToLatin1_Sse2(pUtf16Buffer, pLatin1Buffer, elementCount);
+			}
 		}
-		if (Vector.IsHardwareAccelerated)
+		else if (Vector.IsHardwareAccelerated)
 		{
 			uint num5 = (uint)sizeof(Vector<byte>);
 			if (elementCount >= 2 * num5)
@@ -97,7 +303,7 @@ internal static class Latin1Utility
 				num4 = Unsafe.ReadUnaligned<ulong>(pUtf16Buffer);
 				if (!AllCharsInUInt64AreLatin1(num4))
 				{
-					goto IL_0158;
+					goto IL_0193;
 				}
 				Vector<ushort> right = new Vector<ushort>(255);
 				nuint num6 = elementCount - 2 * num5;
@@ -119,7 +325,7 @@ internal static class Latin1Utility
 		nuint num7 = elementCount - num;
 		if (num7 < 4)
 		{
-			goto IL_0101;
+			goto IL_013c;
 		}
 		nuint num8 = num + num7 - 4;
 		while (true)
@@ -136,12 +342,10 @@ internal static class Latin1Utility
 			{
 				continue;
 			}
-			goto IL_0101;
+			goto IL_013c;
 		}
-		goto IL_0158;
-		IL_0156:
-		return num;
-		IL_0191:
+		goto IL_0193;
+		IL_01cc:
 		if (FirstCharInUInt32IsLatin1(num2))
 		{
 			if (!BitConverter.IsLittleEndian)
@@ -150,14 +354,16 @@ internal static class Latin1Utility
 			pLatin1Buffer[num] = (byte)num2;
 			num++;
 		}
-		goto IL_0156;
-		IL_0101:
+		goto IL_0191;
+		IL_0191:
+		return num;
+		IL_013c:
 		if (((int)num7 & 2) != 0)
 		{
 			num2 = Unsafe.ReadUnaligned<uint>(pUtf16Buffer + num);
 			if (!AllCharsInUInt32AreLatin1(num2))
 			{
-				goto IL_0191;
+				goto IL_01cc;
 			}
 			NarrowTwoUtf16CharsToLatin1AndWriteToBuffer(ref pLatin1Buffer[num], num2);
 			num += 2;
@@ -171,8 +377,8 @@ internal static class Latin1Utility
 				num++;
 			}
 		}
-		goto IL_0156;
-		IL_0158:
+		goto IL_0191;
+		IL_0193:
 		_ = 8;
 		_ = BitConverter.IsLittleEndian;
 		num2 = (uint)num4;
@@ -183,15 +389,158 @@ internal static class Latin1Utility
 			num2 = (uint)(num4 >> 32);
 			num += 2;
 		}
-		goto IL_0191;
+		goto IL_01cc;
+	}
+
+	private unsafe static nuint NarrowUtf16ToLatin1_Sse2(char* pUtf16Buffer, byte* pLatin1Buffer, nuint elementCount)
+	{
+		uint num = (uint)sizeof(Vector128<byte>);
+		nuint num2 = num - 1;
+		Vector128<short> right = Vector128.Create((short)(-256));
+		Vector128<ushort> right2 = Vector128.Create((ushort)32512);
+		Vector128<short> vector = Sse2.LoadVector128((short*)pUtf16Buffer);
+		if (Sse41.IsSupported)
+		{
+			if (!Sse41.TestZ(vector, right))
+			{
+				return 0u;
+			}
+		}
+		else if ((Sse2.MoveMask(Sse2.AddSaturate(vector.AsUInt16(), right2).AsByte()) & 0xAAAA) != 0)
+		{
+			return 0u;
+		}
+		Vector128<byte> vector2 = Sse2.PackUnsignedSaturate(vector, vector);
+		Sse2.StoreScalar((ulong*)pLatin1Buffer, vector2.AsUInt64());
+		nuint num3 = num / 2;
+		if (((uint)(int)pLatin1Buffer & (num / 2)) != 0)
+		{
+			goto IL_00eb;
+		}
+		vector = Sse2.LoadVector128((short*)(pUtf16Buffer + num3));
+		if (Sse41.IsSupported)
+		{
+			if (Sse41.TestZ(vector, right))
+			{
+				goto IL_00ce;
+			}
+		}
+		else if ((Sse2.MoveMask(Sse2.AddSaturate(vector.AsUInt16(), right2).AsByte()) & 0xAAAA) == 0)
+		{
+			goto IL_00ce;
+		}
+		goto IL_0187;
+		IL_0187:
+		return num3;
+		IL_00ce:
+		vector2 = Sse2.PackUnsignedSaturate(vector, vector);
+		Sse2.StoreScalar((ulong*)(pLatin1Buffer + num3), vector2.AsUInt64());
+		goto IL_00eb;
+		IL_00eb:
+		num3 = num - ((nuint)pLatin1Buffer & num2);
+		nuint num4 = elementCount - num;
+		do
+		{
+			vector = Sse2.LoadVector128((short*)(pUtf16Buffer + num3));
+			Vector128<short> right3 = Sse2.LoadVector128((short*)(pUtf16Buffer + num3 + num / 2));
+			Vector128<short> vector3 = Sse2.Or(vector, right3);
+			if (Sse41.IsSupported)
+			{
+				if (Sse41.TestZ(vector3, right))
+				{
+					goto IL_015f;
+				}
+			}
+			else if ((Sse2.MoveMask(Sse2.AddSaturate(vector3.AsUInt16(), right2).AsByte()) & 0xAAAA) == 0)
+			{
+				goto IL_015f;
+			}
+			if (Sse41.IsSupported)
+			{
+				if (!Sse41.TestZ(vector, right))
+				{
+					break;
+				}
+			}
+			else if ((Sse2.MoveMask(Sse2.AddSaturate(vector.AsUInt16(), right2).AsByte()) & 0xAAAA) != 0)
+			{
+				break;
+			}
+			vector2 = Sse2.PackUnsignedSaturate(vector, vector);
+			Sse2.StoreScalar((ulong*)(pLatin1Buffer + num3), vector2.AsUInt64());
+			num3 += num / 2;
+			break;
+			IL_015f:
+			vector2 = Sse2.PackUnsignedSaturate(vector, right3);
+			Sse2.StoreAligned(pLatin1Buffer + num3, vector2);
+			num3 += num;
+		}
+		while (num3 <= num4);
+		goto IL_0187;
 	}
 
 	public unsafe static void WidenLatin1ToUtf16(byte* pLatin1Buffer, char* pUtf16Buffer, nuint elementCount)
 	{
-		if (false)
+		if (Sse2.IsSupported)
 		{
+			WidenLatin1ToUtf16_Sse2(pLatin1Buffer, pUtf16Buffer, elementCount);
 		}
-		WidenLatin1ToUtf16_Fallback(pLatin1Buffer, pUtf16Buffer, elementCount);
+		else
+		{
+			WidenLatin1ToUtf16_Fallback(pLatin1Buffer, pUtf16Buffer, elementCount);
+		}
+	}
+
+	private unsafe static void WidenLatin1ToUtf16_Sse2(byte* pLatin1Buffer, char* pUtf16Buffer, nuint elementCount)
+	{
+		uint num = (uint)sizeof(Vector128<byte>);
+		nuint num2 = num - 1;
+		nuint num3 = 0u;
+		Vector128<byte> zero = Vector128<byte>.Zero;
+		if (elementCount >= num)
+		{
+			Vector128<byte> left = Sse2.LoadScalarVector128((ulong*)pLatin1Buffer).AsByte();
+			Sse2.Store((byte*)pUtf16Buffer, Sse2.UnpackLow(left, zero));
+			num3 = (num >> 1) - (((nuint)pUtf16Buffer >> 1) & (num2 >> 1));
+			char* ptr = pUtf16Buffer + num3;
+			nuint num4 = elementCount - num;
+			while (num3 <= num4)
+			{
+				left = Sse2.LoadVector128(pLatin1Buffer + num3);
+				Vector128<byte> source = Sse2.UnpackLow(left, zero);
+				Sse2.StoreAligned((byte*)ptr, source);
+				Vector128<byte> source2 = Sse2.UnpackHigh(left, zero);
+				Sse2.StoreAligned((byte*)ptr + num, source2);
+				num3 += num;
+				ptr += num;
+			}
+		}
+		uint num5 = (uint)((int)elementCount - (int)num3);
+		if ((num5 & 8) != 0)
+		{
+			Vector128<byte> left = Sse2.LoadScalarVector128((ulong*)(pLatin1Buffer + num3)).AsByte();
+			Sse2.Store((byte*)pUtf16Buffer + (long)num3 * 2L, Sse2.UnpackLow(left, zero));
+			num3 += 8;
+		}
+		if ((num5 & 4) != 0)
+		{
+			Vector128<byte> left = Sse2.LoadScalarVector128((uint*)(pLatin1Buffer + num3)).AsByte();
+			Sse2.StoreScalar((ulong*)(pUtf16Buffer + num3), Sse2.UnpackLow(left, zero).AsUInt64());
+			num3 += 4;
+		}
+		if ((num5 & 3) == 0)
+		{
+			return;
+		}
+		pUtf16Buffer[num3] = (char)pLatin1Buffer[num3];
+		if ((num5 & 2) != 0)
+		{
+			pUtf16Buffer[num3 + 1] = (char)pLatin1Buffer[num3 + 1];
+			if ((num5 & 1) != 0)
+			{
+				pUtf16Buffer[num3 + 2] = (char)pLatin1Buffer[num3 + 2];
+			}
+		}
 	}
 
 	private unsafe static void WidenLatin1ToUtf16_Fallback(byte* pLatin1Buffer, char* pUtf16Buffer, nuint elementCount)
@@ -247,8 +596,12 @@ internal static class Latin1Utility
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	private static void NarrowFourUtf16CharsToLatin1AndWriteToBuffer(ref byte outputBuffer, ulong value)
 	{
-		if (false)
+		if (Sse2.X64.IsSupported)
 		{
+			Vector128<short> vector = Sse2.X64.ConvertScalarToVector128UInt64(value).AsInt16();
+			Vector128<uint> value2 = Sse2.PackUnsignedSaturate(vector, vector).AsUInt32();
+			Unsafe.WriteUnaligned(ref outputBuffer, Sse2.ConvertToUInt32(value2));
+			return;
 		}
 		_ = BitConverter.IsLittleEndian;
 		outputBuffer = (byte)value;

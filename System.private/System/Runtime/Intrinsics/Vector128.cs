@@ -5,6 +5,7 @@ using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Runtime.Intrinsics.Arm;
+using System.Runtime.Intrinsics.X86;
 using System.Text;
 
 namespace System.Runtime.Intrinsics;
@@ -284,8 +285,14 @@ public static class Vector128
 	[Intrinsic]
 	public static Vector128<double> ConvertToDouble(Vector128<long> vector)
 	{
-		if (false)
+		if (Sse2.IsSupported)
 		{
+			if (false)
+			{
+			}
+			Vector128<int> left = Sse2.And(vector, Create(4294967295L)).AsInt32();
+			left = Sse2.Or(left, Create(4841369599423283200L).AsInt32());
+			return Sse2.Add(Sse2.Subtract(Sse2.Xor(Sse2.ShiftRightLogical(vector, 32), Create(4985484789646622720L)).AsDouble(), Create(4985484789647671296L).AsDouble()), left.AsDouble());
 		}
 		return Create(Vector64.ConvertToDouble(vector._lower), Vector64.ConvertToDouble(vector._upper));
 	}
@@ -295,8 +302,14 @@ public static class Vector128
 	[CLSCompliant(false)]
 	public static Vector128<double> ConvertToDouble(Vector128<ulong> vector)
 	{
-		if (false)
+		if (Sse2.IsSupported)
 		{
+			if (false)
+			{
+			}
+			Vector128<uint> left = Sse2.And(vector, Create(4294967295uL)).AsUInt32();
+			left = Sse2.Or(left, Create(4841369599423283200uL).AsUInt32());
+			return Sse2.Add(Sse2.Subtract(Sse2.Xor(Sse2.ShiftRightLogical(vector, 32), Create(4985484787499139072uL)).AsDouble(), Create(4985484787500187648uL).AsDouble()), left.AsDouble());
 		}
 		return Create(Vector64.ConvertToDouble(vector._lower), Vector64.ConvertToDouble(vector._upper));
 	}
@@ -341,19 +354,27 @@ public static class Vector128
 	[CLSCompliant(false)]
 	public static Vector128<float> ConvertToSingle(Vector128<uint> vector)
 	{
-		if (false)
+		if (Sse2.IsSupported)
 		{
+			Vector128<int> value = Sse2.And(vector, Create(65535u)).AsInt32();
+			Vector128<int> value2 = Sse2.ShiftRightLogical(vector, 16).AsInt32();
+			Vector128<float> right = Sse2.ConvertToVector128Single(value);
+			Vector128<float> left = Sse2.ConvertToVector128Single(value2);
+			if (false)
+			{
+			}
+			return Sse.Add(Sse.Multiply(left, Create(65536f)), right);
 		}
 		return SoftwareFallback(vector);
 		static Vector128<float> SoftwareFallback(Vector128<uint> vector2)
 		{
-			Unsafe.SkipInit<Vector128<float>>(out var value);
+			Unsafe.SkipInit<Vector128<float>>(out var value3);
 			for (int i = 0; i < Vector128<float>.Count; i++)
 			{
-				float value2 = GetElementUnsafe(in vector2, i);
-				value.SetElementUnsafe(i, value2);
+				float value4 = GetElementUnsafe(in vector2, i);
+				value3.SetElementUnsafe(i, value4);
 			}
-			return value;
+			return value3;
 		}
 	}
 
@@ -658,9 +679,8 @@ public static class Vector128
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector128<T> Create<T>(Vector64<T> lower, Vector64<T> upper)
 	{
-		if (AdvSimd.IsSupported)
+		if (false)
 		{
-			return lower.ToVector128Unsafe().WithUpper(upper);
 		}
 		ThrowHelper.ThrowForUnsupportedIntrinsicsVector128BaseType<T>();
 		Unsafe.SkipInit<Vector128<T>>(out var value);
@@ -1866,12 +1886,12 @@ public static class Vector128
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	internal static Vector128<byte> ShuffleUnsafe(Vector128<byte> vector, Vector128<byte> indices)
 	{
+		if (Ssse3.IsSupported)
+		{
+			return Ssse3.Shuffle(vector, indices);
+		}
 		if (false)
 		{
-		}
-		if (AdvSimd.Arm64.IsSupported)
-		{
-			return AdvSimd.Arm64.VectorTableLookup(vector, indices);
 		}
 		if (false)
 		{
@@ -2431,53 +2451,61 @@ public static class Vector128
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	internal static Vector128<byte> UnpackLow(Vector128<byte> left, Vector128<byte> right)
 	{
-		if (false)
+		if (Sse2.IsSupported)
 		{
+			return Sse2.UnpackLow(left, right);
 		}
-		if (!AdvSimd.Arm64.IsSupported)
-		{
-			ThrowHelper.ThrowNotSupportedException();
-		}
+		_ = 0;
+		ThrowHelper.ThrowNotSupportedException();
 		return AdvSimd.Arm64.ZipLow(left, right);
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	internal static Vector128<byte> UnpackHigh(Vector128<byte> left, Vector128<byte> right)
 	{
-		if (false)
+		if (Sse2.IsSupported)
 		{
+			return Sse2.UnpackHigh(left, right);
 		}
-		if (!AdvSimd.Arm64.IsSupported)
-		{
-			ThrowHelper.ThrowNotSupportedException();
-		}
+		_ = 0;
+		ThrowHelper.ThrowNotSupportedException();
 		return AdvSimd.Arm64.ZipHigh(left, right);
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	internal static Vector128<byte> AddSaturate(Vector128<byte> left, Vector128<byte> right)
 	{
-		if (false)
+		if (Sse2.IsSupported)
 		{
+			return Sse2.AddSaturate(left, right);
 		}
-		if (!AdvSimd.Arm64.IsSupported)
-		{
-			ThrowHelper.ThrowNotSupportedException();
-		}
+		_ = 0;
+		ThrowHelper.ThrowNotSupportedException();
 		return AdvSimd.AddSaturate(left, right);
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	internal static Vector128<byte> SubtractSaturate(Vector128<byte> left, Vector128<byte> right)
 	{
-		if (false)
+		if (Sse2.IsSupported)
 		{
+			return Sse2.SubtractSaturate(left, right);
 		}
-		if (!AdvSimd.Arm64.IsSupported)
-		{
-			ThrowHelper.ThrowNotSupportedException();
-		}
+		_ = 0;
+		ThrowHelper.ThrowNotSupportedException();
 		return AdvSimd.SubtractSaturate(left, right);
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	internal static Vector128<ushort> AddSaturate(Vector128<ushort> left, Vector128<ushort> right)
+	{
+		if (Sse2.IsSupported)
+		{
+			return Sse2.AddSaturate(left, right);
+		}
+		_ = 0;
+		ThrowHelper.ThrowNotSupportedException();
+		return AdvSimd.AddSaturate(left, right);
 	}
 }
 [StructLayout(LayoutKind.Sequential, Size = 16)]

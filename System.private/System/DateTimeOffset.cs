@@ -4,7 +4,6 @@ using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Runtime.Serialization;
-using System.Threading;
 
 namespace System;
 
@@ -22,8 +21,6 @@ public readonly struct DateTimeOffset : IComparable, ISpanFormattable, IFormatta
 	private readonly DateTime _dateTime;
 
 	private readonly short _offsetMinutes;
-
-	private static volatile int s_androidTZDataLoaded = -1;
 
 	public static DateTimeOffset UtcNow
 	{
@@ -76,47 +73,7 @@ public readonly struct DateTimeOffset : IComparable, ISpanFormattable, IFormatta
 
 	public int Year => ClockDateTime.Year;
 
-	public static DateTimeOffset Now
-	{
-		get
-		{
-			DateTime utcNow = DateTime.UtcNow;
-			if (s_androidTZDataLoaded == 1)
-			{
-				return ToLocalTime(utcNow, throwOnOverflow: true);
-			}
-			object data = AppContext.GetData("System.TimeZoneInfo.LocalDateTimeOffset");
-			if (data == null)
-			{
-				s_androidTZDataLoaded = 1;
-				return ToLocalTime(utcNow, throwOnOverflow: true);
-			}
-			if (Interlocked.CompareExchange(ref s_androidTZDataLoaded, 0, -1) == -1)
-			{
-				Thread thread = new Thread(() =>
-				{
-					try
-					{
-						Thread.Sleep(1000);
-						_ = TimeZoneInfo.Local;
-					}
-					finally
-					{
-						s_androidTZDataLoaded = 1;
-					}
-				});
-				thread.IsBackground = true;
-				thread.Start();
-			}
-			TimeSpan offset = TimeSpan.FromSeconds(Convert.ToInt32(data, CultureInfo.InvariantCulture));
-			long num = utcNow.Ticks + offset.Ticks;
-			if (num < 0 || num > 3155378975999999999L)
-			{
-				throw new ArgumentException(SR.Arg_ArgumentOutOfRangeException);
-			}
-			return new DateTimeOffset(num, offset);
-		}
-	}
+	public static DateTimeOffset Now => ToLocalTime(DateTime.UtcNow, throwOnOverflow: true);
 
 	private DateTimeOffset(short validOffsetMinutes, DateTime validDateTime)
 	{
@@ -161,13 +118,14 @@ public readonly struct DateTimeOffset : IComparable, ISpanFormattable, IFormatta
 	public DateTimeOffset(int year, int month, int day, int hour, int minute, int second, TimeSpan offset)
 	{
 		_offsetMinutes = ValidateOffset(offset);
-		if (second != 60)
+		int num = second;
+		if (second == 60 && DateTime.SystemSupportsLeapSeconds)
 		{
+			second = 59;
 		}
 		_dateTime = ValidateDate(new DateTime(year, month, day, hour, minute, second), offset);
-		if (second == 60)
+		if (num == 60 && !DateTime.IsValidTimeWithLeapSeconds(_dateTime.Year, _dateTime.Month, _dateTime.Day, _dateTime.Hour, _dateTime.Minute, DateTimeKind.Utc))
 		{
-			DateTime.IsValidTimeWithLeapSeconds(_dateTime.Year, _dateTime.Month, _dateTime.Day, _dateTime.Hour, _dateTime.Minute, DateTimeKind.Utc);
 			throw new ArgumentOutOfRangeException(null, SR.ArgumentOutOfRange_BadHourMinuteSecond);
 		}
 	}
@@ -175,13 +133,14 @@ public readonly struct DateTimeOffset : IComparable, ISpanFormattable, IFormatta
 	public DateTimeOffset(int year, int month, int day, int hour, int minute, int second, int millisecond, TimeSpan offset)
 	{
 		_offsetMinutes = ValidateOffset(offset);
-		if (second != 60)
+		int num = second;
+		if (second == 60 && DateTime.SystemSupportsLeapSeconds)
 		{
+			second = 59;
 		}
 		_dateTime = ValidateDate(new DateTime(year, month, day, hour, minute, second, millisecond), offset);
-		if (second == 60)
+		if (num == 60 && !DateTime.IsValidTimeWithLeapSeconds(_dateTime.Year, _dateTime.Month, _dateTime.Day, _dateTime.Hour, _dateTime.Minute, DateTimeKind.Utc))
 		{
-			DateTime.IsValidTimeWithLeapSeconds(_dateTime.Year, _dateTime.Month, _dateTime.Day, _dateTime.Hour, _dateTime.Minute, DateTimeKind.Utc);
 			throw new ArgumentOutOfRangeException(null, SR.ArgumentOutOfRange_BadHourMinuteSecond);
 		}
 	}
@@ -189,13 +148,14 @@ public readonly struct DateTimeOffset : IComparable, ISpanFormattable, IFormatta
 	public DateTimeOffset(int year, int month, int day, int hour, int minute, int second, int millisecond, Calendar calendar, TimeSpan offset)
 	{
 		_offsetMinutes = ValidateOffset(offset);
-		if (second != 60)
+		int num = second;
+		if (second == 60 && DateTime.SystemSupportsLeapSeconds)
 		{
+			second = 59;
 		}
 		_dateTime = ValidateDate(new DateTime(year, month, day, hour, minute, second, millisecond, calendar), offset);
-		if (second == 60)
+		if (num == 60 && !DateTime.IsValidTimeWithLeapSeconds(_dateTime.Year, _dateTime.Month, _dateTime.Day, _dateTime.Hour, _dateTime.Minute, DateTimeKind.Utc))
 		{
-			DateTime.IsValidTimeWithLeapSeconds(_dateTime.Year, _dateTime.Month, _dateTime.Day, _dateTime.Hour, _dateTime.Minute, DateTimeKind.Utc);
 			throw new ArgumentOutOfRangeException(null, SR.ArgumentOutOfRange_BadHourMinuteSecond);
 		}
 	}

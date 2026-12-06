@@ -1245,6 +1245,7 @@ public class GameSettingsUtils : IStaticVariableResetter
 
 	public static bool ApplyGamepadSpeakerSwitch(int value)
 	{
+		UDualSenseInputBPLibrary.SetSpeakerMuted(value == 0);
 		return true;
 	}
 

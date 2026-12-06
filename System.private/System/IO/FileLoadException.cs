@@ -56,15 +56,15 @@ public class FileLoadException : IOException
 		string text = GetType().ToString() + ": " + Message;
 		if (!string.IsNullOrEmpty(FileName))
 		{
-			text = text + "\n" + SR.Format(SR.IO_FileName_Name, FileName);
+			text = text + "\r\n" + SR.Format(SR.IO_FileName_Name, FileName);
 		}
 		if (InnerException != null)
 		{
-			text = text + "\n ---> " + InnerException.ToString();
+			text = text + "\r\n ---> " + InnerException.ToString();
 		}
 		if (StackTrace != null)
 		{
-			text = text + "\n" + StackTrace;
+			text = text + "\r\n" + StackTrace;
 		}
 		if (FusionLog != null)
 		{
@@ -72,7 +72,7 @@ public class FileLoadException : IOException
 			{
 				text = " ";
 			}
-			text = text + "\n\n" + FusionLog;
+			text = text + "\r\n\r\n" + FusionLog;
 		}
 		return text;
 	}

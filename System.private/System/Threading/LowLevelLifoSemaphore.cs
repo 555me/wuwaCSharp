@@ -1,5 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
-using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 using Internal;
 
 namespace System.Threading;
@@ -142,8 +142,6 @@ internal sealed class LowLevelLifoSemaphore : IDisposable
 		private readonly PaddingFor32 _pad2;
 	}
 
-	private nint lifo_semaphore;
-
 	private CacheLineSeparatedCounts _separated;
 
 	private readonly int _maximumSignalCount;
@@ -152,38 +150,7 @@ internal sealed class LowLevelLifoSemaphore : IDisposable
 
 	private readonly Action _onWait;
 
-	[MethodImpl(MethodImplOptions.InternalCall)]
-	private static extern nint InitInternal();
-
-	private void Create(int maximumSignalCount)
-	{
-		lifo_semaphore = InitInternal();
-	}
-
-	[MethodImpl(MethodImplOptions.InternalCall)]
-	private static extern void DeleteInternal(nint semaphore);
-
-	public void Dispose()
-	{
-		DeleteInternal(lifo_semaphore);
-		lifo_semaphore = IntPtr.Zero;
-	}
-
-	[MethodImpl(MethodImplOptions.InternalCall)]
-	private static extern int TimedWaitInternal(nint semaphore, int timeoutMs);
-
-	private bool WaitCore(int timeoutMs)
-	{
-		return TimedWaitInternal(lifo_semaphore, timeoutMs) != 0;
-	}
-
-	[MethodImpl(MethodImplOptions.InternalCall)]
-	private static extern void ReleaseInternal(nint semaphore, int count);
-
-	private void ReleaseCore(int count)
-	{
-		ReleaseInternal(lifo_semaphore, count);
-	}
+	private nint _completionPort;
 
 	public LowLevelLifoSemaphore(int initialSignalCount, int maximumSignalCount, int spinCount, Action onWait)
 	{
@@ -355,5 +322,56 @@ internal sealed class LowLevelLifoSemaphore : IDisposable
 		{
 			ReleaseCore(num);
 		}
+	}
+
+	private void Create(int maximumSignalCount)
+	{
+		_completionPort = Interop.Kernel32.CreateIoCompletionPort(new IntPtr(-1), IntPtr.Zero, UIntPtr.Zero, maximumSignalCount);
+		if (_completionPort == IntPtr.Zero)
+		{
+			int hRForLastWin32Error = Marshal.GetHRForLastWin32Error();
+			throw new OutOfMemoryException
+			{
+				HResult = hRForLastWin32Error
+			};
+		}
+	}
+
+	~LowLevelLifoSemaphore()
+	{
+		if (_completionPort != IntPtr.Zero)
+		{
+			Dispose();
+		}
+	}
+
+	public bool WaitCore(int timeoutMs)
+	{
+		uint lpNumberOfBytesTransferred;
+		nuint CompletionKey;
+		nint lpOverlapped;
+		return Interop.Kernel32.GetQueuedCompletionStatus(_completionPort, out lpNumberOfBytesTransferred, out CompletionKey, out lpOverlapped, timeoutMs);
+	}
+
+	private void ReleaseCore(int count)
+	{
+		for (int i = 0; i < count; i++)
+		{
+			if (!Interop.Kernel32.PostQueuedCompletionStatus(_completionPort, 1u, UIntPtr.Zero, IntPtr.Zero))
+			{
+				int lastPInvokeError = Marshal.GetLastPInvokeError();
+				throw new OutOfMemoryException
+				{
+					HResult = lastPInvokeError
+				};
+			}
+		}
+	}
+
+	public void Dispose()
+	{
+		Interop.Kernel32.CloseHandle(_completionPort);
+		_completionPort = IntPtr.Zero;
+		GC.SuppressFinalize(this);
 	}
 }

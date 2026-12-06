@@ -1,6 +1,6 @@
+using System.Buffers;
 using System.Collections.Generic;
-using System.IO.Enumeration;
-using System.Text;
+using System.Runtime.InteropServices;
 using Microsoft.Win32.SafeHandles;
 
 namespace System.IO;
@@ -18,517 +18,637 @@ internal static class FileSystem
 
 	internal static void MoveDirectory(string sourceFullPath, string destFullPath)
 	{
-		ReadOnlySpan<char> span = Path.TrimEndingDirectorySeparator((ReadOnlySpan<char>)sourceFullPath);
-		ReadOnlySpan<char> other = Path.TrimEndingDirectorySeparator((ReadOnlySpan<char>)destFullPath);
-		bool isCaseSensitiveRename = false;
-		if (span.Equals(other, StringComparison.Ordinal))
+		ReadOnlySpan<char> readOnlySpan = Path.TrimEndingDirectorySeparator((ReadOnlySpan<char>)sourceFullPath);
+		ReadOnlySpan<char> readOnlySpan2 = Path.TrimEndingDirectorySeparator((ReadOnlySpan<char>)destFullPath);
+		bool _ = false;
+		if (readOnlySpan.Equals(readOnlySpan2, StringComparison.OrdinalIgnoreCase))
 		{
-			if (1 == 0)
+			int num = 0;
+			if (Path.GetFileName(readOnlySpan).SequenceEqual(Path.GetFileName(readOnlySpan2)))
 			{
+				throw new IOException(SR.IO_SourceDestMustBeDifferent);
 			}
-			throw new IOException(SR.IO_SourceDestMustBeDifferent);
+			_ = true;
 		}
-		MoveDirectory(sourceFullPath, destFullPath, isCaseSensitiveRename);
+		MoveDirectory(sourceFullPath, destFullPath, _);
 	}
 
-	public static void CopyFile(string sourceFullPath, string destFullPath, bool overwrite)
+	public static bool DirectoryExists(string fullPath)
 	{
-		long fileLength;
-		UnixFileMode filePermissions;
-		using SafeFileHandle source = SafeFileHandle.OpenReadOnly(sourceFullPath, FileOptions.None, out fileLength, out filePermissions);
-		if (false)
+		int lastError;
+		return DirectoryExists(fullPath, out lastError);
+	}
+
+	private static bool DirectoryExists(string path, out int lastError)
+	{
+		Interop.Kernel32.WIN32_FILE_ATTRIBUTE_DATA data = default;
+		lastError = FillAttributeInfo(path, ref data, returnErrorOnNotFound: true);
+		if (lastError == 0 && data.dwFileAttributes != -1)
+		{
+			return (data.dwFileAttributes & 0x10) != 0;
+		}
+		return false;
+	}
+
+	public static bool FileExists(string fullPath)
+	{
+		Interop.Kernel32.WIN32_FILE_ATTRIBUTE_DATA data = default;
+		if (FillAttributeInfo(fullPath, ref data, returnErrorOnNotFound: true) == 0 && data.dwFileAttributes != -1)
+		{
+			return (data.dwFileAttributes & 0x10) == 0;
+		}
+		return false;
+	}
+
+	internal static int FillAttributeInfo(string path, ref Interop.Kernel32.WIN32_FILE_ATTRIBUTE_DATA data, bool returnErrorOnNotFound)
+	{
+		int num = 0;
+		path = PathInternal.TrimEndingDirectorySeparator(path);
+		using (DisableMediaInsertionPrompt.Create())
+		{
+			if (!Interop.Kernel32.GetFileAttributesEx(path, Interop.Kernel32.GET_FILEEX_INFO_LEVELS.GetFileExInfoStandard, ref data))
+			{
+				num = Marshal.GetLastPInvokeError();
+				if (!IsPathUnreachableError(num))
+				{
+					Interop.Kernel32.WIN32_FIND_DATA data2 = default;
+					using SafeFindHandle safeFindHandle = Interop.Kernel32.FindFirstFile(path, ref data2);
+					if (safeFindHandle.IsInvalid)
+					{
+						num = Marshal.GetLastPInvokeError();
+					}
+					else
+					{
+						num = 0;
+						data.PopulateFrom(ref data2);
+					}
+				}
+			}
+		}
+		if (num != 0 && !returnErrorOnNotFound && ((uint)(num - 2) <= 1u || num == 21))
+		{
+			data.dwFileAttributes = -1;
+			return 0;
+		}
+		return num;
+	}
+
+	internal static bool IsPathUnreachableError(int errorCode)
+	{
+		switch (errorCode)
+		{
+		case 2:
+		case 3:
+		case 6:
+		case 21:
+		case 53:
+		case 65:
+		case 67:
+		case 87:
+		case 123:
+		case 161:
+		case 206:
+		case 1231:
+			return true;
+		default:
+			return false;
+		}
+	}
+
+	public unsafe static void CreateDirectory(string fullPath, byte[] securityDescriptor = null)
+	{
+		if (DirectoryExists(fullPath))
 		{
 			return;
 		}
-		using SafeFileHandle destination = SafeFileHandle.Open(destFullPath, (!overwrite) ? FileMode.CreateNew : FileMode.Create, FileAccess.ReadWrite, FileShare.None, FileOptions.None, 0L, filePermissions, CreateOpenExceptionForCopyFile);
-		Interop.CheckIo(Interop.Sys.CopyFile(source, destination, fileLength));
-	}
-
-	private static Exception CreateOpenExceptionForCopyFile(Interop.ErrorInfo error, Interop.Sys.OpenFlags flags, string path)
-	{
-		if (error.Error == Interop.Error.EEXIST && DirectoryExists(path))
+		List<string> list = new List<string>();
+		bool flag = false;
+		int num = fullPath.Length;
+		if (num >= 2 && PathInternal.EndsInDirectorySeparator((ReadOnlySpan<char>)fullPath))
 		{
-			return new IOException(SR.Format(SR.Arg_FileIsDirectory_Name, path));
+			num--;
 		}
-		return null;
+		int rootLength = PathInternal.GetRootLength(fullPath);
+		if (num > rootLength)
+		{
+			int num2 = num - 1;
+			while (num2 >= rootLength && !flag)
+			{
+				string text = fullPath.Substring(0, num2 + 1);
+				if (!DirectoryExists(text))
+				{
+					list.Add(text);
+				}
+				else
+				{
+					flag = true;
+				}
+				while (num2 > rootLength && !PathInternal.IsDirectorySeparator(fullPath[num2]))
+				{
+					num2--;
+				}
+				num2--;
+			}
+		}
+		int count = list.Count;
+		bool flag2 = true;
+		int num3 = 0;
+		string path = fullPath;
+		fixed (byte* lpSecurityDescriptor = securityDescriptor)
+		{
+			Interop.Kernel32.SECURITY_ATTRIBUTES sECURITY_ATTRIBUTES = new Interop.Kernel32.SECURITY_ATTRIBUTES
+			{
+				nLength = (uint)sizeof(Interop.Kernel32.SECURITY_ATTRIBUTES),
+				lpSecurityDescriptor = lpSecurityDescriptor
+			};
+			while (list.Count > 0)
+			{
+				string text2 = list[list.Count - 1];
+				list.RemoveAt(list.Count - 1);
+				flag2 = Interop.Kernel32.CreateDirectory(text2, &sECURITY_ATTRIBUTES);
+				if (!flag2 && num3 == 0)
+				{
+					int lastError = Marshal.GetLastPInvokeError();
+					if (lastError != 183)
+					{
+						num3 = lastError;
+					}
+					else if (FileExists(text2) || (!DirectoryExists(text2, out lastError) && lastError == 5))
+					{
+						num3 = lastError;
+						path = text2;
+					}
+				}
+			}
+		}
+		if (count == 0 && !flag)
+		{
+			string pathRoot = Path.GetPathRoot(fullPath);
+			if (!DirectoryExists(pathRoot))
+			{
+				throw Win32Marshal.GetExceptionForWin32Error(3, pathRoot);
+			}
+		}
+		else if (!flag2 && num3 != 0)
+		{
+			throw Win32Marshal.GetExceptionForWin32Error(num3, path);
+		}
 	}
 
 	public static void Encrypt(string path)
 	{
-		throw new PlatformNotSupportedException(SR.PlatformNotSupported_FileEncryption);
+		string fullPath = Path.GetFullPath(path);
+		if (!Interop.Advapi32.EncryptFile(fullPath))
+		{
+			ThrowExceptionEncryptDecryptFail(fullPath);
+		}
 	}
 
 	public static void Decrypt(string path)
 	{
-		throw new PlatformNotSupportedException(SR.PlatformNotSupported_FileEncryption);
+		string fullPath = Path.GetFullPath(path);
+		if (!Interop.Advapi32.DecryptFile(fullPath))
+		{
+			ThrowExceptionEncryptDecryptFail(fullPath);
+		}
 	}
 
-	private static void LinkOrCopyFile(string sourceFullPath, string destFullPath)
+	private unsafe static void ThrowExceptionEncryptDecryptFail(string fullPath)
 	{
-		if (Interop.Sys.Link(sourceFullPath, destFullPath) >= 0)
+		int lastPInvokeError = Marshal.GetLastPInvokeError();
+		if (lastPInvokeError == 5)
 		{
-			return;
-		}
-		Interop.ErrorInfo lastErrorInfo = Interop.Sys.GetLastErrorInfo();
-		if (lastErrorInfo.Error == Interop.Error.EXDEV || lastErrorInfo.Error == Interop.Error.EACCES || lastErrorInfo.Error == Interop.Error.EPERM || lastErrorInfo.Error == Interop.Error.ENOTSUP || lastErrorInfo.Error == Interop.Error.EMLINK || lastErrorInfo.Error == Interop.Error.ENOSYS)
-		{
-			CopyFile(sourceFullPath, destFullPath, overwrite: false);
-			return;
-		}
-		if (lastErrorInfo.Error == Interop.Error.ENOENT)
-		{
-			if (!Directory.Exists(Path.GetDirectoryName(destFullPath)))
+			string text = DriveInfoInternal.NormalizeDriveName(Path.GetPathRoot(fullPath));
+			using (DisableMediaInsertionPrompt.Create())
 			{
-				throw Interop.GetExceptionForIoErrno(lastErrorInfo, destFullPath, isDirError: true);
+				if (!Interop.Kernel32.GetVolumeInformation(text, null, 0, null, null, out var fileSystemFlags, null, 0))
+				{
+					lastPInvokeError = Marshal.GetLastPInvokeError();
+					throw Win32Marshal.GetExceptionForWin32Error(lastPInvokeError, text);
+				}
+				if (((ulong)fileSystemFlags & 0x20000uL) == 0L)
+				{
+					throw new NotSupportedException(SR.PlatformNotSupported_FileEncryption);
+				}
 			}
-			throw Interop.GetExceptionForIoErrno(lastErrorInfo, sourceFullPath);
 		}
-		if (lastErrorInfo.Error == Interop.Error.EEXIST)
+		throw Win32Marshal.GetExceptionForWin32Error(lastPInvokeError, fullPath);
+	}
+
+	public static void CopyFile(string sourceFullPath, string destFullPath, bool overwrite)
+	{
+		int num = Interop.Kernel32.CopyFile(sourceFullPath, destFullPath, !overwrite);
+		if (num == 0)
 		{
-			throw Interop.GetExceptionForIoErrno(lastErrorInfo, destFullPath);
+			return;
 		}
-		throw Interop.GetExceptionForIoErrno(lastErrorInfo);
+		string path = destFullPath;
+		if (num != 80)
+		{
+			using (SafeFileHandle safeFileHandle = Interop.Kernel32.CreateFile(sourceFullPath, int.MinValue, FileShare.Read, FileMode.Open, 0))
+			{
+				if (safeFileHandle.IsInvalid)
+				{
+					path = sourceFullPath;
+				}
+			}
+			if (num == 5 && DirectoryExists(destFullPath))
+			{
+				throw new IOException(SR.Format(SR.Arg_FileIsDirectory_Name, destFullPath), 5);
+			}
+		}
+		throw Win32Marshal.GetExceptionForWin32Error(num, path);
 	}
 
 	public static void ReplaceFile(string sourceFullPath, string destFullPath, string destBackupFullPath, bool ignoreMetadataErrors)
 	{
-		Interop.CheckIo(Interop.Sys.LStat(sourceFullPath, out var output), sourceFullPath);
-		if ((output.Mode & 0xF000) == 16384)
+		int dwReplaceFlags = (ignoreMetadataErrors ? 2 : 0);
+		if (!Interop.Kernel32.ReplaceFile(destFullPath, sourceFullPath, destBackupFullPath, dwReplaceFlags, IntPtr.Zero, IntPtr.Zero))
 		{
-			throw new UnauthorizedAccessException(SR.Format(SR.IO_NotAFile, sourceFullPath));
-		}
-		if (Interop.Sys.LStat(destFullPath, out var output2) == 0)
-		{
-			if ((output2.Mode & 0xF000) == 16384)
-			{
-				throw new UnauthorizedAccessException(SR.Format(SR.IO_NotAFile, destFullPath));
-			}
-			if (output.Dev == output2.Dev && output.Ino == output2.Ino)
-			{
-				throw new IOException(SR.Format(SR.IO_CannotReplaceSameFile, sourceFullPath, destFullPath));
-			}
-		}
-		Interop.Sys.FileStatus output3;
-		if (destBackupFullPath != null)
-		{
-			if (Interop.Sys.Unlink(destBackupFullPath) != 0)
-			{
-				Interop.ErrorInfo lastErrorInfo = Interop.Sys.GetLastErrorInfo();
-				if (lastErrorInfo.Error != Interop.Error.ENOENT)
-				{
-					throw Interop.GetExceptionForIoErrno(lastErrorInfo, destBackupFullPath);
-				}
-			}
-			LinkOrCopyFile(destFullPath, destBackupFullPath);
-		}
-		else if (Interop.Sys.Stat(destFullPath, out output3) != 0)
-		{
-			Interop.ErrorInfo lastErrorInfo2 = Interop.Sys.GetLastErrorInfo();
-			if (lastErrorInfo2.Error == Interop.Error.ENOENT)
-			{
-				throw Interop.GetExceptionForIoErrno(lastErrorInfo2, destBackupFullPath);
-			}
-		}
-		Interop.CheckIo(Interop.Sys.Rename(sourceFullPath, destFullPath));
-	}
-
-	public static void MoveFile(string sourceFullPath, string destFullPath, bool overwrite)
-	{
-		Interop.Sys.FileStatus output;
-		Interop.Sys.FileStatus output2;
-		if (overwrite)
-		{
-			if (Interop.Sys.Rename(sourceFullPath, destFullPath) < 0)
-			{
-				Interop.ErrorInfo lastErrorInfo = Interop.Sys.GetLastErrorInfo();
-				if (lastErrorInfo.Error != Interop.Error.EXDEV)
-				{
-					throw Interop.GetExceptionForIoErrno(lastErrorInfo, destFullPath);
-				}
-				CopyFile(sourceFullPath, destFullPath, overwrite);
-				DeleteFile(sourceFullPath);
-			}
-		}
-		else if (Interop.Sys.LStat(sourceFullPath, out output) != 0 || (Interop.Sys.LStat(destFullPath, out output2) == 0 && (output.Dev != output2.Dev || output.Ino != output2.Ino)) || Interop.Sys.Rename(sourceFullPath, destFullPath) != 0)
-		{
-			LinkOrCopyFile(sourceFullPath, destFullPath);
-			DeleteFile(sourceFullPath);
+			throw Win32Marshal.GetExceptionForWin32Error(Marshal.GetLastPInvokeError());
 		}
 	}
 
 	public static void DeleteFile(string fullPath)
 	{
-		if (Interop.Sys.Unlink(fullPath) >= 0)
+		if (!Interop.Kernel32.DeleteFile(fullPath))
 		{
-			return;
-		}
-		Interop.ErrorInfo errorInfo = Interop.Sys.GetLastErrorInfo();
-		switch (errorInfo.Error)
-		{
-		case Interop.Error.ENOENT:
-		{
-			string directoryName = Path.GetDirectoryName(fullPath);
-			if (directoryName.Length > 0 && !Directory.Exists(directoryName))
+			int lastPInvokeError = Marshal.GetLastPInvokeError();
+			if (lastPInvokeError != 2)
 			{
-				throw Interop.GetExceptionForIoErrno(errorInfo, fullPath, isDirError: true);
-			}
-			return;
-		}
-		case Interop.Error.EROFS:
-		{
-			if (!FileExists(fullPath, out var errorInfo2) && errorInfo2.Error == Interop.Error.ENOENT)
-			{
-				return;
-			}
-			break;
-		}
-		case Interop.Error.EISDIR:
-			errorInfo = Interop.Error.EACCES.Info();
-			break;
-		}
-		throw Interop.GetExceptionForIoErrno(errorInfo, fullPath);
-	}
-
-	public static void CreateDirectory(string fullPath)
-	{
-		CreateDirectory(fullPath, UnixFileMode.OtherExecute | UnixFileMode.OtherWrite | UnixFileMode.OtherRead | UnixFileMode.GroupExecute | UnixFileMode.GroupWrite | UnixFileMode.GroupRead | UnixFileMode.UserExecute | UnixFileMode.UserWrite | UnixFileMode.UserRead);
-	}
-
-	public static void CreateDirectory(string fullPath, UnixFileMode unixCreateMode)
-	{
-		if (fullPath.Length == 1 || Interop.Sys.MkDir(PathInternal.TrimEndingDirectorySeparator((ReadOnlySpan<char>)fullPath), (int)unixCreateMode) == 0)
-		{
-			return;
-		}
-		Interop.ErrorInfo lastErrorInfo = Interop.Sys.GetLastErrorInfo();
-		if (lastErrorInfo.Error != Interop.Error.EEXIST || !DirectoryExists(fullPath))
-		{
-			if (lastErrorInfo.Error != Interop.Error.ENOENT)
-			{
-				throw Interop.GetExceptionForIoErrno(lastErrorInfo, fullPath);
-			}
-			CreateParentsAndDirectory(fullPath, unixCreateMode);
-		}
-	}
-
-	private static void CreateParentsAndDirectory(string fullPath, UnixFileMode unixCreateMode)
-	{
-		Span<int> initialSpan = stackalloc int[32];
-		ValueListBuilder<int> valueListBuilder = new ValueListBuilder<int>(initialSpan);
-		try
-		{
-			valueListBuilder.Append(fullPath.Length);
-			int num = fullPath.Length - 1;
-			if (PathInternal.IsDirectorySeparator(fullPath[num]))
-			{
-				num--;
-			}
-			while (true)
-			{
-				if (!PathInternal.IsDirectorySeparator(fullPath[num]))
-				{
-					num--;
-					continue;
-				}
-				ReadOnlySpan<char> path = fullPath.AsSpan(0, num);
-				if (Interop.Sys.MkDir(path, 511) == 0)
-				{
-					break;
-				}
-				Interop.ErrorInfo lastErrorInfo = Interop.Sys.GetLastErrorInfo();
-				if (lastErrorInfo.Error == Interop.Error.ENOENT)
-				{
-					valueListBuilder.Append(path.Length);
-					num--;
-					if (num <= 0)
-					{
-						break;
-					}
-					continue;
-				}
-				if (lastErrorInfo.Error == Interop.Error.EEXIST)
-				{
-					break;
-				}
-				throw Interop.GetExceptionForIoErrno(lastErrorInfo, path.ToString());
-			}
-			for (num = valueListBuilder.Length - 1; num >= 0; num--)
-			{
-				ReadOnlySpan<char> readOnlySpan = fullPath.AsSpan(0, valueListBuilder[num]);
-				UnixFileMode mode = ((num == 0) ? unixCreateMode : (UnixFileMode.OtherExecute | UnixFileMode.OtherWrite | UnixFileMode.OtherRead | UnixFileMode.GroupExecute | UnixFileMode.GroupWrite | UnixFileMode.GroupRead | UnixFileMode.UserExecute | UnixFileMode.UserWrite | UnixFileMode.UserRead));
-				if (Interop.Sys.MkDir(readOnlySpan, (int)mode) >= 0)
-				{
-					continue;
-				}
-				Interop.ErrorInfo lastErrorInfo2 = Interop.Sys.GetLastErrorInfo();
-				if (lastErrorInfo2.Error == Interop.Error.EEXIST)
-				{
-					if (num != 0)
-					{
-						continue;
-					}
-					if (DirectoryExists(readOnlySpan))
-					{
-						break;
-					}
-				}
-				throw Interop.GetExceptionForIoErrno(lastErrorInfo2, readOnlySpan.ToString());
+				throw Win32Marshal.GetExceptionForWin32Error(lastPInvokeError, fullPath);
 			}
 		}
-		finally
-		{
-			valueListBuilder.Dispose();
-		}
-	}
-
-	private static void MoveDirectory(string sourceFullPath, string destFullPath, bool isCaseSensitiveRename)
-	{
-		ReadOnlySpan<char> path = Path.TrimEndingDirectorySeparator((ReadOnlySpan<char>)sourceFullPath);
-		ReadOnlySpan<char> readOnlySpan = Path.TrimEndingDirectorySeparator((ReadOnlySpan<char>)destFullPath);
-		if (false)
-		{
-		}
-		if (!isCaseSensitiveRename && Interop.Sys.LStat(readOnlySpan, out var output) >= 0)
-		{
-			if (Interop.Sys.LStat(path, out var output2) < 0)
-			{
-				throw new DirectoryNotFoundException(SR.Format(SR.IO_PathNotFound_Path, sourceFullPath));
-			}
-			if (output2.Dev != output.Dev || output2.Ino != output.Ino)
-			{
-				if ((output2.Mode & 0xF000) != 16384 && Path.EndsInDirectorySeparator(sourceFullPath))
-				{
-					throw new IOException(SR.Format(SR.IO_PathNotFound_Path, sourceFullPath));
-				}
-				throw new IOException(SR.Format(SR.IO_AlreadyExists_Name, destFullPath));
-			}
-			if (1 == 0)
-			{
-			}
-			if (Path.GetFileName(path).SequenceEqual(Path.GetFileName(readOnlySpan)))
-			{
-				throw new IOException(SR.IO_SourceDestMustBeDifferent);
-			}
-		}
-		if (Interop.Sys.Rename(sourceFullPath, readOnlySpan) < 0)
-		{
-			Interop.ErrorInfo lastErrorInfo = Interop.Sys.GetLastErrorInfo();
-			switch (lastErrorInfo.Error)
-			{
-			case Interop.Error.EACCES:
-				throw new IOException(SR.Format(SR.UnauthorizedAccess_IODenied_Path, sourceFullPath), lastErrorInfo.RawErrno);
-			case Interop.Error.ENOENT:
-				throw new DirectoryNotFoundException(SR.Format(SR.IO_PathNotFound_Path, sourceFullPath));
-			case Interop.Error.ENOTDIR:
-				throw new IOException(SR.Format(SR.IO_PathNotFound_Path, sourceFullPath));
-			default:
-				throw Interop.GetExceptionForIoErrno(lastErrorInfo);
-			}
-		}
-	}
-
-	public static void RemoveDirectory(string fullPath, bool recursive)
-	{
-		if (!RemoveEmptyDirectory(fullPath, topLevel: true, !recursive))
-		{
-			RemoveDirectoryRecursive(fullPath);
-		}
-	}
-
-	private static void RemoveDirectoryRecursive(string fullPath)
-	{
-		Exception ex = null;
-		try
-		{
-			foreach (var (fullPath2, flag) in new FileSystemEnumerable<(string, bool)>(fullPath, delegate(ref FileSystemEntry entry)
-			{
-				bool item = !entry.IsSymbolicLink && entry.IsDirectory;
-				return (entry.ToFullPath(), item);
-			}, EnumerationOptions.Compatible))
-			{
-				try
-				{
-					if (flag)
-					{
-						RemoveDirectoryRecursive(fullPath2);
-					}
-					else
-					{
-						DeleteFile(fullPath2);
-					}
-				}
-				catch (Exception ex2)
-				{
-					if (ex == null)
-					{
-						ex = ex2;
-					}
-				}
-			}
-		}
-		catch (Exception ex3)
-		{
-			if (ex == null)
-			{
-				ex = ex3;
-			}
-		}
-		if (ex != null)
-		{
-			throw ex;
-		}
-		RemoveEmptyDirectory(fullPath);
-	}
-
-	private static bool RemoveEmptyDirectory(string fullPath, bool topLevel = false, bool throwWhenNotEmpty = true)
-	{
-		if (Interop.Sys.RmDir(fullPath) < 0)
-		{
-			Interop.ErrorInfo errorInfo = Interop.Sys.GetLastErrorInfo();
-			Interop.ErrorInfo errorInfo2;
-			if (errorInfo.Error == Interop.Error.ENOTEMPTY)
-			{
-				if (!throwWhenNotEmpty)
-				{
-					return false;
-				}
-			}
-			else if (errorInfo.Error == Interop.Error.ENOENT)
-			{
-				if (!topLevel)
-				{
-					return true;
-				}
-			}
-			else if (DirectoryExists(fullPath, out errorInfo2))
-			{
-				if (topLevel && errorInfo.Error == Interop.Error.ENOTDIR)
-				{
-					DeleteFile(fullPath);
-					return true;
-				}
-			}
-			else if (errorInfo2.Error == Interop.Error.ENOENT)
-			{
-				errorInfo = errorInfo2;
-			}
-			if (errorInfo.Error == Interop.Error.EACCES || errorInfo.Error == Interop.Error.EPERM || errorInfo.Error == Interop.Error.EROFS)
-			{
-				throw new IOException(SR.Format(SR.UnauthorizedAccess_IODenied_Path, fullPath));
-			}
-			throw Interop.GetExceptionForIoErrno(errorInfo, fullPath, isDirError: true);
-		}
-		return true;
 	}
 
 	public static FileAttributes GetAttributes(string fullPath)
 	{
-		FileAttributes attributes = new FileInfo(fullPath, null, null, false).Attributes;
-		if (attributes == (FileAttributes)(-1))
-		{
-			throw Interop.GetExceptionForIoErrno(new Interop.ErrorInfo(Interop.Error.ENOENT), fullPath);
-		}
-		return attributes;
+		return (FileAttributes)GetAttributeData(fullPath, returnErrorOnNotFound: true).dwFileAttributes;
 	}
 
 	public static FileAttributes GetAttributes(SafeFileHandle fileHandle)
 	{
-		return default(FileStatus).GetAttributes(fileHandle);
-	}
-
-	public static void SetAttributes(string fullPath, FileAttributes attributes)
-	{
-		default(FileStatus).SetAttributes(fullPath, attributes, asDirectory: false);
-	}
-
-	public static void SetAttributes(SafeFileHandle fileHandle, FileAttributes attributes)
-	{
-		default(FileStatus).SetAttributes(fileHandle, attributes, asDirectory: false);
-	}
-
-	public static UnixFileMode GetUnixFileMode(string fullPath)
-	{
-		UnixFileMode unixFileMode = default(FileStatus).GetUnixFileMode(fullPath);
-		if (unixFileMode == (UnixFileMode)(-1))
-		{
-			throw Interop.GetExceptionForIoErrno(new Interop.ErrorInfo(Interop.Error.ENOENT), fullPath);
-		}
-		return unixFileMode;
-	}
-
-	public static UnixFileMode GetUnixFileMode(SafeFileHandle fileHandle)
-	{
-		return default(FileStatus).GetUnixFileMode(fileHandle);
-	}
-
-	public static void SetUnixFileMode(string fullPath, UnixFileMode mode)
-	{
-		default(FileStatus).SetUnixFileMode(fullPath, mode);
-	}
-
-	public static void SetUnixFileMode(SafeFileHandle fileHandle, UnixFileMode mode)
-	{
-		default(FileStatus).SetUnixFileMode(fileHandle, mode);
+		return (FileAttributes)GetAttributeData(fileHandle).dwFileAttributes;
 	}
 
 	public static DateTimeOffset GetCreationTime(string fullPath)
 	{
-		return default(FileStatus).GetCreationTime(fullPath).UtcDateTime;
+		return GetAttributeData(fullPath).ftCreationTime.ToDateTimeOffset();
 	}
 
 	public static DateTimeOffset GetCreationTime(SafeFileHandle fileHandle)
 	{
-		return default(FileStatus).GetCreationTime(fileHandle).UtcDateTime;
-	}
-
-	public static void SetCreationTime(string fullPath, DateTimeOffset time, bool asDirectory)
-	{
-		default(FileStatus).SetCreationTime(fullPath, time, asDirectory);
-	}
-
-	public static void SetCreationTime(SafeFileHandle fileHandle, DateTimeOffset time)
-	{
-		default(FileStatus).SetCreationTime(fileHandle, time, asDirectory: false);
+		return GetAttributeData(fileHandle).ftCreationTime.ToDateTimeOffset();
 	}
 
 	public static DateTimeOffset GetLastAccessTime(string fullPath)
 	{
-		return default(FileStatus).GetLastAccessTime(fullPath).UtcDateTime;
+		return GetAttributeData(fullPath).ftLastAccessTime.ToDateTimeOffset();
 	}
 
 	public static DateTimeOffset GetLastAccessTime(SafeFileHandle fileHandle)
 	{
-		return default(FileStatus).GetLastAccessTime(fileHandle).UtcDateTime;
-	}
-
-	public static void SetLastAccessTime(string fullPath, DateTimeOffset time, bool asDirectory)
-	{
-		default(FileStatus).SetLastAccessTime(fullPath, time, asDirectory);
-	}
-
-	public static void SetLastAccessTime(SafeFileHandle fileHandle, DateTimeOffset time)
-	{
-		default(FileStatus).SetLastAccessTime(fileHandle, time, asDirectory: false);
+		return GetAttributeData(fileHandle).ftLastAccessTime.ToDateTimeOffset();
 	}
 
 	public static DateTimeOffset GetLastWriteTime(string fullPath)
 	{
-		return default(FileStatus).GetLastWriteTime(fullPath).UtcDateTime;
+		return GetAttributeData(fullPath).ftLastWriteTime.ToDateTimeOffset();
 	}
 
 	public static DateTimeOffset GetLastWriteTime(SafeFileHandle fileHandle)
 	{
-		return default(FileStatus).GetLastWriteTime(fileHandle).UtcDateTime;
+		return GetAttributeData(fileHandle).ftLastWriteTime.ToDateTimeOffset();
+	}
+
+	internal static Interop.Kernel32.WIN32_FILE_ATTRIBUTE_DATA GetAttributeData(string fullPath, bool returnErrorOnNotFound = false)
+	{
+		Interop.Kernel32.WIN32_FILE_ATTRIBUTE_DATA data = default;
+		int num = FillAttributeInfo(fullPath, ref data, returnErrorOnNotFound);
+		if (num == 0)
+		{
+			return data;
+		}
+		throw Win32Marshal.GetExceptionForWin32Error(num, fullPath);
+	}
+
+	internal static Interop.Kernel32.WIN32_FILE_ATTRIBUTE_DATA GetAttributeData(SafeFileHandle fileHandle)
+	{
+		Interop.Kernel32.WIN32_FILE_ATTRIBUTE_DATA data = default;
+		int num = FillAttributeInfo(fileHandle, ref data);
+		if (num == 0)
+		{
+			return data;
+		}
+		throw Win32Marshal.GetExceptionForWin32Error(num, fileHandle.Path);
+	}
+
+	private static int FillAttributeInfo(SafeFileHandle fileHandle, ref Interop.Kernel32.WIN32_FILE_ATTRIBUTE_DATA data)
+	{
+		if (!Interop.Kernel32.GetFileInformationByHandle(fileHandle, out var lpFileInformation))
+		{
+			return Marshal.GetLastPInvokeError();
+		}
+		PopulateAttributeData(ref data, in lpFileInformation);
+		return 0;
+	}
+
+	private static void PopulateAttributeData(ref Interop.Kernel32.WIN32_FILE_ATTRIBUTE_DATA data, in Interop.Kernel32.BY_HANDLE_FILE_INFORMATION fileInformationData)
+	{
+		data.dwFileAttributes = (int)fileInformationData.dwFileAttributes;
+		data.ftCreationTime = fileInformationData.ftCreationTime;
+		data.ftLastAccessTime = fileInformationData.ftLastAccessTime;
+		data.ftLastWriteTime = fileInformationData.ftLastWriteTime;
+		data.nFileSizeHigh = fileInformationData.nFileSizeHigh;
+		data.nFileSizeLow = fileInformationData.nFileSizeLow;
+	}
+
+	private static void MoveDirectory(string sourceFullPath, string destFullPath, bool _)
+	{
+		ReadOnlySpan<char> span = Path.GetPathRoot(sourceFullPath);
+		ReadOnlySpan<char> other = Path.GetPathRoot(destFullPath);
+		if (!span.Equals(other, StringComparison.OrdinalIgnoreCase))
+		{
+			throw new IOException(SR.IO_SourceDestMustHaveSameRoot);
+		}
+		if (!Interop.Kernel32.MoveFile(sourceFullPath, destFullPath, overwrite: false))
+		{
+			int lastPInvokeError = Marshal.GetLastPInvokeError();
+			switch (lastPInvokeError)
+			{
+			case 2:
+				throw Win32Marshal.GetExceptionForWin32Error(3, sourceFullPath);
+			case 183:
+				throw Win32Marshal.GetExceptionForWin32Error(183, destFullPath);
+			case 5:
+				throw new IOException(SR.Format(SR.UnauthorizedAccess_IODenied_Path, sourceFullPath), Win32Marshal.MakeHRFromErrorCode(lastPInvokeError));
+			default:
+				throw Win32Marshal.GetExceptionForWin32Error(lastPInvokeError);
+			}
+		}
+	}
+
+	public static void MoveFile(string sourceFullPath, string destFullPath, bool overwrite)
+	{
+		if (!Interop.Kernel32.MoveFile(sourceFullPath, destFullPath, overwrite))
+		{
+			throw Win32Marshal.GetExceptionForLastWin32Error();
+		}
+	}
+
+	private static SafeFileHandle OpenHandleToWriteAttributes(string fullPath, bool asDirectory)
+	{
+		if (fullPath.Length == PathInternal.GetRootLength(fullPath) && fullPath[1] == Path.VolumeSeparatorChar)
+		{
+			throw new ArgumentException(SR.Arg_PathIsVolume, "path");
+		}
+		int num = 2097152;
+		if (asDirectory)
+		{
+			num |= 0x2000000;
+		}
+		SafeFileHandle safeFileHandle = Interop.Kernel32.CreateFile(fullPath, 256, FileShare.ReadWrite | FileShare.Delete, FileMode.Open, num);
+		if (safeFileHandle.IsInvalid)
+		{
+			int num2 = Marshal.GetLastPInvokeError();
+			if (!asDirectory && num2 == 3 && fullPath.Equals(Directory.GetDirectoryRoot(fullPath)))
+			{
+				num2 = 5;
+			}
+			safeFileHandle.Dispose();
+			throw Win32Marshal.GetExceptionForWin32Error(num2, fullPath);
+		}
+		return safeFileHandle;
+	}
+
+	public static void RemoveDirectory(string fullPath, bool recursive)
+	{
+		if (!recursive)
+		{
+			RemoveDirectoryInternal(fullPath, topLevel: true);
+			return;
+		}
+		Interop.Kernel32.WIN32_FIND_DATA findData = default;
+		GetFindData(fullPath, isDirectory: true, ignoreAccessDenied: true, ref findData);
+		if (IsNameSurrogateReparsePoint(ref findData))
+		{
+			RemoveDirectoryInternal(fullPath, topLevel: true);
+			return;
+		}
+		fullPath = PathInternal.EnsureExtendedPrefix(fullPath);
+		RemoveDirectoryRecursive(fullPath, ref findData, topLevel: true);
+	}
+
+	private static void GetFindData(string fullPath, bool isDirectory, bool ignoreAccessDenied, ref Interop.Kernel32.WIN32_FIND_DATA findData)
+	{
+		using SafeFindHandle safeFindHandle = Interop.Kernel32.FindFirstFile(Path.TrimEndingDirectorySeparator(fullPath), ref findData);
+		if (safeFindHandle.IsInvalid)
+		{
+			int num = Marshal.GetLastPInvokeError();
+			if (isDirectory && num == 2)
+			{
+				num = 3;
+			}
+			if (!ignoreAccessDenied || num != 5)
+			{
+				throw Win32Marshal.GetExceptionForWin32Error(num, fullPath);
+			}
+		}
+	}
+
+	private static bool IsNameSurrogateReparsePoint(ref Interop.Kernel32.WIN32_FIND_DATA data)
+	{
+		if ((data.dwFileAttributes & 0x400) != 0)
+		{
+			return (data.dwReserved0 & 0x20000000) != 0;
+		}
+		return false;
+	}
+
+	private static void RemoveDirectoryRecursive(string fullPath, ref Interop.Kernel32.WIN32_FIND_DATA findData, bool topLevel)
+	{
+		Exception ex = null;
+		using (SafeFindHandle safeFindHandle = Interop.Kernel32.FindFirstFile(Path.Join(fullPath, "*"), ref findData))
+		{
+			if (safeFindHandle.IsInvalid)
+			{
+				throw Win32Marshal.GetExceptionForLastWin32Error(fullPath);
+			}
+			int lastPInvokeError;
+			do
+			{
+				if ((findData.dwFileAttributes & 0x10) == 0)
+				{
+					string stringFromFixedBuffer = findData.cFileName.GetStringFromFixedBuffer();
+					if (!Interop.Kernel32.DeleteFile(Path.Combine(fullPath, stringFromFixedBuffer)) && ex == null)
+					{
+						lastPInvokeError = Marshal.GetLastPInvokeError();
+						if (lastPInvokeError != 2)
+						{
+							ex = Win32Marshal.GetExceptionForWin32Error(lastPInvokeError, stringFromFixedBuffer);
+						}
+					}
+				}
+				else
+				{
+					if (findData.cFileName.FixedBufferEqualsString(".") || findData.cFileName.FixedBufferEqualsString(".."))
+					{
+						continue;
+					}
+					string stringFromFixedBuffer2 = findData.cFileName.GetStringFromFixedBuffer();
+					if (!IsNameSurrogateReparsePoint(ref findData))
+					{
+						try
+						{
+							RemoveDirectoryRecursive(Path.Combine(fullPath, stringFromFixedBuffer2), ref findData, topLevel: false);
+						}
+						catch (Exception ex2)
+						{
+							if (ex == null)
+							{
+								ex = ex2;
+							}
+						}
+						continue;
+					}
+					if (findData.dwReserved0 == 2684354563u && !Interop.Kernel32.DeleteVolumeMountPoint(Path.Join(fullPath, stringFromFixedBuffer2, "\\")) && ex == null)
+					{
+						lastPInvokeError = Marshal.GetLastPInvokeError();
+						if (lastPInvokeError != 0 && lastPInvokeError != 3)
+						{
+							ex = Win32Marshal.GetExceptionForWin32Error(lastPInvokeError, stringFromFixedBuffer2);
+						}
+					}
+					if (!Interop.Kernel32.RemoveDirectory(Path.Combine(fullPath, stringFromFixedBuffer2)) && ex == null)
+					{
+						lastPInvokeError = Marshal.GetLastPInvokeError();
+						if (lastPInvokeError != 3)
+						{
+							ex = Win32Marshal.GetExceptionForWin32Error(lastPInvokeError, stringFromFixedBuffer2);
+						}
+					}
+				}
+			}
+			while (Interop.Kernel32.FindNextFile(safeFindHandle, ref findData));
+			if (ex != null)
+			{
+				throw ex;
+			}
+			lastPInvokeError = Marshal.GetLastPInvokeError();
+			if (lastPInvokeError != 0 && lastPInvokeError != 18)
+			{
+				throw Win32Marshal.GetExceptionForWin32Error(lastPInvokeError, fullPath);
+			}
+		}
+		RemoveDirectoryInternal(fullPath, topLevel, allowDirectoryNotEmpty: true);
+	}
+
+	private static void RemoveDirectoryInternal(string fullPath, bool topLevel, bool allowDirectoryNotEmpty = false)
+	{
+		if (Interop.Kernel32.RemoveDirectory(fullPath))
+		{
+			return;
+		}
+		int num = Marshal.GetLastPInvokeError();
+		switch (num)
+		{
+		case 2:
+			num = 3;
+			goto case 3;
+		case 3:
+			if (!topLevel)
+			{
+				return;
+			}
+			break;
+		case 145:
+			if (allowDirectoryNotEmpty)
+			{
+				return;
+			}
+			break;
+		case 5:
+			throw new IOException(SR.Format(SR.UnauthorizedAccess_IODenied_Path, fullPath));
+		}
+		throw Win32Marshal.GetExceptionForWin32Error(num, fullPath);
+	}
+
+	public static void SetAttributes(string fullPath, FileAttributes attributes)
+	{
+		if (Interop.Kernel32.SetFileAttributes(fullPath, (int)attributes))
+		{
+			return;
+		}
+		int lastPInvokeError = Marshal.GetLastPInvokeError();
+		if (lastPInvokeError == 87)
+		{
+			throw new ArgumentException(SR.Arg_InvalidFileAttrs, "attributes");
+		}
+		throw Win32Marshal.GetExceptionForWin32Error(lastPInvokeError, fullPath);
+	}
+
+	public unsafe static void SetAttributes(SafeFileHandle fileHandle, FileAttributes attributes)
+	{
+		Interop.Kernel32.FILE_BASIC_INFO fILE_BASIC_INFO = new Interop.Kernel32.FILE_BASIC_INFO
+		{
+			FileAttributes = (uint)attributes
+		};
+		if (!Interop.Kernel32.SetFileInformationByHandle(fileHandle, 0, &fILE_BASIC_INFO, (uint)sizeof(Interop.Kernel32.FILE_BASIC_INFO)))
+		{
+			throw Win32Marshal.GetExceptionForLastWin32Error(fileHandle.Path);
+		}
+	}
+
+	private static void SetFileTime(string fullPath, bool asDirectory, long creationTime = 0L, long lastAccessTime = 0L, long lastWriteTime = 0L, long changeTime = 0L, uint fileAttributes = 0u)
+	{
+		using SafeFileHandle fileHandle = OpenHandleToWriteAttributes(fullPath, asDirectory);
+		SetFileTime(fileHandle, fullPath, creationTime, lastAccessTime, lastWriteTime, changeTime, fileAttributes);
+	}
+
+	private unsafe static void SetFileTime(SafeFileHandle fileHandle, string fullPath = null, long creationTime = 0L, long lastAccessTime = 0L, long lastWriteTime = 0L, long changeTime = 0L, uint fileAttributes = 0u)
+	{
+		Interop.Kernel32.FILE_BASIC_INFO fILE_BASIC_INFO = new Interop.Kernel32.FILE_BASIC_INFO
+		{
+			CreationTime = creationTime,
+			LastAccessTime = lastAccessTime,
+			LastWriteTime = lastWriteTime,
+			ChangeTime = changeTime,
+			FileAttributes = fileAttributes
+		};
+		if (!Interop.Kernel32.SetFileInformationByHandle(fileHandle, 0, &fILE_BASIC_INFO, (uint)sizeof(Interop.Kernel32.FILE_BASIC_INFO)))
+		{
+			throw Win32Marshal.GetExceptionForLastWin32Error(fullPath ?? fileHandle.Path);
+		}
+	}
+
+	public static void SetCreationTime(string fullPath, DateTimeOffset time, bool asDirectory)
+	{
+		SetFileTime(fullPath, asDirectory, time.ToFileTime(), 0L, 0L, 0L);
+	}
+
+	public static void SetCreationTime(SafeFileHandle fileHandle, DateTimeOffset time)
+	{
+		SetFileTime(fileHandle, null, time.ToFileTime(), 0L, 0L, 0L);
+	}
+
+	public static void SetLastAccessTime(string fullPath, DateTimeOffset time, bool asDirectory)
+	{
+		SetFileTime(fullPath, asDirectory, 0L, time.ToFileTime(), 0L, 0L);
+	}
+
+	public static void SetLastAccessTime(SafeFileHandle fileHandle, DateTimeOffset time)
+	{
+		SetFileTime(fileHandle, null, 0L, time.ToFileTime(), 0L, 0L);
 	}
 
 	public static void SetLastWriteTime(string fullPath, DateTimeOffset time, bool asDirectory)
 	{
-		default(FileStatus).SetLastWriteTime(fullPath, time, asDirectory);
+		SetFileTime(fullPath, asDirectory, 0L, 0L, time.ToFileTime(), 0L);
 	}
 
 	public static void SetLastWriteTime(SafeFileHandle fileHandle, DateTimeOffset time)
 	{
-		default(FileStatus).SetLastWriteTime(fileHandle, time, asDirectory: false);
+		SetFileTime(fileHandle, null, 0L, 0L, time.ToFileTime(), 0L);
 	}
 
 	public static string[] GetLogicalDrives()
@@ -536,108 +656,173 @@ internal static class FileSystem
 		return DriveInfoInternal.GetLogicalDrives();
 	}
 
-	internal static string GetLinkTarget(ReadOnlySpan<char> linkPath, bool isDirectory)
-	{
-		return Interop.Sys.ReadLink(linkPath);
-	}
-
 	internal static void CreateSymbolicLink(string path, string pathToTarget, bool isDirectory)
 	{
-		Interop.CheckIo(Interop.Sys.SymLink(pathToTarget, path), path);
+		Interop.Kernel32.CreateSymbolicLink(path, pathToTarget, isDirectory);
 	}
 
 	internal static FileSystemInfo ResolveLinkTarget(string linkPath, bool returnFinalTarget, bool isDirectory)
 	{
-		ValueStringBuilder sb = new ValueStringBuilder(256);
-		sb.Append(linkPath);
-		string text = Interop.Sys.ReadLink(linkPath);
-		if (text == null)
+		string text = (returnFinalTarget ? GetFinalLinkTarget(linkPath, isDirectory) : GetImmediateLinkTarget(linkPath, isDirectory, throwOnError: true, returnFullPath: true));
+		if (text != null)
 		{
-			sb.Dispose();
-			Interop.Error lastError = Interop.Sys.GetLastError();
-			if (lastError == Interop.Error.EINVAL)
+			if (!isDirectory)
 			{
+				return new FileInfo(text);
+			}
+			return new DirectoryInfo(text);
+		}
+		return null;
+	}
+
+	internal static string GetLinkTarget(string linkPath, bool isDirectory)
+	{
+		return GetImmediateLinkTarget(linkPath, isDirectory, throwOnError: false, returnFullPath: false);
+	}
+
+	internal unsafe static string GetImmediateLinkTarget(string linkPath, bool isDirectory, bool throwOnError, bool returnFullPath)
+	{
+		using (SafeFileHandle safeFileHandle = OpenSafeFileHandle(linkPath, 35651584))
+		{
+			if (safeFileHandle.IsInvalid)
+			{
+				if (!throwOnError)
+				{
+					return null;
+				}
+				int num = Marshal.GetLastPInvokeError();
+				if (isDirectory && num == 2)
+				{
+					num = 3;
+				}
+				throw Win32Marshal.GetExceptionForWin32Error(num, linkPath);
+			}
+			byte[] array = ArrayPool<byte>.Shared.Rent(16384);
+			try
+			{
+				bool flag;
+				fixed (byte* lpOutBuffer = array)
+				{
+					flag = Interop.Kernel32.DeviceIoControl(safeFileHandle, 589992u, null, 0u, lpOutBuffer, 16384u, out var _, IntPtr.Zero);
+				}
+				if (!flag)
+				{
+					if (!throwOnError)
+					{
+						return null;
+					}
+					int lastPInvokeError = Marshal.GetLastPInvokeError();
+					if (lastPInvokeError == 4390)
+					{
+						return null;
+					}
+					throw Win32Marshal.GetExceptionForWin32Error(lastPInvokeError, linkPath);
+				}
+				Span<byte> span = new Span<byte>(array);
+				flag = MemoryMarshal.TryRead<Interop.Kernel32.SymbolicLinkReparseBuffer>(span, out var value);
+				if (value.ReparseTag == 2684354572u)
+				{
+					int start = sizeof(Interop.Kernel32.SymbolicLinkReparseBuffer) + value.SubstituteNameOffset;
+					int substituteNameLength = value.SubstituteNameLength;
+					Span<char> span2 = MemoryMarshal.Cast<byte, char>(span.Slice(start, substituteNameLength));
+					if ((value.Flags & 1) == 0)
+					{
+						if (span2.StartsWith("\\??\\UNC\\"))
+						{
+							return Path.Join("\\\\", span2.Slice("\\??\\UNC\\".Length));
+						}
+						return GetTargetPathWithoutNTPrefix(span2);
+					}
+					if (returnFullPath)
+					{
+						return Path.Join(Path.GetDirectoryName((ReadOnlySpan<char>)linkPath), span2);
+					}
+					return span2.ToString();
+				}
+				if (value.ReparseTag == 2684354563u)
+				{
+					flag = MemoryMarshal.TryRead<Interop.Kernel32.MountPointReparseBuffer>(span, out var value2);
+					int start2 = sizeof(Interop.Kernel32.MountPointReparseBuffer) + value2.SubstituteNameOffset;
+					int substituteNameLength2 = value2.SubstituteNameLength;
+					return GetTargetPathWithoutNTPrefix(MemoryMarshal.Cast<byte, char>(span.Slice(start2, substituteNameLength2)));
+				}
 				return null;
 			}
-			throw Interop.GetExceptionForIoErrno(new Interop.ErrorInfo(lastError), linkPath, isDirectory);
-		}
-		if (!returnFinalTarget)
-		{
-			GetLinkTargetFullPath(ref sb, text);
-		}
-		else
-		{
-			string text2 = text;
-			int num = 1;
-			while (text2 != null)
+			finally
 			{
-				if (num > 40)
+				ArrayPool<byte>.Shared.Return(array);
+			}
+		}
+		static string GetTargetPathWithoutNTPrefix(ReadOnlySpan<char> targetPath)
+		{
+			return targetPath.Slice("\\??\\".Length).ToString();
+		}
+	}
+
+	private static string GetFinalLinkTarget(string linkPath, bool isDirectory)
+	{
+		Interop.Kernel32.WIN32_FIND_DATA findData = default;
+		GetFindData(linkPath, isDirectory, ignoreAccessDenied: false, ref findData);
+		if ((findData.dwFileAttributes & 0x400) == 0 || (findData.dwReserved0 != 2684354572u && findData.dwReserved0 != 2684354563u))
+		{
+			return null;
+		}
+		using (SafeFileHandle safeFileHandle = OpenSafeFileHandle(linkPath, 33554435))
+		{
+			if (safeFileHandle.IsInvalid)
+			{
+				int lastPInvokeError = Marshal.GetLastPInvokeError();
+				if (IsPathUnreachableError(lastPInvokeError))
 				{
-					sb.Dispose();
-					throw new IOException(SR.Format(SR.IO_TooManySymbolicLinkLevels, linkPath));
+					return GetFinalLinkTargetSlow(linkPath);
 				}
-				GetLinkTargetFullPath(ref sb, text2);
-				text2 = Interop.Sys.ReadLink(sb.AsSpan());
-				num++;
+				throw Win32Marshal.GetExceptionForWin32Error(lastPInvokeError, linkPath);
 			}
-		}
-		text = sb.ToString();
-		if (!isDirectory)
-		{
-			return new FileInfo(text);
-		}
-		return new DirectoryInfo(text);
-		static void GetLinkTargetFullPath(ref ValueStringBuilder reference, ReadOnlySpan<char> linkTarget)
-		{
-			if (PathInternal.IsPartiallyQualified(linkTarget))
+			char[] array = ArrayPool<char>.Shared.Rent(4096);
+			try
 			{
-				reference.Length = Path.GetDirectoryNameOffset(reference.AsSpan());
-				reference.Append('/');
+				uint num = GetFinalPathNameByHandle(safeFileHandle, array);
+				if (num > array.Length)
+				{
+					char[] array2 = array;
+					array = ArrayPool<char>.Shared.Rent((int)num);
+					ArrayPool<char>.Shared.Return(array2);
+					num = GetFinalPathNameByHandle(safeFileHandle, array);
+				}
+				if (num == 0)
+				{
+					throw Win32Marshal.GetExceptionForLastWin32Error(linkPath);
+				}
+				int num2 = ((!PathInternal.IsExtended(linkPath)) ? 4 : 0);
+				return new string(array, num2, (int)num - num2);
 			}
-			else
+			finally
 			{
-				reference.Length = 0;
+				ArrayPool<char>.Shared.Return(array);
 			}
-			reference.Append(linkTarget);
 		}
-	}
-
-	public static bool DirectoryExists(ReadOnlySpan<char> fullPath)
-	{
-		Interop.ErrorInfo errorInfo;
-		return DirectoryExists(fullPath, out errorInfo);
-	}
-
-	private static bool DirectoryExists(ReadOnlySpan<char> fullPath, out Interop.ErrorInfo errorInfo)
-	{
-		errorInfo = default;
-		if (Interop.Sys.Stat(fullPath, out var output) < 0)
+		string GetFinalLinkTargetSlow(string linkPath2)
 		{
-			errorInfo = Interop.Sys.GetLastErrorInfo();
-			return false;
+			string immediateLinkTarget = GetImmediateLinkTarget(linkPath2, isDirectory, throwOnError: false, returnFullPath: true);
+			string result = null;
+			while (immediateLinkTarget != null)
+			{
+				result = immediateLinkTarget;
+				immediateLinkTarget = GetImmediateLinkTarget(immediateLinkTarget, isDirectory, throwOnError: false, returnFullPath: true);
+			}
+			return result;
 		}
-		return (output.Mode & 0xF000) == 16384;
+		unsafe static uint GetFinalPathNameByHandle(SafeFileHandle handle, char[] buffer)
+		{
+			fixed (char* lpszFilePath = buffer)
+			{
+				return Interop.Kernel32.GetFinalPathNameByHandle(handle, lpszFilePath, (uint)buffer.Length, 0u);
+			}
+		}
 	}
 
-	public static bool FileExists(ReadOnlySpan<char> fullPath)
+	private unsafe static SafeFileHandle OpenSafeFileHandle(string path, int flags)
 	{
-		Interop.ErrorInfo errorInfo;
-		return FileExists(fullPath, out errorInfo);
-	}
-
-	private static bool FileExists(ReadOnlySpan<char> fullPath, out Interop.ErrorInfo errorInfo)
-	{
-		errorInfo = default;
-		fullPath = Path.TrimEndingDirectorySeparator(fullPath);
-		if (Interop.Sys.LStat(fullPath, out var output) < 0)
-		{
-			errorInfo = Interop.Sys.GetLastErrorInfo();
-			return false;
-		}
-		if ((output.Mode & 0xF000) == 40960 && Interop.Sys.Stat(fullPath, out output) < 0)
-		{
-			return true;
-		}
-		return (output.Mode & 0xF000) != 16384;
+		return Interop.Kernel32.CreateFile(path, 0, FileShare.ReadWrite | FileShare.Delete, null, FileMode.Open, flags, IntPtr.Zero);
 	}
 }

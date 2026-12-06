@@ -129,7 +129,7 @@ public static class AppContext
 		}
 		if (!Path.EndsInDirectorySeparator(text))
 		{
-			text += "/";
+			text += "\\";
 		}
 		return text;
 	}

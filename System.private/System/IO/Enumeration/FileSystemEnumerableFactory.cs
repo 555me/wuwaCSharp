@@ -57,11 +57,7 @@ internal static class FileSystemEnumerableFactory
 
 	private static bool MatchesPattern(string expression, ReadOnlySpan<char> name, EnumerationOptions options)
 	{
-		if (options.MatchCasing == MatchCasing.PlatformDefault)
-		{
-			_ = 1;
-		}
-		bool ignoreCase = options.MatchCasing == MatchCasing.CaseInsensitive;
+		bool ignoreCase = (options.MatchCasing == MatchCasing.PlatformDefault && 0 == 0) || options.MatchCasing == MatchCasing.CaseInsensitive;
 		return options.MatchType switch
 		{
 			MatchType.Simple => FileSystemName.MatchesSimpleExpression(expression, name, ignoreCase), 

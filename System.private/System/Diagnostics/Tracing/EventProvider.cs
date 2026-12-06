@@ -81,7 +81,12 @@ internal class EventProvider : IDisposable
 
 	internal EventProvider(EventProviderType providerType)
 	{
-		_eventProvider = ((providerType != EventProviderType.EventPipe) ? new EventProviderImpl() : new EventPipeEventProvider(this));
+		_eventProvider = providerType switch
+		{
+			EventProviderType.ETW => new EtwEventProvider(this), 
+			EventProviderType.EventPipe => new EventPipeEventProvider(this), 
+			_ => new EventProviderImpl(), 
+		};
 	}
 
 	internal void Register(Guid id, string name)
@@ -1334,5 +1339,10 @@ internal class EventProvider : IDisposable
 			return false;
 		}
 		return true;
+	}
+
+	internal unsafe int SetInformation(Interop.Advapi32.EVENT_INFO_CLASS eventInfoClass, void* data, uint dataSize)
+	{
+		return ((EtwEventProvider)_eventProvider).SetInformation(eventInfoClass, data, dataSize);
 	}
 }

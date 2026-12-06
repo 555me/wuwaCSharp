@@ -193,6 +193,8 @@ internal static class SR
 
 	internal static string Arg_InsufficientExecutionStackException => GetResourceString("Arg_InsufficientExecutionStackException");
 
+	internal static string Arg_InvalidANSIString => GetResourceString("Arg_InvalidANSIString");
+
 	internal static string Arg_InvalidBase => GetResourceString("Arg_InvalidBase");
 
 	internal static string Arg_InvalidCastException => GetResourceString("Arg_InvalidCastException");
@@ -266,6 +268,8 @@ internal static class SR
 	internal static string Arg_MustBeDelegate => GetResourceString("Arg_MustBeDelegate");
 
 	internal static string Arg_MustBeDouble => GetResourceString("Arg_MustBeDouble");
+
+	internal static string Arg_MustBeDriveLetterOrRootDir => GetResourceString("Arg_MustBeDriveLetterOrRootDir");
 
 	internal static string Arg_MustBeEnum => GetResourceString("Arg_MustBeEnum");
 
@@ -389,6 +393,14 @@ internal static class SR
 
 	internal static string Arg_RanksAndBounds => GetResourceString("Arg_RanksAndBounds");
 
+	internal static string Arg_RegValueTooLarge => GetResourceString("Arg_RegValueTooLarge");
+
+	internal static string Arg_RegKeyNotFound => GetResourceString("Arg_RegKeyNotFound");
+
+	internal static string Arg_RegSubKeyValueAbsent => GetResourceString("Arg_RegSubKeyValueAbsent");
+
+	internal static string Arg_RegValStrLenBug => GetResourceString("Arg_RegValStrLenBug");
+
 	internal static string Arg_ResMgrNotResSet => GetResourceString("Arg_ResMgrNotResSet");
 
 	internal static string Arg_ResourceFileUnsupportedVersion => GetResourceString("Arg_ResourceFileUnsupportedVersion");
@@ -464,6 +476,8 @@ internal static class SR
 	internal static string Argument_AdjustmentRulesOutOfOrder => GetResourceString("Argument_AdjustmentRulesOutOfOrder");
 
 	internal static string Argument_AlignmentMustBePow2 => GetResourceString("Argument_AlignmentMustBePow2");
+
+	internal static string Argument_AlreadyBoundOrSyncHandle => GetResourceString("Argument_AlreadyBoundOrSyncHandle");
 
 	internal static string Argument_ArraysInvalid => GetResourceString("Argument_ArraysInvalid");
 
@@ -735,6 +749,8 @@ internal static class SR
 
 	internal static string Argument_LabelUnmarked => GetResourceString("Argument_LabelUnmarked");
 
+	internal static string Argument_LongEnvVarValue => GetResourceString("Argument_LongEnvVarValue");
+
 	internal static string Argument_MethodBodyMustBelongToType => GetResourceString("Argument_MethodBodyMustBelongToType");
 
 	internal static string Argument_MethodDeclaringTypeGeneric => GetResourceString("Argument_MethodDeclaringTypeGeneric");
@@ -844,10 +860,6 @@ internal static class SR
 	internal static string Argument_StringFirstCharIsZero => GetResourceString("Argument_StringFirstCharIsZero");
 
 	internal static string Argument_TimeSpanHasSeconds => GetResourceString("Argument_TimeSpanHasSeconds");
-
-	internal static string Argument_TimeZoneInfoBadTZif => GetResourceString("Argument_TimeZoneInfoBadTZif");
-
-	internal static string Argument_TimeZoneInfoInvalidTZif => GetResourceString("Argument_TimeZoneInfoInvalidTZif");
 
 	internal static string Argument_ToExclusiveLessThanFromExclusive => GetResourceString("Argument_ToExclusiveLessThanFromExclusive");
 
@@ -1375,6 +1387,8 @@ internal static class SR
 
 	internal static string InsufficientMemory_MemFailPoint_VAFrag => GetResourceString("InsufficientMemory_MemFailPoint_VAFrag");
 
+	internal static string Interop_Marshal_Unmappable_Char => GetResourceString("Interop_Marshal_Unmappable_Char");
+
 	internal static string InvalidCast_CannotCastNullToValueType => GetResourceString("InvalidCast_CannotCastNullToValueType");
 
 	internal static string InvalidCast_DBNull => GetResourceString("InvalidCast_DBNull");
@@ -1413,6 +1427,8 @@ internal static class SR
 
 	internal static string InvalidOperation_CollectionCorrupted => GetResourceString("InvalidOperation_CollectionCorrupted");
 
+	internal static string InvalidOperation_ComputerName => GetResourceString("InvalidOperation_ComputerName");
+
 	internal static string InvalidOperation_ConcurrentOperationsNotSupported => GetResourceString("InvalidOperation_ConcurrentOperationsNotSupported");
 
 	internal static string InvalidOperation_DateTimeParsing => GetResourceString("InvalidOperation_DateTimeParsing");
@@ -1424,6 +1440,8 @@ internal static class SR
 	internal static string InvalidOperation_EnumNotStarted => GetResourceString("InvalidOperation_EnumNotStarted");
 
 	internal static string InvalidOperation_EnumOpCantHappen => GetResourceString("InvalidOperation_EnumOpCantHappen");
+
+	internal static string InvalidOperation_GetVersion => GetResourceString("InvalidOperation_GetVersion");
 
 	internal static string InvalidOperation_GlobalsHaveBeenCreated => GetResourceString("InvalidOperation_GlobalsHaveBeenCreated");
 
@@ -1501,14 +1519,6 @@ internal static class SR
 
 	internal static string InvalidProgram_Default => GetResourceString("InvalidProgram_Default");
 
-	internal static string InvalidTimeZone_InvalidFileData => GetResourceString("InvalidTimeZone_InvalidFileData");
-
-	internal static string InvalidTimeZone_InvalidJulianDay => GetResourceString("InvalidTimeZone_InvalidJulianDay");
-
-	internal static string InvalidTimeZone_NoTTInfoStructures => GetResourceString("InvalidTimeZone_NoTTInfoStructures");
-
-	internal static string InvalidTimeZone_UnparsablePosixMDateString => GetResourceString("InvalidTimeZone_UnparsablePosixMDateString");
-
 	internal static string InvariantFailed => GetResourceString("InvariantFailed");
 
 	internal static string InvariantFailed_Cnd => GetResourceString("InvariantFailed_Cnd");
@@ -1531,9 +1541,13 @@ internal static class SR
 
 	internal static string IO_FileTooLarge_Path_AllocationSize => GetResourceString("IO_FileTooLarge_Path_AllocationSize");
 
+	internal static string IO_BindHandleFailed => GetResourceString("IO_BindHandleFailed");
+
 	internal static string IO_FileExists_Name => GetResourceString("IO_FileExists_Name");
 
 	internal static string IO_FileTooLong2GB => GetResourceString("IO_FileTooLong2GB");
+
+	internal static string IO_FileTooLong => GetResourceString("IO_FileTooLong");
 
 	internal static string IO_FixedCapacity => GetResourceString("IO_FixedCapacity");
 
@@ -1559,9 +1573,9 @@ internal static class SR
 
 	internal static string IO_PathTooLong_Path => GetResourceString("IO_PathTooLong_Path");
 
-	internal static string IO_TooManySymbolicLinkLevels => GetResourceString("IO_TooManySymbolicLinkLevels");
-
 	internal static string IO_UnknownFileName => GetResourceString("IO_UnknownFileName");
+
+	internal static string IO_MaxAttemptsReached => GetResourceString("IO_MaxAttemptsReached");
 
 	internal static string Lazy_CreateValue_NoParameterlessCtorForT => GetResourceString("Lazy_CreateValue_NoParameterlessCtorForT");
 
@@ -1757,8 +1771,6 @@ internal static class SR
 
 	internal static string PlatformNotSupported_ComInterop => GetResourceString("PlatformNotSupported_ComInterop");
 
-	internal static string PlatformNotSupported_NamedSynchronizationPrimitives => GetResourceString("PlatformNotSupported_NamedSynchronizationPrimitives");
-
 	internal static string PlatformNotSupported_ReflectionOnly => GetResourceString("PlatformNotSupported_ReflectionOnly");
 
 	internal static string PlatformNotSupported_Remoting => GetResourceString("PlatformNotSupported_Remoting");
@@ -1767,7 +1779,7 @@ internal static class SR
 
 	internal static string PlatformNotSupported_StrongNameSigning => GetResourceString("PlatformNotSupported_StrongNameSigning");
 
-	internal static string PlatformNotSupported_OverlappedIO => GetResourceString("PlatformNotSupported_OverlappedIO");
+	internal static string PlatformNotSupported_UnixFileMode => GetResourceString("PlatformNotSupported_UnixFileMode");
 
 	internal static string PlatformNotSupported_AppDomains => GetResourceString("PlatformNotSupported_AppDomains");
 
@@ -1813,7 +1825,11 @@ internal static class SR
 
 	internal static string RuntimeWrappedException => GetResourceString("RuntimeWrappedException");
 
+	internal static string StandardOleMarshalObjectGetMarshalerFailed => GetResourceString("StandardOleMarshalObjectGetMarshalerFailed");
+
 	internal static string Security_CannotReadFileData => GetResourceString("Security_CannotReadFileData");
+
+	internal static string Security_RegistryPermission => GetResourceString("Security_RegistryPermission");
 
 	internal static string SemaphoreSlim_ctor_InitialCountWrong => GetResourceString("SemaphoreSlim_ctor_InitialCountWrong");
 
@@ -1997,6 +2013,10 @@ internal static class SR
 
 	internal static string UnauthorizedAccess_MemStreamBuffer => GetResourceString("UnauthorizedAccess_MemStreamBuffer");
 
+	internal static string UnauthorizedAccess_RegistryKeyGeneric_Key => GetResourceString("UnauthorizedAccess_RegistryKeyGeneric_Key");
+
+	internal static string UnknownError_Num => GetResourceString("UnknownError_Num");
+
 	internal static string Verification_Exception => GetResourceString("Verification_Exception");
 
 	internal static string Word_At => GetResourceString("Word_At");
@@ -2071,6 +2091,10 @@ internal static class SR
 
 	internal static string Argument_PropertyUnmatchingPropertyType => GetResourceString("Argument_PropertyUnmatchingPropertyType");
 
+	internal static string AssemblyDependencyResolver_FailedToLoadHostpolicy => GetResourceString("AssemblyDependencyResolver_FailedToLoadHostpolicy");
+
+	internal static string AssemblyDependencyResolver_FailedToResolveDependencies => GetResourceString("AssemblyDependencyResolver_FailedToResolveDependencies");
+
 	internal static string Argument_StructArrayTooLarge => GetResourceString("Argument_StructArrayTooLarge");
 
 	internal static string IndexOutOfRange_ArrayWithOffset => GetResourceString("IndexOutOfRange_ArrayWithOffset");
@@ -2125,6 +2149,8 @@ internal static class SR
 
 	internal static string BinaryFormatter_SerializationDisallowed => GetResourceString("BinaryFormatter_SerializationDisallowed");
 
+	internal static string Argv_IncludeDoubleQuote => GetResourceString("Argv_IncludeDoubleQuote");
+
 	internal static string ResourceManager_ReflectionNotAllowed => GetResourceString("ResourceManager_ReflectionNotAllowed");
 
 	internal static string InvalidOperation_AssemblyNotEditable => GetResourceString("InvalidOperation_AssemblyNotEditable");
@@ -2135,29 +2161,19 @@ internal static class SR
 
 	internal static string Arg_InvalidFileAttrs => GetResourceString("Arg_InvalidFileAttrs");
 
-	internal static string Arg_InvalidUnixFileMode => GetResourceString("Arg_InvalidUnixFileMode");
-
 	internal static string Arg_Path2IsRooted => GetResourceString("Arg_Path2IsRooted");
+
+	internal static string Arg_PathIsVolume => GetResourceString("Arg_PathIsVolume");
 
 	internal static string Argument_InvalidSubPath => GetResourceString("Argument_InvalidSubPath");
 
-	internal static string IO_CannotReplaceSameFile => GetResourceString("IO_CannotReplaceSameFile");
-
-	internal static string IO_NotAFile => GetResourceString("IO_NotAFile");
-
 	internal static string IO_SourceDestMustBeDifferent => GetResourceString("IO_SourceDestMustBeDifferent");
+
+	internal static string IO_SourceDestMustHaveSameRoot => GetResourceString("IO_SourceDestMustHaveSameRoot");
 
 	internal static string PlatformNotSupported_FileEncryption => GetResourceString("PlatformNotSupported_FileEncryption");
 
 	internal static string Arg_MemberInfoNotFound => GetResourceString("Arg_MemberInfoNotFound");
-
-	internal static string InvalidOperation_BadTZHeader => GetResourceString("InvalidOperation_BadTZHeader");
-
-	internal static string InvalidOperation_ReadTZError => GetResourceString("InvalidOperation_ReadTZError");
-
-	internal static string InvalidOperation_BadIndexLength => GetResourceString("InvalidOperation_BadIndexLength");
-
-	internal static string TimeZoneNotFound_ValidTimeZoneFileMissing => GetResourceString("TimeZoneNotFound_ValidTimeZoneFileMissing");
 
 	internal static string ThreadState_Dead_State => GetResourceString("ThreadState_Dead_State");
 
@@ -2198,8 +2214,6 @@ internal static class SR
 	internal static string OutOfMemory_StringTooLong => GetResourceString("OutOfMemory_StringTooLong");
 
 	internal static string Argument_SearchValues_UnsupportedStringComparison => GetResourceString("Argument_SearchValues_UnsupportedStringComparison");
-
-	internal static string ComVariant_SafeArray_PlatformNotSupported => GetResourceString("ComVariant_SafeArray_PlatformNotSupported");
 
 	internal static string ComVariant_SizeMustMatchVariantSize => GetResourceString("ComVariant_SizeMustMatchVariantSize");
 

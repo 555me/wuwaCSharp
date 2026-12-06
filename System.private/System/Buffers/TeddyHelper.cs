@@ -1,6 +1,7 @@
 using System.Runtime.CompilerServices;
 using System.Runtime.Intrinsics;
 using System.Runtime.Intrinsics.Arm;
+using System.Runtime.Intrinsics.X86;
 
 namespace System.Buffers;
 
@@ -34,17 +35,19 @@ internal static class TeddyHelper
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector128<byte> LoadAndPack16AsciiChars(ref char source)
 	{
-		Vector128<ushort> value = Vector128.LoadUnsafe(ref source);
-		Vector128<ushort> value2 = Vector128.LoadUnsafe(ref source, (nuint)Vector128<ushort>.Count);
-		_ = 0;
-		return AdvSimd.ExtractNarrowingSaturateUpper(AdvSimd.ExtractNarrowingSaturateLower(value), value2);
+		Vector128<ushort> vector = Vector128.LoadUnsafe(ref source);
+		Vector128<ushort> vector2 = Vector128.LoadUnsafe(ref source, (nuint)Vector128<ushort>.Count);
+		if (!Sse2.IsSupported)
+		{
+			return AdvSimd.ExtractNarrowingSaturateUpper(AdvSimd.ExtractNarrowingSaturateLower(vector), vector2);
+		}
+		return Sse2.PackUnsignedSaturate(vector.AsInt16(), vector2.AsInt16());
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	private static (Vector128<byte> Low, Vector128<byte> High) GetNibbles(Vector128<byte> input)
 	{
-		_ = 0;
-		Vector128<byte> item = input & Vector128.Create((byte)15);
+		Vector128<byte> item = (Ssse3.IsSupported ? input : (input & Vector128.Create((byte)15)));
 		Vector128<byte> item2 = input >>> 4;
 		return (Low: item, High: item2);
 	}
@@ -58,14 +61,20 @@ internal static class TeddyHelper
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	private static Vector128<byte> RightShift1(Vector128<byte> left, Vector128<byte> right)
 	{
-		_ = 0;
-		return AdvSimd.ExtractVector128(left, right, 15);
+		if (!Ssse3.IsSupported)
+		{
+			return AdvSimd.ExtractVector128(left, right, 15);
+		}
+		return Ssse3.AlignRight(right, left, 15);
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	private static Vector128<byte> RightShift2(Vector128<byte> left, Vector128<byte> right)
 	{
-		_ = 0;
-		return AdvSimd.ExtractVector128(left, right, 14);
+		if (!Ssse3.IsSupported)
+		{
+			return AdvSimd.ExtractVector128(left, right, 14);
+		}
+		return Ssse3.AlignRight(right, left, 14);
 	}
 }

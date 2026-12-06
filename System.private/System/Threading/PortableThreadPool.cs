@@ -9,28 +9,28 @@ namespace System.Threading;
 
 internal sealed class PortableThreadPool
 {
-	[StructLayout(LayoutKind.Explicit, Size = 768)]
+	[StructLayout(LayoutKind.Explicit, Size = 384)]
 	private struct CacheLineSeparated
 	{
-		[FieldOffset(128)]
+		[FieldOffset(64)]
 		public ThreadCounts counts;
 
-		[FieldOffset(256)]
+		[FieldOffset(128)]
 		public int lastDequeueTime;
 
-		[FieldOffset(384)]
+		[FieldOffset(192)]
 		public int priorCompletionCount;
 
-		[FieldOffset(388)]
+		[FieldOffset(196)]
 		public int priorCompletedWorkRequestsTime;
 
-		[FieldOffset(392)]
+		[FieldOffset(200)]
 		public int nextCompletedWorkRequestsTime;
 
-		[FieldOffset(512)]
+		[FieldOffset(256)]
 		public volatile int numRequestedWorkers;
 
-		[FieldOffset(516)]
+		[FieldOffset(260)]
 		public int gateThreadRunningState;
 	}
 
@@ -234,8 +234,8 @@ internal sealed class PortableThreadPool
 					if (int32Config > 0 && threadPoolInstance._pendingBlockingAdjustment == PendingBlockingAdjustment.None && (uint)(tickCount - num) >= (uint)int32Config)
 					{
 						num = tickCount;
-						int cpuUtilization = (int)cpuUtilizationReader.CurrentUtilization;
-						threadPoolInstance._cpuUtilization = cpuUtilization;
+						int currentUtilization = cpuUtilizationReader.CurrentUtilization;
+						threadPoolInstance._cpuUtilization = currentUtilization;
 					}
 					if (!booleanConfig && threadPoolInstance._pendingBlockingAdjustment == PendingBlockingAdjustment.None && threadPoolInstance._separated.numRequestedWorkers > 0 && SufficientDelaySinceLastDequeue(threadPoolInstance))
 					{
@@ -658,6 +658,105 @@ internal sealed class PortableThreadPool
 		}
 	}
 
+	private sealed class IOCompletionPoller
+	{
+		[StructLayout(LayoutKind.Sequential, Size = 1)]
+		private struct Callback : IThreadPoolTypedWorkItemQueueCallback<Event>
+		{
+			public unsafe static void Invoke(Event e)
+			{
+				if (NativeRuntimeEventSource.Log.IsEnabled())
+				{
+					NativeRuntimeEventSource.Log.ThreadPoolIODequeue(e.nativeOverlapped);
+				}
+				uint num = (uint)e.nativeOverlapped->InternalLow;
+				uint errorCode = 0u;
+				if (!Interop.StatusOptions.NT_SUCCESS(num))
+				{
+					errorCode = Interop.NtDll.RtlNtStatusToDosError((int)num);
+				}
+				IOCompletionCallbackHelper.PerformSingleIOCompletionCallback(errorCode, e.bytesTransferred, e.nativeOverlapped);
+			}
+		}
+
+		private unsafe readonly struct Event(NativeOverlapped* nativeOverlapped, uint bytesTransferred)
+		{
+			public unsafe readonly NativeOverlapped* nativeOverlapped = nativeOverlapped;
+
+			public readonly uint bytesTransferred = bytesTransferred;
+		}
+
+		private readonly nint _port;
+
+		private unsafe readonly Interop.Kernel32.OVERLAPPED_ENTRY* _nativeEvents;
+
+		private readonly ThreadPoolTypedWorkItemQueue<Event, Callback> _events;
+
+		private readonly Thread _thread;
+
+		public unsafe IOCompletionPoller(nint port)
+		{
+			_port = port;
+			if (!UnsafeInlineIOCompletionCallbacks)
+			{
+				_nativeEvents = (Interop.Kernel32.OVERLAPPED_ENTRY*)NativeMemory.Alloc(1024u, (nuint)sizeof(Interop.Kernel32.OVERLAPPED_ENTRY));
+				_events = new ThreadPoolTypedWorkItemQueue<Event, Callback>();
+				_thread = new Thread(Poll, 262144);
+				if (IOCompletionPollerCount * 4 < Environment.ProcessorCount)
+				{
+					_thread.Priority = ThreadPriority.AboveNormal;
+				}
+			}
+			else
+			{
+				_thread = new Thread(PollAndInlineCallbacks);
+			}
+			_thread.IsThreadPoolThread = true;
+			_thread.IsBackground = true;
+			_thread.Name = ".NET ThreadPool IO";
+			_thread.UnsafeStart();
+		}
+
+		private unsafe void Poll()
+		{
+			int ulNumEntriesRemoved;
+			while (Interop.Kernel32.GetQueuedCompletionStatusEx(_port, _nativeEvents, 1024, out ulNumEntriesRemoved, -1, fAlertable: false))
+			{
+				for (int i = 0; i < ulNumEntriesRemoved; i++)
+				{
+					Interop.Kernel32.OVERLAPPED_ENTRY* ptr = _nativeEvents + i;
+					if (ptr->lpOverlapped != null)
+					{
+						_events.BatchEnqueue(new Event(ptr->lpOverlapped, ptr->dwNumberOfBytesTransferred));
+					}
+				}
+				_events.CompleteBatchEnqueue();
+			}
+			ThrowHelper.ThrowApplicationException(Marshal.GetHRForLastWin32Error());
+		}
+
+		private unsafe void PollAndInlineCallbacks()
+		{
+			while (true)
+			{
+				uint errorCode = 0u;
+				if (!Interop.Kernel32.GetQueuedCompletionStatus(_port, out var lpNumberOfBytesTransferred, out var _, out var lpOverlapped, -1))
+				{
+					errorCode = (uint)Marshal.GetLastPInvokeError();
+				}
+				NativeOverlapped* ptr = (NativeOverlapped*)lpOverlapped;
+				if (ptr != null)
+				{
+					if (NativeRuntimeEventSource.Log.IsEnabled())
+					{
+						NativeRuntimeEventSource.Log.ThreadPoolIODequeue(ptr);
+					}
+					IOCompletionCallbackHelper.PerformSingleIOCompletionCallback(errorCode, lpNumberOfBytesTransferred, ptr);
+				}
+			}
+		}
+	}
+
 	private struct ThreadCounts : IEquatable<ThreadCounts>
 	{
 		private ulong _data;
@@ -994,7 +1093,7 @@ internal sealed class PortableThreadPool
 	{
 		private static readonly short ThreadsToKeepAlive = DetermineThreadsToKeepAlive();
 
-		private static readonly LowLevelLifoSemaphore s_semaphore = new LowLevelLifoSemaphore(0, 32767, AppContextConfigHelper.GetInt32Config("System.Threading.ThreadPool.UnfairSemaphoreSpinLimit", 280, allowNegative: false), () =>
+		private static readonly LowLevelLifoSemaphore s_semaphore = new LowLevelLifoSemaphore(0, 32767, AppContextConfigHelper.GetInt32Config("System.Threading.ThreadPool.UnfairSemaphoreSpinLimit", 70, allowNegative: false), () =>
 		{
 			if (NativeRuntimeEventSource.Log.IsEnabled())
 			{
@@ -1003,6 +1102,18 @@ internal sealed class PortableThreadPool
 		});
 
 		private static readonly ThreadStart s_workerThreadStart = WorkerThreadStart;
+
+		private static bool IsIOPending
+		{
+			get
+			{
+				if (Interop.Kernel32.GetThreadIOPendingFlag(Interop.Kernel32.GetCurrentThread(), out var lpIOIsPending))
+				{
+					return lpIOIsPending != Interop.BOOL.FALSE;
+				}
+				return true;
+			}
+		}
 
 		private static short DetermineThreadsToKeepAlive()
 		{
@@ -1097,8 +1208,9 @@ internal sealed class PortableThreadPool
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		private static bool ShouldExitWorker(PortableThreadPool threadPoolInstance, LowLevelLock threadAdjustmentLock)
 		{
-			if (false)
+			if (IsIOPending)
 			{
+				return false;
 			}
 			threadAdjustmentLock.Acquire();
 			try
@@ -1309,14 +1421,43 @@ internal sealed class PortableThreadPool
 
 	private struct CpuUtilizationReader
 	{
-		private Interop.Sys.ProcessCpuInformation _cpuInfo;
+		public long _idleTime;
 
-		public double CurrentUtilization => Interop.Sys.GetCpuUtilization(ref _cpuInfo) / (double)Environment.ProcessorCount;
+		public long _kernelTime;
+
+		public long _userTime;
+
+		public int CurrentUtilization
+		{
+			get
+			{
+				if (!Interop.Kernel32.GetSystemTimes(out var idle, out var kernel, out var user))
+				{
+					return 0;
+				}
+				long num = user - _userTime + (kernel - _kernelTime);
+				long num2 = num - (idle - _idleTime);
+				_kernelTime = kernel;
+				_userTime = user;
+				_idleTime = idle;
+				if (num > 0 && num2 > 0)
+				{
+					return (int)Math.Min(num2 * 100 / num, 100L);
+				}
+				return 0;
+			}
+		}
 	}
 
 	private static readonly short ForcedMinWorkerThreads = AppContextConfigHelper.GetInt16Config("System.Threading.ThreadPool.MinThreads", 0, allowNegative: false);
 
 	private static readonly short ForcedMaxWorkerThreads = AppContextConfigHelper.GetInt16Config("System.Threading.ThreadPool.MaxThreads", 0, allowNegative: false);
+
+	private static readonly bool UnsafeInlineIOCompletionCallbacks = Environment.GetEnvironmentVariable("DOTNET_SYSTEM_NET_SOCKETS_INLINE_COMPLETIONS") == "1";
+
+	private static readonly short IOCompletionPortCount = DetermineIOCompletionPortCount();
+
+	private static readonly int IOCompletionPollerCount = DetermineIOCompletionPollerCount();
 
 	private static readonly int ThreadPoolThreadTimeoutMs = DetermineThreadPoolThreadTimeoutMs();
 
@@ -1356,6 +1497,14 @@ internal sealed class PortableThreadPool
 	private readonly LowLevelLock _threadAdjustmentLock = new LowLevelLock();
 
 	private CacheLineSeparated _separated;
+
+	private readonly nint[] _ioPorts = new nint[IOCompletionPortCount];
+
+	private uint _ioPortSelectorForRegister = uint.MaxValue;
+
+	private uint _ioPortSelectorForQueue = uint.MaxValue;
+
+	private IOCompletionPoller[] _ioCompletionPollers;
 
 	private WaitThreadNode _waitThreadsHead;
 
@@ -1446,6 +1595,7 @@ internal sealed class PortableThreadPool
 			NativeRuntimeEventSource.Log.ThreadPoolMinMaxThreads((ushort)_minThreads, (ushort)_maxThreads, (ushort)_legacy_minIOCompletionThreads, (ushort)_legacy_maxIOCompletionThreads, 0);
 		}
 		_separated.counts.NumThreadsGoal = _minThreads;
+		InitializeIOOnWindows();
 	}
 
 	public bool SetMinThreads(int workerThreads, int ioCompletionThreads)
@@ -1851,6 +2001,125 @@ internal sealed class PortableThreadPool
 		IL_01a6:
 		_pendingBlockingAdjustment = PendingBlockingAdjustment.WithDelayIfNecessary;
 		return Math.Min((uint)(1 + (num - num3) / BlockingConfig.ThreadsPerDelayStep) * BlockingConfig.DelayStepMs, BlockingConfig.MaxDelayMs);
+	}
+
+	private static short DetermineIOCompletionPortCount()
+	{
+		short int16Config = AppContextConfigHelper.GetInt16Config("System.Threading.ThreadPool.IOCompletionPortCount", "DOTNET_ThreadPool_IOCompletionPortCount", 1, allowNegative: false);
+		if (int16Config != 0)
+		{
+			return Math.Min(int16Config, (short)1024);
+		}
+		return 1;
+	}
+
+	private static int DetermineIOCompletionPollerCount()
+	{
+		int num;
+		if (uint.TryParse(Environment.GetEnvironmentVariable("DOTNET_SYSTEM_NET_SOCKETS_THREAD_COUNT"), out var result) && result != 0)
+		{
+			num = (int)Math.Min(result, 32767u);
+		}
+		else if (UnsafeInlineIOCompletionCallbacks)
+		{
+			num = Environment.ProcessorCount;
+		}
+		else
+		{
+			int int32Config = AppContextConfigHelper.GetInt32Config("System.Threading.ThreadPool.ProcessorsPerIOPollerThread", 12, allowNegative: false);
+			num = (Environment.ProcessorCount - 1) / int32Config + 1;
+		}
+		if (IOCompletionPortCount == 1)
+		{
+			return num;
+		}
+		if (num <= IOCompletionPortCount)
+		{
+			return IOCompletionPortCount;
+		}
+		int num2 = num % IOCompletionPortCount;
+		if (num2 != 0)
+		{
+			num += IOCompletionPortCount - num2;
+		}
+		return num;
+	}
+
+	private void InitializeIOOnWindows()
+	{
+		int numConcurrentThreads = IOCompletionPollerCount / IOCompletionPortCount;
+		for (int i = 0; i < IOCompletionPortCount; i++)
+		{
+			_ioPorts[i] = CreateIOCompletionPort(numConcurrentThreads);
+		}
+	}
+
+	private static nint CreateIOCompletionPort(int numConcurrentThreads)
+	{
+		nint num = Interop.Kernel32.CreateIoCompletionPort(new IntPtr(-1), IntPtr.Zero, UIntPtr.Zero, numConcurrentThreads);
+		if (num == 0)
+		{
+			int hRForLastWin32Error = Marshal.GetHRForLastWin32Error();
+			Environment.FailFast($"Failed to create an IO completion port. HR: {hRForLastWin32Error}");
+		}
+		return num;
+	}
+
+	public void RegisterForIOCompletionNotifications(nint handle)
+	{
+		if (_ioCompletionPollers == null)
+		{
+			EnsureIOCompletionPollers();
+		}
+		uint num = ((IOCompletionPortCount != 1) ? (Interlocked.Increment(ref _ioPortSelectorForRegister) % (uint)IOCompletionPortCount) : 0u);
+		nint existingCompletionPort = _ioPorts[num];
+		if (Interop.Kernel32.CreateIoCompletionPort(handle, existingCompletionPort, UIntPtr.Zero, 0) == 0)
+		{
+			ThrowHelper.ThrowApplicationException(Marshal.GetHRForLastWin32Error());
+		}
+	}
+
+	public unsafe void QueueNativeOverlapped(NativeOverlapped* nativeOverlapped)
+	{
+		if (_ioCompletionPollers == null)
+		{
+			EnsureIOCompletionPollers();
+		}
+		if (NativeRuntimeEventSource.Log.IsEnabled())
+		{
+			NativeRuntimeEventSource.Log.ThreadPoolIOEnqueue(nativeOverlapped);
+		}
+		uint num = ((IOCompletionPortCount != 1) ? (Interlocked.Increment(ref _ioPortSelectorForQueue) % (uint)IOCompletionPortCount) : 0u);
+		if (!Interop.Kernel32.PostQueuedCompletionStatus(_ioPorts[num], 0u, UIntPtr.Zero, (nint)nativeOverlapped))
+		{
+			ThrowHelper.ThrowApplicationException(Marshal.GetHRForLastWin32Error());
+		}
+	}
+
+	[MethodImpl(MethodImplOptions.NoInlining)]
+	private void EnsureIOCompletionPollers()
+	{
+		_threadAdjustmentLock.Acquire();
+		try
+		{
+			if (_ioCompletionPollers == null)
+			{
+				IOCompletionPoller[] array = new IOCompletionPoller[IOCompletionPollerCount];
+				for (int i = 0; i < IOCompletionPollerCount; i++)
+				{
+					array[i] = new IOCompletionPoller(_ioPorts[i % IOCompletionPortCount]);
+				}
+				_ioCompletionPollers = array;
+			}
+		}
+		catch (Exception exception)
+		{
+			Environment.FailFast("Failed to initialize IO completion pollers.", exception);
+		}
+		finally
+		{
+			_threadAdjustmentLock.Release();
+		}
 	}
 
 	internal void RegisterWaitHandle(RegisteredWaitHandle handle)

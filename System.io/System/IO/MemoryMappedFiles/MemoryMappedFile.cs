@@ -1,4 +1,6 @@
+using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
+using System.Threading;
 using Microsoft.Win32.SafeHandles;
 
 namespace System.IO.MemoryMappedFiles;
@@ -374,187 +376,154 @@ public class MemoryMappedFile : IDisposable
 		}
 	}
 
-	private static void VerifyMemoryMappedFileAccess(MemoryMappedFileAccess access, long capacity, SafeFileHandle fileHandle, long fileSize, out bool isRegularFile)
+	private static void VerifyMemoryMappedFileAccess(MemoryMappedFileAccess access, long capacity, long fileSize)
 	{
-		isRegularFile = fileHandle != null && (fileSize > 0 || IsRegularFile(fileHandle));
-		if (isRegularFile)
+		if (access == MemoryMappedFileAccess.Read && capacity > fileSize)
 		{
-			if (access == MemoryMappedFileAccess.Read && capacity > fileSize)
-			{
-				throw new ArgumentException(SR.Argument_ReadAccessWithLargeCapacity);
-			}
-			if (fileSize > capacity)
-			{
-				throw new ArgumentOutOfRangeException("capacity", SR.ArgumentOutOfRange_CapacityGEFileSizeRequired);
-			}
-			if (access == MemoryMappedFileAccess.Write)
-			{
-				throw new ArgumentException(SR.Argument_NewMMFWriteAccessNotAllowed, "access");
-			}
+			throw new ArgumentException(SR.Argument_ReadAccessWithLargeCapacity);
 		}
-		static bool IsRegularFile(SafeFileHandle fd)
+		if (fileSize > capacity)
 		{
-			Interop.CheckIo(Interop.Sys.FStat(fd, out var output));
-			return (output.Mode & 0x8000) != 0;
+			throw new ArgumentOutOfRangeException("capacity", SR.ArgumentOutOfRange_CapacityGEFileSizeRequired);
 		}
 	}
 
 	private static SafeMemoryMappedFileHandle CreateCore(SafeFileHandle fileHandle, string mapName, HandleInheritability inheritability, MemoryMappedFileAccess access, MemoryMappedFileOptions options, long capacity, long fileSize)
 	{
-		VerifyMemoryMappedFileAccess(access, capacity, fileHandle, fileSize, out var isRegularFile);
-		if (mapName != null)
-		{
-			throw CreateNamedMapsNotSupportedException();
-		}
-		bool ownsFileHandle = false;
+		Interop.Kernel32.SECURITY_ATTRIBUTES securityAttributes = GetSecAttrs(inheritability);
 		if (fileHandle != null)
 		{
-			if (isRegularFile && fileSize >= 0 && capacity > fileSize)
-			{
-				try
-				{
-					Interop.CheckIo(Interop.Sys.FTruncate(fileHandle, capacity));
-				}
-				catch (ArgumentException ex)
-				{
-					throw new IOException(ex.Message, ex);
-				}
-			}
+			VerifyMemoryMappedFileAccess(access, capacity, fileSize);
 		}
-		else
+		SafeMemoryMappedFileHandle safeMemoryMappedFileHandle = ((fileHandle != null) ? Interop.CreateFileMapping(fileHandle, ref securityAttributes, GetPageAccess(access) | (int)options, capacity, mapName) : Interop.CreateFileMapping(new IntPtr(-1), ref securityAttributes, GetPageAccess(access) | (int)options, capacity, mapName));
+		int lastPInvokeError = Marshal.GetLastPInvokeError();
+		if (!safeMemoryMappedFileHandle.IsInvalid)
 		{
-			Interop.Sys.MemoryMappedProtections protections = MemoryMappedView.GetProtections(access, forVerification: false);
-			if ((protections & Interop.Sys.MemoryMappedProtections.PROT_WRITE) != 0 && capacity > 0)
+			if (lastPInvokeError == 183)
 			{
-				ownsFileHandle = true;
-				fileHandle = CreateSharedBackingObject(protections, capacity, inheritability);
+				safeMemoryMappedFileHandle.Dispose();
+				throw Win32Marshal.GetExceptionForWin32Error(lastPInvokeError);
 			}
+			return safeMemoryMappedFileHandle;
 		}
-		return new SafeMemoryMappedFileHandle(fileHandle, ownsFileHandle, inheritability, access, options, capacity);
-	}
-
-	private static SafeMemoryMappedFileHandle CreateOrOpenCore(string mapName, HandleInheritability inheritability, MemoryMappedFileAccess access, MemoryMappedFileOptions options, long capacity)
-	{
-		return CreateCore(null, mapName, inheritability, access, options, capacity, -1L);
+		safeMemoryMappedFileHandle.Dispose();
+		throw Win32Marshal.GetExceptionForWin32Error(lastPInvokeError);
 	}
 
 	private static SafeMemoryMappedFileHandle OpenCore(string mapName, HandleInheritability inheritability, MemoryMappedFileAccess access, bool createOrOpen)
 	{
-		throw CreateNamedMapsNotSupportedException();
+		return OpenCore(mapName, inheritability, GetFileMapAccess(access), createOrOpen);
 	}
 
 	private static SafeMemoryMappedFileHandle OpenCore(string mapName, HandleInheritability inheritability, MemoryMappedFileRights rights, bool createOrOpen)
 	{
-		throw CreateNamedMapsNotSupportedException();
+		return OpenCore(mapName, inheritability, GetFileMapAccess(rights), createOrOpen);
 	}
 
-	private static PlatformNotSupportedException CreateNamedMapsNotSupportedException()
+	private static SafeMemoryMappedFileHandle CreateOrOpenCore(string mapName, HandleInheritability inheritability, MemoryMappedFileAccess access, MemoryMappedFileOptions options, long capacity)
 	{
-		return new PlatformNotSupportedException(SR.PlatformNotSupported_NamedMaps);
-	}
-
-	private static FileAccess TranslateProtectionsToFileAccess(Interop.Sys.MemoryMappedProtections protections)
-	{
-		if ((protections & (Interop.Sys.MemoryMappedProtections.PROT_READ | Interop.Sys.MemoryMappedProtections.PROT_WRITE)) == 0)
+		SafeMemoryMappedFileHandle safeMemoryMappedFileHandle = null;
+		Interop.Kernel32.SECURITY_ATTRIBUTES securityAttributes = GetSecAttrs(inheritability);
+		int num = 14;
+		int num2 = 0;
+		while (num > 0)
 		{
-			if ((protections & Interop.Sys.MemoryMappedProtections.PROT_WRITE) == 0)
+			safeMemoryMappedFileHandle = Interop.CreateFileMapping(new IntPtr(-1), ref securityAttributes, GetPageAccess(access) | (int)options, capacity, mapName);
+			if (!safeMemoryMappedFileHandle.IsInvalid)
 			{
-				return FileAccess.Read;
+				break;
 			}
-			return FileAccess.Write;
-		}
-		return FileAccess.ReadWrite;
-	}
-
-	private static SafeFileHandle CreateSharedBackingObject(Interop.Sys.MemoryMappedProtections protections, long capacity, HandleInheritability inheritability)
-	{
-		return CreateSharedBackingObjectUsingMemory(protections, capacity, inheritability) ?? CreateSharedBackingObjectUsingFile(protections, capacity, inheritability);
-	}
-
-	private static SafeFileHandle CreateSharedBackingObjectUsingMemory(Interop.Sys.MemoryMappedProtections protections, long capacity, HandleInheritability inheritability)
-	{
-		Interop.Sys.OpenFlags openFlags = (((protections & Interop.Sys.MemoryMappedProtections.PROT_WRITE) != 0) ? Interop.Sys.OpenFlags.O_RDWR : Interop.Sys.OpenFlags.O_RDONLY);
-		openFlags |= Interop.Sys.OpenFlags.O_CREAT | Interop.Sys.OpenFlags.O_EXCL;
-		UnixFileMode unixFileMode = UnixFileMode.None;
-		if ((protections & Interop.Sys.MemoryMappedProtections.PROT_READ) != 0)
-		{
-			unixFileMode |= UnixFileMode.UserRead;
-		}
-		if ((protections & Interop.Sys.MemoryMappedProtections.PROT_WRITE) != 0)
-		{
-			unixFileMode |= UnixFileMode.UserWrite;
-		}
-		if ((protections & Interop.Sys.MemoryMappedProtections.PROT_EXEC) != 0)
-		{
-			unixFileMode |= UnixFileMode.UserExecute;
-		}
-		string name;
-		SafeFileHandle safeFileHandle;
-		do
-		{
-			name = GenerateMapName();
-			safeFileHandle = Interop.Sys.ShmOpen(name, openFlags, (int)unixFileMode);
-			if (safeFileHandle.IsInvalid)
+			safeMemoryMappedFileHandle.Dispose();
+			int lastPInvokeError = Marshal.GetLastPInvokeError();
+			if (lastPInvokeError != 5)
 			{
-				Interop.ErrorInfo lastErrorInfo = Interop.Sys.GetLastErrorInfo();
-				safeFileHandle.Dispose();
-				if (lastErrorInfo.Error == Interop.Error.ENOTSUP)
-				{
-					return null;
-				}
-				if (lastErrorInfo.Error == Interop.Error.ENAMETOOLONG)
-				{
-					return null;
-				}
-				if (lastErrorInfo.Error != Interop.Error.EEXIST)
-				{
-					throw Interop.GetExceptionForIoErrno(lastErrorInfo);
-				}
+				throw Win32Marshal.GetExceptionForWin32Error(lastPInvokeError);
 			}
-		}
-		while (safeFileHandle.IsInvalid);
-		try
-		{
-			Interop.CheckIo(Interop.Sys.ShmUnlink(name));
-			Interop.CheckIo(Interop.Sys.FTruncate(safeFileHandle, capacity));
-			if (inheritability == HandleInheritability.Inheritable && Interop.Sys.Fcntl.SetFD(safeFileHandle, 0) == -1)
+			safeMemoryMappedFileHandle = Interop.OpenFileMapping(GetFileMapAccess(access), (inheritability & HandleInheritability.Inheritable) != 0, mapName);
+			if (!safeMemoryMappedFileHandle.IsInvalid)
 			{
-				throw Interop.GetExceptionForIoErrno(Interop.Sys.GetLastErrorInfo());
+				break;
 			}
-			return safeFileHandle;
-		}
-		catch
-		{
-			safeFileHandle.Dispose();
-			throw;
-		}
-		static string GenerateMapName()
-		{
-			return string.Create(30, 0, (Span<char> span, int state) =>
+			safeMemoryMappedFileHandle.Dispose();
+			int lastPInvokeError2 = Marshal.GetLastPInvokeError();
+			if (lastPInvokeError2 != 2)
 			{
-				Span<char> destination = stackalloc char[32];
-				Guid.NewGuid().TryFormat(destination, out var _, "N");
-				"/dotnet_".CopyTo(span);
-				destination.Slice(0, 30 - "/dotnet_".Length).CopyTo(span.Slice("/dotnet_".Length));
-			});
+				throw Win32Marshal.GetExceptionForWin32Error(lastPInvokeError2);
+			}
+			num--;
+			if (num2 == 0)
+			{
+				num2 = 10;
+				continue;
+			}
+			Thread.Sleep(num2);
+			num2 *= 2;
 		}
+		if (safeMemoryMappedFileHandle == null || safeMemoryMappedFileHandle.IsInvalid)
+		{
+			safeMemoryMappedFileHandle?.Dispose();
+			throw new InvalidOperationException(SR.InvalidOperation_CantCreateFileMapping);
+		}
+		return safeMemoryMappedFileHandle;
 	}
 
-	private static SafeFileHandle CreateSharedBackingObjectUsingFile(Interop.Sys.MemoryMappedProtections protections, long capacity, HandleInheritability inheritability)
+	private static int GetFileMapAccess(MemoryMappedFileRights rights)
 	{
-		string text = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
-		FileShare share = ((inheritability == HandleInheritability.None) ? FileShare.ReadWrite : (FileShare.ReadWrite | FileShare.Inheritable));
-		SafeFileHandle safeFileHandle = File.OpenHandle(text, FileMode.CreateNew, TranslateProtectionsToFileAccess(protections), share, FileOptions.None, 0L);
-		try
+		return (int)rights;
+	}
+
+	internal static int GetFileMapAccess(MemoryMappedFileAccess access)
+	{
+		return access switch
 		{
-			Interop.CheckIo(Interop.Sys.Unlink(text));
-			Interop.CheckIo(Interop.Sys.FTruncate(safeFileHandle, capacity), text);
-			return safeFileHandle;
-		}
-		catch
+			MemoryMappedFileAccess.Read => 4, 
+			MemoryMappedFileAccess.Write => 2, 
+			MemoryMappedFileAccess.ReadWrite => 6, 
+			MemoryMappedFileAccess.CopyOnWrite => 1, 
+			MemoryMappedFileAccess.ReadExecute => 36, 
+			_ => 38, 
+		};
+	}
+
+	internal static int GetPageAccess(MemoryMappedFileAccess access)
+	{
+		return access switch
 		{
-			safeFileHandle.Dispose();
-			throw;
+			MemoryMappedFileAccess.Read => 2, 
+			MemoryMappedFileAccess.ReadWrite => 4, 
+			MemoryMappedFileAccess.CopyOnWrite => 8, 
+			MemoryMappedFileAccess.ReadExecute => 32, 
+			_ => 64, 
+		};
+	}
+
+	private static SafeMemoryMappedFileHandle OpenCore(string mapName, HandleInheritability inheritability, int desiredAccessRights, bool createOrOpen)
+	{
+		SafeMemoryMappedFileHandle safeMemoryMappedFileHandle = Interop.OpenFileMapping(desiredAccessRights, (inheritability & HandleInheritability.Inheritable) != 0, mapName);
+		int lastPInvokeError = Marshal.GetLastPInvokeError();
+		if (safeMemoryMappedFileHandle.IsInvalid)
+		{
+			safeMemoryMappedFileHandle.Dispose();
+			if (createOrOpen && lastPInvokeError == 2)
+			{
+				throw new ArgumentException(SR.Argument_NewMMFWriteAccessNotAllowed, "access");
+			}
+			throw Win32Marshal.GetExceptionForWin32Error(lastPInvokeError);
 		}
+		return safeMemoryMappedFileHandle;
+	}
+
+	private unsafe static Interop.Kernel32.SECURITY_ATTRIBUTES GetSecAttrs(HandleInheritability inheritability)
+	{
+		Interop.Kernel32.SECURITY_ATTRIBUTES result = default;
+		if ((inheritability & HandleInheritability.Inheritable) != 0)
+		{
+			result = new Interop.Kernel32.SECURITY_ATTRIBUTES
+			{
+				nLength = (uint)sizeof(Interop.Kernel32.SECURITY_ATTRIBUTES),
+				bInheritHandle = Interop.BOOL.TRUE
+			};
+		}
+		return result;
 	}
 }

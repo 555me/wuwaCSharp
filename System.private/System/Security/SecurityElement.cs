@@ -412,21 +412,21 @@ public sealed class SecurityElement
 				write(obj, "\"");
 				if (i != _attributes.Count - 2)
 				{
-					write(obj, "\n");
+					write(obj, "\r\n");
 				}
 			}
 		}
 		if (_text == null && (_children == null || _children.Count == 0))
 		{
 			write(obj, "/>");
-			write(obj, "\n");
+			write(obj, "\r\n");
 			return;
 		}
 		write(obj, ">");
 		write(obj, _text);
 		if (_children != null)
 		{
-			write(obj, "\n");
+			write(obj, "\r\n");
 			for (int j = 0; j < _children.Count; j++)
 			{
 				((SecurityElement)_children[j]).ToString(obj, write);
@@ -435,7 +435,7 @@ public sealed class SecurityElement
 		write(obj, "</");
 		write(obj, _tag);
 		write(obj, ">");
-		write(obj, "\n");
+		write(obj, "\r\n");
 	}
 
 	public string? Attribute(string name)

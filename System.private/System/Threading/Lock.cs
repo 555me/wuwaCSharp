@@ -458,15 +458,10 @@ public sealed class Lock
 
 		public void InitializeForCurrentThread()
 		{
-			uint num = Interop.Sys.TryGetUInt32OSThreadId();
-			switch (num)
+			uint num = (uint)Interop.Kernel32.GetCurrentThreadId();
+			if (num == 0)
 			{
-			case uint.MaxValue:
-				num = (uint)Environment.CurrentManagedThreadId;
-				break;
-			case 0u:
 				num--;
-				break;
 			}
 			t_threadId = (_id = num);
 		}

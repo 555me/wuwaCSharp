@@ -124,11 +124,11 @@ public static class NativeLibrary
 	public static nint GetMainProgramHandle()
 	{
 		_ = IntPtr.Zero;
-		nint defaultSearchOrderPseudoHandle = Interop.Sys.GetDefaultSearchOrderPseudoHandle();
-		if (defaultSearchOrderPseudoHandle == IntPtr.Zero)
+		nint moduleHandle = Interop.Kernel32.GetModuleHandle(null);
+		if (moduleHandle == IntPtr.Zero)
 		{
 			throw new Win32Exception(Marshal.GetLastPInvokeError());
 		}
-		return defaultSearchOrderPseudoHandle;
+		return moduleHandle;
 	}
 }

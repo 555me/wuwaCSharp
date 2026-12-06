@@ -13,4 +13,14 @@ internal struct SessionMask(uint mask = 0u)
 	{
 		return (ulong)m_mask << 44;
 	}
+
+	public static SessionMask FromEventKeywords(ulong m)
+	{
+		return new SessionMask((uint)(m >> 44));
+	}
+
+	public static explicit operator uint(SessionMask m)
+	{
+		return m.m_mask;
+	}
 }

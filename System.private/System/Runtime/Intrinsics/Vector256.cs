@@ -1210,7 +1210,7 @@ public static class Vector256
 	public unsafe static Vector256<T> LoadAligned<T>(T* source)
 	{
 		ThrowHelper.ThrowForUnsupportedIntrinsicsVector256BaseType<T>();
-		if ((nuint)source % (nuint)16u != 0)
+		if ((nuint)source % (nuint)32u != 0)
 		{
 			ThrowHelper.ThrowAccessViolationException();
 		}
@@ -1931,7 +1931,7 @@ public static class Vector256
 	public unsafe static void StoreAligned<T>(this Vector256<T> source, T* destination)
 	{
 		ThrowHelper.ThrowForUnsupportedIntrinsicsVector256BaseType<T>();
-		if ((nuint)destination % (nuint)16u != 0)
+		if ((nuint)destination % (nuint)32u != 0)
 		{
 			ThrowHelper.ThrowAccessViolationException();
 		}
@@ -2353,7 +2353,7 @@ public readonly struct Vector256<T> : ISimdVector<Vector256<T>, T>, IAdditionOpe
 
 	public T this[int index] => this.GetElement(index);
 
-	static int ISimdVector<Vector256<T>, T>.Alignment => 16;
+	static int ISimdVector<Vector256<T>, T>.Alignment => 32;
 
 	static bool ISimdVector<Vector256<T>, T>.IsHardwareAccelerated
 	{

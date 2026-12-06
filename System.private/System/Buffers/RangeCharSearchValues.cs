@@ -47,19 +47,21 @@ internal sealed class RangeCharSearchValues<TShouldUsePacked> : SearchValues<cha
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	internal override int IndexOfAny(ReadOnlySpan<char> span)
 	{
-		if (false)
+		if (!PackedSpanHelpers.PackedIndexOfIsSupported || !TShouldUsePacked.Value)
 		{
+			return SpanHelpers.NonPackedIndexOfAnyInRangeUnsignedNumber<ushort, SpanHelpers.DontNegate<ushort>>(ref Unsafe.As<char, ushort>(ref MemoryMarshal.GetReference(span)), Unsafe.As<char, ushort>(ref _lowInclusive), Unsafe.As<char, ushort>(ref _highInclusive), span.Length);
 		}
-		return SpanHelpers.NonPackedIndexOfAnyInRangeUnsignedNumber<ushort, SpanHelpers.DontNegate<ushort>>(ref Unsafe.As<char, ushort>(ref MemoryMarshal.GetReference(span)), Unsafe.As<char, ushort>(ref _lowInclusive), Unsafe.As<char, ushort>(ref _highInclusive), span.Length);
+		return PackedSpanHelpers.IndexOfAnyInRange(ref MemoryMarshal.GetReference(span), _lowInclusive, _rangeInclusive, span.Length);
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	internal override int IndexOfAnyExcept(ReadOnlySpan<char> span)
 	{
-		if (false)
+		if (!PackedSpanHelpers.PackedIndexOfIsSupported || !TShouldUsePacked.Value)
 		{
+			return SpanHelpers.NonPackedIndexOfAnyInRangeUnsignedNumber<ushort, SpanHelpers.Negate<ushort>>(ref Unsafe.As<char, ushort>(ref MemoryMarshal.GetReference(span)), Unsafe.As<char, ushort>(ref _lowInclusive), Unsafe.As<char, ushort>(ref _highInclusive), span.Length);
 		}
-		return SpanHelpers.NonPackedIndexOfAnyInRangeUnsignedNumber<ushort, SpanHelpers.Negate<ushort>>(ref Unsafe.As<char, ushort>(ref MemoryMarshal.GetReference(span)), Unsafe.As<char, ushort>(ref _lowInclusive), Unsafe.As<char, ushort>(ref _highInclusive), span.Length);
+		return PackedSpanHelpers.IndexOfAnyExceptInRange(ref MemoryMarshal.GetReference(span), _lowInclusive, _rangeInclusive, span.Length);
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]

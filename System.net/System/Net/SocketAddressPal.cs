@@ -1,146 +1,54 @@
+using System.Buffers.Binary;
 using System.Net.Sockets;
-using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 
 namespace System.Net;
 
 internal static class SocketAddressPal
 {
-	public static readonly int IPv4AddressSize;
-
-	public static readonly int IPv6AddressSize;
-
-	public static readonly int UdsAddressSize;
-
-	public static readonly int MaxAddressSize;
-
-	unsafe static SocketAddressPal()
+	public static AddressFamily GetAddressFamily(ReadOnlySpan<byte> buffer)
 	{
-		int iPv4AddressSize = 0;
-		int iPv6AddressSize = 0;
-		int udsAddressSize = 0;
-		int maxAddressSize = 0;
-		Interop.Sys.GetSocketAddressSizes(&iPv4AddressSize, &iPv6AddressSize, &udsAddressSize, &maxAddressSize);
-		IPv4AddressSize = iPv4AddressSize;
-		IPv6AddressSize = iPv6AddressSize;
-		UdsAddressSize = udsAddressSize;
-		MaxAddressSize = maxAddressSize;
+		return (AddressFamily)BitConverter.ToInt16(buffer);
 	}
 
-	private static void ThrowOnFailure(Interop.Error err)
+	public static void SetAddressFamily(Span<byte> buffer, AddressFamily family)
 	{
-		switch (err)
+		if (family > (AddressFamily)65535)
 		{
-		case Interop.Error.SUCCESS:
-			break;
-		case Interop.Error.EFAULT:
-			throw new IndexOutOfRangeException();
-		case Interop.Error.EAFNOSUPPORT:
-			throw new PlatformNotSupportedException();
-		default:
 			throw new PlatformNotSupportedException();
 		}
+		BinaryPrimitives.WriteUInt16LittleEndian(buffer, (ushort)family);
 	}
 
-	public unsafe static AddressFamily GetAddressFamily(ReadOnlySpan<byte> buffer)
+	public static ushort GetPort(ReadOnlySpan<byte> buffer)
 	{
-		Interop.Error addressFamily;
-		Unsafe.SkipInit(out AddressFamily result);
-		fixed (byte* socketAddress = buffer)
-		{
-			addressFamily = Interop.Sys.GetAddressFamily(socketAddress, buffer.Length, (int*)(&result));
-		}
-		ThrowOnFailure(addressFamily);
-		return result;
+		return BinaryPrimitives.ReadUInt16BigEndian(buffer.Slice(2));
 	}
 
-	public unsafe static void SetAddressFamily(Span<byte> buffer, AddressFamily family)
+	public static void SetPort(Span<byte> buffer, ushort port)
 	{
-		if (family != AddressFamily.Unknown)
-		{
-			Interop.Error err;
-			fixed (byte* socketAddress = buffer)
-			{
-				err = Interop.Sys.SetAddressFamily(socketAddress, buffer.Length, (int)family);
-			}
-			ThrowOnFailure(err);
-		}
+		BinaryPrimitives.WriteUInt16BigEndian(buffer.Slice(2), port);
 	}
 
-	public unsafe static ushort GetPort(ReadOnlySpan<byte> buffer)
+	public static uint GetIPv4Address(ReadOnlySpan<byte> buffer)
 	{
-		Interop.Error port;
-		Unsafe.SkipInit(out ushort result);
-		fixed (byte* socketAddress = buffer)
-		{
-			port = Interop.Sys.GetPort(socketAddress, buffer.Length, &result);
-		}
-		ThrowOnFailure(port);
-		return result;
+		return BinaryPrimitives.ReadUInt32LittleEndian(buffer.Slice(4));
 	}
 
-	public unsafe static void SetPort(Span<byte> buffer, ushort port)
+	public static void GetIPv6Address(ReadOnlySpan<byte> buffer, Span<byte> address, out uint scope)
 	{
-		Interop.Error err;
-		fixed (byte* socketAddress = buffer)
-		{
-			err = Interop.Sys.SetPort(socketAddress, buffer.Length, port);
-		}
-		ThrowOnFailure(err);
+		buffer.Slice(8, address.Length).CopyTo(address);
+		scope = BinaryPrimitives.ReadUInt32LittleEndian(buffer.Slice(24));
 	}
 
-	public unsafe static uint GetIPv4Address(ReadOnlySpan<byte> buffer)
+	public static void SetIPv4Address(Span<byte> buffer, uint address)
 	{
-		Interop.Error iPv4Address;
-		Unsafe.SkipInit(out uint result);
-		fixed (byte* reference = &MemoryMarshal.GetReference(buffer))
-		{
-			iPv4Address = Interop.Sys.GetIPv4Address(reference, buffer.Length, &result);
-		}
-		ThrowOnFailure(iPv4Address);
-		return result;
+		BinaryPrimitives.WriteUInt32LittleEndian(buffer.Slice(4), address);
 	}
 
-	public unsafe static void GetIPv6Address(ReadOnlySpan<byte> buffer, Span<byte> address, out uint scope)
+	public static void SetIPv6Address(Span<byte> buffer, Span<byte> address, uint scope)
 	{
-		Interop.Error iPv6Address;
-		Unsafe.SkipInit(out uint num);
-		fixed (byte* reference = &MemoryMarshal.GetReference(buffer))
-		{
-			fixed (byte* reference2 = &MemoryMarshal.GetReference(address))
-			{
-				iPv6Address = Interop.Sys.GetIPv6Address(reference, buffer.Length, reference2, address.Length, &num);
-			}
-		}
-		ThrowOnFailure(iPv6Address);
-		scope = num;
-	}
-
-	public unsafe static void SetIPv4Address(Span<byte> buffer, uint address)
-	{
-		Interop.Error err;
-		fixed (byte* socketAddress = buffer)
-		{
-			err = Interop.Sys.SetIPv4Address(socketAddress, buffer.Length, address);
-		}
-		ThrowOnFailure(err);
-	}
-
-	public unsafe static void SetIPv6Address(Span<byte> buffer, Span<byte> address, uint scope)
-	{
-		fixed (byte* reference = &MemoryMarshal.GetReference(address))
-		{
-			SetIPv6Address(buffer, reference, address.Length, scope);
-		}
-	}
-
-	public unsafe static void SetIPv6Address(Span<byte> buffer, byte* address, int addressLength, uint scope)
-	{
-		Interop.Error err;
-		fixed (byte* socketAddress = buffer)
-		{
-			err = Interop.Sys.SetIPv6Address(socketAddress, buffer.Length, address, addressLength, scope);
-		}
-		ThrowOnFailure(err);
+		BinaryPrimitives.WriteUInt32LittleEndian(buffer.Slice(4), 0u);
+		BinaryPrimitives.WriteUInt32LittleEndian(buffer.Slice(24), scope);
+		address.CopyTo(buffer.Slice(8));
 	}
 }

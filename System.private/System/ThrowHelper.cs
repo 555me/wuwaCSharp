@@ -5,6 +5,7 @@ using System.IO;
 using System.Numerics;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 using System.Runtime.Intrinsics;
 using System.Runtime.Serialization;
 using System.Threading;
@@ -568,6 +569,15 @@ internal static class ThrowHelper
 	internal static void ArgumentOutOfRangeException_Enum_Value()
 	{
 		throw new ArgumentOutOfRangeException("value", SR.ArgumentOutOfRange_Enum);
+	}
+
+	[DoesNotReturn]
+	internal static void ThrowApplicationException(int hr)
+	{
+		Exception exceptionForHR = Marshal.GetExceptionForHR(hr);
+		exceptionForHR = ((exceptionForHR == null || string.IsNullOrEmpty(exceptionForHR.Message)) ? new ApplicationException() : new ApplicationException(exceptionForHR.Message));
+		exceptionForHR.HResult = hr;
+		throw exceptionForHR;
 	}
 
 	[DoesNotReturn]

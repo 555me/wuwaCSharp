@@ -1,10 +1,87 @@
+using System.Buffers;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 using System.Runtime.Serialization;
+using System.Threading;
+using System.Threading.Tasks;
 using Microsoft.Win32.SafeHandles;
 
 namespace System.IO.Strategies;
 
 internal static class FileStreamHelpers
 {
+	private sealed class AsyncCopyToAwaitable : ICriticalNotifyCompletion, INotifyCompletion
+	{
+		private static readonly Action s_sentinel = () =>
+		{
+		};
+
+		internal unsafe static readonly IOCompletionCallback s_callback = IOCallback;
+
+		internal readonly SafeFileHandle _fileHandle;
+
+		internal long _position;
+
+		internal unsafe NativeOverlapped* _nativeOverlapped;
+
+		internal Action _continuation;
+
+		internal uint _errorCode;
+
+		internal uint _numBytes;
+
+		internal object CancellationLock => this;
+
+		public bool IsCompleted => (object)_continuation == s_sentinel;
+
+		internal AsyncCopyToAwaitable(SafeFileHandle fileHandle)
+		{
+			_fileHandle = fileHandle;
+		}
+
+		internal void ResetForNextOperation()
+		{
+			_continuation = null;
+			_errorCode = 0u;
+			_numBytes = 0u;
+		}
+
+		internal unsafe static void IOCallback(uint errorCode, uint numBytes, NativeOverlapped* pOVERLAP)
+		{
+			AsyncCopyToAwaitable asyncCopyToAwaitable = (AsyncCopyToAwaitable)ThreadPoolBoundHandle.GetNativeOverlappedState(pOVERLAP);
+			asyncCopyToAwaitable._errorCode = errorCode;
+			asyncCopyToAwaitable._numBytes = numBytes;
+			(asyncCopyToAwaitable._continuation ?? Interlocked.CompareExchange(ref asyncCopyToAwaitable._continuation, s_sentinel, null))?.Invoke();
+		}
+
+		internal void MarkCompleted()
+		{
+			_continuation = s_sentinel;
+		}
+
+		public AsyncCopyToAwaitable GetAwaiter()
+		{
+			return this;
+		}
+
+		public void GetResult()
+		{
+		}
+
+		public void OnCompleted(Action continuation)
+		{
+			UnsafeOnCompleted(continuation);
+		}
+
+		public void UnsafeOnCompleted(Action continuation)
+		{
+			if ((object)_continuation == s_sentinel || Interlocked.CompareExchange(ref _continuation, continuation, null) != null)
+			{
+				Task.Run(continuation);
+			}
+		}
+	}
+
 	private static int s_cachedSerializationSwitch;
 
 	internal static FileStreamStrategy ChooseStrategy(FileStream fileStream, SafeFileHandle handle, FileAccess access, int bufferSize, bool isAsync)
@@ -127,67 +204,190 @@ internal static class FileStreamHelpers
 		return false;
 	}
 
-	private static UnixFileStreamStrategy ChooseStrategyCore(SafeFileHandle handle, FileAccess access, bool isAsync)
+	private static OSFileStreamStrategy ChooseStrategyCore(SafeFileHandle handle, FileAccess access, bool isAsync)
 	{
-		return new UnixFileStreamStrategy(handle, access);
-	}
-
-	private static UnixFileStreamStrategy ChooseStrategyCore(string path, FileMode mode, FileAccess access, FileShare share, FileOptions options, long preallocationSize, UnixFileMode? unixCreateMode)
-	{
-		return new UnixFileStreamStrategy(path, mode, access, share, options, preallocationSize, unixCreateMode);
-	}
-
-	internal static long CheckFileCall(long result, string path, bool ignoreNotSupported = false)
-	{
-		if (result < 0)
+		if (!isAsync)
 		{
-			Interop.ErrorInfo lastErrorInfo = Interop.Sys.GetLastErrorInfo();
-			if (!ignoreNotSupported || lastErrorInfo.Error != Interop.Error.ENOTSUP)
-			{
-				throw Interop.GetExceptionForIoErrno(lastErrorInfo, path);
-			}
+			return new SyncWindowsFileStreamStrategy(handle, access);
 		}
-		return result;
+		return new AsyncWindowsFileStreamStrategy(handle, access);
 	}
 
-	internal static long Seek(SafeFileHandle handle, long offset, SeekOrigin origin)
+	private static FileStreamStrategy ChooseStrategyCore(string path, FileMode mode, FileAccess access, FileShare share, FileOptions options, long preallocationSize, UnixFileMode? unixCreateMode)
 	{
-		return CheckFileCall(Interop.Sys.LSeek(handle, offset, (Interop.Sys.SeekWhence)origin), handle.Path);
-	}
-
-	internal static void ThrowInvalidArgument(SafeFileHandle handle)
-	{
-		throw Interop.GetExceptionForIoErrno(new Interop.ErrorInfo(Interop.Error.EINVAL), handle.Path);
+		if ((options & FileOptions.Asynchronous) == 0)
+		{
+			return new SyncWindowsFileStreamStrategy(path, mode, access, share, options, preallocationSize, unixCreateMode);
+		}
+		return new AsyncWindowsFileStreamStrategy(path, mode, access, share, options, preallocationSize, unixCreateMode);
 	}
 
 	internal static void FlushToDisk(SafeFileHandle handle)
 	{
-		if (Interop.Sys.FSync(handle) < 0)
+		if (!Interop.Kernel32.FlushFileBuffers(handle) && Marshal.GetLastPInvokeError() != 5)
 		{
-			Interop.ErrorInfo lastErrorInfo = Interop.Sys.GetLastErrorInfo();
-			Interop.Error error = lastErrorInfo.Error;
-			if (error != Interop.Error.EINVAL && error != Interop.Error.ENOTSUP && error != Interop.Error.EROFS)
-			{
-				throw Interop.GetExceptionForIoErrno(lastErrorInfo, handle.Path);
-			}
+			throw Win32Marshal.GetExceptionForLastWin32Error(handle.Path);
 		}
 	}
 
-	internal static void Lock(SafeFileHandle handle, bool canWrite, long position, long length)
+	internal static long Seek(SafeFileHandle handle, long offset, SeekOrigin origin, bool closeInvalidHandle = false)
 	{
-		_ = 0;
-		if (false)
+		if (!Interop.Kernel32.SetFilePointerEx(handle, offset, out var lpNewFilePointer, (uint)origin))
 		{
+			if (closeInvalidHandle)
+			{
+				throw Win32Marshal.GetExceptionForWin32Error(GetLastWin32ErrorAndDisposeHandleIfInvalid(handle), handle.Path);
+			}
+			throw Win32Marshal.GetExceptionForLastWin32Error(handle.Path);
 		}
-		CheckFileCall(Interop.Sys.LockFileRegion(handle, position, length, canWrite ? Interop.Sys.LockType.F_WRLCK : Interop.Sys.LockType.F_RDLCK), handle.Path);
+		return lpNewFilePointer;
+	}
+
+	internal static void ThrowInvalidArgument(SafeFileHandle handle)
+	{
+		throw Win32Marshal.GetExceptionForWin32Error(87, handle.Path);
+	}
+
+	internal static int GetLastWin32ErrorAndDisposeHandleIfInvalid(SafeFileHandle handle)
+	{
+		int lastPInvokeError = Marshal.GetLastPInvokeError();
+		if (lastPInvokeError == 6)
+		{
+			handle.Dispose();
+		}
+		return lastPInvokeError;
+	}
+
+	internal static void Lock(SafeFileHandle handle, bool _, long position, long length)
+	{
+		int offsetLow = (int)position;
+		int offsetHigh = (int)(position >> 32);
+		int countLow = (int)length;
+		int countHigh = (int)(length >> 32);
+		if (!Interop.Kernel32.LockFile(handle, offsetLow, offsetHigh, countLow, countHigh))
+		{
+			throw Win32Marshal.GetExceptionForLastWin32Error(handle.Path);
+		}
 	}
 
 	internal static void Unlock(SafeFileHandle handle, long position, long length)
 	{
-		_ = 0;
-		if (false)
+		int offsetLow = (int)position;
+		int offsetHigh = (int)(position >> 32);
+		int countLow = (int)length;
+		int countHigh = (int)(length >> 32);
+		if (!Interop.Kernel32.UnlockFile(handle, offsetLow, offsetHigh, countLow, countHigh))
 		{
+			throw Win32Marshal.GetExceptionForLastWin32Error(handle.Path);
 		}
-		CheckFileCall(Interop.Sys.LockFileRegion(handle, position, length, Interop.Sys.LockType.F_UNLCK), handle.Path);
+	}
+
+	internal unsafe static int ReadFileNative(SafeFileHandle handle, Span<byte> bytes, NativeOverlapped* overlapped, out int errorCode)
+	{
+		int numBytesRead = 0;
+		int num;
+		fixed (byte* reference = &MemoryMarshal.GetReference(bytes))
+		{
+			num = ((overlapped == null) ? Interop.Kernel32.ReadFile(handle, reference, bytes.Length, out numBytesRead, overlapped) : Interop.Kernel32.ReadFile(handle, reference, bytes.Length, IntPtr.Zero, overlapped));
+		}
+		if (num == 0)
+		{
+			errorCode = GetLastWin32ErrorAndDisposeHandleIfInvalid(handle);
+			return -1;
+		}
+		errorCode = 0;
+		return numBytesRead;
+	}
+
+	internal unsafe static async Task AsyncModeCopyToAsync(SafeFileHandle handle, bool canSeek, long filePosition, Stream destination, int bufferSize, CancellationToken cancellationToken)
+	{
+		AsyncCopyToAwaitable readAwaitable = new AsyncCopyToAwaitable(handle);
+		if (canSeek)
+		{
+			readAwaitable._position = filePosition;
+		}
+		byte[] copyBuffer = ArrayPool<byte>.Shared.Rent(bufferSize);
+		PreAllocatedOverlapped awaitableOverlapped = new PreAllocatedOverlapped(AsyncCopyToAwaitable.s_callback, readAwaitable, copyBuffer);
+		CancellationTokenRegistration cancellationReg = default;
+		try
+		{
+			if (cancellationToken.CanBeCanceled)
+			{
+				cancellationReg = cancellationToken.UnsafeRegister((object s) =>
+				{
+					AsyncCopyToAwaitable asyncCopyToAwaitable = (AsyncCopyToAwaitable)s;
+					lock (asyncCopyToAwaitable.CancellationLock)
+					{
+						if (asyncCopyToAwaitable._nativeOverlapped != null)
+						{
+							Interop.Kernel32.CancelIoEx(asyncCopyToAwaitable._fileHandle, asyncCopyToAwaitable._nativeOverlapped);
+						}
+					}
+				}, readAwaitable);
+			}
+			while (true)
+			{
+				cancellationToken.ThrowIfCancellationRequested();
+				readAwaitable.ResetForNextOperation();
+				try
+				{
+					readAwaitable._nativeOverlapped = handle.ThreadPoolBinding.AllocateNativeOverlapped(awaitableOverlapped);
+					if (canSeek)
+					{
+						readAwaitable._nativeOverlapped->OffsetLow = (int)readAwaitable._position;
+						readAwaitable._nativeOverlapped->OffsetHigh = (int)(readAwaitable._position >> 32);
+					}
+					if (ReadFileNative(handle, copyBuffer, readAwaitable._nativeOverlapped, out var errorCode) < 0 && errorCode != 997)
+					{
+						if (!RandomAccess.IsEndOfFile(errorCode, handle, readAwaitable._position))
+						{
+							throw Win32Marshal.GetExceptionForWin32Error(errorCode, handle.Path);
+						}
+						readAwaitable.MarkCompleted();
+					}
+					await readAwaitable;
+					if (readAwaitable._errorCode != 0)
+					{
+						if (readAwaitable._errorCode == 995)
+						{
+							throw new OperationCanceledException(cancellationToken.IsCancellationRequested ? cancellationToken : new CancellationToken(canceled: true));
+						}
+						if (!RandomAccess.IsEndOfFile((int)readAwaitable._errorCode, handle, readAwaitable._position))
+						{
+							throw Win32Marshal.GetExceptionForWin32Error((int)readAwaitable._errorCode, handle.Path);
+						}
+					}
+					int numBytes = (int)readAwaitable._numBytes;
+					if (numBytes == 0)
+					{
+						break;
+					}
+					if (canSeek)
+					{
+						readAwaitable._position += numBytes;
+					}
+				}
+				finally
+				{
+					NativeOverlapped* nativeOverlapped;
+					lock (readAwaitable.CancellationLock)
+					{
+						nativeOverlapped = readAwaitable._nativeOverlapped;
+						readAwaitable._nativeOverlapped = null;
+					}
+					if (nativeOverlapped != null)
+					{
+						handle.ThreadPoolBinding.FreeNativeOverlapped(nativeOverlapped);
+					}
+				}
+				await destination.WriteAsync(new ReadOnlyMemory<byte>(copyBuffer, 0, (int)readAwaitable._numBytes), cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
+			}
+		}
+		finally
+		{
+			cancellationReg.Dispose();
+			awaitableOverlapped.Dispose();
+			ArrayPool<byte>.Shared.Return(copyBuffer);
+		}
 	}
 }

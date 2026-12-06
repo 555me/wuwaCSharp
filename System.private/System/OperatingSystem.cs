@@ -109,7 +109,7 @@ public sealed class OperatingSystem : ISerializable, ICloneable
 	public static bool IsOSPlatform(string platform)
 	{
 		ArgumentNullException.ThrowIfNull(platform, "platform");
-		return platform.Equals("ANDROID", StringComparison.OrdinalIgnoreCase);
+		return platform.Equals("WINDOWS", StringComparison.OrdinalIgnoreCase);
 	}
 
 	public static bool IsOSPlatformVersionAtLeast(string platform, int major, int minor = 0, int build = 0, int revision = 0)
@@ -156,7 +156,7 @@ public sealed class OperatingSystem : ISerializable, ICloneable
 	[NonVersionable]
 	public static bool IsAndroid()
 	{
-		return true;
+		return false;
 	}
 
 	[NonVersionable]
@@ -167,8 +167,10 @@ public sealed class OperatingSystem : ISerializable, ICloneable
 
 	public static bool IsAndroidVersionAtLeast(int major, int minor = 0, int build = 0, int revision = 0)
 	{
-		_ = 1;
-		return IsOSVersionAtLeast(major, minor, build, revision);
+		if (false)
+		{
+		}
+		return false;
 	}
 
 	[SupportedOSPlatformGuard("maccatalyst")]
@@ -247,15 +249,13 @@ public sealed class OperatingSystem : ISerializable, ICloneable
 	[NonVersionable]
 	public static bool IsWindows()
 	{
-		return false;
+		return true;
 	}
 
 	public static bool IsWindowsVersionAtLeast(int major, int minor = 0, int build = 0, int revision = 0)
 	{
-		if (false)
-		{
-		}
-		return false;
+		_ = 1;
+		return IsOSVersionAtLeast(major, minor, build, revision);
 	}
 
 	private static bool IsOSVersionAtLeast(int major, int minor, int build, int revision)

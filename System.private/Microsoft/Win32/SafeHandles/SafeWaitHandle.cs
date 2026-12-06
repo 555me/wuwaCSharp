@@ -1,5 +1,3 @@
-using System.Threading;
-
 namespace Microsoft.Win32.SafeHandles;
 
 public sealed class SafeWaitHandle : SafeHandleZeroOrMinusOneIsInvalid
@@ -17,7 +15,6 @@ public sealed class SafeWaitHandle : SafeHandleZeroOrMinusOneIsInvalid
 
 	protected override bool ReleaseHandle()
 	{
-		WaitSubsystem.DeleteHandle(handle);
-		return true;
+		return Interop.Kernel32.CloseHandle(handle);
 	}
 }

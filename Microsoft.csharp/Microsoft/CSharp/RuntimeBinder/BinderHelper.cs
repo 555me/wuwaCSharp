@@ -7,7 +7,6 @@ using System.Linq.Expressions;
 using System.Numerics.Hashing;
 using System.Reflection;
 using System.Runtime.InteropServices;
-using Microsoft.CSharp.RuntimeBinder.Errors;
 
 namespace Microsoft.CSharp.RuntimeBinder;
 
@@ -326,13 +325,5 @@ internal static class BinderHelper
 			}
 		}
 		return true;
-	}
-
-	internal static void ThrowIfUsingDynamicCom(DynamicMetaObject target)
-	{
-		if (target.LimitType.IsCOMObject)
-		{
-			throw ErrorHandling.Error(ErrorCode.ERR_DynamicBindingComUnsupported);
-		}
 	}
 }

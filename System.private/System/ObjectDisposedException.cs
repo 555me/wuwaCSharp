@@ -22,7 +22,7 @@ public class ObjectDisposedException : InvalidOperationException
 				return base.Message;
 			}
 			string text = SR.Format(SR.ObjectDisposed_ObjectName_Name, objectName);
-			return base.Message + "\n" + text;
+			return base.Message + "\r\n" + text;
 		}
 	}
 

@@ -101,14 +101,11 @@ public sealed class AppDomain : MarshalByRefObject
 	{
 		get
 		{
-			Interop.Sys.ProcessCpuInformation previousCpuInfo = default;
-			Interop.Sys.GetCpuUtilization(ref previousCpuInfo);
-			ulong num = previousCpuInfo.lastRecordedUserTime / 100;
-			if (num > long.MaxValue)
+			if (!Interop.Kernel32.GetProcessTimes(Interop.Kernel32.GetCurrentProcess(), out var _, out var _, out var _, out var user))
 			{
-				num = 9223372036854775807uL;
+				return TimeSpan.Zero;
 			}
-			return new TimeSpan((long)num);
+			return new TimeSpan(user);
 		}
 	}
 
@@ -299,7 +296,7 @@ public sealed class AppDomain : MarshalByRefObject
 
 	public override string ToString()
 	{
-		return SR.AppDomain_Name + FriendlyName + "\n" + SR.AppDomain_NoContextPolicies;
+		return SR.AppDomain_Name + FriendlyName + "\r\n" + SR.AppDomain_NoContextPolicies;
 	}
 
 	[Obsolete("Creating and unloading AppDomains is not supported and throws an exception.", DiagnosticId = "SYSLIB0024", UrlFormat = "https://aka.ms/dotnet-warnings/{0}")]

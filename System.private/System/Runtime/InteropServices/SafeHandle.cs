@@ -14,6 +14,8 @@ public abstract class SafeHandle : CriticalFinalizerObject, IDisposable
 
 	private readonly bool _fullyInitialized;
 
+	internal bool OwnsHandle => _ownsHandle;
+
 	public bool IsClosed => (_state & 1) == 1;
 
 	public abstract bool IsInvalid { get; }

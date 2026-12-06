@@ -4,7 +4,6 @@ using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Runtime.Intrinsics;
-using System.Runtime.Intrinsics.Arm;
 using System.Runtime.Intrinsics.X86;
 
 namespace System.Text.Unicode;
@@ -927,27 +926,25 @@ internal static class Utf8Utility
 		outputBytesRemaining -= (int)num;
 		if (inputLength < 2)
 		{
-			goto IL_053d;
+			goto IL_04d5;
 		}
 		char* ptr = pInputBuffer + (uint)inputLength - 2;
-		_ = 0;
 		Vector128<short> value;
-		if (AdvSimd.Arm64.IsSupported)
+		if (Sse41.X64.IsSupported ? true : false)
 		{
-			_ = BitConverter.IsLittleEndian;
 			value = Vector128.Create((short)(-128));
 		}
 		uint num2;
 		while (true)
 		{
-			IL_006e:
+			IL_0069:
 			num2 = Unsafe.ReadUnaligned<uint>(pInputBuffer);
 			while (true)
 			{
-				IL_0075:
+				IL_0070:
 				if (!Utf16Utility.AllCharsInUInt32AreAscii(num2))
 				{
-					goto IL_0336;
+					goto IL_02ce;
 				}
 				if (outputBytesRemaining < 2)
 				{
@@ -959,55 +956,45 @@ internal static class Utf8Utility
 				pOutputBuffer += 2;
 				outputBytesRemaining -= 2;
 				uint num4 = (uint)Math.Min((uint)((int)(ptr - pInputBuffer) + 2), outputBytesRemaining);
-				_ = 0;
-				int i;
-				ulong num6;
+				int num6;
+				ulong num7;
 				Vector128<short> vector;
-				int num8;
-				uint num9;
-				if (AdvSimd.Arm64.IsSupported)
+				int num9;
+				uint num10;
+				if (Sse41.X64.IsSupported ? true : false)
 				{
-					_ = BitConverter.IsLittleEndian;
 					uint num5 = num4 / 8;
-					for (i = 0; (uint)i < num5; pInputBuffer += 8, pOutputBuffer += 8, i++)
+					num6 = 0;
+					while ((uint)num6 < num5)
 					{
 						Unsafe.SkipInit<Vector128<short>>(out value);
 						vector = Unsafe.ReadUnaligned<Vector128<short>>(pInputBuffer);
-						if (AdvSimd.Arm64.IsSupported)
+						if (false)
 						{
-							Vector128<short> vector2 = AdvSimd.CompareTest(vector, value);
-							if (AdvSimd.Arm64.MinPairwise(vector2, vector2).AsUInt64().ToScalar() == 0)
-							{
-								Vector64<byte> source = AdvSimd.ExtractNarrowingSaturateUnsignedLower(vector);
-								AdvSimd.Store(pOutputBuffer, source);
-								continue;
-							}
 						}
-						else if (Sse41.TestZ(vector, value))
+						if (Sse41.TestZ(vector, value))
 						{
 							Sse2.StoreScalar((ulong*)pOutputBuffer, Sse2.PackUnsignedSaturate(vector, vector).AsUInt64());
+							pInputBuffer += 8;
+							pOutputBuffer += 8;
+							num6++;
 							continue;
 						}
-						goto IL_01e4;
+						goto IL_0185;
 					}
-					outputBytesRemaining -= 8 * i;
+					outputBytesRemaining -= 8 * num6;
 					if ((num4 & 4) != 0)
 					{
-						num6 = Unsafe.ReadUnaligned<ulong>(pInputBuffer);
-						if (!Utf16Utility.AllCharsInUInt64AreAscii(num6))
+						num7 = Unsafe.ReadUnaligned<ulong>(pInputBuffer);
+						if (!Utf16Utility.AllCharsInUInt64AreAscii(num7))
 						{
-							goto IL_0260;
+							goto IL_01f8;
 						}
-						vector = Vector128.CreateScalarUnsafe(num6).AsInt16();
-						if (AdvSimd.IsSupported)
+						vector = Vector128.CreateScalarUnsafe(num7).AsInt16();
+						if (false)
 						{
-							Vector64<byte> vector3 = AdvSimd.ExtractNarrowingSaturateUnsignedLower(vector);
-							AdvSimd.StoreSelectedScalar((uint*)pOutputBuffer, vector3.AsUInt32(), 0);
 						}
-						else
-						{
-							Unsafe.WriteUnaligned(pOutputBuffer, Sse2.ConvertToUInt32(Sse2.PackUnsignedSaturate(vector, vector).AsUInt32()));
-						}
+						Unsafe.WriteUnaligned(pOutputBuffer, Sse2.ConvertToUInt32(Sse2.PackUnsignedSaturate(vector, vector).AsUInt32()));
 						pInputBuffer += 4;
 						pOutputBuffer += 4;
 						outputBytesRemaining -= 4;
@@ -1015,70 +1002,27 @@ internal static class Utf8Utility
 				}
 				else
 				{
-					uint num7 = num4 / 4;
-					num8 = 0;
-					while ((uint)num8 < num7)
+					uint num8 = num4 / 4;
+					num9 = 0;
+					while ((uint)num9 < num8)
 					{
 						num2 = Unsafe.ReadUnaligned<uint>(pInputBuffer);
-						num9 = Unsafe.ReadUnaligned<uint>(pInputBuffer + 2);
-						if (Utf16Utility.AllCharsInUInt32AreAscii(num2 | num9))
+						num10 = Unsafe.ReadUnaligned<uint>(pInputBuffer + 2);
+						if (Utf16Utility.AllCharsInUInt32AreAscii(num2 | num10))
 						{
 							Unsafe.WriteUnaligned(pOutputBuffer, (ushort)(num2 | (num2 >> 8)));
-							Unsafe.WriteUnaligned(pOutputBuffer + 2, (ushort)(num9 | (num9 >> 8)));
+							Unsafe.WriteUnaligned(pOutputBuffer + 2, (ushort)(num10 | (num10 >> 8)));
 							pInputBuffer += 4;
 							pOutputBuffer += 4;
-							num8++;
+							num9++;
 							continue;
 						}
-						goto IL_0305;
+						goto IL_029d;
 					}
-					outputBytesRemaining -= 4 * num8;
+					outputBytesRemaining -= 4 * num9;
 				}
-				goto IL_052b;
-				IL_052b:
-				if (pInputBuffer <= ptr)
-				{
-					goto IL_006e;
-				}
-				goto IL_0532;
-				IL_0260:
-				num2 = (uint)num6;
-				if (Utf16Utility.AllCharsInUInt32AreAscii(num2))
-				{
-					Unsafe.WriteUnaligned(pOutputBuffer, (ushort)(num2 | (num2 >> 8)));
-					pInputBuffer += 2;
-					pOutputBuffer += 2;
-					outputBytesRemaining -= 2;
-					num2 = (uint)(num6 >> 32);
-				}
-				goto IL_0336;
-				IL_01e4:
-				outputBytesRemaining -= 8 * i;
-				if (false)
-				{
-				}
-				num6 = vector.AsUInt64().ToScalar();
-				if (Utf16Utility.AllCharsInUInt64AreAscii(num6))
-				{
-					if (AdvSimd.IsSupported)
-					{
-						Vector64<byte> vector4 = AdvSimd.ExtractNarrowingSaturateUnsignedLower(vector);
-						AdvSimd.StoreSelectedScalar((uint*)pOutputBuffer, vector4.AsUInt32(), 0);
-					}
-					else
-					{
-						Unsafe.WriteUnaligned(pOutputBuffer, Sse2.ConvertToUInt32(Sse2.PackUnsignedSaturate(vector, vector).AsUInt32()));
-					}
-					pInputBuffer += 4;
-					pOutputBuffer += 4;
-					outputBytesRemaining -= 4;
-					num6 = vector.AsUInt64().GetElement(1);
-				}
-				goto IL_0260;
-				IL_0532:
-				inputLength = (int)(ptr - pInputBuffer) + 2;
-				goto IL_053d;
-				IL_04fb:
+				goto IL_04c3;
+				IL_0493:
 				if (IsWellFormedUtf16SurrogatePair(num2))
 				{
 					if (outputBytesRemaining >= 4)
@@ -1087,12 +1031,72 @@ internal static class Utf8Utility
 						pInputBuffer += 2;
 						pOutputBuffer += 4;
 						outputBytesRemaining -= 4;
-						goto IL_052b;
+						goto IL_04c3;
 					}
-					goto IL_05f4;
+					goto IL_058c;
 				}
-				goto IL_05f9;
-				IL_0336:
+				goto IL_0591;
+				IL_0374:
+				if (outputBytesRemaining >= 3)
+				{
+					_ = BitConverter.IsLittleEndian;
+					num2 >>= 16;
+					pOutputBuffer[2] = (byte)num2;
+					pInputBuffer += 2;
+					pOutputBuffer += 3;
+					outputBytesRemaining -= 3;
+					goto IL_04c3;
+				}
+				pInputBuffer++;
+				pOutputBuffer += 2;
+				goto IL_058c;
+				IL_04c3:
+				if (pInputBuffer <= ptr)
+				{
+					goto IL_0069;
+				}
+				goto IL_04ca;
+				IL_04ca:
+				inputLength = (int)(ptr - pInputBuffer) + 2;
+				goto IL_04d5;
+				IL_01f8:
+				num2 = (uint)num7;
+				if (Utf16Utility.AllCharsInUInt32AreAscii(num2))
+				{
+					Unsafe.WriteUnaligned(pOutputBuffer, (ushort)(num2 | (num2 >> 8)));
+					pInputBuffer += 2;
+					pOutputBuffer += 2;
+					outputBytesRemaining -= 2;
+					num2 = (uint)(num7 >> 32);
+				}
+				goto IL_02ce;
+				IL_0185:
+				outputBytesRemaining -= 8 * num6;
+				num7 = ((!Sse2.X64.IsSupported) ? vector.AsUInt64().ToScalar() : Sse2.X64.ConvertToUInt64(vector.AsUInt64()));
+				if (Utf16Utility.AllCharsInUInt64AreAscii(num7))
+				{
+					if (false)
+					{
+					}
+					Unsafe.WriteUnaligned(pOutputBuffer, Sse2.ConvertToUInt32(Sse2.PackUnsignedSaturate(vector, vector).AsUInt32()));
+					pInputBuffer += 4;
+					pOutputBuffer += 4;
+					outputBytesRemaining -= 4;
+					num7 = vector.AsUInt64().GetElement(1);
+				}
+				goto IL_01f8;
+				IL_029d:
+				outputBytesRemaining -= 4 * num9;
+				if (Utf16Utility.AllCharsInUInt32AreAscii(num2))
+				{
+					Unsafe.WriteUnaligned(pOutputBuffer, (ushort)(num2 | (num2 >> 8)));
+					pInputBuffer += 2;
+					pOutputBuffer += 2;
+					outputBytesRemaining -= 2;
+					num2 = num10;
+				}
+				goto IL_02ce;
+				IL_02ce:
 				while (true)
 				{
 					if (IsFirstCharAscii(num2))
@@ -1108,7 +1112,7 @@ internal static class Utf8Utility
 						outputBytesRemaining--;
 						if (pInputBuffer > ptr)
 						{
-							goto IL_0532;
+							goto IL_04ca;
 						}
 						num2 = Unsafe.ReadUnaligned<uint>(pInputBuffer);
 					}
@@ -1118,7 +1122,7 @@ internal static class Utf8Utility
 						{
 							if (outputBytesRemaining < 4)
 							{
-								goto end_IL_0075;
+								goto end_IL_0070;
 							}
 							Unsafe.WriteUnaligned(pOutputBuffer, ExtractTwoUtf8TwoByteSequencesFromTwoPackedUtf16Chars(num2));
 							pInputBuffer += 2;
@@ -1129,11 +1133,11 @@ internal static class Utf8Utility
 								num2 = Unsafe.ReadUnaligned<uint>(pInputBuffer);
 								if (!IsFirstCharTwoUtf8Bytes(num2))
 								{
-									goto IL_0075;
+									goto IL_0070;
 								}
 								continue;
 							}
-							goto IL_0532;
+							goto IL_04ca;
 						}
 						if (outputBytesRemaining < 2)
 						{
@@ -1142,14 +1146,14 @@ internal static class Utf8Utility
 						Unsafe.WriteUnaligned(pOutputBuffer, (ushort)ExtractUtf8TwoByteSequenceFromFirstUtf16Char(num2));
 						if (IsSecondCharAscii(num2))
 						{
-							goto IL_03dc;
+							goto IL_0374;
 						}
 						pInputBuffer++;
 						pOutputBuffer += 2;
 						outputBytesRemaining -= 2;
 						if (pInputBuffer > ptr)
 						{
-							goto IL_0532;
+							goto IL_04ca;
 						}
 						num2 = Unsafe.ReadUnaligned<uint>(pInputBuffer);
 					}
@@ -1166,7 +1170,7 @@ internal static class Utf8Utility
 								num2 = Unsafe.ReadUnaligned<uint>(pInputBuffer);
 								if (!IsFirstCharAtLeastThreeUtf8Bytes(num2))
 								{
-									goto IL_0075;
+									goto IL_0070;
 								}
 								continue;
 							}
@@ -1175,7 +1179,7 @@ internal static class Utf8Utility
 						{
 							if (outputBytesRemaining < 3)
 							{
-								goto end_IL_0336;
+								goto end_IL_02ce;
 							}
 							WriteFirstUtf16CharAsUtf8ThreeByteSequence(ref *pOutputBuffer, num2);
 							pInputBuffer++;
@@ -1183,11 +1187,11 @@ internal static class Utf8Utility
 							outputBytesRemaining -= 3;
 							if (!IsSecondCharAscii(num2))
 							{
-								goto IL_04eb;
+								goto IL_0483;
 							}
 							if (outputBytesRemaining == 0)
 							{
-								goto end_IL_0336;
+								goto end_IL_02ce;
 							}
 							_ = BitConverter.IsLittleEndian;
 							*pOutputBuffer = (byte)(num2 >> 16);
@@ -1199,131 +1203,106 @@ internal static class Utf8Utility
 								num2 = Unsafe.ReadUnaligned<uint>(pInputBuffer);
 								if (!IsFirstCharAtLeastThreeUtf8Bytes(num2))
 								{
-									goto IL_0075;
+									goto IL_0070;
 								}
 								continue;
 							}
 						}
-						goto IL_0532;
+						goto IL_04ca;
 					}
-					goto IL_04fb;
-					IL_04eb:
+					goto IL_0493;
+					IL_0483:
 					if (pInputBuffer <= ptr)
 					{
 						num2 = Unsafe.ReadUnaligned<uint>(pInputBuffer);
 						continue;
 					}
-					goto IL_0532;
+					goto IL_04ca;
 					continue;
-					end_IL_0336:
+					end_IL_02ce:
 					break;
 				}
-				goto IL_05f4;
-				IL_0305:
-				outputBytesRemaining -= 4 * num8;
-				if (Utf16Utility.AllCharsInUInt32AreAscii(num2))
-				{
-					Unsafe.WriteUnaligned(pOutputBuffer, (ushort)(num2 | (num2 >> 8)));
-					pInputBuffer += 2;
-					pOutputBuffer += 2;
-					outputBytesRemaining -= 2;
-					num2 = num9;
-				}
-				goto IL_0336;
-				IL_03dc:
-				if (outputBytesRemaining >= 3)
-				{
-					_ = BitConverter.IsLittleEndian;
-					num2 >>= 16;
-					pOutputBuffer[2] = (byte)num2;
-					pInputBuffer += 2;
-					pOutputBuffer += 3;
-					outputBytesRemaining -= 3;
-					goto IL_052b;
-				}
-				pInputBuffer++;
-				pOutputBuffer += 2;
-				goto IL_05f4;
+				goto IL_058c;
 				continue;
-				end_IL_0075:
+				end_IL_0070:
 				break;
 			}
 			break;
 		}
 		_ = BitConverter.IsLittleEndian;
-		uint num10 = num2 & 0xFFFF;
-		goto IL_0558;
-		IL_0558:
+		uint num11 = num2 & 0xFFFF;
+		goto IL_04f0;
+		IL_0594:
+		pInputBufferRemaining = pInputBuffer;
+		pOutputBufferRemaining = pOutputBuffer;
 		OperationStatus result;
-		if (num10 <= 127)
+		return result;
+		IL_058c:
+		result = OperationStatus.DestinationTooSmall;
+		goto IL_0594;
+		IL_0591:
+		result = OperationStatus.InvalidData;
+		goto IL_0594;
+		IL_0582:
+		result = OperationStatus.Done;
+		goto IL_0594;
+		IL_04f0:
+		if (num11 <= 127)
 		{
 			if (outputBytesRemaining != 0)
 			{
-				*pOutputBuffer = (byte)num10;
+				*pOutputBuffer = (byte)num11;
 				pInputBuffer++;
 				pOutputBuffer++;
-				goto IL_05e6;
+				goto IL_057e;
 			}
 		}
-		else if (num10 < 2048)
+		else if (num11 < 2048)
 		{
 			if (outputBytesRemaining >= 2)
 			{
-				pOutputBuffer[1] = (byte)((num10 & 0x3F) | 0xFFFFFF80u);
-				*pOutputBuffer = (byte)((num10 >> 6) | 0xFFFFFFC0u);
+				pOutputBuffer[1] = (byte)((num11 & 0x3F) | 0xFFFFFF80u);
+				*pOutputBuffer = (byte)((num11 >> 6) | 0xFFFFFFC0u);
 				pInputBuffer++;
 				pOutputBuffer += 2;
-				goto IL_05e6;
+				goto IL_057e;
 			}
 		}
 		else
 		{
-			if (UnicodeUtility.IsSurrogateCodePoint(num10))
+			if (UnicodeUtility.IsSurrogateCodePoint(num11))
 			{
-				if (num10 > 56319)
+				if (num11 > 56319)
 				{
-					goto IL_05f9;
+					goto IL_0591;
 				}
 				result = OperationStatus.NeedMoreData;
-				goto IL_05fc;
+				goto IL_0594;
 			}
 			if (outputBytesRemaining >= 3)
 			{
-				pOutputBuffer[2] = (byte)((num10 & 0x3F) | 0xFFFFFF80u);
-				pOutputBuffer[1] = (byte)(((num10 >> 6) & 0x3F) | 0xFFFFFF80u);
-				*pOutputBuffer = (byte)((num10 >> 12) | 0xFFFFFFE0u);
+				pOutputBuffer[2] = (byte)((num11 & 0x3F) | 0xFFFFFF80u);
+				pOutputBuffer[1] = (byte)(((num11 >> 6) & 0x3F) | 0xFFFFFF80u);
+				*pOutputBuffer = (byte)((num11 >> 12) | 0xFFFFFFE0u);
 				pInputBuffer++;
 				pOutputBuffer += 3;
-				goto IL_05e6;
+				goto IL_057e;
 			}
 		}
-		goto IL_05f4;
-		IL_05f9:
-		result = OperationStatus.InvalidData;
-		goto IL_05fc;
-		IL_05e6:
-		if (inputLength <= 1)
-		{
-			goto IL_05ea;
-		}
-		goto IL_05f4;
-		IL_053d:
+		goto IL_058c;
+		IL_04d5:
 		if (inputLength != 0)
 		{
-			num10 = *pInputBuffer;
-			goto IL_0558;
+			num11 = *pInputBuffer;
+			goto IL_04f0;
 		}
-		goto IL_05ea;
-		IL_05ea:
-		result = OperationStatus.Done;
-		goto IL_05fc;
-		IL_05f4:
-		result = OperationStatus.DestinationTooSmall;
-		goto IL_05fc;
-		IL_05fc:
-		pInputBufferRemaining = pInputBuffer;
-		pOutputBufferRemaining = pOutputBuffer;
-		return result;
+		goto IL_0582;
+		IL_057e:
+		if (inputLength <= 1)
+		{
+			goto IL_0582;
+		}
+		goto IL_058c;
 	}
 
 	public unsafe static byte* GetPointerToFirstInvalidByte(byte* pInputBuffer, int inputLength, out int utf16CodeUnitCountAdjustment, out int scalarCountAdjustment)
@@ -1339,7 +1318,7 @@ internal static class Utf8Utility
 		}
 		int num = 0;
 		int num2 = 0;
-		nuint num12;
+		nuint num13;
 		if (inputLength >= 4)
 		{
 			byte* ptr = pInputBuffer + (uint)inputLength - 4;
@@ -1361,51 +1340,26 @@ internal static class Utf8Utility
 						{
 							pInputBuffer = (byte*)((nuint)(pInputBuffer + 4) & (nuint)(~(nint)3));
 							byte* ptr2 = ptr - 12;
-							if (AdvSimd.Arm64.IsSupported)
+							if (false)
 							{
-								_ = BitConverter.IsLittleEndian;
-								if (!BitConverter.IsLittleEndian)
+							}
+							uint num4;
+							while (true)
+							{
+								if (Sse2.IsSupported)
 								{
-								}
-								Vector128<byte> bitMask = Vector128.Create((ushort)4097).AsByte();
-								ulong nonAsciiBytes;
-								while (true)
-								{
-									nonAsciiBytes = GetNonAsciiBytes(AdvSimd.LoadVector128(pInputBuffer), bitMask);
-									if (nonAsciiBytes != 0L)
+									num4 = (uint)Sse2.MoveMask(Sse2.LoadVector128(pInputBuffer));
+									if (num4 != 0)
 									{
 										break;
 									}
-									pInputBuffer += 16;
-									if (pInputBuffer > ptr2)
-									{
-										goto end_IL_0040;
-									}
-								}
-								nuint num4 = (nuint)BitOperations.TrailingZeroCount(nonAsciiBytes) >> 2;
-								pInputBuffer += num4;
-								if (pInputBuffer > ptr)
-								{
-									goto end_IL_044e;
-								}
-								num3 = Unsafe.ReadUnaligned<uint>(pInputBuffer);
-								goto IL_0163;
-							}
-							while (true)
-							{
-								if (false)
-								{
+									goto IL_00ce;
 								}
 								if (Ascii.AllBytesInUInt32AreAscii(*(uint*)pInputBuffer | ((uint*)pInputBuffer)[1]))
 								{
 									if (Ascii.AllBytesInUInt32AreAscii(((uint*)pInputBuffer)[2] | ((uint*)pInputBuffer)[3]))
 									{
-										pInputBuffer += 16;
-										if (pInputBuffer > ptr2)
-										{
-											break;
-										}
-										continue;
+										goto IL_00ce;
 									}
 									pInputBuffer += 8;
 								}
@@ -1415,29 +1369,51 @@ internal static class Utf8Utility
 									pInputBuffer += 4;
 									num3 = *(uint*)pInputBuffer;
 								}
-								goto IL_0144;
+								goto IL_0112;
+								IL_00ce:
+								pInputBuffer += 16;
+								if (pInputBuffer > ptr2)
+								{
+									goto end_IL_0040;
+								}
 							}
-							break;
+							nuint num5 = (nuint)BitOperations.TrailingZeroCount(num4);
+							pInputBuffer += num5;
+							if (pInputBuffer > ptr)
+							{
+								goto end_IL_041c;
+							}
+							num3 = Unsafe.ReadUnaligned<uint>(pInputBuffer);
+							goto IL_0131;
 						}
 					}
-					goto IL_0144;
-					IL_03c4:
+					goto IL_0112;
+					IL_0112:
+					uint num6 = Ascii.CountNumberOfLeadingAsciiBytesFromUInt32WithSomeNonAsciiData(num3);
+					pInputBuffer += num6;
+					if (ptr < pInputBuffer)
+					{
+						goto end_IL_041c;
+					}
+					num3 = Unsafe.ReadUnaligned<uint>(pInputBuffer);
+					goto IL_0131;
+					IL_0392:
 					pInputBuffer += 6;
 					num -= 4;
 					break;
-					IL_0163:
+					IL_0131:
 					while (true)
 					{
-						uint num5 = num3;
+						uint num7 = num3;
 						if (!BitConverter.IsLittleEndian)
 						{
 						}
-						num3 = num5 - 32960;
-						uint num6 = num3;
+						num3 = num7 - 32960;
+						uint num8 = num3;
 						if (!BitConverter.IsLittleEndian)
 						{
 						}
-						if ((num6 & 0xC0E0) != 0)
+						if ((num8 & 0xC0E0) != 0)
 						{
 							break;
 						}
@@ -1458,7 +1434,7 @@ internal static class Utf8Utility
 								num -= 2;
 								if (pInputBuffer > ptr)
 								{
-									goto end_IL_044e;
+									goto end_IL_041c;
 								}
 								num3 = Unsafe.ReadUnaligned<uint>(pInputBuffer);
 								_ = BitConverter.IsLittleEndian;
@@ -1486,18 +1462,18 @@ internal static class Utf8Utility
 							pInputBuffer += 2;
 							goto end_IL_0040;
 						}
-						goto IL_054d;
+						goto IL_051b;
 					}
-					uint num7 = num3;
+					uint num9 = num3;
 					if (!BitConverter.IsLittleEndian)
 					{
 					}
-					num3 = num7 - 8388640;
-					uint num8 = num3;
+					num3 = num9 - 8388640;
+					uint num10 = num3;
 					if (!BitConverter.IsLittleEndian)
 					{
 					}
-					if ((num8 & 0xC0C0F0) == 0)
+					if ((num10 & 0xC0C0F0) == 0)
 					{
 						while (true)
 						{
@@ -1508,13 +1484,13 @@ internal static class Utf8Utility
 							}
 							while (true)
 							{
-								IL_0270:
+								IL_023e:
 								_ = BitConverter.IsLittleEndian;
-								nint num9 = (int)num3 >> 31;
+								nint num11 = (int)num3 >> 31;
 								pInputBuffer += 4;
-								pInputBuffer += num9;
+								pInputBuffer += num11;
 								num -= 2;
-								ulong num10;
+								ulong num12;
 								while (true)
 								{
 									_ = 8;
@@ -1523,49 +1499,49 @@ internal static class Utf8Utility
 									{
 										break;
 									}
-									num10 = Unsafe.ReadUnaligned<ulong>(pInputBuffer);
-									num3 = (uint)num10;
-									if ((num10 & 0xC0F0C0C0F0C0C0F0uL) == 9286563722648649952uL && IsUtf8ContinuationByte(in pInputBuffer[8]))
+									num12 = Unsafe.ReadUnaligned<ulong>(pInputBuffer);
+									num3 = (uint)num12;
+									if ((num12 & 0xC0F0C0C0F0C0C0F0uL) == 9286563722648649952uL && IsUtf8ContinuationByte(in pInputBuffer[8]))
 									{
-										if (((int)num10 & 0x200F) == 0 || (((int)num10 - 8205) & 0x200F) == 0)
+										if (((int)num12 & 0x200F) == 0 || (((int)num12 - 8205) & 0x200F) == 0)
 										{
-											goto end_IL_0248;
+											goto end_IL_0216;
 										}
-										num10 >>= 24;
-										if (((int)num10 & 0x200F) != 0 && (((int)num10 - 8205) & 0x200F) != 0)
+										num12 >>= 24;
+										if (((int)num12 & 0x200F) != 0 && (((int)num12 - 8205) & 0x200F) != 0)
 										{
-											num10 >>= 24;
-											if (((int)num10 & 0x200F) != 0 && (((int)num10 - 8205) & 0x200F) != 0)
+											num12 >>= 24;
+											if (((int)num12 & 0x200F) != 0 && (((int)num12 - 8205) & 0x200F) != 0)
 											{
 												pInputBuffer += 9;
 												num -= 6;
 												continue;
 											}
 										}
-										goto IL_0270;
+										goto IL_023e;
 									}
-									goto IL_0362;
+									goto IL_0330;
 								}
 								break;
-								IL_0362:
-								if ((num10 & 0xC0C0F0C0C0F0L) == 141291010687200L)
+								IL_0330:
+								if ((num12 & 0xC0C0F0C0C0F0L) == 141291010687200L)
 								{
-									if (((int)num10 & 0x200F) == 0 || (((int)num10 - 8205) & 0x200F) == 0)
+									if (((int)num12 & 0x200F) == 0 || (((int)num12 - 8205) & 0x200F) == 0)
 									{
-										goto end_IL_0248;
+										goto end_IL_0216;
 									}
-									num10 >>= 24;
-									if (((int)num10 & 0x200F) == 0 || (((int)num10 - 8205) & 0x200F) == 0)
+									num12 >>= 24;
+									if (((int)num12 & 0x200F) == 0 || (((int)num12 - 8205) & 0x200F) == 0)
 									{
 										continue;
 									}
-									goto IL_03c4;
+									goto IL_0392;
 								}
-								goto IL_03d2;
+								goto IL_03a0;
 							}
 							if (pInputBuffer > ptr)
 							{
-								goto end_IL_044e;
+								goto end_IL_041c;
 							}
 							num3 = Unsafe.ReadUnaligned<uint>(pInputBuffer);
 							if (!UInt32BeginsWithUtf8ThreeByteMask(num3))
@@ -1573,13 +1549,13 @@ internal static class Utf8Utility
 								goto IL_0040;
 							}
 							continue;
-							IL_03d2:
+							IL_03a0:
 							if (!UInt32BeginsWithUtf8ThreeByteMask(num3))
 							{
 								goto IL_0040;
 							}
 							continue;
-							end_IL_0248:
+							end_IL_0216:
 							break;
 						}
 					}
@@ -1599,67 +1575,58 @@ internal static class Utf8Utility
 							}
 						}
 					}
-					goto IL_054d;
-					IL_0144:
-					uint num11 = Ascii.CountNumberOfLeadingAsciiBytesFromUInt32WithSomeNonAsciiData(num3);
-					pInputBuffer += num11;
-					if (ptr < pInputBuffer)
-					{
-						goto end_IL_044e;
-					}
-					num3 = Unsafe.ReadUnaligned<uint>(pInputBuffer);
-					goto IL_0163;
+					goto IL_051b;
 					continue;
 					end_IL_0040:
 					break;
 				}
 				continue;
-				end_IL_044e:
+				end_IL_041c:
 				break;
 			}
-			num12 = (nuint)(Unsafe.ByteOffset(in *pInputBuffer, in *ptr) + 4);
+			num13 = (nuint)(Unsafe.ByteOffset(in *pInputBuffer, in *ptr) + 4);
 		}
 		else
 		{
-			num12 = (uint)inputLength;
+			num13 = (uint)inputLength;
 		}
-		while (num12 != 0)
+		while (num13 != 0)
 		{
-			uint num13 = *pInputBuffer;
-			if ((uint)(byte)num13 < 128u)
+			uint num14 = *pInputBuffer;
+			if ((uint)(byte)num14 < 128u)
 			{
 				pInputBuffer++;
-				num12--;
+				num13--;
 				continue;
 			}
-			if (num12 < 2)
+			if (num13 < 2)
 			{
 				break;
 			}
 			uint value = pInputBuffer[1];
-			if ((uint)(byte)num13 < 224u)
+			if ((uint)(byte)num14 < 224u)
 			{
-				if ((uint)(byte)num13 < 194u || !IsLowByteUtf8ContinuationByte(value))
+				if ((uint)(byte)num14 < 194u || !IsLowByteUtf8ContinuationByte(value))
 				{
 					break;
 				}
 				pInputBuffer += 2;
 				num--;
-				num12 -= 2;
+				num13 -= 2;
 				continue;
 			}
-			if (num12 < 3 || (uint)(byte)num13 >= 240u)
+			if (num13 < 3 || (uint)(byte)num14 >= 240u)
 			{
 				break;
 			}
-			if ((byte)num13 == 224)
+			if ((byte)num14 == 224)
 			{
 				if (!UnicodeUtility.IsInRangeInclusive(value, 160u, 191u))
 				{
 					break;
 				}
 			}
-			else if ((byte)num13 == 237)
+			else if ((byte)num14 == 237)
 			{
 				if (!UnicodeUtility.IsInRangeInclusive(value, 128u, 159u))
 				{
@@ -1676,23 +1643,12 @@ internal static class Utf8Utility
 			}
 			pInputBuffer += 3;
 			num -= 2;
-			num12 -= 3;
+			num13 -= 3;
 		}
-		goto IL_054d;
-		IL_054d:
+		goto IL_051b;
+		IL_051b:
 		utf16CodeUnitCountAdjustment = num;
 		scalarCountAdjustment = num2;
 		return pInputBuffer;
-	}
-
-	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	private static ulong GetNonAsciiBytes(Vector128<byte> value, Vector128<byte> bitMask128)
-	{
-		if (!AdvSimd.Arm64.IsSupported || !BitConverter.IsLittleEndian)
-		{
-			throw new PlatformNotSupportedException();
-		}
-		Vector128<byte> vector = AdvSimd.And(AdvSimd.ShiftRightArithmetic(value.AsSByte(), 7).AsByte(), bitMask128);
-		return AdvSimd.Arm64.AddPairwise(vector, vector).AsUInt64().ToScalar();
 	}
 }

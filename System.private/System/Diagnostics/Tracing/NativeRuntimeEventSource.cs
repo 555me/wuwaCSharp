@@ -376,7 +376,7 @@ internal sealed class NativeRuntimeEventSource : EventSource
 	{
 		if (IsEnabled(EventLevel.Verbose, (EventKeywords)2147549184L))
 		{
-			nint overlapped = Overlapped.GetOverlappedFromNative(nativeOverlapped).GetHashCode();
+			nint overlapped = (ThreadPool.UseWindowsThreadPool ? 0 : Overlapped.GetOverlappedFromNative(nativeOverlapped).GetHashCode());
 			ThreadPoolIOEnqueue((nint)nativeOverlapped, overlapped, MultiDequeues: false, 0);
 		}
 	}
@@ -403,7 +403,7 @@ internal sealed class NativeRuntimeEventSource : EventSource
 	{
 		if (IsEnabled(EventLevel.Verbose, (EventKeywords)2147549184L))
 		{
-			nint overlapped = Overlapped.GetOverlappedFromNative(nativeOverlapped).GetHashCode();
+			nint overlapped = (ThreadPool.UseWindowsThreadPool ? 0 : Overlapped.GetOverlappedFromNative(nativeOverlapped).GetHashCode());
 			ThreadPoolIODequeue((nint)nativeOverlapped, overlapped, 0);
 		}
 	}
@@ -433,7 +433,7 @@ internal sealed class NativeRuntimeEventSource : EventSource
 	{
 		if (IsEnabled(EventLevel.Verbose, (EventKeywords)65536L))
 		{
-			nint overlapped = Overlapped.GetOverlappedFromNative(nativeOverlapped).GetHashCode();
+			nint overlapped = (ThreadPool.UseWindowsThreadPool ? 0 : Overlapped.GetOverlappedFromNative(nativeOverlapped).GetHashCode());
 			ThreadPoolIOPack((nint)nativeOverlapped, overlapped, 0);
 		}
 	}

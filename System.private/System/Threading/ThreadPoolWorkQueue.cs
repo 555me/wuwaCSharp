@@ -743,12 +743,19 @@ internal sealed class ThreadPoolWorkQueue
 			int tickCount = Environment.TickCount;
 			if (!ThreadPool.NotifyWorkItemComplete(threadLocalCompletionCountObject, tickCount))
 			{
-				break;
+				orCreateThreadLocals.TransferLocalWork();
+				orCreateThreadLocals.isProcessingHighPriorityWorkItems = false;
+				if (s_assignableWorkItemQueueCount > 0)
+				{
+					s_workQueue.UnassignWorkItemQueue(orCreateThreadLocals);
+				}
+				return false;
 			}
 			if ((uint)(tickCount - num) >= 30u)
 			{
-				if (false)
+				if (ThreadPool.YieldFromDispatchLoop)
 				{
+					break;
 				}
 				if (s_assignableWorkItemQueueCount > 0)
 				{
@@ -758,13 +765,12 @@ internal sealed class ThreadPoolWorkQueue
 				s_workQueue.RefreshLoggingEnabled();
 			}
 		}
-		orCreateThreadLocals.TransferLocalWork();
 		orCreateThreadLocals.isProcessingHighPriorityWorkItems = false;
 		if (s_assignableWorkItemQueueCount > 0)
 		{
 			s_workQueue.UnassignWorkItemQueue(orCreateThreadLocals);
 		}
-		return false;
+		return true;
 	}
 
 	[MethodImpl(MethodImplOptions.NoInlining)]

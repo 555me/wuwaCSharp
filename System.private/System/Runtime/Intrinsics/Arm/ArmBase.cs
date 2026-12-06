@@ -2,80 +2,92 @@ using System.Runtime.CompilerServices;
 
 namespace System.Runtime.Intrinsics.Arm;
 
-[Intrinsic]
 [CLSCompliant(false)]
 public abstract class ArmBase
 {
-	[Intrinsic]
 	public abstract class Arm64
 	{
-		public static bool IsSupported => IsSupported;
+		public static bool IsSupported
+		{
+			[Intrinsic]
+			get
+			{
+				return false;
+			}
+		}
 
 		public static int LeadingSignCount(int value)
 		{
-			return LeadingSignCount(value);
+			throw new PlatformNotSupportedException();
 		}
 
 		public static int LeadingSignCount(long value)
 		{
-			return LeadingSignCount(value);
+			throw new PlatformNotSupportedException();
 		}
 
 		public static int LeadingZeroCount(long value)
 		{
-			return LeadingZeroCount(value);
+			throw new PlatformNotSupportedException();
 		}
 
 		public static int LeadingZeroCount(ulong value)
 		{
-			return LeadingZeroCount(value);
+			throw new PlatformNotSupportedException();
 		}
 
 		public static long MultiplyHigh(long left, long right)
 		{
-			return MultiplyHigh(left, right);
+			throw new PlatformNotSupportedException();
 		}
 
 		public static ulong MultiplyHigh(ulong left, ulong right)
 		{
-			return MultiplyHigh(left, right);
+			throw new PlatformNotSupportedException();
 		}
 
 		public static long ReverseElementBits(long value)
 		{
-			return ReverseElementBits(value);
+			throw new PlatformNotSupportedException();
 		}
 
 		public static ulong ReverseElementBits(ulong value)
 		{
-			return ReverseElementBits(value);
+			throw new PlatformNotSupportedException();
 		}
 	}
 
-	public static bool IsSupported => IsSupported;
+	public static bool IsSupported
+	{
+		[Intrinsic]
+		get
+		{
+			return false;
+		}
+	}
 
 	public static int LeadingZeroCount(int value)
 	{
-		return LeadingZeroCount(value);
+		throw new PlatformNotSupportedException();
 	}
 
 	public static int LeadingZeroCount(uint value)
 	{
-		return LeadingZeroCount(value);
+		throw new PlatformNotSupportedException();
 	}
 
 	public static int ReverseElementBits(int value)
 	{
-		return ReverseElementBits(value);
+		throw new PlatformNotSupportedException();
 	}
 
 	public static uint ReverseElementBits(uint value)
 	{
-		return ReverseElementBits(value);
+		throw new PlatformNotSupportedException();
 	}
 
 	public static void Yield()
 	{
-		Yield();
+		throw new PlatformNotSupportedException();
 	}
 }

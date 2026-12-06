@@ -53,14 +53,12 @@ public static class NativeMemory
 		{
 			ThrowHelper.ThrowArgumentException(ExceptionResource.Argument_AlignmentMustBePow2);
 		}
-		nuint num = Math.Max(alignment, (uint)sizeof(void*));
-		nuint num2 = ((byteCount != 0) ? ((byteCount + (num - 1)) & ~(num - 1)) : num);
-		void* intPtr = ((num2 < byteCount) ? null : Interop.Sys.AlignedAlloc(num, num2));
-		if (intPtr == null)
+		void* ptr = Interop.Ucrtbase._aligned_malloc((byteCount != 0) ? byteCount : 1, alignment);
+		if (ptr == null)
 		{
 			ThrowHelper.ThrowOutOfMemoryException();
 		}
-		return intPtr;
+		return ptr;
 	}
 
 	[CLSCompliant(false)]
@@ -68,7 +66,7 @@ public static class NativeMemory
 	{
 		if (ptr != null)
 		{
-			Interop.Sys.AlignedFree(ptr);
+			Interop.Ucrtbase._aligned_free(ptr);
 		}
 	}
 
@@ -79,20 +77,18 @@ public static class NativeMemory
 		{
 			ThrowHelper.ThrowArgumentException(ExceptionResource.Argument_AlignmentMustBePow2);
 		}
-		nuint num = Math.Max(alignment, (uint)sizeof(void*));
-		nuint num2 = ((byteCount != 0) ? ((byteCount + (num - 1)) & ~(num - 1)) : num);
-		void* intPtr = ((num2 < byteCount) ? null : Interop.Sys.AlignedRealloc(ptr, num, num2));
-		if (intPtr == null)
+		void* ptr2 = Interop.Ucrtbase._aligned_realloc(ptr, (byteCount != 0) ? byteCount : 1, alignment);
+		if (ptr2 == null)
 		{
 			ThrowHelper.ThrowOutOfMemoryException();
 		}
-		return intPtr;
+		return ptr2;
 	}
 
 	[CLSCompliant(false)]
 	public unsafe static void* Alloc(nuint byteCount)
 	{
-		void* ptr = Interop.Sys.Malloc((byteCount != 0) ? byteCount : 1);
+		void* ptr = Interop.Ucrtbase.malloc(byteCount);
 		if (ptr == null)
 		{
 			ThrowHelper.ThrowOutOfMemoryException();
@@ -103,7 +99,7 @@ public static class NativeMemory
 	[CLSCompliant(false)]
 	public unsafe static void* AllocZeroed(nuint elementCount, nuint elementSize)
 	{
-		void* ptr = ((elementCount == 0 || elementSize == 0) ? Interop.Sys.Malloc(1u) : Interop.Sys.Calloc(elementCount, elementSize));
+		void* ptr = Interop.Ucrtbase.calloc(elementCount, elementSize);
 		if (ptr == null)
 		{
 			ThrowHelper.ThrowOutOfMemoryException();
@@ -116,14 +112,14 @@ public static class NativeMemory
 	{
 		if (ptr != null)
 		{
-			Interop.Sys.Free(ptr);
+			Interop.Ucrtbase.free(ptr);
 		}
 	}
 
 	[CLSCompliant(false)]
 	public unsafe static void* Realloc(void* ptr, nuint byteCount)
 	{
-		void* ptr2 = Interop.Sys.Realloc(ptr, (byteCount != 0) ? byteCount : 1);
+		void* ptr2 = Interop.Ucrtbase.realloc(ptr, (byteCount != 0) ? byteCount : 1);
 		if (ptr2 == null)
 		{
 			ThrowHelper.ThrowOutOfMemoryException();

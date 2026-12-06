@@ -1,3 +1,5 @@
+using System.IO;
+using System.Runtime.CompilerServices;
 using System.Runtime.ConstrainedExecution;
 using System.Threading;
 
@@ -5,7 +7,7 @@ namespace System.Runtime;
 
 public sealed class MemoryFailPoint : CriticalFinalizerObject, IDisposable
 {
-	private static readonly ulong s_topOfMemory = ulong.MaxValue;
+	private static readonly ulong s_topOfMemory = GetTopOfMemory();
 
 	private static long s_hiddenLastKnownFreeAddressSpace;
 
@@ -19,9 +21,29 @@ public sealed class MemoryFailPoint : CriticalFinalizerObject, IDisposable
 
 	private bool _mustSubtractReservation;
 
-	private static long LastKnownFreeAddressSpace => Volatile.Read(in s_hiddenLastKnownFreeAddressSpace);
+	private static long LastKnownFreeAddressSpace
+	{
+		get
+		{
+			return Volatile.Read(in s_hiddenLastKnownFreeAddressSpace);
+		}
+		set
+		{
+			Volatile.Write(ref s_hiddenLastKnownFreeAddressSpace, value);
+		}
+	}
 
-	private static long LastTimeCheckingAddressSpace => Volatile.Read(in s_hiddenLastTimeCheckingAddressSpace);
+	private static long LastTimeCheckingAddressSpace
+	{
+		get
+		{
+			return Volatile.Read(in s_hiddenLastTimeCheckingAddressSpace);
+		}
+		set
+		{
+			Volatile.Write(ref s_hiddenLastTimeCheckingAddressSpace, value);
+		}
+	}
 
 	internal static ulong MemoryFailPointReservedMemory => (ulong)Volatile.Read(in s_failPointReservedMemory);
 
@@ -119,18 +141,75 @@ public sealed class MemoryFailPoint : CriticalFinalizerObject, IDisposable
 		return Interlocked.Add(ref s_failPointReservedMemory, size);
 	}
 
-	private static bool CheckForAvailableMemory(out ulong availPageFile, out ulong totalAddressSpaceFree)
+	private unsafe static ulong GetTopOfMemory()
 	{
-		availPageFile = 0uL;
-		totalAddressSpaceFree = 0uL;
-		return false;
+		Unsafe.SkipInit(out Interop.Kernel32.SYSTEM_INFO sYSTEM_INFO);
+		Interop.Kernel32.GetSystemInfo(&sYSTEM_INFO);
+		return (ulong)sYSTEM_INFO.lpMaximumApplicationAddress;
 	}
 
-	private static void CheckForFreeAddressSpace(ulong size, bool shouldThrow)
+	private unsafe static bool CheckForAvailableMemory(out ulong availPageFile, out ulong totalAddressSpaceFree)
 	{
+		Interop.Kernel32.MEMORYSTATUSEX mEMORYSTATUSEX = new Interop.Kernel32.MEMORYSTATUSEX
+		{
+			dwLength = (uint)sizeof(Interop.Kernel32.MEMORYSTATUSEX)
+		};
+		if (Interop.Kernel32.GlobalMemoryStatusEx(&mEMORYSTATUSEX) == Interop.BOOL.FALSE)
+		{
+			availPageFile = 0uL;
+			totalAddressSpaceFree = 0uL;
+			return false;
+		}
+		availPageFile = mEMORYSTATUSEX.ullAvailPageFile;
+		totalAddressSpaceFree = mEMORYSTATUSEX.ullAvailVirtual;
+		return true;
 	}
 
-	private static void GrowPageFileIfNecessaryAndPossible(nuint numBytes)
+	private unsafe static void CheckForFreeAddressSpace(ulong size, bool shouldThrow)
 	{
+		long num = (LastKnownFreeAddressSpace = (long)MemFreeAfterAddress(null, size));
+		LastTimeCheckingAddressSpace = Environment.TickCount;
+		if (((ulong)num < size) & shouldThrow)
+		{
+			throw new InsufficientMemoryException(SR.InsufficientMemory_MemFailPoint_VAFrag);
+		}
+	}
+
+	private unsafe static ulong MemFreeAfterAddress(void* address, ulong size)
+	{
+		if (size >= s_topOfMemory)
+		{
+			return 0uL;
+		}
+		ulong num = 0uL;
+		Interop.Kernel32.MEMORY_BASIC_INFORMATION lpBuffer = default;
+		nuint dwLength = (nuint)sizeof(Interop.Kernel32.MEMORY_BASIC_INFORMATION);
+		while ((ulong)((long)address + (long)size) < s_topOfMemory)
+		{
+			if (Interop.Kernel32.VirtualQuery(address, ref lpBuffer, dwLength) == UIntPtr.Zero)
+			{
+				throw Win32Marshal.GetExceptionForLastWin32Error();
+			}
+			ulong num2 = ((UIntPtr)lpBuffer.RegionSize).ToUInt64();
+			if (lpBuffer.State == 65536)
+			{
+				if (num2 >= size)
+				{
+					return num2;
+				}
+				num = Math.Max(num, num2);
+			}
+			address = (void*)((ulong)address + num2);
+		}
+		return num;
+	}
+
+	private unsafe static void GrowPageFileIfNecessaryAndPossible(nuint numBytes)
+	{
+		void* ptr = Interop.Kernel32.VirtualAlloc(null, numBytes, 4096, 4);
+		if (ptr != null && !Interop.Kernel32.VirtualFree(ptr, UIntPtr.Zero, 32768))
+		{
+			throw Win32Marshal.GetExceptionForLastWin32Error();
+		}
 	}
 }

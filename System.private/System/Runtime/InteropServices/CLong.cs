@@ -7,7 +7,7 @@ namespace System.Runtime.InteropServices;
 [Intrinsic]
 public readonly struct CLong : IEquatable<CLong>
 {
-	private readonly nint _value;
+	private readonly int _value;
 
 	public nint Value => _value;
 
@@ -18,7 +18,7 @@ public readonly struct CLong : IEquatable<CLong>
 
 	public CLong(nint value)
 	{
-		_value = value;
+		_value = checked((int)value);
 	}
 
 	public override bool Equals([NotNullWhen(true)] object? o)
@@ -37,11 +37,11 @@ public readonly struct CLong : IEquatable<CLong>
 
 	public override int GetHashCode()
 	{
-		return ((IntPtr)_value).GetHashCode();
+		return _value.GetHashCode();
 	}
 
 	public override string ToString()
 	{
-		return ((IntPtr)_value).ToString();
+		return _value.ToString();
 	}
 }

@@ -153,6 +153,32 @@ internal static class SR
 
 	internal static string DynamicBindingComUnsupported => GetResourceString("DynamicBindingComUnsupported");
 
+	internal static string COMAmbiguousConversion => GetResourceString("COMAmbiguousConversion");
+
+	internal static string COMCannotPerformCall => GetResourceString("COMCannotPerformCall");
+
+	internal static string COMCannotRetrieveTypeInfo => GetResourceString("COMCannotRetrieveTypeInfo");
+
+	internal static string COMDispatchInvokeError => GetResourceString("COMDispatchInvokeError");
+
+	internal static string COMDispatchInvokeErrorNoNamedArgs => GetResourceString("COMDispatchInvokeErrorNoNamedArgs");
+
+	internal static string COMDispatchInvokeErrorParamNotOptional => GetResourceString("COMDispatchInvokeErrorParamNotOptional");
+
+	internal static string COMDispatchInvokeErrorTypeMismatch => GetResourceString("COMDispatchInvokeErrorTypeMismatch");
+
+	internal static string COMGetDispatchIdFailed => GetResourceString("COMGetDispatchIdFailed");
+
+	internal static string COMGetIDsOfNamesInvalid => GetResourceString("COMGetIDsOfNamesInvalid");
+
+	internal static string COMSetComObjectDataFailed => GetResourceString("COMSetComObjectDataFailed");
+
+	internal static string COMUnexpectedVarEnum => GetResourceString("COMUnexpectedVarEnum");
+
+	internal static string COMUnsupportedEventHandlerType => GetResourceString("COMUnsupportedEventHandlerType");
+
+	internal static string UnsupportedEnum => GetResourceString("UnsupportedEnum");
+
 	internal static bool UsingResourceKeys()
 	{
 		return s_usingResourceKeys;
@@ -195,5 +221,18 @@ internal static class SR
 			return string.Join(", ", (ReadOnlySpan<object?>)buffer);
 		}
 		return string.Format(resourceFormat, p1);
+	}
+
+	internal static string Format(string resourceFormat, object p1, object p2)
+	{
+		if (UsingResourceKeys())
+		{
+			_003C_003Ey__InlineArray3<object> buffer = default;
+			buffer[0] = resourceFormat;
+			buffer[1] = p1;
+			buffer[2] = p2;
+			return string.Join(", ", (ReadOnlySpan<object?>)buffer);
+		}
+		return string.Format(resourceFormat, p1, p2);
 	}
 }

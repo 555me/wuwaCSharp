@@ -2,7 +2,7 @@ using System.Runtime.InteropServices;
 
 namespace Internal;
 
-[StructLayout(LayoutKind.Explicit, Size = 128)]
+[StructLayout(LayoutKind.Explicit, Size = 64)]
 internal struct PaddedReference
 {
 	[FieldOffset(0)]

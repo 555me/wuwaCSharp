@@ -38,11 +38,6 @@ public struct ComVariant : IDisposable
 		public int _numElements;
 
 		public unsafe T* _data;
-
-		public unsafe Span<T> AsSpan()
-		{
-			return new Span<T>(_data, _numElements);
-		}
 	}
 
 	private struct VersionedStream
@@ -165,114 +160,11 @@ public struct ComVariant : IDisposable
 
 	public unsafe void Dispose()
 	{
-		if (VarType == VarEnum.VT_BSTR)
+		fixed (ComVariant* ptr = &this)
 		{
-			Marshal.FreeBSTR(_typeUnion._unionTypes._bstr);
+			void* pObject = ptr;
+			Interop.Ole32.PropVariantClear((nint)pObject);
 		}
-		else
-		{
-			if (VarType.HasFlag(VarEnum.VT_ARRAY))
-			{
-				throw new PlatformNotSupportedException(SR.ComVariant_SafeArray_PlatformNotSupported);
-			}
-			if (VarType == VarEnum.VT_UNKNOWN || VarType == VarEnum.VT_DISPATCH)
-			{
-				if (_typeUnion._unionTypes._unknown != IntPtr.Zero)
-				{
-					Marshal.Release(_typeUnion._unionTypes._unknown);
-				}
-			}
-			else if (VarType == VarEnum.VT_RECORD)
-			{
-				if (_typeUnion._unionTypes._record._recordInfo != IntPtr.Zero)
-				{
-					if (_typeUnion._unionTypes._record._record != IntPtr.Zero)
-					{
-						Marshal.ThrowExceptionForHR(((delegate* unmanaged<nint, nint, int>)(*(IntPtr*)((nint)(*(IntPtr*)_typeUnion._unionTypes._record._recordInfo) + (nint)4 * (nint)sizeof(void*))))(_typeUnion._unionTypes._record._recordInfo, _typeUnion._unionTypes._record._record));
-					}
-					Marshal.Release(_typeUnion._unionTypes._record._recordInfo);
-				}
-			}
-			else if (VarType == VarEnum.VT_LPSTR || VarType == VarEnum.VT_LPWSTR || VarType == VarEnum.VT_CLSID)
-			{
-				Marshal.FreeCoTaskMem(_typeUnion._unionTypes._byref);
-			}
-			else if (VarType == VarEnum.VT_BLOB || VarType == VarEnum.VT_BLOB_OBJECT)
-			{
-				Marshal.FreeCoTaskMem(_typeUnion._unionTypes._blob._data);
-			}
-			else if (VarType == VarEnum.VT_STREAM || VarType == VarEnum.VT_STREAMED_OBJECT || VarType == VarEnum.VT_STORAGE || VarType == VarEnum.VT_STORED_OBJECT)
-			{
-				if (_typeUnion._unionTypes._unknown != IntPtr.Zero)
-				{
-					Marshal.Release(_typeUnion._unionTypes._unknown);
-				}
-			}
-			else if (VarType == (VarEnum)73)
-			{
-				VersionedStream* versionedStream = _typeUnion._unionTypes._versionedStream;
-				if (versionedStream != null && versionedStream->_stream != IntPtr.Zero)
-				{
-					Marshal.Release(versionedStream->_stream);
-				}
-				Marshal.FreeCoTaskMem((nint)versionedStream);
-			}
-			else if (VarType == VarEnum.VT_CF)
-			{
-				ClipboardData* clipboardData = _typeUnion._unionTypes.clipboardData;
-				if (clipboardData != null)
-				{
-					Marshal.FreeCoTaskMem(clipboardData->_data);
-					Marshal.FreeCoTaskMem((nint)clipboardData);
-				}
-			}
-			else if (VarType.HasFlag(VarEnum.VT_VECTOR))
-			{
-				switch (VarType & (VarEnum)(-4097))
-				{
-				case VarEnum.VT_BSTR:
-				{
-					Span<nint> span2 = GetRawDataRef<Vector<nint>>().AsSpan();
-					for (int i = 0; i < span2.Length; i++)
-					{
-						Marshal.FreeBSTR(span2[i]);
-					}
-					break;
-				}
-				case VarEnum.VT_LPSTR:
-				case VarEnum.VT_LPWSTR:
-				{
-					Span<nint> span2 = GetRawDataRef<Vector<nint>>().AsSpan();
-					for (int i = 0; i < span2.Length; i++)
-					{
-						Marshal.FreeCoTaskMem(span2[i]);
-					}
-					break;
-				}
-				case VarEnum.VT_CF:
-				{
-					Span<ClipboardData> span3 = GetRawDataRef<Vector<ClipboardData>>().AsSpan();
-					for (int i = 0; i < span3.Length; i++)
-					{
-						Marshal.FreeCoTaskMem(span3[i]._data);
-					}
-					break;
-				}
-				case VarEnum.VT_VARIANT:
-				{
-					Span<ComVariant> span = GetRawDataRef<Vector<ComVariant>>().AsSpan();
-					for (int i = 0; i < span.Length; i++)
-					{
-						ComVariant comVariant = span[i];
-						comVariant.Dispose();
-					}
-					break;
-				}
-				}
-				Marshal.FreeCoTaskMem((nint)GetRawDataRef<Vector<byte>>()._data);
-			}
-		}
-		this = default;
 	}
 
 	public static ComVariant Create<T>([DisallowNull] T value)
@@ -385,10 +277,8 @@ public struct ComVariant : IDisposable
 			throw new ArgumentException(SR.ComVariant_VT_VARIANT_In_Variant, "vt");
 		default:
 		{
-			if (vt.HasFlag(VarEnum.VT_ARRAY))
+			if (!vt.HasFlag(VarEnum.VT_ARRAY) || 1 == 0)
 			{
-				_ = 0;
-				throw new PlatformNotSupportedException(SR.ComVariant_SafeArray_PlatformNotSupported);
 			}
 			Unsafe.SkipInit<ComVariant>(out var value);
 			value.VarType = vt;
@@ -403,7 +293,7 @@ public struct ComVariant : IDisposable
 			case VarEnum.VT_UI1:
 				if (tuple.Item2 != 1)
 				{
-					goto IL_020f;
+					goto IL_0205;
 				}
 				val = rawValue;
 				break;
@@ -412,7 +302,7 @@ public struct ComVariant : IDisposable
 			case VarEnum.VT_UI2:
 				if (tuple.Item2 != 2)
 				{
-					goto IL_020f;
+					goto IL_0205;
 				}
 				val = rawValue;
 				break;
@@ -425,7 +315,7 @@ public struct ComVariant : IDisposable
 			case VarEnum.VT_HRESULT:
 				if (tuple.Item2 != 4)
 				{
-					goto IL_020f;
+					goto IL_0205;
 				}
 				val = rawValue;
 				break;
@@ -435,7 +325,7 @@ public struct ComVariant : IDisposable
 			case VarEnum.VT_UI8:
 				if (tuple.Item2 != 8)
 				{
-					goto IL_020f;
+					goto IL_0205;
 				}
 				val = rawValue;
 				break;
@@ -443,7 +333,7 @@ public struct ComVariant : IDisposable
 			case VarEnum.VT_FILETIME:
 				if (tuple.Item2 != 8)
 				{
-					goto IL_020f;
+					goto IL_0205;
 				}
 				val = rawValue;
 				break;
@@ -465,7 +355,7 @@ public struct ComVariant : IDisposable
 					val = rawValue;
 					break;
 				}
-				goto IL_020f;
+				goto IL_0205;
 			case VarEnum.VT_RECORD:
 			case (VarEnum)16420:
 				if (sizeof(T) == sizeof(Record))
@@ -473,25 +363,25 @@ public struct ComVariant : IDisposable
 					val = rawValue;
 					break;
 				}
-				goto IL_020f;
+				goto IL_0205;
 			default:
 				{
 					num = 5;
-					goto IL_0215;
+					goto IL_020b;
 				}
-				IL_020f:
+				IL_0205:
 				num = 2;
-				goto IL_0215;
-				IL_0215:
+				goto IL_020b;
+				IL_020b:
 				if (vt.HasFlag(VarEnum.VT_BYREF) && sizeof(T) == 8)
 				{
-					goto IL_0241;
+					goto IL_0237;
 				}
 				if (num != 2)
 				{
 					if (num != 5)
 					{
-						goto IL_0241;
+						goto IL_0237;
 					}
 					num = 6;
 				}
@@ -501,13 +391,13 @@ public struct ComVariant : IDisposable
 				}
 				if (vt.HasFlag(VarEnum.VT_VECTOR) && sizeof(T) == sizeof(Vector<byte>))
 				{
-					goto IL_027b;
+					goto IL_0271;
 				}
 				if (num != 3)
 				{
 					if (num != 6)
 					{
-						goto IL_027b;
+						goto IL_0271;
 					}
 					num = 7;
 				}
@@ -521,7 +411,7 @@ public struct ComVariant : IDisposable
 					{
 						if (num != 7)
 						{
-							goto IL_02b4;
+							goto IL_02aa;
 						}
 						if ((varEnum == VarEnum.VT_BLOB || varEnum == VarEnum.VT_BLOB_OBJECT) && sizeof(T) == sizeof(Blob))
 						{
@@ -531,14 +421,14 @@ public struct ComVariant : IDisposable
 					}
 					throw new ArgumentException(SR.Format(SR.ComVariant_SizeMustMatchVariantSize, "T", "vt"));
 				}
-				goto IL_02b4;
-				IL_027b:
+				goto IL_02aa;
+				IL_0271:
 				val = rawValue;
 				break;
-				IL_02b4:
+				IL_02aa:
 				val = rawValue;
 				break;
-				IL_0241:
+				IL_0237:
 				val = rawValue;
 				break;
 			}

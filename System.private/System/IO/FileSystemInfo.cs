@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.IO.Enumeration;
 using System.Runtime.Serialization;
 using System.Runtime.Versioning;
 
@@ -16,9 +17,9 @@ public abstract class FileSystemInfo : MarshalByRefObject, ISerializable
 
 	private bool _linkTargetIsValid;
 
-	private readonly bool _asDirectory;
+	private Interop.Kernel32.WIN32_FILE_ATTRIBUTE_DATA _data;
 
-	private FileStatus _fileStatus;
+	private int _dataInitialized = -1;
 
 	public virtual string FullName => FullPath;
 
@@ -138,7 +139,7 @@ public abstract class FileSystemInfo : MarshalByRefObject, ISerializable
 	{
 		get
 		{
-			return UnixFileModeCore;
+			return (UnixFileMode)(-1);
 		}
 		[UnsupportedOSPlatform("windows")]
 		set
@@ -151,25 +152,47 @@ public abstract class FileSystemInfo : MarshalByRefObject, ISerializable
 	{
 		get
 		{
-			return _fileStatus.GetAttributes(FullPath, Name);
+			EnsureDataInitialized();
+			return (FileAttributes)_data.dwFileAttributes;
 		}
 		set
 		{
-			_fileStatus.SetAttributes(FullPath, value, _asDirectory);
+			FileSystem.SetAttributes(FullPath, value);
+			_dataInitialized = -1;
 		}
 	}
 
-	internal bool ExistsCore => _fileStatus.GetExists(FullPath, _asDirectory);
+	internal bool ExistsCore
+	{
+		get
+		{
+			if (_dataInitialized == -1)
+			{
+				RefreshCore();
+			}
+			if (_dataInitialized != 0)
+			{
+				return false;
+			}
+			if (_data.dwFileAttributes != -1)
+			{
+				return this is DirectoryInfo == ((_data.dwFileAttributes & 0x10) == 16);
+			}
+			return false;
+		}
+	}
 
 	internal DateTimeOffset CreationTimeCore
 	{
 		get
 		{
-			return _fileStatus.GetCreationTime(FullPath);
+			EnsureDataInitialized();
+			return _data.ftCreationTime.ToDateTimeOffset();
 		}
 		set
 		{
-			_fileStatus.SetCreationTime(FullPath, value, _asDirectory);
+			FileSystem.SetCreationTime(FullPath, value, this is DirectoryInfo);
+			_dataInitialized = -1;
 		}
 	}
 
@@ -177,11 +200,13 @@ public abstract class FileSystemInfo : MarshalByRefObject, ISerializable
 	{
 		get
 		{
-			return _fileStatus.GetLastAccessTime(FullPath);
+			EnsureDataInitialized();
+			return _data.ftLastAccessTime.ToDateTimeOffset();
 		}
 		set
 		{
-			_fileStatus.SetLastAccessTime(FullPath, value, _asDirectory);
+			FileSystem.SetLastAccessTime(FullPath, value, this is DirectoryInfo);
+			_dataInitialized = -1;
 		}
 	}
 
@@ -189,29 +214,44 @@ public abstract class FileSystemInfo : MarshalByRefObject, ISerializable
 	{
 		get
 		{
-			return _fileStatus.GetLastWriteTime(FullPath);
+			EnsureDataInitialized();
+			return _data.ftLastWriteTime.ToDateTimeOffset();
 		}
 		set
 		{
-			_fileStatus.SetLastWriteTime(FullPath, value, _asDirectory);
+			FileSystem.SetLastWriteTime(FullPath, value, this is DirectoryInfo);
+			_dataInitialized = -1;
 		}
 	}
 
-	internal long LengthCore => _fileStatus.GetLength(FullPath);
-
-	internal UnixFileMode UnixFileModeCore
+	internal long LengthCore
 	{
 		get
 		{
-			return _fileStatus.GetUnixFileMode(FullPath);
-		}
-		set
-		{
-			_fileStatus.SetUnixFileMode(FullPath, value);
+			EnsureDataInitialized();
+			return (long)(((ulong)_data.nFileSizeHigh << 32) | ((ulong)_data.nFileSizeLow & 0xFFFFFFFFuL));
 		}
 	}
 
-	internal string NormalizedPath => FullPath;
+	internal UnixFileMode UnixFileModeCore
+	{
+		set
+		{
+			throw new PlatformNotSupportedException(SR.PlatformNotSupported_UnixFileMode);
+		}
+	}
+
+	internal string NormalizedPath
+	{
+		get
+		{
+			if (!PathInternal.EndsWithPeriodOrSpace(FullPath))
+			{
+				return FullPath;
+			}
+			return PathInternal.EnsureExtendedPrefix(FullPath);
+		}
+	}
 
 	[Obsolete("This API supports obsolete formatter-based serialization. It should not be called or extended by application code.", DiagnosticId = "SYSLIB0051", UrlFormat = "https://aka.ms/dotnet-warnings/{0}")]
 	[EditorBrowsable(EditorBrowsableState.Never)]
@@ -254,30 +294,52 @@ public abstract class FileSystemInfo : MarshalByRefObject, ISerializable
 
 	protected FileSystemInfo()
 	{
-		_asDirectory = this is DirectoryInfo;
 	}
 
-	internal static FileSystemInfo Create(string fullPath, string fileName, bool asDirectory, ref FileStatus fileStatus)
+	internal unsafe static FileSystemInfo Create(string fullPath, ref FileSystemEntry findData)
 	{
-		FileSystemInfo obj = (asDirectory ? ((FileSystemInfo)new DirectoryInfo(fullPath, null, fileName, isNormalized: true)) : ((FileSystemInfo)new FileInfo(fullPath, null, fileName, isNormalized: true)));
-		obj.Init(ref fileStatus);
+		FileSystemInfo obj = (findData.IsDirectory ? ((FileSystemInfo)new DirectoryInfo(fullPath, null, findData.FileName.ToString(), isNormalized: true)) : ((FileSystemInfo)new FileInfo(fullPath, null, findData.FileName.ToString(), isNormalized: true)));
+		obj.Init(findData._info);
 		return obj;
 	}
 
 	internal void InvalidateCore()
 	{
-		_fileStatus.InvalidateCaches();
+		_dataInitialized = -1;
 	}
 
-	internal void Init(ref FileStatus fileStatus)
+	internal unsafe void Init(Interop.NtDll.FILE_FULL_DIR_INFORMATION* info)
 	{
-		_fileStatus = fileStatus;
-		_fileStatus.EnsureCachesInitialized(FullPath);
+		_data.dwFileAttributes = (int)info->FileAttributes;
+		_data.ftCreationTime = *(Interop.Kernel32.FILE_TIME*)(&info->CreationTime);
+		_data.ftLastAccessTime = *(Interop.Kernel32.FILE_TIME*)(&info->LastAccessTime);
+		_data.ftLastWriteTime = *(Interop.Kernel32.FILE_TIME*)(&info->LastWriteTime);
+		_data.nFileSizeHigh = (uint)(info->EndOfFile >> 32);
+		_data.nFileSizeLow = (uint)info->EndOfFile;
+		_dataInitialized = 0;
+	}
+
+	private void EnsureDataInitialized()
+	{
+		if (_dataInitialized == -1)
+		{
+			_data = default;
+			RefreshCore();
+		}
+		if (_dataInitialized != 0)
+		{
+			throw Win32Marshal.GetExceptionForWin32Error(_dataInitialized, FullPath);
+		}
 	}
 
 	public void Refresh()
 	{
 		_linkTargetIsValid = false;
-		_fileStatus.RefreshCaches(FullPath);
+		RefreshCore();
+	}
+
+	private void RefreshCore()
+	{
+		_dataInitialized = FileSystem.FillAttributeInfo(FullPath, ref _data, returnErrorOnNotFound: false);
 	}
 }

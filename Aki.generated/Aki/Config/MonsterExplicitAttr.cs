@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -37,7 +36,7 @@ public struct MonsterExplicitAttr : IFlatbufferObject
 		}
 	}
 
-	public int LowerAttrListLength
+	public int AttrRangeListLength
 	{
 		get
 		{
@@ -104,24 +103,14 @@ public struct MonsterExplicitAttr : IFlatbufferObject
 		return this;
 	}
 
-	public int LowerAttrList(int j)
+	public IntArray? AttrRangeList(int j)
 	{
 		int num = __p.__offset(8);
 		if (num == 0)
 		{
-			return 0;
+			return null;
 		}
-		return __p.bb.GetInt(__p.__vector(num) + j * 4);
-	}
-
-	public Span<int> GetLowerAttrListBytes()
-	{
-		return __p.__vector_as_span<int>(8, 4);
-	}
-
-	public int[] GetLowerAttrListArray()
-	{
-		return __p.__vector_as_array<int>(8) ?? Array.Empty<int>();
+		return default(IntArray).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
 	}
 
 	public string Path(int j)
@@ -134,17 +123,21 @@ public struct MonsterExplicitAttr : IFlatbufferObject
 		return __p.__string(__p.__vector(num) + j * 4);
 	}
 
-	public int[] LowerAttrList()
+	public IntArray[] AttrRangeList()
 	{
-		return GetLowerAttrListArray();
+		return AttrRangeListIter().ToArray();
 	}
 
-	public IEnumerable<int> LowerAttrListIter()
+	public IEnumerable<IntArray> AttrRangeListIter()
 	{
-		int length = LowerAttrListLength;
+		int length = AttrRangeListLength;
 		for (int i = 0; i < length; i++)
 		{
-			yield return LowerAttrList(i);
+			IntArray? intArray = AttrRangeList(i);
+			if (intArray.HasValue)
+			{
+				yield return intArray.Value;
+			}
 		}
 	}
 

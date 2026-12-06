@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Aki.Protocol;
+using AkiClient.Game.Aki.Character.BaseCharacter;
 using CSharpScript.Game.Ui;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
@@ -115,7 +116,7 @@ public class MonsterDefenseItem : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CShowIconAsync_003Ed__31 : IAsyncStateMachine
+	private struct _003CShowIconAsync_003Ed__32 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -153,7 +154,7 @@ public class MonsterDefenseItem : UiPanelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<MonsterDefenseItemIconBase>, _003CShowIconAsync_003Ed__31>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<MonsterDefenseItemIconBase>, _003CShowIconAsync_003Ed__32>(ref val, ref this);
 						return;
 					}
 				}
@@ -280,7 +281,7 @@ public class MonsterDefenseItem : UiPanelBase
 			EntityId = num;
 			AttributeComponent = ((entity != null) ? entity.CheckGetComponent<BaseAttributeComponent>() : null);
 		}
-		if (entity == null || AttributeComponent == null)
+		if (entity == null || AttributeComponent == null || !CheckCanShow(entity))
 		{
 			State = EState.None;
 			RemoveHideTimer();
@@ -300,6 +301,20 @@ public class MonsterDefenseItem : UiPanelBase
 			AddAnimTimer();
 		}
 		RefreshVisible();
+	}
+
+	private bool CheckCanShow(Entity entity)
+	{
+		CreatureDataComponent component = entity.GetComponent<CreatureDataComponent>();
+		if (component == null)
+		{
+			return false;
+		}
+		if (CampUtils.GetCampRelationship(component.GetEntityCamp(), ECamp.Player) != ERelation.Enemy)
+		{
+			return false;
+		}
+		return true;
 	}
 
 	private bool TryAcquireShow()
@@ -417,12 +432,15 @@ public class MonsterDefenseItem : UiPanelBase
 			{
 				int id = item.AttrDataIdList[0];
 				MonsterExplicitAttrData attrData = monsterExplicitAttrData.GetAttrData(id);
-				float baseValue = AttributeComponent.GetBaseValue((EAttributeType)attrData.AttrId);
-				if (baseValue > (float)attrData.LowAttrList[0])
+				if (attrData != null)
 				{
+					float baseValue = AttributeComponent.GetBaseValue((EAttributeType)attrData.AttrId);
 					int rangeIndex = GetRangeIndex(attrData, baseValue);
-					ShowIcon(attrData, rangeIndex, num);
-					num++;
+					if (rangeIndex >= 0)
+					{
+						ShowIcon(attrData, rangeIndex, num);
+						num++;
+					}
 				}
 			}
 			else
@@ -431,8 +449,8 @@ public class MonsterDefenseItem : UiPanelBase
 				{
 					continue;
 				}
-				List<float> list = new List<float>();
-				float num2 = -1f;
+				List<(MonsterExplicitAttrData, float, int)> list = new List<(MonsterExplicitAttrData, float, int)>();
+				float num2 = float.NegativeInfinity;
 				foreach (int attrDataId in item.AttrDataIdList)
 				{
 					MonsterExplicitAttrData attrData2 = monsterExplicitAttrData.GetAttrData(attrDataId);
@@ -441,31 +459,25 @@ public class MonsterDefenseItem : UiPanelBase
 						continue;
 					}
 					float baseValue2 = AttributeComponent.GetBaseValue((EAttributeType)attrData2.AttrId);
-					if (baseValue2 > (float)attrData2.LowAttrList[0])
+					int rangeIndex2 = GetRangeIndex(attrData2, baseValue2);
+					if (rangeIndex2 >= 0)
 					{
-						list.Add(baseValue2);
+						list.Add((attrData2, baseValue2, rangeIndex2));
 						if (baseValue2 > num2)
 						{
 							num2 = baseValue2;
 						}
 					}
-					else
-					{
-						list.Add(-1f);
-					}
 				}
-				if (num2 <= 0f)
+				if (list.Count == 0)
 				{
 					continue;
 				}
-				for (int j = 0; j < item.AttrDataIdList.Count; j++)
+				foreach (var item2 in list)
 				{
-					if (list[j] == num2)
+					if (item2.Item2 == num2)
 					{
-						int id2 = item.AttrDataIdList[j];
-						MonsterExplicitAttrData attrData3 = monsterExplicitAttrData.GetAttrData(id2);
-						int rangeIndex2 = GetRangeIndex(attrData3, num2);
-						ShowIcon(attrData3, rangeIndex2, num);
+						ShowIcon(item2.Item1, item2.Item3, num);
 						num++;
 					}
 				}
@@ -475,16 +487,15 @@ public class MonsterDefenseItem : UiPanelBase
 
 	private int GetRangeIndex(MonsterExplicitAttrData attrData, float attrValue)
 	{
-		int result = 0;
-		for (int num = attrData.LowAttrList.Count - 1; num >= 0; num--)
+		for (int num = attrData.AttrRangeList.Count - 1; num >= 0; num--)
 		{
-			if (attrValue >= (float)attrData.LowAttrList[num])
+			(int, int) tuple = attrData.AttrRangeList[num];
+			if (attrValue >= (float)tuple.Item1 && attrValue < (float)tuple.Item2)
 			{
-				result = num;
-				break;
+				return num;
 			}
 		}
-		return result;
+		return -1;
 	}
 
 	private void ShowIcon(MonsterExplicitAttrData attrData, int pathIndex, int depthIndex)
@@ -506,20 +517,20 @@ public class MonsterDefenseItem : UiPanelBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CShowIconAsync_003Ed__31))]
+	[AsyncStateMachine(typeof(_003CShowIconAsync_003Ed__32))]
 	private UniTask ShowIconAsync(MonsterDefenseItemIconPool iconPool, MonsterExplicitAttrData attrData, int pathIndex, int depthIndex)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
-		_003CShowIconAsync_003Ed__31 obj = default;
+		_003CShowIconAsync_003Ed__32 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj.iconPool = iconPool;
 		obj.attrData = attrData;
 		obj.pathIndex = pathIndex;
 		obj.depthIndex = depthIndex;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CShowIconAsync_003Ed__31>(ref obj);
+		obj._003C_003Et__builder.Start<_003CShowIconAsync_003Ed__32>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 }

@@ -2,77 +2,65 @@ using System.Runtime.CompilerServices;
 
 namespace System.Runtime.Intrinsics.X86;
 
+[Intrinsic]
 [CLSCompliant(false)]
 public abstract class Bmi2 : X86Base
 {
+	[Intrinsic]
 	public new abstract class X64 : X86Base.X64
 	{
-		public new static bool IsSupported
-		{
-			[Intrinsic]
-			get
-			{
-				return false;
-			}
-		}
+		public new static bool IsSupported => IsSupported;
 
 		public static ulong ZeroHighBits(ulong value, ulong index)
 		{
-			throw new PlatformNotSupportedException();
+			return ZeroHighBits(value, index);
 		}
 
 		public static ulong MultiplyNoFlags(ulong left, ulong right)
 		{
-			throw new PlatformNotSupportedException();
+			return MultiplyNoFlags(left, right);
 		}
 
 		public unsafe static ulong MultiplyNoFlags(ulong left, ulong right, ulong* low)
 		{
-			throw new PlatformNotSupportedException();
+			return MultiplyNoFlags(left, right, low);
 		}
 
 		public static ulong ParallelBitDeposit(ulong value, ulong mask)
 		{
-			throw new PlatformNotSupportedException();
+			return ParallelBitDeposit(value, mask);
 		}
 
 		public static ulong ParallelBitExtract(ulong value, ulong mask)
 		{
-			throw new PlatformNotSupportedException();
+			return ParallelBitExtract(value, mask);
 		}
 	}
 
-	public new static bool IsSupported
-	{
-		[Intrinsic]
-		get
-		{
-			return false;
-		}
-	}
+	public new static bool IsSupported => IsSupported;
 
 	public static uint ZeroHighBits(uint value, uint index)
 	{
-		throw new PlatformNotSupportedException();
+		return ZeroHighBits(value, index);
 	}
 
 	public static uint MultiplyNoFlags(uint left, uint right)
 	{
-		throw new PlatformNotSupportedException();
+		return MultiplyNoFlags(left, right);
 	}
 
 	public unsafe static uint MultiplyNoFlags(uint left, uint right, uint* low)
 	{
-		throw new PlatformNotSupportedException();
+		return MultiplyNoFlags(left, right, low);
 	}
 
 	public static uint ParallelBitDeposit(uint value, uint mask)
 	{
-		throw new PlatformNotSupportedException();
+		return ParallelBitDeposit(value, mask);
 	}
 
 	public static uint ParallelBitExtract(uint value, uint mask)
 	{
-		throw new PlatformNotSupportedException();
+		return ParallelBitExtract(value, mask);
 	}
 }

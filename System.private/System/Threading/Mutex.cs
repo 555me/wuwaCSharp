@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
+using System.Runtime.InteropServices;
 using Microsoft.Win32.SafeHandles;
 
 namespace System.Threading;
@@ -50,45 +51,54 @@ public sealed class Mutex : WaitHandle
 
 	private void CreateMutexCore(bool initiallyOwned, string name, out bool createdNew)
 	{
-		if (name != null)
+		uint flags = (initiallyOwned ? 1u : 0u);
+		SafeWaitHandle safeWaitHandle = Interop.Kernel32.CreateMutexEx(IntPtr.Zero, name, flags, 34603009u);
+		int lastPInvokeError = Marshal.GetLastPInvokeError();
+		if (safeWaitHandle.IsInvalid)
 		{
-			SafeWaitHandle safeWaitHandle = WaitSubsystem.CreateNamedMutex(initiallyOwned, name, out createdNew);
-			if (safeWaitHandle == null)
+			safeWaitHandle.SetHandleAsInvalid();
+			if (lastPInvokeError == 6)
 			{
 				throw new WaitHandleCannotBeOpenedException(SR.Format(SR.Threading_WaitHandleCannotBeOpenedException_InvalidHandle, name));
 			}
-			SafeWaitHandle = safeWaitHandle;
+			throw Win32Marshal.GetExceptionForWin32Error(lastPInvokeError, name);
 		}
-		else
-		{
-			SafeWaitHandle = WaitSubsystem.NewMutex(initiallyOwned);
-			createdNew = true;
-		}
+		createdNew = lastPInvokeError != 183;
+		SafeWaitHandle = safeWaitHandle;
 	}
 
 	private static OpenExistingResult OpenExistingWorker(string name, out Mutex result)
 	{
 		ArgumentException.ThrowIfNullOrEmpty(name, "name");
-		OpenExistingResult openExistingResult = WaitSubsystem.OpenNamedMutex(name, out var result2);
-		result = ((openExistingResult == OpenExistingResult.Success) ? new Mutex(result2) : null);
-		return openExistingResult;
+		result = null;
+		SafeWaitHandle safeWaitHandle = Interop.Kernel32.OpenMutex(34603009u, inheritHandle: false, name);
+		if (safeWaitHandle.IsInvalid)
+		{
+			int lastPInvokeError = Marshal.GetLastPInvokeError();
+			safeWaitHandle.Dispose();
+			if (2 == lastPInvokeError || 123 == lastPInvokeError)
+			{
+				return OpenExistingResult.NameNotFound;
+			}
+			if (3 == lastPInvokeError)
+			{
+				return OpenExistingResult.PathNotFound;
+			}
+			if (6 == lastPInvokeError)
+			{
+				return OpenExistingResult.NameInvalid;
+			}
+			throw Win32Marshal.GetExceptionForWin32Error(lastPInvokeError, name);
+		}
+		result = new Mutex(safeWaitHandle);
+		return OpenExistingResult.Success;
 	}
 
 	public void ReleaseMutex()
 	{
-		SafeWaitHandle safeWaitHandle = SafeWaitHandle;
-		if (safeWaitHandle.IsInvalid)
+		if (!Interop.Kernel32.ReleaseMutex(SafeWaitHandle))
 		{
-			WaitHandle.ThrowInvalidHandleException();
-		}
-		safeWaitHandle.DangerousAddRef();
-		try
-		{
-			WaitSubsystem.ReleaseMutex(safeWaitHandle.DangerousGetHandle());
-		}
-		finally
-		{
-			safeWaitHandle.DangerousRelease();
+			throw new ApplicationException(SR.Arg_SynchronizationLockException);
 		}
 	}
 }

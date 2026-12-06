@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Dynamic;
 using System.Numerics.Hashing;
+using Microsoft.CSharp.RuntimeBinder.ComInterop;
 using Microsoft.CSharp.RuntimeBinder.Semantics;
 
 namespace Microsoft.CSharp.RuntimeBinder;
@@ -82,7 +83,10 @@ internal sealed class CSharpSetIndexBinder : SetIndexBinder, ICSharpBinder
 	[UnconditionalSuppressMessage("ReflectionAnalysis", "IL2026:RequiresUnreferencedCode", Justification = "This whole class is unsafe. Constructors are marked as such.")]
 	public override DynamicMetaObject FallbackSetIndex(DynamicMetaObject target, DynamicMetaObject[] indexes, DynamicMetaObject value, DynamicMetaObject errorSuggestion)
 	{
-		BinderHelper.ThrowIfUsingDynamicCom(target);
+		if (ComBinder.TryBindSetIndex(this, target, indexes, value, out var result))
+		{
+			return result;
+		}
 		BinderHelper.ValidateBindArgument(target, "target");
 		BinderHelper.ValidateBindArgument(indexes, "indexes");
 		BinderHelper.ValidateBindArgument(value, "value");

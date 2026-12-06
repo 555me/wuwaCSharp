@@ -3,7 +3,7 @@ using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Runtime.Intrinsics;
-using System.Runtime.Intrinsics.Arm;
+using System.Runtime.Intrinsics.X86;
 using System.Text.Unicode;
 
 namespace System.Text;
@@ -100,12 +100,12 @@ public static class Ascii
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static Vector128<ushort> Load128(ref byte ptr)
 		{
-			if (AdvSimd.IsSupported)
-			{
-				return AdvSimd.ZeroExtendWideningLower(Vector64.LoadUnsafe(in ptr));
-			}
 			if (false)
 			{
+			}
+			if (Sse2.IsSupported)
+			{
+				return Sse2.UnpackLow(Vector128.CreateScalarUnsafe(Unsafe.ReadUnaligned<long>(in ptr)).AsByte(), Vector128<byte>.Zero).AsUInt16();
 			}
 			var (lower, upper) = Vector64.Widen(Vector64.LoadUnsafe(in ptr));
 			return Vector128.Create(lower, upper);
@@ -934,17 +934,6 @@ public static class Ascii
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	private static int GetIndexOfFirstNonAsciiByteInLane_AdvSimd(Vector128<byte> value, Vector128<byte> bitmask)
-	{
-		if (!AdvSimd.Arm64.IsSupported || !BitConverter.IsLittleEndian)
-		{
-			throw new PlatformNotSupportedException();
-		}
-		Vector128<byte> vector = AdvSimd.And(AdvSimd.ShiftRightArithmetic(value.AsSByte(), 7).AsByte(), bitmask);
-		return BitOperations.TrailingZeroCount(AdvSimd.Arm64.AddPairwise(vector, vector).AsUInt64().ToScalar()) >> 2;
-	}
-
-	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	private static bool FirstCharInUInt32IsAscii(uint value)
 	{
 		_ = BitConverter.IsLittleEndian;
@@ -963,8 +952,7 @@ public static class Ascii
 	{
 		_ = 0;
 		_ = 0;
-		_ = 0;
-		if (AdvSimd.IsSupported)
+		if (Sse2.IsSupported ? true : false)
 		{
 			return GetIndexOfFirstNonAsciiByte_Intrinsified(pBuffer, bufferLength);
 		}
@@ -1046,9 +1034,9 @@ public static class Ascii
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	private static bool ContainsNonAsciiByte_AdvSimd(uint advSimdIndex)
+	private static bool ContainsNonAsciiByte_Sse2(uint sseMask)
 	{
-		return advSimdIndex < 16;
+		return sseMask != 0;
 	}
 
 	private unsafe static nuint GetIndexOfFirstNonAsciiByte_Intrinsified(byte* pBuffer, nuint bufferLength)
@@ -1058,7 +1046,7 @@ public static class Ascii
 		if (!BitConverter.IsLittleEndian)
 		{
 		}
-		Vector128<byte> bitmask = Vector128.Create((ushort)4097).AsByte();
+		Vector128<byte> vector = Vector128.Create((ushort)4097).AsByte();
 		uint num3 = uint.MaxValue;
 		uint num4 = uint.MaxValue;
 		uint num5 = uint.MaxValue;
@@ -1066,38 +1054,32 @@ public static class Ascii
 		byte* ptr = pBuffer;
 		if (bufferLength >= num)
 		{
-			if (false)
+			if (Sse2.IsSupported)
 			{
-			}
-			if (AdvSimd.Arm64.IsSupported)
-			{
-				num5 = (uint)GetIndexOfFirstNonAsciiByteInLane_AdvSimd(AdvSimd.LoadVector128(pBuffer), bitmask);
-				if (!ContainsNonAsciiByte_AdvSimd(num5))
+				num3 = (uint)Sse2.MoveMask(Sse2.LoadVector128(pBuffer));
+				if (!ContainsNonAsciiByte_Sse2(num3))
 				{
 					if (bufferLength < 2 * num)
 					{
-						goto IL_0126;
+						goto IL_0113;
 					}
 					pBuffer = (byte*)((nuint)(pBuffer + num) & ~num2);
 					bufferLength = (nuint)(bufferLength + ptr);
 					bufferLength -= (nuint)pBuffer;
 					if (bufferLength < 2 * num)
 					{
-						goto IL_00f4;
+						goto IL_00e4;
 					}
 					byte* ptr2 = pBuffer + bufferLength - 2 * num;
 					while (true)
 					{
-						if (false)
+						if (Sse2.IsSupported)
 						{
-						}
-						if (AdvSimd.Arm64.IsSupported)
-						{
-							Vector128<byte> value = AdvSimd.LoadVector128(pBuffer);
-							Vector128<byte> value2 = AdvSimd.LoadVector128(pBuffer + num);
-							num5 = (uint)GetIndexOfFirstNonAsciiByteInLane_AdvSimd(value, bitmask);
-							num6 = (uint)GetIndexOfFirstNonAsciiByteInLane_AdvSimd(value2, bitmask);
-							if (ContainsNonAsciiByte_AdvSimd(num5) || ContainsNonAsciiByte_AdvSimd(num6))
+							Vector128<byte> value = Sse2.LoadAlignedVector128(pBuffer);
+							Vector128<byte> value2 = Sse2.LoadAlignedVector128(pBuffer + num);
+							num3 = (uint)Sse2.MoveMask(value);
+							num4 = (uint)Sse2.MoveMask(value2);
+							if (ContainsNonAsciiByte_Sse2(num3 | num4))
 							{
 								break;
 							}
@@ -1106,24 +1088,30 @@ public static class Ascii
 							{
 								continue;
 							}
-							goto IL_00f4;
+							goto IL_00e4;
+						}
+						if (false)
+						{
 						}
 						throw new PlatformNotSupportedException();
 					}
-					if (false)
+					if (!Sse2.IsSupported)
 					{
-					}
-					if (!AdvSimd.IsSupported)
-					{
+						if (false)
+						{
+						}
 						throw new PlatformNotSupportedException();
 					}
-					if (!ContainsNonAsciiByte_AdvSimd(num5))
+					if (!ContainsNonAsciiByte_Sse2(num3))
 					{
 						pBuffer += num;
-						num5 = num6;
+						num3 = num4;
 					}
 				}
-				goto IL_0198;
+				goto IL_0180;
+			}
+			if (false)
+			{
 			}
 			throw new PlatformNotSupportedException();
 		}
@@ -1135,7 +1123,7 @@ public static class Ascii
 			{
 				num7 &= 0x8080808080808080uL;
 				pBuffer += (nuint)(BitOperations.TrailingZeroCount(num7) >> 3);
-				goto IL_016e;
+				goto IL_0158;
 			}
 			pBuffer += 8;
 		}
@@ -1145,7 +1133,7 @@ public static class Ascii
 			if (!AllBytesInUInt32AreAscii(value3))
 			{
 				pBuffer += CountNumberOfLeadingAsciiBytesFromUInt32WithSomeNonAsciiData(value3);
-				goto IL_016e;
+				goto IL_0158;
 			}
 			pBuffer += 4;
 		}
@@ -1155,7 +1143,7 @@ public static class Ascii
 			if (!AllBytesInUInt32AreAscii(value3))
 			{
 				pBuffer += (nuint)(((nint)(sbyte)value3 >> 7) + 1);
-				goto IL_016e;
+				goto IL_0158;
 			}
 			pBuffer += 2;
 		}
@@ -1163,59 +1151,59 @@ public static class Ascii
 		{
 			pBuffer++;
 		}
-		goto IL_016e;
-		IL_0198:
+		goto IL_0158;
+		IL_00e4:
+		if ((bufferLength & num) == 0)
+		{
+			goto IL_0119;
+		}
+		if (Sse2.IsSupported)
+		{
+			num3 = (uint)Sse2.MoveMask(Sse2.LoadAlignedVector128(pBuffer));
+			if (!ContainsNonAsciiByte_Sse2(num3))
+			{
+				goto IL_0113;
+			}
+			goto IL_0180;
+		}
 		if (false)
 		{
 		}
-		if (AdvSimd.Arm64.IsSupported)
+		throw new PlatformNotSupportedException();
+		IL_0158:
+		return (nuint)(pBuffer - (nuint)ptr);
+		IL_0113:
+		pBuffer += num;
+		goto IL_0119;
+		IL_0180:
+		if (Sse2.IsSupported)
 		{
-			pBuffer += num5;
-			goto IL_016e;
+			pBuffer += (uint)BitOperations.TrailingZeroCount(num3);
+			goto IL_0158;
+		}
+		if (false)
+		{
 		}
 		throw new PlatformNotSupportedException();
-		IL_016e:
-		return (nuint)(pBuffer - (nuint)ptr);
-		IL_0126:
-		pBuffer += num;
-		goto IL_012c;
-		IL_012c:
+		IL_0119:
 		if (((byte)bufferLength & num2) != 0)
 		{
 			pBuffer += (bufferLength & num2) - num;
-			if (false)
+			if (!Sse2.IsSupported)
 			{
-			}
-			if (!AdvSimd.Arm64.IsSupported)
-			{
+				if (false)
+				{
+				}
 				throw new PlatformNotSupportedException();
 			}
-			num5 = (uint)GetIndexOfFirstNonAsciiByteInLane_AdvSimd(AdvSimd.LoadVector128(pBuffer), bitmask);
-			if (ContainsNonAsciiByte_AdvSimd(num5))
+			num3 = (uint)Sse2.MoveMask(Sse2.LoadVector128(pBuffer));
+			if (ContainsNonAsciiByte_Sse2(num3))
 			{
-				goto IL_0198;
+				goto IL_0180;
 			}
 			pBuffer += num;
 		}
-		goto IL_016e;
-		IL_00f4:
-		if ((bufferLength & num) == 0)
-		{
-			goto IL_012c;
-		}
-		if (false)
-		{
-		}
-		if (AdvSimd.Arm64.IsSupported)
-		{
-			num5 = (uint)GetIndexOfFirstNonAsciiByteInLane_AdvSimd(AdvSimd.LoadVector128(pBuffer), bitmask);
-			if (!ContainsNonAsciiByte_AdvSimd(num5))
-			{
-				goto IL_0126;
-			}
-			goto IL_0198;
-		}
-		throw new PlatformNotSupportedException();
+		goto IL_0158;
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1223,8 +1211,7 @@ public static class Ascii
 	{
 		_ = 0;
 		_ = 0;
-		_ = 0;
-		if (AdvSimd.IsSupported)
+		if (Sse2.IsSupported ? true : false)
 		{
 			return GetIndexOfFirstNonAsciiChar_Intrinsified(pBuffer, bufferLength);
 		}
@@ -1380,16 +1367,16 @@ public static class Ascii
 		}
 		goto IL_00d4;
 		IL_00f0:
+		if (Sse2.IsSupported)
+		{
+			Vector128<ushort> right = Vector128.Create((ushort)32640);
+			uint num4 = (uint)Sse2.MoveMask(Sse2.AddSaturate(vector, right).AsByte());
+			num4 &= 0xAAAA;
+			pBuffer = (char*)((byte*)pBuffer + (uint)BitOperations.TrailingZeroCount(num4) - 1);
+			goto IL_00d4;
+		}
 		if (false)
 		{
-		}
-		if (AdvSimd.Arm64.IsSupported)
-		{
-			Vector128<ushort> right = Vector128.Create((ushort)127);
-			Vector128<byte> vector3 = AdvSimd.CompareGreaterThan(vector, right).AsByte();
-			ulong value2 = AdvSimd.Arm64.UnzipOdd(vector3, vector3).AsUInt64().ToScalar();
-			pBuffer += BitOperations.TrailingZeroCount(value2) >> 3;
-			goto IL_00d4;
 		}
 		throw new PlatformNotSupportedException();
 		IL_00d4:
@@ -1425,14 +1412,15 @@ public static class Ascii
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	private static void NarrowFourUtf16CharsToAsciiAndWriteToBuffer(ref byte outputBuffer, ulong value)
 	{
+		if (Sse2.X64.IsSupported)
+		{
+			Vector128<short> vector = Sse2.X64.ConvertScalarToVector128UInt64(value).AsInt16();
+			Vector128<uint> value2 = Sse2.PackUnsignedSaturate(vector, vector).AsUInt32();
+			Unsafe.WriteUnaligned(ref outputBuffer, Sse2.ConvertToUInt32(value2));
+			return;
+		}
 		if (false)
 		{
-		}
-		if (AdvSimd.IsSupported)
-		{
-			Vector64<byte> vector = AdvSimd.ExtractNarrowingSaturateUnsignedLower(Vector128.CreateScalarUnsafe(value).AsInt16());
-			Unsafe.WriteUnaligned(ref outputBuffer, vector.AsUInt32().ToScalar());
-			return;
 		}
 		_ = BitConverter.IsLittleEndian;
 		outputBuffer = (byte)value;
@@ -1548,12 +1536,12 @@ public static class Ascii
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	private static bool VectorContainsNonAsciiChar(Vector128<byte> asciiVector)
 	{
+		if (Sse41.IsSupported)
+		{
+			return !Sse41.TestZ(asciiVector, Vector128.Create((byte)128));
+		}
 		if (false)
 		{
-		}
-		if (AdvSimd.Arm64.IsSupported)
-		{
-			return (AdvSimd.Arm64.MaxPairwise(asciiVector, asciiVector).AsUInt64().ToScalar() & 0x8080808080808080uL) != 0;
 		}
 		return asciiVector.ExtractMostSignificantBits() != 0;
 	}
@@ -1561,12 +1549,18 @@ public static class Ascii
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	internal static bool VectorContainsNonAsciiChar(Vector128<ushort> utf16Vector)
 	{
+		if (Sse2.IsSupported)
+		{
+			if (Sse41.IsSupported)
+			{
+				Vector128<ushort> vector = Vector128.Create((ushort)65408);
+				return !Sse41.TestZ(utf16Vector.AsInt16(), vector.AsInt16());
+			}
+			Vector128<ushort> right = Vector128.Create((ushort)32640);
+			return (Sse2.MoveMask(Sse2.AddSaturate(utf16Vector, right).AsByte()) & 0xAAAA) != 0;
+		}
 		if (false)
 		{
-		}
-		if (AdvSimd.Arm64.IsSupported)
-		{
-			return (AdvSimd.Arm64.MaxPairwise(utf16Vector, utf16Vector).AsUInt64().ToScalar() & 0xFF80FF80FF80FF80uL) != 0;
 		}
 		return (utf16Vector & Vector128.Create((ushort)65408)) != Vector128<ushort>.Zero;
 	}
@@ -1601,19 +1595,19 @@ public static class Ascii
 	{
 		if (typeof(T) == typeof(byte))
 		{
-			_ = 0;
-			if (!AdvSimd.Arm64.IsSupported)
+			if (!Sse41.IsSupported)
 			{
+				_ = 0;
 				return vector.AsByte().ExtractMostSignificantBits() == 0;
 			}
-			return AllBytesInUInt64AreAscii(AdvSimd.Arm64.MaxPairwise(vector.AsByte(), vector.AsByte()).AsUInt64().ToScalar());
+			return Sse41.TestZ(vector.AsByte(), Vector128.Create((byte)128));
 		}
-		_ = 0;
-		if (!AdvSimd.Arm64.IsSupported)
+		if (!Sse41.IsSupported)
 		{
+			_ = 0;
 			return (vector.AsUInt16() & Vector128.Create((ushort)65408)) == Vector128<ushort>.Zero;
 		}
-		return AllCharsInUInt64AreAscii(AdvSimd.Arm64.MaxPairwise(vector.AsUInt16(), vector.AsUInt16()).AsUInt64().ToScalar());
+		return Sse41.TestZ(vector.AsUInt16(), Vector128.Create((ushort)65408));
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1641,12 +1635,12 @@ public static class Ascii
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	internal static Vector128<byte> ExtractAsciiVector(Vector128<ushort> vectorFirst, Vector128<ushort> vectorSecond)
 	{
+		if (Sse2.IsSupported)
+		{
+			return Sse2.PackUnsignedSaturate(vectorFirst.AsInt16(), vectorSecond.AsInt16());
+		}
 		if (false)
 		{
-		}
-		if (AdvSimd.Arm64.IsSupported)
-		{
-			return AdvSimd.Arm64.UnzipEven(vectorFirst.AsByte(), vectorSecond.AsByte());
 		}
 		if (false)
 		{
@@ -1846,16 +1840,13 @@ public static class Ascii
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	internal static void WidenFourAsciiBytesToUtf16AndWriteToBuffer(ref char outputBuffer, uint value)
 	{
-		if (AdvSimd.Arm64.IsSupported)
+		if (false)
 		{
-			Vector128<ulong> vector = AdvSimd.Arm64.ZipLow(AdvSimd.DuplicateToVector128(value).AsByte(), Vector128<byte>.Zero).AsUInt64();
-			Unsafe.WriteUnaligned(ref Unsafe.As<char, byte>(ref outputBuffer), vector.ToScalar());
-			return;
 		}
 		if (Vector128.IsHardwareAccelerated)
 		{
-			Vector128<ulong> vector2 = Vector128.WidenLower(Vector128.CreateScalar(value).AsByte()).AsUInt64();
-			Unsafe.WriteUnaligned(ref Unsafe.As<char, byte>(ref outputBuffer), vector2.ToScalar());
+			Vector128<ulong> vector = Vector128.WidenLower(Vector128.CreateScalar(value).AsByte()).AsUInt64();
+			Unsafe.WriteUnaligned(ref Unsafe.As<char, byte>(ref outputBuffer), vector.ToScalar());
 			return;
 		}
 		_ = BitConverter.IsLittleEndian;

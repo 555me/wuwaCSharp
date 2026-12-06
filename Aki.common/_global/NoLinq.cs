@@ -198,7 +198,7 @@ public static class NoLinq
 
 		internal override T[] ToArray()
 		{
-			return WhereToArray(source, predicate);
+			return WhereSpanToArray(CollectionsMarshal.AsSpan(source), predicate);
 		}
 
 		internal override List<TOut> SelectToList<TOut>(Func<T, TOut> selector)
@@ -635,12 +635,28 @@ public static class NoLinq
 
 		internal override List<TOut> ToList()
 		{
-			return new List<TOut>(this);
+			int count = source.Count;
+			List<TOut> list = new List<TOut>(count);
+			for (int i = 0; i < count; i++)
+			{
+				list.Add(selector(source[i]));
+			}
+			return list;
 		}
 
 		internal override TOut[] ToArray()
 		{
-			return SelectToArray(this, (TOut item) => item);
+			int count = source.Count;
+			if (count == 0)
+			{
+				return Array.Empty<TOut>();
+			}
+			TOut[] array = new TOut[count];
+			for (int i = 0; i < count; i++)
+			{
+				array[i] = selector(source[i]);
+			}
+			return array;
 		}
 
 		public override bool MoveNext()
@@ -685,12 +701,12 @@ public static class NoLinq
 
 		internal List<T> ToList()
 		{
-			return new List<T>(this);
+			return new List<T>(new HashSet<T>(source));
 		}
 
 		internal T[] ToArray()
 		{
-			return SelectToArray(this, (T item) => item);
+			return NoLinq.ToArray((IEnumerable<T>)new HashSet<T>(source));
 		}
 
 		public override bool MoveNext()
@@ -1155,12 +1171,12 @@ public static class NoLinq
 
 		public List<T> ToList()
 		{
-			return new List<T>(this);
+			return OrderByToList(source, keySelector);
 		}
 
 		public T[] ToArray()
 		{
-			return SelectToArray(this, (T item) => item);
+			return OrderByToArray(source, keySelector);
 		}
 
 		public override bool MoveNext()
@@ -2035,6 +2051,10 @@ public static class NoLinq
 		{
 			return Array.Empty<int>();
 		}
+		if (directMaterialization && items.Length == 1)
+		{
+			return new int[1];
+		}
 		TKey1[] keys = SelectToArray(items, key1);
 		TKey2[] keys2 = SelectToArray(items, key2);
 		TKey3[] keys3 = SelectToArray(items, key3);
@@ -2058,6 +2078,10 @@ public static class NoLinq
 		if (array.Length == 0)
 		{
 			return new List<T>();
+		}
+		if (array.Length == 1)
+		{
+			return new List<T> { array[0] };
 		}
 		TKey1[] keys = SelectToArray(array, key1);
 		TKey2[] keys2 = SelectToArray(array, key2);
@@ -2225,21 +2249,23 @@ public static class NoLinq
 			}
 			else if (source is List<T> list)
 			{
-				foreach (T item in list)
+				Span<T> span = CollectionsMarshal.AsSpan(list);
+				for (int i = 0; i < span.Length; i++)
 				{
-					if (predicate(item))
+					T val2 = span[i];
+					if (predicate(val2))
 					{
-						pooledArrayBuilder.Add(item);
+						pooledArrayBuilder.Add(val2);
 					}
 				}
 			}
 			else
 			{
-				foreach (T item2 in source)
+				foreach (T item in source)
 				{
-					if (predicate(item2))
+					if (predicate(item))
 					{
-						pooledArrayBuilder.Add(item2);
+						pooledArrayBuilder.Add(item);
 					}
 				}
 			}
@@ -2259,9 +2285,9 @@ public static class NoLinq
 		{
 			return WhereSpanToArray(array, predicate);
 		}
-		if (source is List<T> source2)
+		if (source is List<T> list)
 		{
-			return WhereListToArray(source2, predicate);
+			return WhereSpanToArray(CollectionsMarshal.AsSpan(list), predicate);
 		}
 		ScratchBuffer<T> buffer = default;
 		PooledArrayBuilder<T> pooledArrayBuilder = new PooledArrayBuilder<T>(buffer);
@@ -2289,27 +2315,6 @@ public static class NoLinq
 		try
 		{
 			pooledArrayBuilder.AddWhere(source, predicate);
-			return pooledArrayBuilder.ToArray();
-		}
-		finally
-		{
-			pooledArrayBuilder.Dispose();
-		}
-	}
-
-	private static T[] WhereListToArray<T>(List<T> source, Func<T, bool> predicate)
-	{
-		ScratchBuffer<T> buffer = default;
-		PooledArrayBuilder<T> pooledArrayBuilder = new PooledArrayBuilder<T>(buffer);
-		try
-		{
-			foreach (T item in source)
-			{
-				if (predicate(item))
-				{
-					pooledArrayBuilder.Add(item);
-				}
-			}
 			return pooledArrayBuilder.ToArray();
 		}
 		finally
@@ -2356,16 +2361,14 @@ public static class NoLinq
 
 	private static List<TOut> SelectListToList<TIn, TOut>(List<TIn> source, Func<TIn, TOut> selector)
 	{
-		List<TOut> list = new List<TOut>(source.Count);
-		CollectionsMarshal.SetCount(list, source.Count);
+		ReadOnlySpan<TIn> readOnlySpan = CollectionsMarshal.AsSpan(source);
+		List<TOut> list = new List<TOut>(readOnlySpan.Length);
+		CollectionsMarshal.SetCount(list, readOnlySpan.Length);
 		Span<TOut> span = CollectionsMarshal.AsSpan(list);
-		List<TIn>.Enumerator enumerator = source.GetEnumerator();
 		for (int i = 0; i < span.Length; i++)
 		{
-			enumerator.MoveNext();
-			span[i] = selector(enumerator.Current);
+			span[i] = selector(readOnlySpan[i]);
 		}
-		enumerator.MoveNext();
 		return list;
 	}
 
@@ -2392,27 +2395,25 @@ public static class NoLinq
 		}
 		if (source is List<TIn> list)
 		{
-			if (list.Count == 0)
+			ReadOnlySpan<TIn> readOnlySpan = CollectionsMarshal.AsSpan(list);
+			if (readOnlySpan.Length == 0)
 			{
 				return Array.Empty<TOut>();
 			}
-			TOut[] array3 = new TOut[list.Count];
-			int num = 0;
+			TOut[] array3 = new TOut[readOnlySpan.Length];
+			for (int j = 0; j < array3.Length; j++)
 			{
-				foreach (TIn item in list)
-				{
-					array3[num++] = selector(item);
-				}
-				return array3;
+				array3[j] = selector(readOnlySpan[j]);
 			}
+			return array3;
 		}
 		ScratchBuffer<TOut> buffer = default;
 		PooledArrayBuilder<TOut> pooledArrayBuilder = new PooledArrayBuilder<TOut>(buffer);
 		try
 		{
-			foreach (TIn item2 in source)
+			foreach (TIn item in source)
 			{
-				pooledArrayBuilder.Add(selector(item2));
+				pooledArrayBuilder.Add(selector(item));
 			}
 			return pooledArrayBuilder.ToArray();
 		}
@@ -2988,6 +2989,10 @@ public static class NoLinq
 		{
 			return Array.Empty<int>();
 		}
+		if (directMaterialization && num == 1)
+		{
+			return new int[1];
+		}
 		TKey1[] keys1 = new TKey1[num];
 		TKey2[] keys2 = ((key2 == null) ? null : new TKey2[num]);
 		int[] array = new int[num];
@@ -3030,6 +3035,10 @@ public static class NoLinq
 
 	private static T TryGetFirst<T>(IEnumerable<T> source, out bool found)
 	{
+		if (source is DeferredIterator<T> deferredIterator)
+		{
+			return deferredIterator.TryGetFirst(out found);
+		}
 		if (source is IList<T> list)
 		{
 			if (list.Count > 0)
@@ -3181,6 +3190,16 @@ public static class NoLinq
 		if (source is ICollection<T> collection)
 		{
 			return collection.Count != 0;
+		}
+		if (source is DeferredIterator<T> deferredIterator)
+		{
+			int count = deferredIterator.GetCount(onlyIfCheap: true);
+			if (count >= 0)
+			{
+				return count != 0;
+			}
+			deferredIterator.TryGetFirst(out var found);
+			return found;
 		}
 		if (source is IReadOnlyCollection<T> readOnlyCollection)
 		{
@@ -3367,21 +3386,23 @@ public static class NoLinq
 			}
 			else if (source is List<TIn> list)
 			{
-				foreach (TIn item in list)
+				Span<TIn> span = CollectionsMarshal.AsSpan(list);
+				for (int i = 0; i < span.Length; i++)
 				{
-					if (predicate(item))
+					TIn arg2 = span[i];
+					if (predicate(arg2))
 					{
-						pooledArrayBuilder.Add(selector(item));
+						pooledArrayBuilder.Add(selector(arg2));
 					}
 				}
 			}
 			else
 			{
-				foreach (TIn item2 in source)
+				foreach (TIn item in source)
 				{
-					if (predicate(item2))
+					if (predicate(item))
 					{
-						pooledArrayBuilder.Add(selector(item2));
+						pooledArrayBuilder.Add(selector(item));
 					}
 				}
 			}
@@ -3415,21 +3436,23 @@ public static class NoLinq
 			}
 			else if (source is List<TIn> list)
 			{
-				foreach (TIn item in list)
+				Span<TIn> span = CollectionsMarshal.AsSpan(list);
+				for (int i = 0; i < span.Length; i++)
 				{
-					if (predicate(item))
+					TIn arg2 = span[i];
+					if (predicate(arg2))
 					{
-						pooledArrayBuilder.Add(selector(item));
+						pooledArrayBuilder.Add(selector(arg2));
 					}
 				}
 			}
 			else
 			{
-				foreach (TIn item2 in source)
+				foreach (TIn item in source)
 				{
-					if (predicate(item2))
+					if (predicate(item))
 					{
-						pooledArrayBuilder.Add(selector(item2));
+						pooledArrayBuilder.Add(selector(item));
 					}
 				}
 			}

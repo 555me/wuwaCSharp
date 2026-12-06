@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 using System.Text;
 
 namespace System.Globalization;
@@ -35,6 +36,8 @@ public sealed class IdnMapping
 	}
 
 	private uint IcuFlags => (AllowUnassigned ? 1u : 0u) | (uint)(UseStd3AsciiRules ? 2 : 0);
+
+	private uint NlsFlags => (AllowUnassigned ? 1u : 0u) | (uint)(UseStd3AsciiRules ? 2 : 0);
 
 	public string GetAscii(string unicode)
 	{
@@ -74,8 +77,11 @@ public sealed class IdnMapping
 		}
 		fixed (char* ptr = unicode)
 		{
-			_ = 0;
-			return IcuGetAsciiCore(unicode, ptr + index, count);
+			if (!GlobalizationMode.UseNls)
+			{
+				return IcuGetAsciiCore(unicode, ptr + index, count);
+			}
+			return NlsGetAsciiCore(unicode, ptr + index, count);
 		}
 	}
 
@@ -113,8 +119,11 @@ public sealed class IdnMapping
 		}
 		fixed (char* ptr = ascii)
 		{
-			_ = 0;
-			return IcuGetUnicodeCore(ascii, ptr + index, count);
+			if (!GlobalizationMode.UseNls)
+			{
+				return IcuGetUnicodeCore(ascii, ptr + index, count);
+			}
+			return NlsGetUnicodeCore(ascii, ptr + index, count);
 		}
 	}
 
@@ -738,5 +747,78 @@ public sealed class IdnMapping
 				throw new ArgumentException(SR.Argument_IdnIllegalName, paramName);
 			}
 		}
+	}
+
+	private unsafe string NlsGetAsciiCore(string unicodeString, char* unicode, int count)
+	{
+		uint nlsFlags = NlsFlags;
+		int num = Interop.Normaliz.IdnToAscii(nlsFlags, unicode, count, null, 0);
+		if (num == 0)
+		{
+			ThrowForZeroLength(unicode: true);
+		}
+		if (num < 512)
+		{
+			char* output = stackalloc char[num];
+			return NlsGetAsciiCore(unicodeString, unicode, count, nlsFlags, output, num);
+		}
+		fixed (char* output2 = &(new char[num])[0])
+		{
+			return NlsGetAsciiCore(unicodeString, unicode, count, nlsFlags, output2, num);
+		}
+	}
+
+	private unsafe static string NlsGetAsciiCore(string unicodeString, char* unicode, int count, uint flags, char* output, int outputLength)
+	{
+		int num = Interop.Normaliz.IdnToAscii(flags, unicode, count, output, outputLength);
+		if (num == 0)
+		{
+			ThrowForZeroLength(unicode: true);
+		}
+		return GetStringForOutput(unicodeString, unicode, count, output, num);
+	}
+
+	private unsafe string NlsGetUnicodeCore(string asciiString, char* ascii, int count)
+	{
+		uint nlsFlags = NlsFlags;
+		int num = Interop.Normaliz.IdnToUnicode(nlsFlags, ascii, count, null, 0);
+		if (num == 0)
+		{
+			ThrowForZeroLength(unicode: false);
+		}
+		if (num < 512)
+		{
+			char* output = stackalloc char[num];
+			return NlsGetUnicodeCore(asciiString, ascii, count, nlsFlags, output, num);
+		}
+		fixed (char* output2 = &(new char[num])[0])
+		{
+			return NlsGetUnicodeCore(asciiString, ascii, count, nlsFlags, output2, num);
+		}
+	}
+
+	private unsafe static string NlsGetUnicodeCore(string asciiString, char* ascii, int count, uint flags, char* output, int outputLength)
+	{
+		int num = Interop.Normaliz.IdnToUnicode(flags, ascii, count, output, outputLength);
+		if (num == 0)
+		{
+			ThrowForZeroLength(unicode: false);
+		}
+		return GetStringForOutput(asciiString, ascii, count, output, num);
+	}
+
+	[DoesNotReturn]
+	private static void ThrowForZeroLength(bool unicode)
+	{
+		string message;
+		if (Marshal.GetLastPInvokeError() == 123)
+		{
+			message = SR.Argument_IdnIllegalName;
+		}
+		else
+		{
+			message = (unicode ? SR.Argument_InvalidCharSequenceNoIndex : SR.Argument_IdnBadPunycode);
+		}
+		throw new ArgumentException(message, unicode ? "unicode" : "ascii");
 	}
 }

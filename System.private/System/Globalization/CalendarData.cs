@@ -13,6 +13,20 @@ internal sealed class CalendarData
 		public bool DisallowDuplicates;
 	}
 
+	private struct EnumData
+	{
+		public string userOverride;
+
+		public List<string> strings;
+	}
+
+	public struct NlsEnumCalendarsData
+	{
+		public int userOverride;
+
+		public List<int> calendars;
+	}
+
 	internal string sNativeName;
 
 	internal string[] saShortDates;
@@ -172,8 +186,14 @@ internal sealed class CalendarData
 		}
 		if (calendarId == CalendarId.TAIWAN)
 		{
-			_ = 1;
-			sNativeName = "中華民國曆";
+			if (SystemSupportsTaiwaneseCalendar())
+			{
+				sNativeName = "中華民國曆";
+			}
+			else
+			{
+				sNativeName = string.Empty;
+			}
 		}
 		if (saMonthGenitiveNames == null || saMonthGenitiveNames.Length == 0 || string.IsNullOrEmpty(saMonthGenitiveNames[0]))
 		{
@@ -237,8 +257,14 @@ internal sealed class CalendarData
 			saEraNames = new string[1] { "ap. J.-C." };
 			break;
 		case CalendarId.TAIWAN:
-			_ = 1;
-			saEraNames = new string[1] { "中華民國" };
+			if (SystemSupportsTaiwaneseCalendar())
+			{
+				saEraNames = new string[1] { "中華民國" };
+			}
+			else
+			{
+				saEraNames = new string[1] { string.Empty };
+			}
 			break;
 		case CalendarId.KOREA:
 			saEraNames = new string[1] { "단기" };
@@ -360,6 +386,15 @@ internal sealed class CalendarData
 		default:
 			return "en-US";
 		}
+	}
+
+	private static bool SystemSupportsTaiwaneseCalendar()
+	{
+		if (!GlobalizationMode.UseNls)
+		{
+			return true;
+		}
+		return NlsSystemSupportsTaiwaneseCalendar();
 	}
 
 	private bool IcuLoadCalendarDataFromSystem(string localeName, CalendarId calendarId)
@@ -661,21 +696,316 @@ internal sealed class CalendarData
 		}
 	}
 
+	private static bool NlsSystemSupportsTaiwaneseCalendar()
+	{
+		string data;
+		return CallGetCalendarInfoEx("zh-TW", CalendarId.TAIWAN, 2u, out data);
+	}
+
+	private static bool CallGetCalendarInfoEx(string localeName, CalendarId calendar, uint calType, out int data)
+	{
+		return Interop.Kernel32.GetCalendarInfoEx(localeName, (uint)calendar, IntPtr.Zero, calType | 0x20000000, IntPtr.Zero, 0, out data) != 0;
+	}
+
+	private unsafe static bool CallGetCalendarInfoEx(string localeName, CalendarId calendar, uint calType, out string data)
+	{
+		char* ptr = stackalloc char[80];
+		int num = Interop.Kernel32.GetCalendarInfoEx(localeName, (uint)calendar, IntPtr.Zero, calType, (nint)ptr, 80, IntPtr.Zero);
+		if (num > 0)
+		{
+			if (ptr[num - 1] == '\0')
+			{
+				num--;
+			}
+			data = new string(ptr, 0, num);
+			return true;
+		}
+		data = "";
+		return false;
+	}
+
+	[UnmanagedCallersOnly]
+	private unsafe static Interop.BOOL EnumCalendarInfoCallback(char* lpCalendarInfoString, uint calendar, nint pReserved, void* lParam)
+	{
+		try
+		{
+			string text = new string(lpCalendarInfoString);
+			if (((EnumData*)lParam)->userOverride != text)
+			{
+				((EnumData*)lParam)->strings.Add(text);
+			}
+			return Interop.BOOL.TRUE;
+		}
+		catch (Exception)
+		{
+			return Interop.BOOL.FALSE;
+		}
+	}
+
+	[UnmanagedCallersOnly]
+	private unsafe static Interop.BOOL EnumCalendarsCallback(char* lpCalendarInfoString, uint calendar, nint reserved, void* lParam)
+	{
+		try
+		{
+			if (((NlsEnumCalendarsData*)lParam)->userOverride != calendar)
+			{
+				((NlsEnumCalendarsData*)lParam)->calendars.Add((int)calendar);
+			}
+			return Interop.BOOL.TRUE;
+		}
+		catch (Exception)
+		{
+			return Interop.BOOL.FALSE;
+		}
+	}
+
 	private bool LoadCalendarDataFromSystemCore(string localeName, CalendarId calendarId)
 	{
-		return IcuLoadCalendarDataFromSystem(localeName, calendarId);
+		if (GlobalizationMode.UseNls)
+		{
+			return NlsLoadCalendarDataFromSystem(localeName, calendarId);
+		}
+		bool flag = IcuLoadCalendarDataFromSystem(localeName, calendarId);
+		if (flag && bUseUserOverrides)
+		{
+			NormalizeCalendarId(ref calendarId, ref localeName);
+			flag &= CallGetCalendarInfoEx(localeName, calendarId, 48u, out iTwoDigitYearMax);
+			if ((uint)(ushort)CultureData.GetLocaleInfoExInt(localeName, 4105u) == (uint)calendarId)
+			{
+				string value = CultureData.ReescapeWin32String(CultureData.GetLocaleInfoEx(localeName, 31u));
+				string value2 = CultureData.ReescapeWin32String(CultureData.GetLocaleInfoEx(localeName, 32u));
+				InsertOrSwapOverride(value, ref saShortDates);
+				InsertOrSwapOverride(value2, ref saLongDates);
+			}
+		}
+		return flag;
+	}
+
+	private static void InsertOrSwapOverride(string value, ref string[] destination)
+	{
+		if (value == null)
+		{
+			return;
+		}
+		int num = Array.IndexOf(destination, value);
+		if (num >= 0)
+		{
+			if (num > 0)
+			{
+				string text = destination[0];
+				destination[0] = value;
+				destination[num] = text;
+			}
+		}
+		else
+		{
+			string[] array = new string[destination.Length + 1];
+			array[0] = value;
+			Array.Copy(destination, 0, array, 1, destination.Length);
+			destination = array;
+		}
+	}
+
+	private bool NlsLoadCalendarDataFromSystem(string localeName, CalendarId calendarId)
+	{
+		uint num = ((!bUseUserOverrides) ? 2147483648u : 0u);
+		NormalizeCalendarId(ref calendarId, ref localeName);
+		int result = (int)(1u & (CallGetCalendarInfoEx(localeName, calendarId, 0x30 | num, out iTwoDigitYearMax) ? 1u : 0u) & (CallGetCalendarInfoEx(localeName, calendarId, 2u, out sNativeName) ? 1u : 0u) & (CallGetCalendarInfoEx(localeName, calendarId, 56u, out sMonthDay) ? 1u : 0u) & (CallEnumCalendarInfo(localeName, calendarId, 5u, 0x1F | num, out saShortDates) ? 1u : 0u) & (CallEnumCalendarInfo(localeName, calendarId, 6u, 0x20 | num, out saLongDates) ? 1u : 0u) & (CallEnumCalendarInfo(localeName, calendarId, 47u, 4102u, out saYearMonths) ? 1u : 0u) & (GetCalendarDayInfo(localeName, calendarId, 13u, out saDayNames) ? 1u : 0u) & (GetCalendarDayInfo(localeName, calendarId, 20u, out saAbbrevDayNames) ? 1u : 0u) & (GetCalendarMonthInfo(localeName, calendarId, 21u, out saMonthNames) ? 1u : 0u)) & (GetCalendarMonthInfo(localeName, calendarId, 34u, out saAbbrevMonthNames) ? 1 : 0);
+		GetCalendarDayInfo(localeName, calendarId, 55u, out saSuperShortDayNames);
+		if (calendarId == CalendarId.GREGORIAN)
+		{
+			GetCalendarMonthInfo(localeName, calendarId, 268435477u, out saMonthGenitiveNames);
+			GetCalendarMonthInfo(localeName, calendarId, 268435490u, out saAbbrevMonthGenitiveNames);
+		}
+		CallEnumCalendarInfo(localeName, calendarId, 4u, 0u, out saEraNames);
+		CallEnumCalendarInfo(localeName, calendarId, 57u, 0u, out saAbbrevEraNames);
+		saShortDates = CultureData.ReescapeWin32Strings(saShortDates);
+		saLongDates = CultureData.ReescapeWin32Strings(saLongDates);
+		saYearMonths = CultureData.ReescapeWin32Strings(saYearMonths);
+		sMonthDay = CultureData.ReescapeWin32String(sMonthDay);
+		return (byte)result != 0;
+	}
+
+	private static void NormalizeCalendarId(ref CalendarId calendarId, ref string localeName)
+	{
+		switch (calendarId)
+		{
+		case CalendarId.JAPANESELUNISOLAR:
+			calendarId = CalendarId.JAPAN;
+			break;
+		case CalendarId.JULIAN:
+		case CalendarId.CHINESELUNISOLAR:
+		case CalendarId.SAKA:
+		case CalendarId.LUNAR_ETO_CHN:
+		case CalendarId.LUNAR_ETO_KOR:
+		case CalendarId.LUNAR_ETO_ROKUYOU:
+		case CalendarId.KOREANLUNISOLAR:
+		case CalendarId.TAIWANLUNISOLAR:
+			calendarId = CalendarId.GREGORIAN_US;
+			break;
+		}
+		CheckSpecialCalendar(ref calendarId, ref localeName);
+	}
+
+	private static void CheckSpecialCalendar(ref CalendarId calendar, ref string localeName)
+	{
+		switch (calendar)
+		{
+		case CalendarId.GREGORIAN_US:
+		{
+			if (!CallGetCalendarInfoEx(localeName, calendar, 2u, out string data))
+			{
+				localeName = "fa-IR";
+				if (!CallGetCalendarInfoEx(localeName, calendar, 2u, out data))
+				{
+					localeName = "en-US";
+					calendar = CalendarId.GREGORIAN;
+				}
+			}
+			break;
+		}
+		case CalendarId.TAIWAN:
+			if (!NlsSystemSupportsTaiwaneseCalendar())
+			{
+				calendar = CalendarId.GREGORIAN;
+			}
+			break;
+		}
+	}
+
+	private unsafe static bool CallEnumCalendarInfo(string localeName, CalendarId calendar, uint calType, uint lcType, out string[] data)
+	{
+		EnumData enumData = new EnumData
+		{
+			userOverride = null,
+			strings = new List<string>()
+		};
+		if (lcType != 0 && (lcType & 0x80000000u) == 0 && (uint)(ushort)CultureData.GetLocaleInfoExInt(localeName, 4105u) == (uint)calendar)
+		{
+			string localeInfoEx = CultureData.GetLocaleInfoEx(localeName, lcType);
+			if (localeInfoEx != null)
+			{
+				enumData.userOverride = localeInfoEx;
+				enumData.strings.Add(localeInfoEx);
+			}
+		}
+		Interop.Kernel32.EnumCalendarInfoExEx((delegate* unmanaged<char*, uint, nint, void*, Interop.BOOL>)(&EnumCalendarInfoCallback), localeName, (uint)calendar, (string)null, calType, (void*)(&enumData));
+		if (enumData.strings.Count == 0)
+		{
+			data = null;
+			return false;
+		}
+		string[] array = enumData.strings.ToArray();
+		if (calType == 57 || calType == 4)
+		{
+			Array.Reverse(array, 0, array.Length);
+		}
+		data = array;
+		return true;
+	}
+
+	private static bool GetCalendarDayInfo(string localeName, CalendarId calendar, uint calType, out string[] outputStrings)
+	{
+		bool flag = true;
+		string[] array = new string[7];
+		int num = 0;
+		while (num < 7)
+		{
+			flag &= CallGetCalendarInfoEx(localeName, calendar, calType, out array[num]);
+			if (num == 0)
+			{
+				calType -= 7;
+			}
+			num++;
+			calType++;
+		}
+		outputStrings = array;
+		return flag;
+	}
+
+	private static bool GetCalendarMonthInfo(string localeName, CalendarId calendar, uint calType, out string[] outputStrings)
+	{
+		string[] array = new string[13];
+		int num = 0;
+		while (num < 13)
+		{
+			if (!CallGetCalendarInfoEx(localeName, calendar, calType, out array[num]))
+			{
+				array[num] = "";
+			}
+			num++;
+			calType++;
+		}
+		outputStrings = array;
+		return true;
 	}
 
 	internal static int GetCalendarsCore(string localeName, bool useUserOverride, CalendarId[] calendars)
 	{
-		return IcuGetCalendars(localeName, calendars);
+		if (GlobalizationMode.UseNls)
+		{
+			return NlsGetCalendars(localeName, useUserOverride, calendars);
+		}
+		int num = IcuGetCalendars(localeName, calendars);
+		if (useUserOverride)
+		{
+			int localeInfoExInt = CultureData.GetLocaleInfoExInt(localeName, 4105u);
+			if (localeInfoExInt != 0 && (uint)(ushort)localeInfoExInt != (uint)calendars[0])
+			{
+				CalendarId calendarId = (CalendarId)localeInfoExInt;
+				for (int i = 1; i < calendars.Length; i++)
+				{
+					if (calendars[i] == calendarId)
+					{
+						CalendarId calendarId2 = calendars[0];
+						calendars[0] = calendarId;
+						calendars[i] = calendarId2;
+						return num;
+					}
+				}
+				num = ((num < calendars.Length) ? (num + 1) : num);
+				Span<CalendarId> span = stackalloc CalendarId[num];
+				span[0] = calendarId;
+				calendars.AsSpan(0, num - 1).CopyTo(span.Slice(1));
+				span.CopyTo(calendars);
+			}
+		}
+		return num;
+	}
+
+	private unsafe static int NlsGetCalendars(string localeName, bool useUserOverride, CalendarId[] calendars)
+	{
+		NlsEnumCalendarsData nlsEnumCalendarsData = new NlsEnumCalendarsData
+		{
+			userOverride = 0,
+			calendars = new List<int>()
+		};
+		if (useUserOverride)
+		{
+			int localeInfoExInt = CultureData.GetLocaleInfoExInt(localeName, 4105u);
+			if (localeInfoExInt != 0)
+			{
+				nlsEnumCalendarsData.userOverride = localeInfoExInt;
+				nlsEnumCalendarsData.calendars.Add(localeInfoExInt);
+			}
+		}
+		Interop.Kernel32.EnumCalendarInfoExEx((delegate* unmanaged<char*, uint, nint, void*, Interop.BOOL>)(&EnumCalendarsCallback), localeName, uint.MaxValue, (string)null, 1u, (void*)(&nlsEnumCalendarsData));
+		for (int i = 0; i < Math.Min(calendars.Length, nlsEnumCalendarsData.calendars.Count); i++)
+		{
+			calendars[i] = (CalendarId)nlsEnumCalendarsData.calendars[i];
+		}
+		return nlsEnumCalendarsData.calendars.Count;
 	}
 
 	internal static int GetTwoDigitYearMax(CalendarId calendarId)
 	{
 		if (!GlobalizationMode.Invariant)
 		{
-			return -1;
+			if (!CallGetCalendarInfoEx((string)null, calendarId, 48u, out int data))
+			{
+				return -1;
+			}
+			return data;
 		}
 		return Invariant.iTwoDigitYearMax;
 	}

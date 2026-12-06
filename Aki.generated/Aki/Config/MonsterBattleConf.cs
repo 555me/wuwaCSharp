@@ -153,6 +153,19 @@ public struct MonsterBattleConf : IFlatbufferObject
 		}
 	}
 
+	public int AttributeRangeTagIdsLength
+	{
+		get
+		{
+			int num = __p.__offset(26);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.__vector_len(num);
+		}
+	}
+
 	public static void ValidateVersion()
 	{
 		FlatBufferConstants.FLATBUFFERS_25_2_10();
@@ -219,6 +232,40 @@ public struct MonsterBattleConf : IFlatbufferObject
 	public int[] GetBattleBubbleDismissParamsArray()
 	{
 		return __p.__vector_as_array<int>(24) ?? Array.Empty<int>();
+	}
+
+	public int AttributeRangeTagIds(int j)
+	{
+		int num = __p.__offset(26);
+		if (num == 0)
+		{
+			return 0;
+		}
+		return __p.bb.GetInt(__p.__vector(num) + j * 4);
+	}
+
+	public Span<int> GetAttributeRangeTagIdsBytes()
+	{
+		return __p.__vector_as_span<int>(26, 4);
+	}
+
+	public int[] GetAttributeRangeTagIdsArray()
+	{
+		return __p.__vector_as_array<int>(26) ?? Array.Empty<int>();
+	}
+
+	public int[] AttributeRangeTagIds()
+	{
+		return GetAttributeRangeTagIdsArray();
+	}
+
+	public IEnumerable<int> AttributeRangeTagIdsIter()
+	{
+		int length = AttributeRangeTagIdsLength;
+		for (int i = 0; i < length; i++)
+		{
+			yield return AttributeRangeTagIds(i);
+		}
 	}
 
 	public int[] BattleBubbleDismissParams()

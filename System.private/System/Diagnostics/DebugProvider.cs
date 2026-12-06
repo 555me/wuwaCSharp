@@ -20,7 +20,7 @@ public class DebugProvider
 			s = s.Trim();
 			if (s.Length > 0)
 			{
-				s += "\n";
+				s += "\r\n";
 			}
 			return s;
 		}
@@ -36,7 +36,7 @@ public class DebugProvider
 
 	internal static Action<string> s_WriteCore;
 
-	private static readonly bool s_shouldWriteToStdErr = Environment.GetEnvironmentVariable("DOTNET_DebugWriteToStdErr") == "1";
+	private static readonly object s_ForLock = new object();
 
 	[DoesNotReturn]
 	public virtual void Fail(string? message, string? detailMessage)
@@ -56,7 +56,7 @@ public class DebugProvider
 
 	internal void WriteAssert(string stackTrace, string message, string detailMessage)
 	{
-		WriteLine(SR.DebugAssertBanner + "\n" + SR.DebugAssertShortMessage + "\n" + message + "\n" + SR.DebugAssertLongMessage + "\n" + detailMessage + "\n" + stackTrace);
+		WriteLine(SR.DebugAssertBanner + "\r\n" + SR.DebugAssertShortMessage + "\r\n" + message + "\r\n" + SR.DebugAssertLongMessage + "\r\n" + detailMessage + "\r\n" + stackTrace);
 	}
 
 	public virtual void Write(string? message)
@@ -74,7 +74,7 @@ public class DebugProvider
 				_needIndent = false;
 			}
 			WriteCore(message);
-			if (message.EndsWith("\n", StringComparison.Ordinal))
+			if (message.EndsWith("\r\n", StringComparison.Ordinal))
 			{
 				_needIndent = true;
 			}
@@ -83,7 +83,7 @@ public class DebugProvider
 
 	public virtual void WriteLine(string? message)
 	{
-		Write(message + "\n");
+		Write(message + "\r\n");
 	}
 
 	public virtual void OnIndentLevelChanged(int indentLevel)
@@ -128,10 +128,19 @@ public class DebugProvider
 			s_WriteCore(message);
 			return;
 		}
-		WriteToDebugger(message);
-		if (s_shouldWriteToStdErr)
+		lock (s_ForLock)
 		{
-			WriteToStderr(message);
+			if (message.Length <= 4091)
+			{
+				WriteToDebugger(message);
+				return;
+			}
+			int i;
+			for (i = 0; i < message.Length - 4091; i += 4091)
+			{
+				WriteToDebugger(message.Substring(i, 4091));
+			}
+			WriteToDebugger(message.Substring(i));
 		}
 	}
 
@@ -143,37 +152,7 @@ public class DebugProvider
 		}
 		else
 		{
-			Interop.Sys.SysLog(Interop.Sys.SysLogPriority.LOG_DEBUG, "%s", message);
-		}
-	}
-
-	private unsafe static void WriteToStderr(string message)
-	{
-		byte* ptr = stackalloc byte[256];
-		int num = 0;
-		while (num < message.Length)
-		{
-			int num2 = 0;
-			while (num2 < 256 && num < message.Length)
-			{
-				if (message[num] <= '\u007f')
-				{
-					ptr[num2] = (byte)message[num];
-					num2++;
-				}
-				num++;
-			}
-			int num3 = 0;
-			while (num2 > 0)
-			{
-				int num4 = Interop.Sys.Write(2, ptr + num3, num2);
-				if (num4 < 0)
-				{
-					return;
-				}
-				num2 -= num4;
-				num3 += num4;
-			}
+			Interop.Kernel32.OutputDebugString(message ?? string.Empty);
 		}
 	}
 }

@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using System.Runtime.Intrinsics.X86;
 using System.Runtime.Serialization;
 using System.Runtime.Versioning;
 
@@ -1282,14 +1283,19 @@ public readonly struct Decimal : ISpanFormattable, IFormattable, IComparable, IC
 				num3 *= 10.0;
 				num4++;
 			}
-			if (false)
+			uint num5;
+			if (Sse41.IsSupported)
 			{
+				num5 = (uint)(int)Math.Round(num3);
 			}
-			uint num5 = (uint)(int)num3;
-			num3 -= (double)(int)num5;
-			if (num3 > 0.5 || (num3 == 0.5 && (num5 & 1) != 0))
+			else
 			{
-				num5++;
+				num5 = (uint)(int)num3;
+				num3 -= (double)(int)num5;
+				if (num3 > 0.5 || (num3 == 0.5 && (num5 & 1) != 0))
+				{
+					num5++;
+				}
 			}
 			if (num5 == 0)
 			{
@@ -1404,14 +1410,19 @@ public readonly struct Decimal : ISpanFormattable, IFormattable, IComparable, IC
 				num3 *= 10.0;
 				num4++;
 			}
-			if (false)
+			ulong num5;
+			if (Sse41.IsSupported)
 			{
+				num5 = (ulong)(long)Math.Round(num3);
 			}
-			ulong num5 = (ulong)(long)num3;
-			num3 -= (double)(long)num5;
-			if (num3 > 0.5 || (num3 == 0.5 && (num5 & 1) != 0L))
+			else
 			{
-				num5++;
+				num5 = (ulong)(long)num3;
+				num3 -= (double)(long)num5;
+				if (num3 > 0.5 || (num3 == 0.5 && (num5 & 1) != 0L))
+				{
+					num5++;
+				}
 			}
 			if (num5 == 0L)
 			{

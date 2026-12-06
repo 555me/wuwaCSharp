@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using Microsoft.Win32.SafeHandles;
 
@@ -58,36 +59,60 @@ public sealed class Semaphore : WaitHandle
 		return ReleaseCore(releaseCount);
 	}
 
+	private Semaphore(SafeWaitHandle handle)
+	{
+		SafeWaitHandle = handle;
+	}
+
 	private void CreateSemaphoreCore(int initialCount, int maximumCount, string name, out bool createdNew)
 	{
-		if (name != null)
+		SafeWaitHandle safeWaitHandle = Interop.Kernel32.CreateSemaphoreEx(IntPtr.Zero, initialCount, maximumCount, name, 0u, 34603010u);
+		int lastPInvokeError = Marshal.GetLastPInvokeError();
+		if (safeWaitHandle.IsInvalid)
 		{
-			throw new PlatformNotSupportedException(SR.PlatformNotSupported_NamedSynchronizationPrimitives);
+			safeWaitHandle.Dispose();
+			if (!string.IsNullOrEmpty(name) && lastPInvokeError == 6)
+			{
+				throw new WaitHandleCannotBeOpenedException(SR.Format(SR.Threading_WaitHandleCannotBeOpenedException_InvalidHandle, name));
+			}
+			throw Win32Marshal.GetExceptionForLastWin32Error();
 		}
-		SafeWaitHandle = WaitSubsystem.NewSemaphore(initialCount, maximumCount);
-		createdNew = true;
+		createdNew = lastPInvokeError != 183;
+		SafeWaitHandle = safeWaitHandle;
 	}
 
 	private static OpenExistingResult OpenExistingWorker(string name, out Semaphore result)
 	{
-		throw new PlatformNotSupportedException(SR.PlatformNotSupported_NamedSynchronizationPrimitives);
+		ArgumentException.ThrowIfNullOrEmpty(name, "name");
+		SafeWaitHandle safeWaitHandle = Interop.Kernel32.OpenSemaphore(34603010u, inheritHandle: false, name);
+		if (safeWaitHandle.IsInvalid)
+		{
+			result = null;
+			int lastPInvokeError = Marshal.GetLastPInvokeError();
+			safeWaitHandle.Dispose();
+			switch (lastPInvokeError)
+			{
+			case 2:
+			case 123:
+				return OpenExistingResult.NameNotFound;
+			case 3:
+				return OpenExistingResult.PathNotFound;
+			case 6:
+				return OpenExistingResult.NameInvalid;
+			default:
+				throw Win32Marshal.GetExceptionForLastWin32Error();
+			}
+		}
+		result = new Semaphore(safeWaitHandle);
+		return OpenExistingResult.Success;
 	}
 
 	private int ReleaseCore(int releaseCount)
 	{
-		SafeWaitHandle safeWaitHandle = SafeWaitHandle;
-		if (safeWaitHandle.IsInvalid)
+		if (!Interop.Kernel32.ReleaseSemaphore(SafeWaitHandle, releaseCount, out var previousCount))
 		{
-			WaitHandle.ThrowInvalidHandleException();
+			throw new SemaphoreFullException();
 		}
-		safeWaitHandle.DangerousAddRef();
-		try
-		{
-			return WaitSubsystem.ReleaseSemaphore(safeWaitHandle.DangerousGetHandle(), releaseCount);
-		}
-		finally
-		{
-			safeWaitHandle.DangerousRelease();
-		}
+		return previousCount;
 	}
 }

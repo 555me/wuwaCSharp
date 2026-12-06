@@ -224,8 +224,6 @@ public sealed class Thread : CriticalFinalizerObject
 
 	internal SynchronizationContext _synchronizationContext;
 
-	internal WaitSubsystem.ThreadWaitInfo _waitInfo;
-
 	private bool _mayNeedResetForThreadPool;
 
 	private static AsyncLocal<IPrincipal> s_asyncLocalPrincipal;
@@ -268,19 +266,6 @@ public sealed class Thread : CriticalFinalizerObject
 	}
 
 	public int ManagedThreadId => managed_id;
-
-	internal WaitSubsystem.ThreadWaitInfo WaitInfo
-	{
-		get
-		{
-			return Volatile.Read(in _waitInfo) ?? AllocateWaitInfo();
-			WaitSubsystem.ThreadWaitInfo AllocateWaitInfo()
-			{
-				Interlocked.CompareExchange(ref _waitInfo, new WaitSubsystem.ThreadWaitInfo(this), null);
-				return _waitInfo;
-			}
-		}
-	}
 
 	public ThreadPriority Priority
 	{
@@ -433,7 +418,6 @@ public sealed class Thread : CriticalFinalizerObject
 
 	public void Interrupt()
 	{
-		WaitSubsystem.Interrupt(this);
 		InterruptInternal(this);
 	}
 
@@ -443,7 +427,6 @@ public sealed class Thread : CriticalFinalizerObject
 		return JoinInternal(this, millisecondsTimeout);
 	}
 
-	[DynamicDependency("OnThreadExiting")]
 	private void Initialize()
 	{
 		InitInternal(this);
@@ -518,11 +501,6 @@ public sealed class Thread : CriticalFinalizerObject
 	internal void ClearWaitSleepJoinState()
 	{
 		ClrState(this, ThreadState.WaitSleepJoin);
-	}
-
-	private static void OnThreadExiting(Thread thread)
-	{
-		thread.WaitInfo.OnThreadExiting();
 	}
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
@@ -1103,16 +1081,17 @@ public sealed class Thread : CriticalFinalizerObject
 
 	internal static void UninterruptibleSleep0()
 	{
-		Yield();
+		Interop.Kernel32.Sleep(0u);
 	}
 
 	private static void SleepInternal(int millisecondsTimeout)
 	{
-		WaitSubsystem.Sleep(millisecondsTimeout);
+		Interop.Kernel32.Sleep((uint)millisecondsTimeout);
 	}
 
 	internal static int GetCurrentProcessorNumber()
 	{
-		return Interop.Sys.SchedGetCpu();
+		Interop.Kernel32.GetCurrentProcessorNumberEx(out var ProcNumber);
+		return (ProcNumber.Group << 6) | ProcNumber.Number;
 	}
 }

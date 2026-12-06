@@ -356,8 +356,10 @@ public static class File
 
 	public static byte[] ReadAllBytes(string path)
 	{
-		_ = 0;
-		FileOptions options = FileOptions.None;
+		if (1 == 0)
+		{
+		}
+		FileOptions options = FileOptions.SequentialScan;
 		using SafeFileHandle safeFileHandle = OpenHandle(path, FileMode.Open, FileAccess.Read, FileShare.Read, options, 0L);
 		long num = 0L;
 		if (safeFileHandle.CanSeek && (num = safeFileHandle.GetFileLength()) > 2147483591)
@@ -665,8 +667,10 @@ public static class File
 		{
 			return Task.FromCanceled<byte[]>(cancellationToken);
 		}
-		_ = 0;
-		FileOptions options = FileOptions.Asynchronous;
+		if (1 == 0)
+		{
+		}
+		FileOptions options = FileOptions.Asynchronous | FileOptions.SequentialScan;
 		SafeFileHandle safeFileHandle = OpenHandle(path, FileMode.Open, FileAccess.Read, FileShare.Read, options, 0L);
 		long num = 0L;
 		if (safeFileHandle.CanSeek && (num = safeFileHandle.GetFileLength()) > 2147483591)
@@ -1052,21 +1056,21 @@ public static class File
 
 	private static UnixFileMode GetUnixFileModeCore(string path)
 	{
-		return FileSystem.GetUnixFileMode(Path.GetFullPath(path));
+		throw new PlatformNotSupportedException(SR.PlatformNotSupported_UnixFileMode);
 	}
 
 	private static UnixFileMode GetUnixFileModeCore(SafeFileHandle fileHandle)
 	{
-		return FileSystem.GetUnixFileMode(fileHandle);
+		throw new PlatformNotSupportedException(SR.PlatformNotSupported_UnixFileMode);
 	}
 
 	private static void SetUnixFileModeCore(string path, UnixFileMode mode)
 	{
-		FileSystem.SetUnixFileMode(Path.GetFullPath(path), mode);
+		throw new PlatformNotSupportedException(SR.PlatformNotSupported_UnixFileMode);
 	}
 
 	private static void SetUnixFileModeCore(SafeFileHandle fileHandle, UnixFileMode mode)
 	{
-		FileSystem.SetUnixFileMode(fileHandle, mode);
+		throw new PlatformNotSupportedException(SR.PlatformNotSupported_UnixFileMode);
 	}
 }

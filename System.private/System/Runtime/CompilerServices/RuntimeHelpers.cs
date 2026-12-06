@@ -338,6 +338,12 @@ public static class RuntimeHelpers
 	}
 
 	[Intrinsic]
+	internal static bool IsKnownConstant<T>(T t) where T : struct
+	{
+		return false;
+	}
+
+	[Intrinsic]
 	public static bool IsReferenceOrContainsReferences<T>() where T : allows ref struct
 	{
 		return IsReferenceOrContainsReferences<T>();

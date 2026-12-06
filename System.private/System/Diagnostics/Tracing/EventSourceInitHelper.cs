@@ -26,13 +26,18 @@ internal static class EventSourceInitHelper
 		return method.Invoke(null, null) as EventSource;
 	}
 
-	internal static void PreregisterEventProviders(Guid id, string name, Func<EventSource> eventSourceFactory)
+	internal unsafe static void PreregisterEventProviders(Guid id, string name, Func<EventSource> eventSourceFactory)
 	{
 		try
 		{
 			s_preregisteredEventSourceFactories.Add(eventSourceFactory);
 			EventSource.OverrideEventProvider overrideEventProvider = new EventSource.OverrideEventProvider(eventSourceFactory, EventProviderType.ETW);
 			overrideEventProvider.Register(id, name);
+			byte[] array = Statics.MetadataForString(name, 0, 0, 0);
+			fixed (byte* data = array)
+			{
+				overrideEventProvider.SetInformation(Interop.Advapi32.EVENT_INFO_CLASS.SetTraits, data, (uint)array.Length);
+			}
 			lock (s_preregisteredEtwProviders)
 			{
 				s_preregisteredEtwProviders[id] = overrideEventProvider;

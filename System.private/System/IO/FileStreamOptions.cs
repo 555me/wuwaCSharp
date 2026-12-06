@@ -119,14 +119,8 @@ public sealed class FileStreamOptions
 		[UnsupportedOSPlatform("windows")]
 		set
 		{
-			if (false)
-			{
-			}
-			if (value.HasValue && ((uint?)value & 0xFFFFF000u) != 0)
-			{
-				throw new ArgumentException(SR.Arg_InvalidUnixFileMode, "UnixCreateMode");
-			}
-			_unixCreateMode = value;
+			_ = 1;
+			throw new PlatformNotSupportedException(SR.PlatformNotSupported_UnixFileMode);
 		}
 	}
 }

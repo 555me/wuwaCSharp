@@ -139,12 +139,39 @@ public class PlatformModel : ModelBase
 
 	private EInputControllerType GetCurrentPcDeviceInputController()
 	{
-		Log.Instance.Info((ELogModule)142, (ELogAuthor)82, "RegisteredDevices为空", default(ReadOnlySpan<(string, object)>));
-		return (EInputControllerType)0;
+		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
+		TArray<FRegisteredDeviceInfo> registeredDevices = URawInputFunctionLibrary.GetRegisteredDevices();
+		if (registeredDevices == null || registeredDevices.Num() == 0)
+		{
+			Log.Instance.Info((ELogModule)142, (ELogAuthor)82, "RegisteredDevices为空", default(ReadOnlySpan<(string, object)>));
+			return (EInputControllerType)0;
+		}
+		FRegisteredDeviceInfo val = registeredDevices.Get(0);
+		string key = $"{val.VendorID}_{val.ProductID}";
+		if (!PlatformDefine.DeviceIdMap.TryGetValue(key, out var value))
+		{
+			return (EInputControllerType)2;
+		}
+		return value;
 	}
 
 	public bool HasPsGamepadConnected()
 	{
+		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
+		TArray<FRegisteredDeviceInfo> registeredDevices = URawInputFunctionLibrary.GetRegisteredDevices();
+		if (registeredDevices == null)
+		{
+			return false;
+		}
+		for (int i = 0; i < registeredDevices.Num(); i++)
+		{
+			FRegisteredDeviceInfo val = registeredDevices.Get(i);
+			string key = $"{val.VendorID}_{val.ProductID}";
+			if (PlatformDefine.DeviceIdMap.TryGetValue(key, out var value) && Info.Instance.CheckIsPsGamepad(value))
+			{
+				return true;
+			}
+		}
 		return false;
 	}
 

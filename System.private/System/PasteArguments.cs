@@ -77,7 +77,37 @@ internal static class PasteArguments
 		ValueStringBuilder stringBuilder = new ValueStringBuilder(initialBuffer);
 		foreach (string argument in arguments)
 		{
-			AppendArgument(ref stringBuilder, argument);
+			if (pasteFirstArgumentUsingArgV0Rules)
+			{
+				pasteFirstArgumentUsingArgV0Rules = false;
+				bool flag = false;
+				string text = argument;
+				foreach (char c in text)
+				{
+					if (c == '"')
+					{
+						throw new ApplicationException(SR.Argv_IncludeDoubleQuote);
+					}
+					if (char.IsWhiteSpace(c))
+					{
+						flag = true;
+					}
+				}
+				if ((argument.Length == 0) | flag)
+				{
+					stringBuilder.Append('"');
+					stringBuilder.Append(argument);
+					stringBuilder.Append('"');
+				}
+				else
+				{
+					stringBuilder.Append(argument);
+				}
+			}
+			else
+			{
+				AppendArgument(ref stringBuilder, argument);
+			}
 		}
 		return stringBuilder.ToString();
 	}

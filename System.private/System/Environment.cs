@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
@@ -8,6 +7,8 @@ using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Text;
 using System.Threading;
+using Internal.Win32;
+using Microsoft.Win32.SafeHandles;
 
 namespace System;
 
@@ -80,6 +81,11 @@ public static class Environment
 		DoNotVerify = 16384
 	}
 
+	private static class WindowsVersion
+	{
+		internal static readonly bool IsWindows8OrAbove = OperatingSystem.IsWindowsVersionAtLeast(6, 2);
+	}
+
 	private static volatile sbyte s_privilegedProcess;
 
 	private static volatile int s_processId;
@@ -89,10 +95,6 @@ public static class Environment
 	private static volatile OperatingSystem s_osVersion;
 
 	private static volatile int s_systemPageSize;
-
-	private static Dictionary<SpecialFolder, string> s_specialFolders;
-
-	private static Dictionary<string, string> s_environment;
 
 	public static int CurrentManagedThreadId => Thread.CurrentThread.ManagedThreadId;
 
@@ -194,7 +196,7 @@ public static class Environment
 		}
 	}
 
-	public static string NewLine => "\n";
+	public static string NewLine => "\r\n";
 
 	public static OperatingSystem OSVersion
 	{
@@ -232,23 +234,132 @@ public static class Environment
 		}
 	}
 
-	public static bool UserInteractive => true;
+	internal static bool IsWindows8OrAbove => WindowsVersion.IsWindows8OrAbove;
+
+	public static string UserName
+	{
+		get
+		{
+			Span<char> initialBuffer = stackalloc char[40];
+			ValueStringBuilder builder = new ValueStringBuilder(initialBuffer);
+			GetUserName(ref builder);
+			ReadOnlySpan<char> span = builder.AsSpan();
+			int num = span.IndexOf('\\');
+			if (num >= 0)
+			{
+				span = span.Slice(num + 1);
+			}
+			string result = span.ToString();
+			builder.Dispose();
+			return result;
+		}
+	}
+
+	public static string UserDomainName
+	{
+		get
+		{
+			Span<char> initialBuffer = stackalloc char[40];
+			ValueStringBuilder builder = new ValueStringBuilder(initialBuffer);
+			GetUserName(ref builder);
+			int num = builder.AsSpan().IndexOf('\\');
+			if (num >= 0)
+			{
+				builder.Length = num;
+				return builder.ToString();
+			}
+			initialBuffer = stackalloc char[64];
+			ValueStringBuilder valueStringBuilder = new ValueStringBuilder(initialBuffer);
+			uint cchReferencedDomainName = (uint)valueStringBuilder.Capacity;
+			Span<byte> span = stackalloc byte[68];
+			uint cbSid = 68u;
+			uint peUse;
+			while (!Interop.Advapi32.LookupAccountNameW(null, ref builder.GetPinnableReference(), ref MemoryMarshal.GetReference(span), ref cbSid, ref valueStringBuilder.GetPinnableReference(), ref cchReferencedDomainName, out peUse))
+			{
+				int lastPInvokeError = Marshal.GetLastPInvokeError();
+				if (lastPInvokeError != 122)
+				{
+					throw new InvalidOperationException(Marshal.GetPInvokeErrorMessage(lastPInvokeError));
+				}
+				valueStringBuilder.EnsureCapacity((int)cchReferencedDomainName);
+			}
+			builder.Dispose();
+			valueStringBuilder.Length = (int)cchReferencedDomainName;
+			return valueStringBuilder.ToString();
+		}
+	}
 
 	private static string CurrentDirectoryCore
 	{
 		get
 		{
-			return Interop.Sys.GetCwd();
+			Span<char> initialBuffer = stackalloc char[260];
+			ValueStringBuilder outputBuilder = new ValueStringBuilder(initialBuffer);
+			uint currentDirectory;
+			while ((currentDirectory = Interop.Kernel32.GetCurrentDirectory((uint)outputBuilder.Capacity, ref outputBuilder.GetPinnableReference())) > outputBuilder.Capacity)
+			{
+				outputBuilder.EnsureCapacity((int)currentDirectory);
+			}
+			if (currentDirectory == 0)
+			{
+				throw Win32Marshal.GetExceptionForLastWin32Error();
+			}
+			outputBuilder.Length = (int)currentDirectory;
+			if (outputBuilder.AsSpan().Contains('~'))
+			{
+				string result = PathHelper.TryExpandShortFileName(ref outputBuilder, null);
+				outputBuilder.Dispose();
+				return result;
+			}
+			return outputBuilder.ToString();
 		}
 		set
 		{
-			Interop.CheckIo(Interop.Sys.ChDir(value), value, isDirError: true);
+			if (!Interop.Kernel32.SetCurrentDirectory(value))
+			{
+				int lastPInvokeError = Marshal.GetLastPInvokeError();
+				throw Win32Marshal.GetExceptionForWin32Error((lastPInvokeError == 2) ? 3 : lastPInvokeError, value);
+			}
 		}
 	}
 
-	public static string SystemDirectory => GetFolderPathCore(SpecialFolder.System, SpecialFolderOption.None);
+	public static string SystemDirectory
+	{
+		get
+		{
+			Span<char> initialBuffer = stackalloc char[32];
+			ValueStringBuilder valueStringBuilder = new ValueStringBuilder(initialBuffer);
+			uint systemDirectoryW;
+			while ((systemDirectoryW = Interop.Kernel32.GetSystemDirectoryW(ref valueStringBuilder.GetPinnableReference(), (uint)valueStringBuilder.Capacity)) > valueStringBuilder.Capacity)
+			{
+				valueStringBuilder.EnsureCapacity((int)systemDirectoryW);
+			}
+			if (systemDirectoryW == 0)
+			{
+				throw Win32Marshal.GetExceptionForLastWin32Error();
+			}
+			valueStringBuilder.Length = (int)systemDirectoryW;
+			return valueStringBuilder.ToString();
+		}
+	}
 
-	public static string UserDomainName => MachineName;
+	public unsafe static long WorkingSet
+	{
+		get
+		{
+			Interop.Kernel32.PROCESS_MEMORY_COUNTERS ppsmemCounters = new Interop.Kernel32.PROCESS_MEMORY_COUNTERS
+			{
+				cb = (uint)sizeof(Interop.Kernel32.PROCESS_MEMORY_COUNTERS)
+			};
+			if (!Interop.Kernel32.GetProcessMemoryInfo(Interop.Kernel32.GetCurrentProcess(), ref ppsmemCounters, ppsmemCounters.cb))
+			{
+				return 0L;
+			}
+			return (long)ppsmemCounters.WorkingSetSize;
+		}
+	}
+
+	public static string MachineName => Interop.Kernel32.GetComputerName() ?? throw new InvalidOperationException(SR.InvalidOperation_ComputerName);
 
 	[UnsupportedOSPlatform("ios")]
 	[UnsupportedOSPlatform("tvos")]
@@ -258,43 +369,37 @@ public static class Environment
 	{
 		get
 		{
-			Interop.Sys.ProcessCpuInformation previousCpuInfo = default;
-			Interop.Sys.GetCpuUtilization(ref previousCpuInfo);
-			ulong ticks = Math.Min(previousCpuInfo.lastRecordedUserTime / 100, 9223372036854775807uL);
-			ulong ticks2 = Math.Min(previousCpuInfo.lastRecordedKernelTime / 100, 9223372036854775807uL);
+			if (!Interop.Kernel32.GetProcessTimes(Interop.Kernel32.GetCurrentProcess(), out var _, out var _, out var kernel, out var user))
+			{
+				return new ProcessCpuUsage
+				{
+					UserTime = TimeSpan.Zero,
+					PrivilegedTime = TimeSpan.Zero
+				};
+			}
 			return new ProcessCpuUsage
 			{
-				UserTime = new TimeSpan((long)ticks),
-				PrivilegedTime = new TimeSpan((long)ticks2)
+				UserTime = new TimeSpan(user),
+				PrivilegedTime = new TimeSpan(kernel)
 			};
 		}
 	}
 
-	public static string MachineName
+	public unsafe static bool UserInteractive
 	{
 		get
 		{
-			string hostName = Interop.Sys.GetHostName();
-			int num = hostName.IndexOf('.');
-			if (num >= 0)
+			nint processWindowStation = Interop.User32.GetProcessWindowStation();
+			if (processWindowStation != IntPtr.Zero)
 			{
-				return hostName.Substring(0, num);
+				Interop.User32.USEROBJECTFLAGS uSEROBJECTFLAGS = default;
+				uint lpnLengthNeeded = 0u;
+				if (Interop.User32.GetUserObjectInformationW(processWindowStation, 1, &uSEROBJECTFLAGS, (uint)sizeof(Interop.User32.USEROBJECTFLAGS), ref lpnLengthNeeded))
+				{
+					return (uSEROBJECTFLAGS.dwFlags & 1) != 0;
+				}
 			}
-			return hostName;
-		}
-	}
-
-	public static string UserName => Interop.Sys.GetUserNameFromPasswd(Interop.Sys.GetEUid());
-
-	public static long WorkingSet
-	{
-		get
-		{
-			if (!Interop.procfs.TryReadStatusFile(Interop.procfs.ProcPid.Self, out var result))
-			{
-				return 0L;
-			}
-			return (long)result.VmRSS;
+			return true;
 		}
 	}
 
@@ -366,7 +471,8 @@ public static class Environment
 			return;
 		}
 		ValidateVariable(variable);
-		ValidateAndConvertRegistryTarget(target);
+		bool fromMachine = ValidateAndConvertRegistryTarget(target);
+		SetEnvironmentVariableFromRegistry(variable, value, fromMachine);
 	}
 
 	public static string ExpandEnvironmentVariables(string name)
@@ -420,309 +526,422 @@ public static class Environment
 		}
 	}
 
-	private static string GetFolderPathCore(SpecialFolder folder, SpecialFolderOption _)
-	{
-		if (s_specialFolders == null)
-		{
-			Interlocked.CompareExchange(ref s_specialFolders, new Dictionary<SpecialFolder, string>(), null);
-		}
-		string value;
-		lock (s_specialFolders)
-		{
-			if (!s_specialFolders.TryGetValue(folder, out value))
-			{
-				value = GetSpecialFolder(folder) ?? string.Empty;
-				s_specialFolders[folder] = value;
-			}
-		}
-		return value;
-	}
-
-	private static string GetSpecialFolder(SpecialFolder folder)
-	{
-		string text = null;
-		try
-		{
-			text = PersistedFiles.GetHomeDirectory();
-		}
-		catch (Exception)
-		{
-		}
-		if (string.IsNullOrEmpty(text))
-		{
-			text = "/";
-		}
-		switch (folder)
-		{
-		case SpecialFolder.LocalApplicationData:
-			return text;
-		case SpecialFolder.ApplicationData:
-			return Path.Combine(text, ".config");
-		case SpecialFolder.Desktop:
-		case SpecialFolder.DesktopDirectory:
-			return Path.Combine(text, "Desktop");
-		case SpecialFolder.Personal:
-			return Path.Combine(text, "Documents");
-		case SpecialFolder.MyMusic:
-			return Path.Combine(text, "Music");
-		case SpecialFolder.MyPictures:
-			return Path.Combine(text, "Pictures");
-		case SpecialFolder.Templates:
-			return Path.Combine(text, "Templates");
-		case SpecialFolder.MyVideos:
-			return Path.Combine(text, "Videos");
-		case SpecialFolder.CommonTemplates:
-			return "/usr/share/templates";
-		case SpecialFolder.Fonts:
-			return Path.Combine(text, ".fonts");
-		case SpecialFolder.UserProfile:
-			return text;
-		case SpecialFolder.CommonApplicationData:
-			return "/usr/share";
-		default:
-			return string.Empty;
-		}
-	}
-
 	private static string GetEnvironmentVariableFromRegistry(string variable, bool fromMachine)
 	{
-		return null;
+		using RegistryKey registryKey = OpenEnvironmentKeyIfExists(fromMachine, writable: false);
+		return registryKey?.GetValue(variable) as string;
 	}
 
 	private static Hashtable GetEnvironmentVariablesFromRegistry(bool fromMachine)
 	{
-		return new Hashtable();
+		Hashtable hashtable = new Hashtable();
+		using (RegistryKey registryKey = OpenEnvironmentKeyIfExists(fromMachine, writable: false))
+		{
+			if (registryKey != null)
+			{
+				string[] valueNames = registryKey.GetValueNames();
+				foreach (string text in valueNames)
+				{
+					string value = registryKey.GetValue(text, "").ToString();
+					try
+					{
+						hashtable.Add(text, value);
+					}
+					catch (ArgumentException)
+					{
+					}
+				}
+			}
+		}
+		return hashtable;
+	}
+
+	private static RegistryKey OpenEnvironmentKeyIfExists(bool fromMachine, bool writable)
+	{
+		RegistryKey registryKey;
+		string name;
+		if (fromMachine)
+		{
+			registryKey = Registry.LocalMachine;
+			name = "System\\CurrentControlSet\\Control\\Session Manager\\Environment";
+		}
+		else
+		{
+			registryKey = Registry.CurrentUser;
+			name = "Environment";
+		}
+		return registryKey.OpenSubKey(name, writable);
+	}
+
+	private static void GetUserName(ref ValueStringBuilder builder)
+	{
+		uint lpnSize = 0u;
+		while (Interop.Secur32.GetUserNameExW(2, ref builder.GetPinnableReference(), ref lpnSize) == Interop.BOOLEAN.FALSE)
+		{
+			if (Marshal.GetLastPInvokeError() == 234)
+			{
+				builder.EnsureCapacity(checked((int)lpnSize));
+				continue;
+			}
+			builder.Length = 0;
+			return;
+		}
+		builder.Length = (int)lpnSize;
+	}
+
+	private unsafe static void SetEnvironmentVariableFromRegistry(string variable, string value, bool fromMachine)
+	{
+		if (!fromMachine && variable.Length >= 255)
+		{
+			throw new ArgumentException(SR.Argument_LongEnvVarValue, "variable");
+		}
+		using (RegistryKey registryKey = OpenEnvironmentKeyIfExists(fromMachine, writable: true))
+		{
+			if (registryKey != null)
+			{
+				if (value == null)
+				{
+					registryKey.DeleteValue(variable, throwOnMissingValue: false);
+				}
+				else
+				{
+					registryKey.SetValue(variable, value);
+				}
+			}
+		}
+		fixed (char* lParam = &"Environment".GetPinnableReference())
+		{
+			Unsafe.SkipInit(out nint num);
+			Interop.User32.SendMessageTimeout(new IntPtr(65535), 26, IntPtr.Zero, (nint)lParam, 0, 1000, &num);
+		}
+	}
+
+	private static string GetFolderPathCore(SpecialFolder folder, SpecialFolderOption option)
+	{
+		string g;
+		switch (folder)
+		{
+		case SpecialFolder.System:
+			return SystemDirectory;
+		default:
+			return string.Empty;
+		case SpecialFolder.ApplicationData:
+			g = "{3EB685DB-65F9-4CF6-A03A-E3EF65729F3D}";
+			break;
+		case SpecialFolder.CommonApplicationData:
+			g = "{62AB5D82-FDC1-4DC3-A9DD-070D1D495D97}";
+			break;
+		case SpecialFolder.LocalApplicationData:
+			g = "{F1B32785-6FBA-4FCF-9D55-7B8E7F157091}";
+			break;
+		case SpecialFolder.Cookies:
+			g = "{2B0F765D-C0E9-4171-908E-08A611B84FF6}";
+			break;
+		case SpecialFolder.Desktop:
+			g = "{B4BFCC3A-DB2C-424C-B029-7FE99A87C641}";
+			break;
+		case SpecialFolder.Favorites:
+			g = "{1777F761-68AD-4D8A-87BD-30B759FA33DD}";
+			break;
+		case SpecialFolder.History:
+			g = "{D9DC8A3B-B784-432E-A781-5A1130A75963}";
+			break;
+		case SpecialFolder.InternetCache:
+			g = "{352481E8-33BE-4251-BA85-6007CAEDCF9D}";
+			break;
+		case SpecialFolder.Programs:
+			g = "{A77F5D77-2E2B-44C3-A6A2-ABA601054A51}";
+			break;
+		case SpecialFolder.MyComputer:
+			g = "{0AC0837C-BBF8-452A-850D-79D08E667CA7}";
+			break;
+		case SpecialFolder.MyMusic:
+			g = "{4BD8D571-6D19-48D3-BE97-422220080E43}";
+			break;
+		case SpecialFolder.MyPictures:
+			g = "{33E28130-4E1E-4676-835A-98395C3BC3BB}";
+			break;
+		case SpecialFolder.MyVideos:
+			g = "{18989B1D-99B5-455B-841C-AB7C74E4DDFC}";
+			break;
+		case SpecialFolder.Recent:
+			g = "{AE50C081-EBD2-438A-8655-8A092E34987A}";
+			break;
+		case SpecialFolder.SendTo:
+			g = "{8983036C-27C0-404B-8F08-102D10DCFD74}";
+			break;
+		case SpecialFolder.StartMenu:
+			g = "{625B53C3-AB48-4EC1-BA1F-A1EF4146FC19}";
+			break;
+		case SpecialFolder.Startup:
+			g = "{B97D20BB-F46A-4C97-BA10-5E3608430854}";
+			break;
+		case SpecialFolder.Templates:
+			g = "{A63293E8-664E-48DB-A079-DF759E0509F7}";
+			break;
+		case SpecialFolder.DesktopDirectory:
+			g = "{B4BFCC3A-DB2C-424C-B029-7FE99A87C641}";
+			break;
+		case SpecialFolder.Personal:
+			g = "{FDD39AD0-238F-46AF-ADB4-6C85480369C7}";
+			break;
+		case SpecialFolder.ProgramFiles:
+			g = "{905e63b6-c1bf-494e-b29c-65b732d3d21a}";
+			break;
+		case SpecialFolder.CommonProgramFiles:
+			g = "{F7F1ED05-9F6D-47A2-AAAE-29D317C6F066}";
+			break;
+		case SpecialFolder.AdminTools:
+			g = "{724EF170-A42D-4FEF-9F26-B60E846FBA4F}";
+			break;
+		case SpecialFolder.CDBurning:
+			g = "{9E52AB10-F80D-49DF-ACB8-4330F5687855}";
+			break;
+		case SpecialFolder.CommonAdminTools:
+			g = "{D0384E7D-BAC3-4797-8F14-CBA229B392B5}";
+			break;
+		case SpecialFolder.CommonDocuments:
+			g = "{ED4824AF-DCE4-45A8-81E2-FC7965083634}";
+			break;
+		case SpecialFolder.CommonMusic:
+			g = "{3214FAB5-9757-4298-BB61-92A9DEAA44FF}";
+			break;
+		case SpecialFolder.CommonOemLinks:
+			g = "{C1BAE2D0-10DF-4334-BEDD-7AA20B227A9D}";
+			break;
+		case SpecialFolder.CommonPictures:
+			g = "{B6EBFB86-6907-413C-9AF7-4FC2ABF07CC5}";
+			break;
+		case SpecialFolder.CommonStartMenu:
+			g = "{A4115719-D62E-491D-AA7C-E74B8BE3B067}";
+			break;
+		case SpecialFolder.CommonPrograms:
+			g = "{0139D44E-6AFE-49F2-8690-3DAFCAE6FFB8}";
+			break;
+		case SpecialFolder.CommonStartup:
+			g = "{82A5EA35-D9CD-47C5-9629-E15D2F714E6E}";
+			break;
+		case SpecialFolder.CommonDesktopDirectory:
+			g = "{C4AA340D-F20F-4863-AFEF-F87EF2E6BA25}";
+			break;
+		case SpecialFolder.CommonTemplates:
+			g = "{B94237E7-57AC-4347-9151-B08C6C32D1F7}";
+			break;
+		case SpecialFolder.CommonVideos:
+			g = "{2400183A-6185-49FB-A2D8-4A392A602BA3}";
+			break;
+		case SpecialFolder.Fonts:
+			g = "{FD228CB7-AE11-4AE3-864C-16F3910AB8FE}";
+			break;
+		case SpecialFolder.NetworkShortcuts:
+			g = "{C5ABBF53-E17F-4121-8900-86626FC2C973}";
+			break;
+		case SpecialFolder.PrinterShortcuts:
+			g = "{76FC4E2D-D6AD-4519-A663-37BD56068185}";
+			break;
+		case SpecialFolder.UserProfile:
+			g = "{5E6C858F-0E22-4760-9AFE-EA3317B67173}";
+			break;
+		case SpecialFolder.CommonProgramFilesX86:
+			g = "{DE974D24-D9C6-4D3E-BF91-F4455120B917}";
+			break;
+		case SpecialFolder.ProgramFilesX86:
+			g = "{7C5A40EF-A0FB-4BFC-874A-C0F2E0B9FA8E}";
+			break;
+		case SpecialFolder.Resources:
+			g = "{8AD10C31-2ADB-4296-A8F7-E4701232C972}";
+			break;
+		case SpecialFolder.LocalizedResources:
+			g = "{2A00375E-224C-49DE-B8D1-440DF7EF3DDC}";
+			break;
+		case SpecialFolder.SystemX86:
+			g = "{D65231B0-B2F1-4857-A4CE-A8E7C6EA7D27}";
+			break;
+		case SpecialFolder.Windows:
+			g = "{F38BF404-1D43-42F2-9305-67DE0B28FC23}";
+			break;
+		}
+		if (Interop.Shell32.SHGetKnownFolderPath(new Guid(g), (uint)option, IntPtr.Zero, out var ppszPath) != 0)
+		{
+			return string.Empty;
+		}
+		return ppszPath;
+	}
+
+	public static string[] GetLogicalDrives()
+	{
+		return DriveInfoInternal.GetLogicalDrives();
+	}
+
+	private unsafe static int GetSystemPageSize()
+	{
+		Unsafe.SkipInit(out Interop.Kernel32.SYSTEM_INFO sYSTEM_INFO);
+		Interop.Kernel32.GetSystemInfo(&sYSTEM_INFO);
+		return sYSTEM_INFO.dwPageSize;
 	}
 
 	private static string ExpandEnvironmentVariablesCore(string name)
 	{
 		Span<char> initialBuffer = stackalloc char[128];
 		ValueStringBuilder valueStringBuilder = new ValueStringBuilder(initialBuffer);
-		int num = 0;
-		int num2;
-		while (num < name.Length && (num2 = name.IndexOf('%', num + 1)) >= 0)
+		uint num;
+		while ((num = Interop.Kernel32.ExpandEnvironmentStrings(name, ref valueStringBuilder.GetPinnableReference(), (uint)valueStringBuilder.Capacity)) > valueStringBuilder.Capacity)
 		{
-			if (name[num] == '%')
-			{
-				string environmentVariable = GetEnvironmentVariable(name.Substring(num + 1, num2 - num - 1));
-				if (environmentVariable != null)
-				{
-					valueStringBuilder.Append(environmentVariable);
-					num = num2 + 1;
-					continue;
-				}
-			}
-			valueStringBuilder.Append(name.AsSpan(num, num2 - num));
-			num = num2;
+			valueStringBuilder.EnsureCapacity((int)num);
 		}
-		valueStringBuilder.Append(name.AsSpan(num));
+		if (num == 0)
+		{
+			throw Win32Marshal.GetExceptionForLastWin32Error();
+		}
+		valueStringBuilder.Length = (int)(num - 1);
 		return valueStringBuilder.ToString();
-	}
-
-	private static int GetSystemPageSize()
-	{
-		return CheckedSysConf(Interop.Sys.SysConfName._SC_PAGESIZE);
-	}
-
-	private static int CheckedSysConf(Interop.Sys.SysConfName name)
-	{
-		long num = Interop.Sys.SysConf(name);
-		if (num == -1)
-		{
-			Interop.ErrorInfo lastErrorInfo = Interop.Sys.GetLastErrorInfo();
-			throw (lastErrorInfo.Error == Interop.Error.EINVAL) ? new ArgumentOutOfRangeException("name", name, lastErrorInfo.GetErrorMessage()) : Interop.GetIOException(lastErrorInfo);
-		}
-		return (int)num;
-	}
-
-	private static string GetEnvironmentVariableCore(string variable)
-	{
-		if (s_environment == null)
-		{
-			return Marshal.PtrToStringUTF8(Interop.Sys.GetEnv(variable));
-		}
-		variable = TrimStringOnFirstZero(variable);
-		lock (s_environment)
-		{
-			s_environment.TryGetValue(variable, out var value);
-			return value;
-		}
-	}
-
-	internal static string GetEnvironmentVariableCore_NoArrayPool(string variable)
-	{
-		return GetEnvironmentVariableCore(variable);
-	}
-
-	private static void SetEnvironmentVariableCore(string variable, string value)
-	{
-		EnsureEnvironmentCached();
-		variable = TrimStringOnFirstZero(variable);
-		value = ((value == null) ? null : TrimStringOnFirstZero(value));
-		lock (s_environment)
-		{
-			if (value == null)
-			{
-				s_environment.Remove(variable);
-			}
-			else
-			{
-				s_environment[variable] = value;
-			}
-		}
-	}
-
-	public static IDictionary GetEnvironmentVariables()
-	{
-		Hashtable hashtable = new Hashtable();
-		EnsureEnvironmentCached();
-		lock (s_environment)
-		{
-			foreach (KeyValuePair<string, string> item in s_environment)
-			{
-				hashtable.Add(item.Key, item.Value);
-			}
-			return hashtable;
-		}
-	}
-
-	private static string TrimStringOnFirstZero(string value)
-	{
-		int num = value.IndexOf('\0');
-		if (num >= 0)
-		{
-			return value.Substring(0, num);
-		}
-		return value;
-	}
-
-	private static void EnsureEnvironmentCached()
-	{
-		if (s_environment == null)
-		{
-			Interlocked.CompareExchange(ref s_environment, GetSystemEnvironmentVariables(), null);
-		}
-	}
-
-	private static Dictionary<string, string> GetSystemEnvironmentVariables()
-	{
-		Dictionary<string, string> dictionary = new Dictionary<string, string>();
-		nint environ = Interop.Sys.GetEnviron();
-		if (environ != IntPtr.Zero)
-		{
-			try
-			{
-				string key;
-				string value;
-				for (nint num = environ; ParseEntry(num, out key, out value); num += 8)
-				{
-					if (key != null && value != null)
-					{
-						try
-						{
-							dictionary.Add(key, value);
-						}
-						catch (ArgumentException)
-						{
-						}
-					}
-				}
-			}
-			finally
-			{
-				Interop.Sys.FreeEnviron(environ);
-			}
-		}
-		return dictionary;
-		unsafe static bool ParseEntry(nint current, out string reference, out string reference2)
-		{
-			reference = null;
-			reference2 = null;
-			byte* ptr = *(byte**)current;
-			if (ptr == null)
-			{
-				return false;
-			}
-			byte* ptr2;
-			for (ptr2 = ptr; *ptr2 != 61 && *ptr2 != 0; ptr2++)
-			{
-			}
-			if (ptr2 == ptr || *ptr2 == 0)
-			{
-				return true;
-			}
-			reference = new string((sbyte*)ptr, 0, checked((int)(ptr2 - ptr)));
-			reference2 = new string((sbyte*)(ptr2 + 1));
-			return true;
-		}
-	}
-
-	public static string[] GetLogicalDrives()
-	{
-		return Interop.Sys.GetAllMountPoints();
-	}
-
-	private static bool IsPrivilegedProcessCore()
-	{
-		return Interop.Sys.GetEUid() == 0;
 	}
 
 	[MethodImpl(MethodImplOptions.NoInlining)]
 	private static int GetProcessId()
 	{
-		return Interop.Sys.GetPid();
+		return (int)Interop.Kernel32.GetCurrentProcessId();
 	}
 
-	[MethodImpl(MethodImplOptions.NoInlining)]
 	private static string GetProcessPath()
 	{
-		return Interop.Sys.GetProcessPath();
-	}
-
-	private static OperatingSystem GetOSVersion()
-	{
-		return GetOperatingSystem(Interop.Sys.GetUnixRelease());
-	}
-
-	private static OperatingSystem GetOperatingSystem(string release)
-	{
-		int major = 0;
-		int minor = 0;
-		int build = 0;
-		int revision = 0;
-		if (release != null)
+		Span<char> initialBuffer = stackalloc char[260];
+		ValueStringBuilder valueStringBuilder = new ValueStringBuilder(initialBuffer);
+		uint moduleFileName;
+		while ((moduleFileName = Interop.Kernel32.GetModuleFileName(IntPtr.Zero, ref valueStringBuilder.GetPinnableReference(), (uint)valueStringBuilder.Capacity)) >= valueStringBuilder.Capacity)
 		{
-			int pos = 0;
-			major = FindAndParseNextNumber(release, ref pos);
-			minor = FindAndParseNextNumber(release, ref pos);
-			build = FindAndParseNextNumber(release, ref pos);
-			revision = FindAndParseNextNumber(release, ref pos);
+			valueStringBuilder.EnsureCapacity((int)moduleFileName);
 		}
-		return new OperatingSystem(PlatformID.Unix, new Version(major, minor, build, revision));
+		if (moduleFileName == 0)
+		{
+			throw Win32Marshal.GetExceptionForLastWin32Error();
+		}
+		valueStringBuilder.Length = (int)moduleFileName;
+		return valueStringBuilder.ToString();
 	}
 
-	private static int FindAndParseNextNumber(string text, ref int pos)
+	private unsafe static OperatingSystem GetOSVersion()
 	{
-		int num = text.AsSpan(pos).IndexOfAnyInRange('0', '9');
-		pos = ((num >= 0) ? (pos + num) : text.Length);
-		int num2 = 0;
-		while ((uint)pos < (uint)text.Length)
+		if (Interop.NtDll.RtlGetVersionEx(out var osvi) != 0)
 		{
-			char c = text[pos];
-			if (!char.IsAsciiDigit(c))
+			throw new InvalidOperationException(SR.InvalidOperation_GetVersion);
+		}
+		Version version = new Version((int)osvi.dwMajorVersion, (int)osvi.dwMinorVersion, (int)osvi.dwBuildNumber, 0);
+		if (osvi.szCSDVersion[0] == '\0')
+		{
+			return new OperatingSystem(PlatformID.Win32NT, version);
+		}
+		return new OperatingSystem(PlatformID.Win32NT, version, new string(osvi.szCSDVersion));
+	}
+
+	private unsafe static bool IsPrivilegedProcessCore()
+	{
+		SafeTokenHandle TokenHandle = null;
+		try
+		{
+			if (Interop.Advapi32.OpenProcessToken(Interop.Kernel32.GetCurrentProcess(), 131080, out TokenHandle))
 			{
+				Interop.Advapi32.TOKEN_ELEVATION tOKEN_ELEVATION = default;
+				if (Interop.Advapi32.GetTokenInformation(TokenHandle, Interop.Advapi32.TOKEN_INFORMATION_CLASS.TokenElevation, &tOKEN_ELEVATION, (uint)sizeof(Interop.Advapi32.TOKEN_ELEVATION), out var _))
+				{
+					return tOKEN_ELEVATION.TokenIsElevated != Interop.BOOL.FALSE;
+				}
+			}
+			throw Win32Marshal.GetExceptionForLastWin32Error();
+		}
+		finally
+		{
+			TokenHandle?.Dispose();
+		}
+	}
+
+	private static string GetEnvironmentVariableCore(string variable)
+	{
+		Span<char> initialBuffer = stackalloc char[128];
+		ValueStringBuilder valueStringBuilder = new ValueStringBuilder(initialBuffer);
+		uint environmentVariable;
+		while ((environmentVariable = Interop.Kernel32.GetEnvironmentVariable(variable, ref valueStringBuilder.GetPinnableReference(), (uint)valueStringBuilder.Capacity)) > valueStringBuilder.Capacity)
+		{
+			valueStringBuilder.EnsureCapacity((int)environmentVariable);
+		}
+		if (environmentVariable == 0 && Marshal.GetLastPInvokeError() == 203)
+		{
+			valueStringBuilder.Dispose();
+			return null;
+		}
+		valueStringBuilder.Length = (int)environmentVariable;
+		return valueStringBuilder.ToString();
+	}
+
+	internal static string GetEnvironmentVariableCore_NoArrayPool(string variable)
+	{
+		Span<char> span = stackalloc char[128];
+		uint environmentVariable = Interop.Kernel32.GetEnvironmentVariable(variable, ref MemoryMarshal.GetReference(span), (uint)span.Length);
+		if (environmentVariable == 0 || environmentVariable > span.Length)
+		{
+			return null;
+		}
+		return span.Slice(0, (int)environmentVariable).ToString();
+	}
+
+	private static void SetEnvironmentVariableCore(string variable, string value)
+	{
+		if (!Interop.Kernel32.SetEnvironmentVariable(variable, value))
+		{
+			int lastPInvokeError = Marshal.GetLastPInvokeError();
+			switch (lastPInvokeError)
+			{
+			case 203:
 				break;
+			case 206:
+				throw new ArgumentException(SR.Argument_LongEnvVarValue);
+			case 8:
+			case 1450:
+				throw new OutOfMemoryException(Marshal.GetPInvokeErrorMessage(lastPInvokeError));
+			default:
+				throw new ArgumentException(Marshal.GetPInvokeErrorMessage(lastPInvokeError));
 			}
-			try
-			{
-				num2 = checked(num2 * 10 + (c - 48));
-			}
-			catch (OverflowException)
-			{
-				return int.MaxValue;
-			}
-			pos++;
 		}
-		return num2;
+	}
+
+	public unsafe static IDictionary GetEnvironmentVariables()
+	{
+		char* environmentStringsW = Interop.Kernel32.GetEnvironmentStringsW();
+		if (environmentStringsW == null)
+		{
+			throw new OutOfMemoryException();
+		}
+		try
+		{
+			Hashtable hashtable = new Hashtable();
+			char* ptr = environmentStringsW;
+			while (true)
+			{
+				ReadOnlySpan<char> span = MemoryMarshal.CreateReadOnlySpanFromNullTerminated(ptr);
+				if (span.IsEmpty)
+				{
+					break;
+				}
+				int num = span.IndexOf('=');
+				if (num > 0)
+				{
+					string key = new string(span.Slice(0, num));
+					string value = new string(span.Slice(num + 1));
+					try
+					{
+						hashtable.Add(key, value);
+					}
+					catch (ArgumentException)
+					{
+					}
+				}
+				ptr += span.Length + 1;
+			}
+			return hashtable;
+		}
+		finally
+		{
+			Interop.Kernel32.FreeEnvironmentStringsW(environmentStringsW);
+		}
 	}
 }

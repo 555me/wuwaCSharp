@@ -8,7 +8,7 @@ public class MonsterExplicitAttrData
 
 	public int AttrId;
 
-	public List<int> LowAttrList = new List<int>();
+	public List<(int Lower, int Upper)> AttrRangeList = new List<(int, int)>();
 
 	public List<string> PathList = new List<string>();
 

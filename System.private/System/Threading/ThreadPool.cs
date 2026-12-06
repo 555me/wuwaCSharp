@@ -24,7 +24,9 @@ public static class ThreadPool
 		}
 	};
 
-	private static readonly bool IsWorkerTrackingEnabledInConfig = AppContextConfigHelper.GetBooleanConfig("System.Threading.ThreadPool.EnableWorkerTracking", "DOTNET_ThreadPool_EnableWorkerTracking");
+	private static readonly bool s_useWindowsThreadPool = UseWindowsThreadPool;
+
+	private static readonly bool IsWorkerTrackingEnabledInConfig = !UseWindowsThreadPool && AppContextConfigHelper.GetBooleanConfig("System.Threading.ThreadPool.EnableWorkerTracking", "DOTNET_ThreadPool_EnableWorkerTracking");
 
 	internal static bool EnableWorkerTracking
 	{
@@ -47,9 +49,33 @@ public static class ThreadPool
 		}
 	}
 
-	public static int ThreadCount => PortableThreadPool.ThreadPoolInstance.ThreadCount;
+	internal static bool UseWindowsThreadPool { get; } = AppContextConfigHelper.GetBooleanConfig("System.Threading.ThreadPool.UseWindowsThreadPool", "DOTNET_ThreadPool_UseWindowsThreadPool");
 
-	public static long CompletedWorkItemCount => PortableThreadPool.ThreadPoolInstance.CompletedWorkItemCount;
+	internal static bool YieldFromDispatchLoop => UseWindowsThreadPool;
+
+	public static int ThreadCount
+	{
+		get
+		{
+			if (!UseWindowsThreadPool)
+			{
+				return PortableThreadPool.ThreadPoolInstance.ThreadCount;
+			}
+			return WindowsThreadPool.ThreadCount;
+		}
+	}
+
+	public static long CompletedWorkItemCount
+	{
+		get
+		{
+			if (!UseWindowsThreadPool)
+			{
+				return PortableThreadPool.ThreadPoolInstance.CompletedWorkItemCount;
+			}
+			return WindowsThreadPool.CompletedWorkItemCount;
+		}
+	}
 
 	[UnsupportedOSPlatform("browser")]
 	[CLSCompliant(false)]
@@ -245,61 +271,169 @@ public static class ThreadPool
 		}
 	}
 
+	[CLSCompliant(false)]
+	[SupportedOSPlatform("windows")]
+	public unsafe static bool UnsafeQueueNativeOverlapped(NativeOverlapped* overlapped)
+	{
+		if (!UseWindowsThreadPool)
+		{
+			return UnsafeQueueNativeOverlappedPortableCore(overlapped);
+		}
+		return WindowsThreadPool.UnsafeQueueNativeOverlapped(overlapped);
+	}
+
+	[Obsolete("ThreadPool.BindHandle(IntPtr) has been deprecated. Use ThreadPool.BindHandle(SafeHandle) instead.")]
+	[SupportedOSPlatform("windows")]
+	public static bool BindHandle(nint osHandle)
+	{
+		if (!UseWindowsThreadPool)
+		{
+			return BindHandlePortableCore(osHandle);
+		}
+		return WindowsThreadPool.BindHandle(osHandle);
+	}
+
+	[SupportedOSPlatform("windows")]
+	public static bool BindHandle(SafeHandle osHandle)
+	{
+		if (!UseWindowsThreadPool)
+		{
+			return BindHandlePortableCore(osHandle);
+		}
+		return WindowsThreadPool.BindHandle(osHandle);
+	}
+
+	internal static void InitializeForThreadPoolThread()
+	{
+		if (UseWindowsThreadPool)
+		{
+			WindowsThreadPool.InitializeForThreadPoolThread();
+		}
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	internal static void IncrementCompletedWorkItemCount()
+	{
+		WindowsThreadPool.IncrementCompletedWorkItemCount();
+	}
+
 	internal static object GetOrCreateThreadLocalCompletionCountObject()
 	{
-		return PortableThreadPool.ThreadPoolInstance.GetOrCreateThreadLocalCompletionCountObject();
+		if (!UseWindowsThreadPool)
+		{
+			return PortableThreadPool.ThreadPoolInstance.GetOrCreateThreadLocalCompletionCountObject();
+		}
+		return WindowsThreadPool.GetOrCreateThreadLocalCompletionCountObject();
 	}
 
 	public static bool SetMaxThreads(int workerThreads, int completionPortThreads)
 	{
-		return PortableThreadPool.ThreadPoolInstance.SetMaxThreads(workerThreads, completionPortThreads);
+		if (!UseWindowsThreadPool)
+		{
+			return PortableThreadPool.ThreadPoolInstance.SetMaxThreads(workerThreads, completionPortThreads);
+		}
+		return WindowsThreadPool.SetMaxThreads(workerThreads, completionPortThreads);
 	}
 
 	public static void GetMaxThreads(out int workerThreads, out int completionPortThreads)
 	{
-		PortableThreadPool.ThreadPoolInstance.GetMaxThreads(out workerThreads, out completionPortThreads);
+		if (UseWindowsThreadPool)
+		{
+			WindowsThreadPool.GetMaxThreads(out workerThreads, out completionPortThreads);
+		}
+		else
+		{
+			PortableThreadPool.ThreadPoolInstance.GetMaxThreads(out workerThreads, out completionPortThreads);
+		}
 	}
 
 	public static bool SetMinThreads(int workerThreads, int completionPortThreads)
 	{
-		return PortableThreadPool.ThreadPoolInstance.SetMinThreads(workerThreads, completionPortThreads);
+		if (!UseWindowsThreadPool)
+		{
+			return PortableThreadPool.ThreadPoolInstance.SetMinThreads(workerThreads, completionPortThreads);
+		}
+		return WindowsThreadPool.SetMinThreads(workerThreads, completionPortThreads);
 	}
 
 	public static void GetMinThreads(out int workerThreads, out int completionPortThreads)
 	{
-		PortableThreadPool.ThreadPoolInstance.GetMinThreads(out workerThreads, out completionPortThreads);
+		if (UseWindowsThreadPool)
+		{
+			WindowsThreadPool.GetMinThreads(out workerThreads, out completionPortThreads);
+		}
+		else
+		{
+			PortableThreadPool.ThreadPoolInstance.GetMinThreads(out workerThreads, out completionPortThreads);
+		}
 	}
 
 	public static void GetAvailableThreads(out int workerThreads, out int completionPortThreads)
 	{
-		PortableThreadPool.ThreadPoolInstance.GetAvailableThreads(out workerThreads, out completionPortThreads);
+		if (UseWindowsThreadPool)
+		{
+			WindowsThreadPool.GetAvailableThreads(out workerThreads, out completionPortThreads);
+		}
+		else
+		{
+			PortableThreadPool.ThreadPoolInstance.GetAvailableThreads(out workerThreads, out completionPortThreads);
+		}
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	internal static void NotifyWorkItemProgress()
 	{
-		PortableThreadPool.ThreadPoolInstance.NotifyWorkItemProgress();
-	}
-
-	internal static bool NotifyThreadBlocked()
-	{
-		return PortableThreadPool.ThreadPoolInstance.NotifyThreadBlocked();
-	}
-
-	internal static void NotifyThreadUnblocked()
-	{
-		PortableThreadPool.ThreadPoolInstance.NotifyThreadUnblocked();
+		if (UseWindowsThreadPool)
+		{
+			WindowsThreadPool.NotifyWorkItemProgress();
+		}
+		else
+		{
+			PortableThreadPool.ThreadPoolInstance.NotifyWorkItemProgress();
+		}
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	internal static bool NotifyWorkItemComplete(object threadLocalCompletionCountObject, int currentTimeMs)
 	{
-		return PortableThreadPool.ThreadPoolInstance.NotifyWorkItemComplete(threadLocalCompletionCountObject, currentTimeMs);
+		if (!UseWindowsThreadPool)
+		{
+			return PortableThreadPool.ThreadPoolInstance.NotifyWorkItemComplete(threadLocalCompletionCountObject, currentTimeMs);
+		}
+		return WindowsThreadPool.NotifyWorkItemComplete(threadLocalCompletionCountObject, currentTimeMs);
+	}
+
+	internal static bool NotifyThreadBlocked()
+	{
+		if (!UseWindowsThreadPool)
+		{
+			return PortableThreadPool.ThreadPoolInstance.NotifyThreadBlocked();
+		}
+		return false;
+	}
+
+	internal static void NotifyThreadUnblocked()
+	{
+		if (UseWindowsThreadPool)
+		{
+			WindowsThreadPool.NotifyThreadUnblocked();
+		}
+		else
+		{
+			PortableThreadPool.ThreadPoolInstance.NotifyThreadUnblocked();
+		}
 	}
 
 	internal static void RequestWorkerThread()
 	{
-		PortableThreadPool.ThreadPoolInstance.RequestWorker();
+		if (UseWindowsThreadPool)
+		{
+			WindowsThreadPool.RequestWorkerThread();
+		}
+		else
+		{
+			PortableThreadPool.ThreadPoolInstance.RequestWorker();
+		}
 	}
 
 	internal static void ReportThreadStatus(bool isWorking)
@@ -307,29 +441,52 @@ public static class ThreadPool
 		PortableThreadPool.ThreadPoolInstance.ReportThreadStatus(isWorking);
 	}
 
-	internal static RegisteredWaitHandle RegisterWaitForSingleObject(WaitHandle waitObject, WaitOrTimerCallback callBack, object state, uint millisecondsTimeOutInterval, bool executeOnlyOnce, bool flowExecutionContext)
+	private static RegisteredWaitHandle RegisterWaitForSingleObject(WaitHandle waitObject, WaitOrTimerCallback callBack, object state, uint millisecondsTimeOutInterval, bool executeOnlyOnce, bool flowExecutionContext)
 	{
-		Thread.ThrowIfNoThreadStart();
+		if (UseWindowsThreadPool)
+		{
+			return WindowsThreadPool.RegisterWaitForSingleObject(waitObject, callBack, state, millisecondsTimeOutInterval, executeOnlyOnce, flowExecutionContext);
+		}
 		return PortableThreadPool.RegisterWaitForSingleObject(waitObject, callBack, state, millisecondsTimeOutInterval, executeOnlyOnce, flowExecutionContext);
 	}
 
-	[CLSCompliant(false)]
 	[SupportedOSPlatform("windows")]
-	public unsafe static bool UnsafeQueueNativeOverlapped(NativeOverlapped* overlapped)
+	private unsafe static bool UnsafeQueueNativeOverlappedPortableCore(NativeOverlapped* overlapped)
 	{
-		throw new PlatformNotSupportedException(SR.PlatformNotSupported_OverlappedIO);
+		if (overlapped == null)
+		{
+			ThrowHelper.ThrowArgumentNullException(ExceptionArgument.overlapped);
+		}
+		overlapped->InternalLow = IntPtr.Zero;
+		PortableThreadPool.ThreadPoolInstance.QueueNativeOverlapped(overlapped);
+		return true;
 	}
 
 	[Obsolete("ThreadPool.BindHandle(IntPtr) has been deprecated. Use ThreadPool.BindHandle(SafeHandle) instead.")]
 	[SupportedOSPlatform("windows")]
-	public static bool BindHandle(nint osHandle)
+	private static bool BindHandlePortableCore(nint osHandle)
 	{
-		throw new PlatformNotSupportedException(SR.PlatformNotSupported_OverlappedIO);
+		PortableThreadPool.ThreadPoolInstance.RegisterForIOCompletionNotifications(osHandle);
+		return true;
 	}
 
 	[SupportedOSPlatform("windows")]
-	public static bool BindHandle(SafeHandle osHandle)
+	private static bool BindHandlePortableCore(SafeHandle osHandle)
 	{
-		throw new PlatformNotSupportedException(SR.PlatformNotSupported_OverlappedIO);
+		ArgumentNullException.ThrowIfNull(osHandle, "osHandle");
+		bool success = false;
+		try
+		{
+			osHandle.DangerousAddRef(ref success);
+			PortableThreadPool.ThreadPoolInstance.RegisterForIOCompletionNotifications(osHandle.DangerousGetHandle());
+			return true;
+		}
+		finally
+		{
+			if (success)
+			{
+				osHandle.DangerousRelease();
+			}
+		}
 	}
 }

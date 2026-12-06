@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Diagnostics.Tracing;
+using System.Runtime.InteropServices;
 using Microsoft.Win32.SafeHandles;
 
 namespace System.Threading;
@@ -457,18 +458,85 @@ public abstract class WaitHandle : MarshalByRefObject, IDisposable
 		return SignalAndWait(toSignal, toWaitOn, millisecondsTimeout);
 	}
 
-	private static int WaitOneCore(nint handle, int millisecondsTimeout, bool useTrivialWaits)
+	private unsafe static int WaitMultipleIgnoringSyncContextCore(ReadOnlySpan<nint> handles, bool waitAll, int millisecondsTimeout)
 	{
-		return WaitSubsystem.Wait(handle, millisecondsTimeout, !useTrivialWaits);
+		fixed (nint* reference = &MemoryMarshal.GetReference(handles))
+		{
+			return WaitForMultipleObjectsIgnoringSyncContext(reference, handles.Length, waitAll, millisecondsTimeout, useTrivialWaits: false);
+		}
 	}
 
-	private static int WaitMultipleIgnoringSyncContextCore(ReadOnlySpan<nint> handles, bool waitAll, int millisecondsTimeout)
+	private unsafe static int WaitForMultipleObjectsIgnoringSyncContext(nint* pHandles, int numHandles, bool waitAll, int millisecondsTimeout, bool useTrivialWaits)
 	{
-		return WaitSubsystem.Wait(handles, waitAll, millisecondsTimeout);
+		if (numHandles == 1)
+		{
+			waitAll = false;
+		}
+		Thread currentThread = Thread.CurrentThread;
+		currentThread.SetWaitSleepJoinState();
+		int num = (int)Interop.Kernel32.WaitForMultipleObjectsEx((uint)numHandles, (nint)pHandles, waitAll ? Interop.BOOL.TRUE : Interop.BOOL.FALSE, (uint)millisecondsTimeout, Interop.BOOL.FALSE);
+		currentThread.ClearWaitSleepJoinState();
+		if (num == -1)
+		{
+			int lastError = Interop.Kernel32.GetLastError();
+			if (waitAll && lastError == 87)
+			{
+				for (int i = 1; i < numHandles; i++)
+				{
+					nint num2 = *(nint*)((byte*)pHandles + (nint)i * (nint)8);
+					for (int j = 0; j < i; j++)
+					{
+						if (*(IntPtr*)((byte*)pHandles + (nint)j * (nint)8) == (IntPtr)num2)
+						{
+							throw new DuplicateWaitObjectException("waitHandles[" + i + "]");
+						}
+					}
+				}
+			}
+			ThrowWaitFailedException(lastError);
+		}
+		return num;
+	}
+
+	internal unsafe static int WaitOneCore(nint handle, int millisecondsTimeout, bool useTrivialWaits)
+	{
+		return WaitForMultipleObjectsIgnoringSyncContext(&handle, 1, waitAll: false, millisecondsTimeout, useTrivialWaits);
 	}
 
 	private static int SignalAndWaitCore(nint handleToSignal, nint handleToWaitOn, int millisecondsTimeout)
 	{
-		return WaitSubsystem.SignalAndWait(handleToSignal, handleToWaitOn, millisecondsTimeout);
+		uint num = Interop.Kernel32.SignalObjectAndWait(handleToSignal, handleToWaitOn, (uint)millisecondsTimeout, Interop.BOOL.FALSE);
+		if (num == uint.MaxValue)
+		{
+			ThrowWaitFailedException(Interop.Kernel32.GetLastError());
+		}
+		return (int)num;
+	}
+
+	private static void ThrowWaitFailedException(int errorCode)
+	{
+		switch (errorCode)
+		{
+		case 6:
+			ThrowInvalidHandleException();
+			break;
+		case 87:
+			throw new ArgumentException();
+		case 5:
+			throw new UnauthorizedAccessException();
+		case 8:
+			throw new OutOfMemoryException();
+		case 298:
+			throw new InvalidOperationException(SR.Threading_WaitHandleTooManyPosts);
+		case 288:
+			throw new ApplicationException(SR.Arg_SynchronizationLockException);
+		case 587:
+			throw new OverflowException(SR.Overflow_MutexReacquireCount);
+		default:
+			throw new Exception
+			{
+				HResult = errorCode
+			};
+		}
 	}
 }

@@ -1,4 +1,3 @@
-#define KURO_PUSH_SDK
 using System;
 using System.Diagnostics;
 using CSharpScript.Launcher.BaseConfig;
@@ -11,7 +10,7 @@ public class HotPatchPushSdk
 {
 	public static bool IfCanUsePush()
 	{
-		return UKuroStaticLibrary.IsModuleLoaded("KuroPushSdk");
+		return false;
 	}
 
 	public static void StartPush()
@@ -27,24 +26,12 @@ public class HotPatchPushSdk
 		LauncherLog.Instance.Debug("push appId" + publicValue, default(ReadOnlySpan<(string, object)>));
 		LauncherLog.Instance.Debug("push appKey" + publicValue2, default(ReadOnlySpan<(string, object)>));
 		LauncherLog.Instance.Debug("push appSecret" + publicValue3, default(ReadOnlySpan<(string, object)>));
-		UKuroPushSdkStaticLibrary.Init();
-		UKuroPushSdkStaticLibrary.RegistRemoteNotification();
-		UKuroPushSdkStaticLibrary.StartPushSdk(publicValue, publicValue2, publicValue3);
-		UKuroPushSdkStaticLibrary.ResetBudge();
 		if (LauncherStorageLib.Instance.GetGlobal(ELauncherStorageGlobalKey.NotFirstTimeOpenPush, defaultValue: false))
 		{
-			if (LauncherStorageLib.Instance.GetGlobal(ELauncherStorageGlobalKey.CachePushOpenState, defaultValue: false))
-			{
-				TurnOnPush();
-			}
-			else
-			{
-				TurnOffPush();
-			}
+			LauncherStorageLib.Instance.GetGlobal(ELauncherStorageGlobalKey.CachePushOpenState, defaultValue: false);
 		}
 		else
 		{
-			TurnOnPush();
 			LauncherStorageLib.Instance.SetGlobal(ELauncherStorageGlobalKey.NotFirstTimeOpenPush, value: true);
 		}
 	}
@@ -55,7 +42,6 @@ public class HotPatchPushSdk
 		{
 			LauncherLog.Instance.Info("SendLocalPush", default(ReadOnlySpan<(string, object)>));
 		}
-		UKuroPushSdkStaticLibrary.PushLocalNotification(title, desc, exData);
 	}
 
 	[Conditional("KURO_PUSH_SDK")]
@@ -80,10 +66,7 @@ public class HotPatchPushSdk
 
 	public static bool GetPushState()
 	{
-		if (!IfCanUsePush())
-		{
-			return false;
-		}
-		return UKuroPushSdkStaticLibrary.IsPushTurnOn();
+		IfCanUsePush();
+		return false;
 	}
 }

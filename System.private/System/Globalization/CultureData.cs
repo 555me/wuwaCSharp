@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 using System.Text;
 
 namespace System.Globalization;
@@ -73,6 +75,18 @@ internal sealed class CultureData
 		AnsiCodePage = 4100u,
 		MacCodePage = 4113u,
 		EbcdicCodePage = 4114u
+	}
+
+	private struct EnumLocaleData
+	{
+		public string regionName;
+
+		public string cultureName;
+	}
+
+	private struct EnumData
+	{
+		public List<string> strings;
 	}
 
 	private string _sRealName;
@@ -623,30 +637,15 @@ internal sealed class CultureData
 
 	internal string ThreeLetterISOLanguageName => _sISO639Language2 ?? (_sISO639Language2 = GetLocaleInfoCore(LocaleStringData.Iso639LanguageThreeLetterName));
 
-	internal string ThreeLetterWindowsLanguageName
-	{
-		get
-		{
-			string text = _sAbbrevLang;
-			if (text == null)
-			{
-				_ = 0;
-				text = (_sAbbrevLang = IcuGetThreeLetterWindowsLanguageName(_sRealName));
-			}
-			return text;
-		}
-	}
+	internal string ThreeLetterWindowsLanguageName => _sAbbrevLang ?? (_sAbbrevLang = (GlobalizationMode.UseNls ? NlsGetThreeLetterWindowsLanguageName(_sRealName) : IcuGetThreeLetterWindowsLanguageName(_sRealName)));
 
 	private string LocalizedLanguageName
 	{
 		get
 		{
 			string result = NativeLanguageName;
-			if (!GlobalizationMode.Invariant && Name.Length > 0)
+			if (!GlobalizationMode.Invariant && Name.Length > 0 && (!GlobalizationMode.UseNls || CultureInfo.UserDefaultUICulture?.Name == CultureInfo.CurrentUICulture.Name))
 			{
-				if (false)
-				{
-				}
 				result = GetLocaleInfoCore(LocaleStringData.LocalizedLanguageName, CultureInfo.CurrentUICulture.Name);
 			}
 			return result;
@@ -665,8 +664,7 @@ internal sealed class CultureData
 		{
 			if (_iGeoId == -1 && !GlobalizationMode.Invariant)
 			{
-				_ = 0;
-				_iGeoId = IcuGetGeoId(_sRealName);
+				_iGeoId = (GlobalizationMode.UseNls ? NlsGetLocaleInfo(LocaleNumberData.GeoId) : IcuGetGeoId(_sRealName));
 			}
 			return _iGeoId;
 		}
@@ -681,8 +679,7 @@ internal sealed class CultureData
 			{
 				try
 				{
-					_ = 0;
-					text = null;
+					text = (GlobalizationMode.UseNls ? NlsGetRegionDisplayName() : null);
 				}
 				catch
 				{
@@ -724,19 +721,7 @@ internal sealed class CultureData
 		}
 	}
 
-	internal string SCONSOLEFALLBACKNAME
-	{
-		get
-		{
-			string text = _sConsoleFallbackName;
-			if (text == null)
-			{
-				_ = 0;
-				text = (_sConsoleFallbackName = IcuGetConsoleFallbackName(_sRealName));
-			}
-			return text;
-		}
-	}
+	internal string SCONSOLEFALLBACKNAME => _sConsoleFallbackName ?? (_sConsoleFallbackName = (GlobalizationMode.UseNls ? NlsGetConsoleFallbackName(_sRealName) : IcuGetConsoleFallbackName(_sRealName)));
 
 	internal int[] NumberGroupSizes => _waGrouping ?? (_waGrouping = GetLocaleInfoCoreUserOverride(LocaleGroupingData.Digit));
 
@@ -796,19 +781,7 @@ internal sealed class CultureData
 		}
 	}
 
-	internal string ListSeparator
-	{
-		get
-		{
-			string text = _sListSeparator;
-			if (text == null)
-			{
-				_ = 0;
-				text = (_sListSeparator = IcuGetListSeparator(_sWindowsName));
-			}
-			return text;
-		}
-	}
+	internal string ListSeparator => _sListSeparator ?? (_sListSeparator = (ShouldUseUserOverrideNlsData ? NlsGetLocaleInfo(LocaleStringData.ListSeparator) : IcuGetListSeparator(_sWindowsName)));
 
 	internal string AMDesignator => _sAM1159 ?? (_sAM1159 = GetLocaleInfoCoreUserOverride(LocaleStringData.AMDesignator));
 
@@ -846,8 +819,7 @@ internal sealed class CultureData
 		{
 			if (_iFirstDayOfWeek == -1 && !GlobalizationMode.Invariant)
 			{
-				_ = 0;
-				_iFirstDayOfWeek = IcuGetLocaleInfo(LocaleNumberData.FirstDayOfWeek);
+				_iFirstDayOfWeek = (ShouldUseUserOverrideNlsData ? NlsGetFirstDayOfWeek() : IcuGetLocaleInfo(LocaleNumberData.FirstDayOfWeek));
 			}
 			return _iFirstDayOfWeek;
 		}
@@ -980,8 +952,7 @@ internal sealed class CultureData
 		{
 			if (_iLanguage == 0 && !GlobalizationMode.Invariant)
 			{
-				_ = 0;
-				_iLanguage = IcuLocaleNameToLCID(_sRealName);
+				_iLanguage = (GlobalizationMode.UseNls ? NlsLocaleNameToLCID(_sRealName) : IcuLocaleNameToLCID(_sRealName));
 			}
 			return _iLanguage;
 		}
@@ -995,8 +966,11 @@ internal sealed class CultureData
 	{
 		get
 		{
-			_ = 0;
-			return false;
+			if (!GlobalizationMode.UseNls)
+			{
+				return false;
+			}
+			return NlsIsReplacementCulture;
 		}
 	}
 
@@ -1029,8 +1003,7 @@ internal sealed class CultureData
 				}
 				else
 				{
-					_ = 0;
-					string text = IcuGetTimeFormatString();
+					string text = (ShouldUseUserOverrideNlsData ? NlsGetTimeFormatString() : IcuGetTimeFormatString());
 					if (string.IsNullOrEmpty(text))
 					{
 						text = LongTimes[0];
@@ -1039,6 +1012,38 @@ internal sealed class CultureData
 				}
 			}
 			return _sTimeSeparator;
+		}
+	}
+
+	internal unsafe bool NlsIsReplacementCulture
+	{
+		get
+		{
+			EnumData enumData = new EnumData
+			{
+				strings = new List<string>()
+			};
+			Interop.Kernel32.EnumSystemLocalesEx((delegate* unmanaged<char*, uint, void*, Interop.BOOL>)(&EnumAllSystemLocalesProc), 8u, (void*)(&enumData), IntPtr.Zero);
+			for (int i = 0; i < enumData.strings.Count; i++)
+			{
+				if (string.Equals(enumData.strings[i], _sRealName, StringComparison.OrdinalIgnoreCase))
+				{
+					return true;
+				}
+			}
+			return false;
+		}
+	}
+
+	private bool ShouldUseUserOverrideNlsData
+	{
+		get
+		{
+			if (!GlobalizationMode.UseNls)
+			{
+				return _bUseOverrides;
+			}
+			return true;
 		}
 	}
 
@@ -1077,8 +1082,7 @@ internal sealed class CultureData
 		}
 		if (!GlobalizationMode.Invariant && (value == null || value.IsNeutralCulture))
 		{
-			_ = 0;
-			value = null;
+			value = (GlobalizationMode.UseNls ? NlsGetCultureDataFromRegionName(cultureName) : null);
 		}
 		if (value != null && !value.IsNeutralCulture)
 		{
@@ -1118,8 +1122,11 @@ internal sealed class CultureData
 				new CultureInfo("")
 			};
 		}
-		_ = 0;
-		return IcuEnumCultures(types);
+		if (!GlobalizationMode.UseNls)
+		{
+			return IcuEnumCultures(types);
+		}
+		return NlsEnumCultures(types);
 	}
 
 	private static CultureData CreateCultureWithInvariantData()
@@ -1206,20 +1213,10 @@ internal sealed class CultureData
 		{
 			return Invariant;
 		}
-		if (GlobalizationMode.PredefinedCulturesOnly)
+		if (GlobalizationMode.PredefinedCulturesOnly && (GlobalizationMode.Invariant || (GlobalizationMode.UseNls ? (!NlsIsEnsurePredefinedLocaleName(cultureName)) : (!IcuIsEnsurePredefinedLocaleName(cultureName)))))
 		{
-			if (!GlobalizationMode.Invariant)
-			{
-				_ = 0;
-				if (IcuIsEnsurePredefinedLocaleName(cultureName))
-				{
-					goto IL_002d;
-				}
-			}
 			return null;
 		}
-		goto IL_002d;
-		IL_002d:
 		string key = AnsiToLower(useUserOverride ? cultureName : (cultureName + "*"));
 		Dictionary<string, CultureData> dictionary = s_cachedCultures;
 		if (dictionary == null)
@@ -1324,6 +1321,7 @@ internal sealed class CultureData
 		{
 			return null;
 		}
+		cultureData2.InitUserOverride(useUserOverride);
 		return cultureData2;
 	}
 
@@ -1389,8 +1387,11 @@ internal sealed class CultureData
 
 	private string GetLanguageDisplayNameCore(string cultureName)
 	{
-		_ = 0;
-		return IcuGetLanguageDisplayName(cultureName);
+		if (!GlobalizationMode.UseNls)
+		{
+			return IcuGetLanguageDisplayName(cultureName);
+		}
+		return NlsGetLanguageDisplayName(cultureName);
 	}
 
 	private string[] DeriveShortTimesFromLong()
@@ -1778,8 +1779,7 @@ internal sealed class CultureData
 			nfi._currencyNegativePattern = GetLocaleInfoCoreUserOverride(LocaleNumberData.NegativeMonetaryNumberFormat);
 			nfi._numberNegativePattern = GetLocaleInfoCoreUserOverride(LocaleNumberData.NegativeNumberFormat);
 			nfi._nativeDigits = GetNativeDigits();
-			_ = 0;
-			nfi._digitSubstitution = IcuGetDigitSubstitution(_sRealName);
+			nfi._digitSubstitution = (ShouldUseUserOverrideNlsData ? NlsGetLocaleInfo(LocaleNumberData.DigitSubstitution) : IcuGetDigitSubstitution(_sRealName));
 		}
 		nfi._numberGroupSizes = NumberGroupSizes;
 		nfi._currencyGroupSizes = CurrencyGroupSizes;
@@ -1815,8 +1815,11 @@ internal sealed class CultureData
 		{
 			return 0;
 		}
-		_ = 0;
-		return IcuGetLocaleInfo(type);
+		if (!GlobalizationMode.UseNls)
+		{
+			return IcuGetLocaleInfo(type);
+		}
+		return NlsGetLocaleInfo(type);
 	}
 
 	private int GetLocaleInfoCoreUserOverride(LocaleNumberData type)
@@ -1825,8 +1828,11 @@ internal sealed class CultureData
 		{
 			return 0;
 		}
-		_ = 0;
-		return IcuGetLocaleInfo(type);
+		if (!ShouldUseUserOverrideNlsData)
+		{
+			return IcuGetLocaleInfo(type);
+		}
+		return NlsGetLocaleInfo(type);
 	}
 
 	private string GetLocaleInfoCoreUserOverride(LocaleStringData type)
@@ -1835,8 +1841,11 @@ internal sealed class CultureData
 		{
 			return null;
 		}
-		_ = 0;
-		return IcuGetLocaleInfo(type);
+		if (!ShouldUseUserOverrideNlsData)
+		{
+			return IcuGetLocaleInfo(type);
+		}
+		return NlsGetLocaleInfo(type);
 	}
 
 	private string GetLocaleInfoCore(LocaleStringData type, string uiCultureName = null)
@@ -1845,8 +1854,11 @@ internal sealed class CultureData
 		{
 			return null;
 		}
-		_ = 0;
-		return IcuGetLocaleInfo(type, uiCultureName);
+		if (!GlobalizationMode.UseNls)
+		{
+			return IcuGetLocaleInfo(type, uiCultureName);
+		}
+		return NlsGetLocaleInfo(type);
 	}
 
 	private string GetLocaleInfoCore(string localeName, LocaleStringData type, string uiCultureName = null)
@@ -1855,8 +1867,11 @@ internal sealed class CultureData
 		{
 			return null;
 		}
-		_ = 0;
-		return IcuGetLocaleInfo(localeName, type, uiCultureName);
+		if (!GlobalizationMode.UseNls)
+		{
+			return IcuGetLocaleInfo(localeName, type, uiCultureName);
+		}
+		return NlsGetLocaleInfo(localeName, type);
 	}
 
 	private int[] GetLocaleInfoCoreUserOverride(LocaleGroupingData type)
@@ -1865,8 +1880,11 @@ internal sealed class CultureData
 		{
 			return null;
 		}
-		_ = 0;
-		return IcuGetLocaleInfo(type);
+		if (!ShouldUseUserOverrideNlsData)
+		{
+			return IcuGetLocaleInfo(type);
+		}
+		return NlsGetLocaleInfo(type);
 	}
 
 	private static string NormalizeCultureName(string name, ReadOnlySpan<char> extension, out int collationStart)
@@ -1957,18 +1975,6 @@ internal sealed class CultureData
 	{
 		char* value = stackalloc char[157];
 		if (!Interop.Globalization.GetLocaleName(localeName, value, 157))
-		{
-			windowsName = null;
-			return false;
-		}
-		windowsName = new string(value);
-		return true;
-	}
-
-	internal unsafe static bool GetDefaultLocaleName([NotNullWhen(true)] out string windowsName)
-	{
-		char* value = stackalloc char[157];
-		if (!Interop.Globalization.GetDefaultLocaleName(value, 157))
 		{
 			windowsName = null;
 			return false;
@@ -2289,64 +2295,481 @@ internal sealed class CultureData
 		return true;
 	}
 
-	private bool InitCultureDataCore()
+	internal unsafe static string GetLocaleInfoEx(string localeName, uint field)
 	{
-		return InitIcuCultureDataCore();
+		char* ptr = stackalloc char[530];
+		if (GetLocaleInfoEx(localeName, field, ptr, 530) > 0)
+		{
+			return new string(ptr);
+		}
+		return null;
 	}
 
-	private static string LCIDToLocaleName(int culture)
+	internal unsafe static int GetLocaleInfoExInt(string localeName, uint field)
 	{
-		return IcuLocaleData.LCIDToLocaleName(culture);
+		field |= 0x20000000;
+		int result = 0;
+		GetLocaleInfoEx(localeName, field, (char*)(&result), 4);
+		return result;
+	}
+
+	internal unsafe static int GetLocaleInfoEx(string lpLocaleName, uint lcType, char* lpLCData, int cchData)
+	{
+		return Interop.Kernel32.GetLocaleInfoEx(lpLocaleName, lcType, lpLCData, cchData);
+	}
+
+	private string NlsGetLocaleInfo(LocaleStringData type)
+	{
+		return NlsGetLocaleInfo(_sRealName, type);
+	}
+
+	private string NlsGetLocaleInfo(string localeName, LocaleStringData type)
+	{
+		return GetLocaleInfoFromLCType(localeName, (uint)type, _bUseOverrides);
+	}
+
+	private int NlsGetLocaleInfo(LocaleNumberData type)
+	{
+		uint num = (uint)type;
+		if (!_bUseOverrides)
+		{
+			num |= 0x80000000u;
+		}
+		return GetLocaleInfoExInt(_sRealName, num);
+	}
+
+	private int[] NlsGetLocaleInfo(LocaleGroupingData type)
+	{
+		return ConvertWin32GroupString(GetLocaleInfoFromLCType(_sRealName, (uint)type, _bUseOverrides));
+	}
+
+	internal static bool NlsIsEnsurePredefinedLocaleName(string name)
+	{
+		return GetLocaleInfoExInt(name, 125u) != 1;
+	}
+
+	private string NlsGetTimeFormatString()
+	{
+		return ReescapeWin32String(GetLocaleInfoFromLCType(_sRealName, 4099u, _bUseOverrides));
+	}
+
+	private int NlsGetFirstDayOfWeek()
+	{
+		return ConvertFirstDayOfWeekMonToSun(GetLocaleInfoExInt(_sRealName, (uint)(0x100C | ((!_bUseOverrides) ? int.MinValue : 0))));
+	}
+
+	private unsafe static CultureData NlsGetCultureDataFromRegionName(string regionName)
+	{
+		Unsafe.SkipInit(out EnumLocaleData enumLocaleData);
+		enumLocaleData.cultureName = null;
+		enumLocaleData.regionName = regionName;
+		Interop.Kernel32.EnumSystemLocalesEx((delegate* unmanaged<char*, uint, void*, Interop.BOOL>)(&EnumSystemLocalesProc), 34u, (void*)(&enumLocaleData), IntPtr.Zero);
+		if (enumLocaleData.cultureName != null)
+		{
+			return GetCultureData(enumLocaleData.cultureName, useUserOverride: true);
+		}
+		return null;
+	}
+
+	private string NlsGetLanguageDisplayName(string cultureName)
+	{
+		CultureInfo userDefaultCulture;
+		if (CultureInfo.DefaultThreadCurrentUICulture != null && (userDefaultCulture = CultureInfo.GetUserDefaultCulture()) != null && !CultureInfo.DefaultThreadCurrentUICulture.Name.Equals(userDefaultCulture.Name))
+		{
+			return NativeName;
+		}
+		return NlsGetLocaleInfo(cultureName, LocaleStringData.LocalizedDisplayName);
+	}
+
+	private string NlsGetRegionDisplayName()
+	{
+		if (CultureInfo.CurrentUICulture.Name.Equals(CultureInfo.UserDefaultUICulture.Name))
+		{
+			return NlsGetLocaleInfo(LocaleStringData.LocalizedCountryName);
+		}
+		return NativeCountryName;
+	}
+
+	private static string GetLocaleInfoFromLCType(string localeName, uint lctype, bool useUserOverride)
+	{
+		if (!useUserOverride)
+		{
+			lctype |= 0x80000000u;
+		}
+		return GetLocaleInfoEx(localeName, lctype) ?? string.Empty;
+	}
+
+	[return: NotNullIfNotNull("str")]
+	internal static string ReescapeWin32String(string str)
+	{
+		if (str == null)
+		{
+			return null;
+		}
+		StringBuilder stringBuilder = null;
+		bool flag = false;
+		for (int i = 0; i < str.Length; i++)
+		{
+			if (str[i] == '\'')
+			{
+				if (flag)
+				{
+					if (i + 1 < str.Length && str[i + 1] == '\'')
+					{
+						if (stringBuilder == null)
+						{
+							stringBuilder = new StringBuilder(str, 0, i, str.Length * 2);
+						}
+						stringBuilder.Append("\\'");
+						i++;
+						continue;
+					}
+					flag = false;
+				}
+				else
+				{
+					flag = true;
+				}
+			}
+			else if (str[i] == '\\')
+			{
+				if (stringBuilder == null)
+				{
+					stringBuilder = new StringBuilder(str, 0, i, str.Length * 2);
+				}
+				stringBuilder.Append("\\\\");
+				continue;
+			}
+			stringBuilder?.Append(str[i]);
+		}
+		if (stringBuilder == null)
+		{
+			return str;
+		}
+		return stringBuilder.ToString();
+	}
+
+	[return: NotNullIfNotNull("array")]
+	internal static string[] ReescapeWin32Strings(string[] array)
+	{
+		if (array != null)
+		{
+			for (int i = 0; i < array.Length; i++)
+			{
+				array[i] = ReescapeWin32String(array[i]);
+			}
+		}
+		return array;
+	}
+
+	private static int[] ConvertWin32GroupString(string win32Str)
+	{
+		if (string.IsNullOrEmpty(win32Str))
+		{
+			return new int[1] { 3 };
+		}
+		if (win32Str.StartsWith('0'))
+		{
+			return new int[1];
+		}
+		int[] array;
+		if (win32Str.EndsWith('0'))
+		{
+			array = new int[win32Str.Length / 2];
+		}
+		else
+		{
+			array = new int[win32Str.Length / 2 + 2];
+			array[^1] = 0;
+		}
+		int num = 0;
+		int num2 = 0;
+		while (num < win32Str.Length && num2 < array.Length)
+		{
+			if (!char.IsBetween(win32Str[num], '1', '9'))
+			{
+				return new int[1] { 3 };
+			}
+			array[num2] = win32Str[num] - 48;
+			num += 2;
+			num2++;
+		}
+		return array;
+	}
+
+	private static int ConvertFirstDayOfWeekMonToSun(int iTemp)
+	{
+		iTemp++;
+		if (iTemp > 6)
+		{
+			iTemp = 0;
+		}
+		return iTemp;
+	}
+
+	[UnmanagedCallersOnly]
+	private unsafe static Interop.BOOL EnumSystemLocalesProc(char* lpLocaleString, uint flags, void* contextHandle)
+	{
+		try
+		{
+			string text = new string(lpLocaleString);
+			string localeInfoEx = GetLocaleInfoEx(text, 90u);
+			if (localeInfoEx != null && localeInfoEx.Equals(((EnumLocaleData*)contextHandle)->regionName, StringComparison.OrdinalIgnoreCase))
+			{
+				Unsafe.Write(&((EnumLocaleData*)contextHandle)->cultureName, text);
+				return Interop.BOOL.FALSE;
+			}
+			return Interop.BOOL.TRUE;
+		}
+		catch (Exception)
+		{
+			return Interop.BOOL.FALSE;
+		}
+	}
+
+	[UnmanagedCallersOnly]
+	private unsafe static Interop.BOOL EnumAllSystemLocalesProc(char* lpLocaleString, uint flags, void* contextHandle)
+	{
+		try
+		{
+			((EnumData*)contextHandle)->strings.Add(new string(lpLocaleString));
+			return Interop.BOOL.TRUE;
+		}
+		catch (Exception)
+		{
+			return Interop.BOOL.FALSE;
+		}
+	}
+
+	[UnmanagedCallersOnly]
+	private unsafe static Interop.BOOL EnumTimeCallback(char* lpTimeFormatString, void* lParam)
+	{
+		try
+		{
+			((EnumData*)lParam)->strings.Add(new string(lpTimeFormatString));
+			return Interop.BOOL.TRUE;
+		}
+		catch (Exception)
+		{
+			return Interop.BOOL.FALSE;
+		}
+	}
+
+	private unsafe static string[] nativeEnumTimeFormats(string localeName, uint dwFlags, bool useUserOverride)
+	{
+		EnumData enumData = new EnumData
+		{
+			strings = new List<string>()
+		};
+		Interop.Kernel32.EnumTimeFormatsEx((delegate* unmanaged<char*, void*, Interop.BOOL>)(&EnumTimeCallback), localeName, dwFlags, (void*)(&enumData));
+		if (enumData.strings.Count > 0)
+		{
+			string[] array = enumData.strings.ToArray();
+			if (!useUserOverride && enumData.strings.Count > 1)
+			{
+				uint lctype = ((dwFlags == 2) ? 121u : 4099u);
+				string localeInfoFromLCType = GetLocaleInfoFromLCType(localeName, lctype, useUserOverride);
+				if (localeInfoFromLCType != "")
+				{
+					string text = array[0];
+					if (localeInfoFromLCType != text)
+					{
+						array[0] = array[1];
+						array[1] = text;
+					}
+				}
+			}
+			return array;
+		}
+		return null;
+	}
+
+	private static int NlsLocaleNameToLCID(string cultureName)
+	{
+		return Interop.Kernel32.LocaleNameToLCID(cultureName, 134217728u);
+	}
+
+	private string NlsGetThreeLetterWindowsLanguageName(string cultureName)
+	{
+		return NlsGetLocaleInfo(cultureName, LocaleStringData.AbbreviatedWindowsLanguageName);
+	}
+
+	private unsafe static CultureInfo[] NlsEnumCultures(CultureTypes types)
+	{
+		uint num = 0u;
+		if ((types & (CultureTypes.InstalledWin32Cultures | CultureTypes.ReplacementCultures | CultureTypes.FrameworkCultures)) != 0)
+		{
+			num |= 0x30;
+		}
+		if ((types & CultureTypes.NeutralCultures) != 0)
+		{
+			num |= 0x10;
+		}
+		if ((types & CultureTypes.SpecificCultures) != 0)
+		{
+			num |= 0x20;
+		}
+		if ((types & CultureTypes.UserCustomCulture) != 0)
+		{
+			num |= 2;
+		}
+		if ((types & CultureTypes.ReplacementCultures) != 0)
+		{
+			num |= 2;
+		}
+		EnumData enumData = new EnumData
+		{
+			strings = new List<string>()
+		};
+		Interop.Kernel32.EnumSystemLocalesEx((delegate* unmanaged<char*, uint, void*, Interop.BOOL>)(&EnumAllSystemLocalesProc), num, (void*)(&enumData), IntPtr.Zero);
+		CultureInfo[] array = new CultureInfo[enumData.strings.Count];
+		for (int i = 0; i < array.Length; i++)
+		{
+			array[i] = new CultureInfo(enumData.strings[i]);
+		}
+		return array;
+	}
+
+	private string NlsGetConsoleFallbackName(string cultureName)
+	{
+		return NlsGetLocaleInfo(cultureName, LocaleStringData.ConsoleFallbackName);
+	}
+
+	private unsafe bool InitCultureDataCore()
+	{
+		char* ptr = stackalloc char[85];
+		if (!GlobalizationMode.UseNls)
+		{
+			if (InitIcuCultureDataCore())
+			{
+				return GetLocaleInfoEx(_sRealName, 92u, ptr, 85) != 0;
+			}
+			return false;
+		}
+		string sRealName = _sRealName;
+		int localeInfoEx = GetLocaleInfoEx(sRealName, 92u, ptr, 85);
+		if (localeInfoEx == 0)
+		{
+			return false;
+		}
+		_sRealName = new string(ptr, 0, localeInfoEx - 1);
+		sRealName = _sRealName;
+		if (GetLocaleInfoEx(sRealName, 536871025u, ptr, 2) == 0)
+		{
+			return false;
+		}
+		_bNeutral = *(uint*)ptr != 0;
+		_sWindowsName = sRealName;
+		if (_bNeutral)
+		{
+			_sName = sRealName;
+			localeInfoEx = Interop.Kernel32.ResolveLocaleName(sRealName, ptr, 85);
+			if (localeInfoEx < 1)
+			{
+				return false;
+			}
+			_sSpecificCulture = new string(ptr, 0, localeInfoEx - 1);
+		}
+		else
+		{
+			_sSpecificCulture = sRealName;
+			_sName = sRealName;
+			if (GetLocaleInfoEx(sRealName, 536870913u, ptr, 2) == 0)
+			{
+				return false;
+			}
+			_iLanguage = *(int*)ptr;
+			if (!IsCustomCultureId(_iLanguage))
+			{
+				int num = sRealName.IndexOf('_');
+				if (num > 0)
+				{
+					_sName = sRealName.Substring(0, num);
+				}
+			}
+		}
+		return true;
+	}
+
+	private void InitUserOverride(bool useUserOverride)
+	{
+		_bUseOverrides = useUserOverride && _sWindowsName == CultureInfo.UserDefaultLocaleName;
+	}
+
+	internal unsafe static CultureData GetCurrentRegionData()
+	{
+		Span<char> span = stackalloc char[10];
+		int userGeoID = Interop.Kernel32.GetUserGeoID(16);
+		if (userGeoID != -1)
+		{
+			int geoInfo;
+			fixed (char* lpGeoData = span)
+			{
+				geoInfo = Interop.Kernel32.GetGeoInfo(userGeoID, 4, lpGeoData, span.Length, 0);
+			}
+			if (geoInfo != 0)
+			{
+				geoInfo -= ((span[geoInfo - 1] == '\0') ? 1 : 0);
+				CultureData cultureDataForRegion = GetCultureDataForRegion(span.Slice(0, geoInfo).ToString(), useUserOverride: true);
+				if (cultureDataForRegion != null)
+				{
+					return cultureDataForRegion;
+				}
+			}
+		}
+		return CultureInfo.CurrentCulture._cultureData;
+	}
+
+	private unsafe static string LCIDToLocaleName(int culture)
+	{
+		if (culture == 4096)
+		{
+			return null;
+		}
+		char* ptr = stackalloc char[86];
+		if (Interop.Kernel32.LCIDToLocaleName(culture, ptr, 86, 134217728u) > 0)
+		{
+			return new string(ptr);
+		}
+		return null;
 	}
 
 	private string[] GetTimeFormatsCore(bool shortFormat)
 	{
+		if (GlobalizationMode.UseNls)
+		{
+			return ReescapeWin32Strings(nativeEnumTimeFormats(_sWindowsName, shortFormat ? 2u : 0u, _bUseOverrides));
+		}
 		string text = IcuGetTimeFormatString(shortFormat);
+		if (_bUseOverrides)
+		{
+			string localeInfoFromLCType = GetLocaleInfoFromLCType(_sWindowsName, shortFormat ? 121u : 4099u, useUserOverride: true);
+			if (localeInfoFromLCType != text)
+			{
+				return new string[2] { localeInfoFromLCType, text };
+			}
+			return new string[1] { localeInfoFromLCType };
+		}
 		return new string[1] { text };
 	}
 
-	private static int GetAnsiCodePage(string cultureName)
+	private int GetAnsiCodePage(string _)
 	{
-		int localeDataNumericPart = IcuLocaleData.GetLocaleDataNumericPart(cultureName, IcuLocaleDataParts.AnsiCodePage);
-		if (localeDataNumericPart != -1)
-		{
-			return localeDataNumericPart;
-		}
-		return Invariant.ANSICodePage;
+		return NlsGetLocaleInfo(LocaleNumberData.AnsiCodePage);
 	}
 
-	private static int GetOemCodePage(string cultureName)
+	private int GetOemCodePage(string _)
 	{
-		int localeDataNumericPart = IcuLocaleData.GetLocaleDataNumericPart(cultureName, IcuLocaleDataParts.OemCodePage);
-		if (localeDataNumericPart != -1)
-		{
-			return localeDataNumericPart;
-		}
-		return Invariant.OEMCodePage;
+		return NlsGetLocaleInfo(LocaleNumberData.OemCodePage);
 	}
 
-	private static int GetMacCodePage(string cultureName)
+	private int GetMacCodePage(string _)
 	{
-		int localeDataNumericPart = IcuLocaleData.GetLocaleDataNumericPart(cultureName, IcuLocaleDataParts.MacCodePage);
-		if (localeDataNumericPart != -1)
-		{
-			return localeDataNumericPart;
-		}
-		return Invariant.MacCodePage;
+		return NlsGetLocaleInfo(LocaleNumberData.MacCodePage);
 	}
 
-	private static int GetEbcdicCodePage(string cultureName)
+	private int GetEbcdicCodePage(string _)
 	{
-		int localeDataNumericPart = IcuLocaleData.GetLocaleDataNumericPart(cultureName, IcuLocaleDataParts.EbcdicCodePage);
-		if (localeDataNumericPart != -1)
-		{
-			return localeDataNumericPart;
-		}
-		return Invariant.EBCDICCodePage;
-	}
-
-	internal static CultureData GetCurrentRegionData()
-	{
-		return CultureInfo.CurrentCulture._cultureData;
+		return NlsGetLocaleInfo(LocaleNumberData.EbcdicCodePage);
 	}
 }

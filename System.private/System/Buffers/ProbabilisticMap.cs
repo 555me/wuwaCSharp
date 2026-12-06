@@ -3,6 +3,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Runtime.Intrinsics;
 using System.Runtime.Intrinsics.Arm;
+using System.Runtime.Intrinsics.X86;
 
 namespace System.Buffers;
 
@@ -51,8 +52,7 @@ internal readonly struct ProbabilisticMap
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	private static void SetCharBit(ref uint charMap, byte value)
 	{
-		_ = 0;
-		if (AdvSimd.Arm64.IsSupported)
+		if (Sse41.IsSupported ? true : false)
 		{
 			Unsafe.Add(ref Unsafe.As<uint, byte>(ref charMap), (uint)(value & 0x1F)) |= (byte)(1 << (value >> 5));
 		}
@@ -65,9 +65,9 @@ internal readonly struct ProbabilisticMap
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	private static bool IsCharBitSet(ref uint charMap, byte value)
 	{
-		_ = 0;
-		if (!AdvSimd.Arm64.IsSupported)
+		if (!Sse41.IsSupported)
 		{
+			_ = 0;
 			return (Unsafe.Add(ref charMap, (uint)(value & 7)) & (uint)(1 << (value >> 3))) != 0;
 		}
 		return (Unsafe.Add(ref Unsafe.As<uint, byte>(ref charMap), (uint)(value & 0x1F)) & (1 << (value >> 5))) != 0;
@@ -94,10 +94,8 @@ internal readonly struct ProbabilisticMap
 	{
 		Vector128<ushort> vector = Vector128.LoadUnsafe(ref searchSpace);
 		Vector128<ushort> vector2 = Vector128.LoadUnsafe(ref searchSpace, (nuint)Vector128<ushort>.Count);
-		_ = 0;
-		Vector128<byte> values = AdvSimd.Arm64.UnzipEven(vector.AsByte(), vector2.AsByte());
-		_ = 0;
-		Vector128<byte> values2 = AdvSimd.Arm64.UnzipOdd(vector.AsByte(), vector2.AsByte());
+		Vector128<byte> values = (Sse2.IsSupported ? Sse2.PackUnsignedSaturate((vector & Vector128.Create((ushort)255)).AsInt16(), (vector2 & Vector128.Create((ushort)255)).AsInt16()) : AdvSimd.Arm64.UnzipEven(vector.AsByte(), vector2.AsByte()));
+		Vector128<byte> values2 = (Sse2.IsSupported ? Sse2.PackUnsignedSaturate((vector >>> 8).AsInt16(), (vector2 >>> 8).AsInt16()) : AdvSimd.Arm64.UnzipOdd(vector.AsByte(), vector2.AsByte()));
 		Vector128<byte> vector3 = IsCharBitNotSet(charMapLower, charMapUpper, values);
 		Vector128<byte> vector4 = IsCharBitNotSet(charMapLower, charMapUpper, values2);
 		return ~(vector3 | vector4);
@@ -109,17 +107,12 @@ internal readonly struct ProbabilisticMap
 		Vector128<byte> indices = values >>> 5;
 		Vector128<byte> vector = Vector128.ShuffleUnsafe(Vector128.Create(9241421688590303745uL).AsByte(), indices);
 		Vector128<byte> vector2 = values & Vector128.Create((byte)31);
-		Vector128<byte> vector3;
-		if (AdvSimd.Arm64.IsSupported)
+		if (false)
 		{
-			vector3 = AdvSimd.Arm64.VectorTableLookup((charMapLower, charMapUpper), vector2);
 		}
-		else
-		{
-			Vector128<byte> right = Vector128.ShuffleUnsafe(charMapLower, vector2);
-			Vector128<byte> left = Vector128.ShuffleUnsafe(charMapUpper, vector2 - Vector128.Create((byte)16));
-			vector3 = Vector128.ConditionalSelect(Vector128.GreaterThan(vector2, Vector128.Create((byte)15)), left, right);
-		}
+		Vector128<byte> right = Vector128.ShuffleUnsafe(charMapLower, vector2);
+		Vector128<byte> left = Vector128.ShuffleUnsafe(charMapUpper, vector2 - Vector128.Create((byte)16));
+		Vector128<byte> vector3 = Vector128.ConditionalSelect(Vector128.GreaterThan(vector2, Vector128.Create((byte)15)), left, right);
 		return Vector128.Equals(vector3 & vector, Vector128<byte>.Zero);
 	}
 
@@ -204,8 +197,7 @@ internal readonly struct ProbabilisticMap
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	internal static int IndexOfAny<TUseFastContains>(ref char searchSpace, int searchSpaceLength, ref ProbabilisticMapState state) where TUseFastContains : struct, SearchValues.IRuntimeConst
 	{
-		_ = 0;
-		if (AdvSimd.Arm64.IsSupported && searchSpaceLength >= 16)
+		if ((Sse41.IsSupported ? true : false) && searchSpaceLength >= 16)
 		{
 			if (false)
 			{
@@ -218,8 +210,7 @@ internal readonly struct ProbabilisticMap
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	internal static int LastIndexOfAny<TUseFastContains>(ref char searchSpace, int searchSpaceLength, ref ProbabilisticMapState state) where TUseFastContains : struct, SearchValues.IRuntimeConst
 	{
-		_ = 0;
-		if (AdvSimd.Arm64.IsSupported && searchSpaceLength >= 16)
+		if ((Sse41.IsSupported ? true : false) && searchSpaceLength >= 16)
 		{
 			if (false)
 			{

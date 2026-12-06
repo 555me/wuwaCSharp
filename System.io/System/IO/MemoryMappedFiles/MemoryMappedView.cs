@@ -1,3 +1,6 @@
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using System.Threading;
 using Microsoft.Win32.SafeHandles;
 
 namespace System.IO.MemoryMappedFiles;
@@ -50,80 +53,74 @@ internal sealed class MemoryMappedView : IDisposable
 		}
 	}
 
-	public static MemoryMappedView CreateView(SafeMemoryMappedFileHandle memMappedFileHandle, MemoryMappedFileAccess access, long requestedOffset, long requestedSize)
+	public static MemoryMappedView CreateView(SafeMemoryMappedFileHandle memMappedFileHandle, MemoryMappedFileAccess access, long offset, long size)
 	{
-		ArgumentOutOfRangeException.ThrowIfGreaterThan(requestedOffset, memMappedFileHandle._capacity, "offset");
-		if (requestedSize > 8192000000000L)
+		ValidateSizeAndOffset(size, offset, GetSystemPageAllocationGranularity(), out var newSize, out var extraMemNeeded, out var newOffset);
+		Interop.CheckForAvailableVirtualMemory(newSize);
+		SafeMemoryMappedViewHandle safeMemoryMappedViewHandle = Interop.MapViewOfFile(memMappedFileHandle, MemoryMappedFile.GetFileMapAccess(access), newOffset, new UIntPtr(newSize));
+		if (safeMemoryMappedViewHandle.IsInvalid)
 		{
-			throw new IOException(SR.ArgumentOutOfRange_CapacityLargerThanLogicalAddressSpaceNotAllowed);
+			safeMemoryMappedViewHandle.Dispose();
+			throw Win32Marshal.GetExceptionForLastWin32Error();
 		}
-		if (requestedOffset + requestedSize > memMappedFileHandle._capacity)
+		Interop.Kernel32.MEMORY_BASIC_INFORMATION lpBuffer = default;
+		Interop.Kernel32.VirtualQuery(safeMemoryMappedViewHandle, ref lpBuffer, (nuint)Marshal.SizeOf(lpBuffer));
+		ulong num = lpBuffer.RegionSize;
+		if ((lpBuffer.State & 0x2000) != 0 || num < newSize)
 		{
-			throw new UnauthorizedAccessException();
+			Interop.VirtualAlloc(safeMemoryMappedViewHandle, (nuint)((newSize != 0L) ? newSize : num), 4096, MemoryMappedFile.GetPageAccess(access));
+			int lastPInvokeError = Marshal.GetLastPInvokeError();
+			if (safeMemoryMappedViewHandle.IsInvalid)
+			{
+				safeMemoryMappedViewHandle.Dispose();
+				throw Win32Marshal.GetExceptionForWin32Error(lastPInvokeError);
+			}
+			lpBuffer = default;
+			Interop.Kernel32.VirtualQuery(safeMemoryMappedViewHandle, ref lpBuffer, (nuint)Marshal.SizeOf(lpBuffer));
+			num = lpBuffer.RegionSize;
 		}
-		ObjectDisposedException.ThrowIf(memMappedFileHandle.IsClosed, memMappedFileHandle);
-		if (requestedSize == 0L)
+		if (size == 0L)
 		{
-			requestedSize = memMappedFileHandle._capacity - requestedOffset;
+			size = (long)num - extraMemNeeded;
 		}
-		long allocationGranularity = Interop.Sys.SysConf(Interop.Sys.SysConfName._SC_PAGESIZE);
-		ValidateSizeAndOffset(requestedSize, requestedOffset, allocationGranularity, out var newSize, out var extraMemNeeded, out var newOffset);
-		Interop.Sys.MemoryMappedFlags memoryMappedFlags = ((memMappedFileHandle._access != MemoryMappedFileAccess.CopyOnWrite && access != MemoryMappedFileAccess.CopyOnWrite) ? Interop.Sys.MemoryMappedFlags.MAP_SHARED : Interop.Sys.MemoryMappedFlags.MAP_PRIVATE);
-		SafeFileHandle fd;
-		if (memMappedFileHandle._fileStreamHandle != null)
-		{
-			fd = memMappedFileHandle._fileStreamHandle;
-		}
-		else
-		{
-			fd = new SafeFileHandle(new IntPtr(-1), ownsHandle: false);
-			memoryMappedFlags |= Interop.Sys.MemoryMappedFlags.MAP_ANONYMOUS;
-		}
-		Interop.Sys.MemoryMappedProtections protections = GetProtections(access, forVerification: true);
-		Interop.Sys.MemoryMappedProtections protections2 = GetProtections(memMappedFileHandle._access, forVerification: true);
-		if ((protections & protections2) != protections)
-		{
-			throw new UnauthorizedAccessException();
-		}
-		Interop.Sys.MemoryMappedProtections protections3 = GetProtections(access, forVerification: false);
-		nint num;
-		if (newSize != 0)
-		{
-			num = Interop.Sys.MMap(IntPtr.Zero, newSize, protections3, memoryMappedFlags, fd, newOffset);
-		}
-		else
-		{
-			num = Interop.Sys.MMap(IntPtr.Zero, 1uL, protections3, memoryMappedFlags | Interop.Sys.MemoryMappedFlags.MAP_ANONYMOUS, new SafeFileHandle(new IntPtr(-1), ownsHandle: false), 0L);
-			requestedSize = 0L;
-			extraMemNeeded = 0L;
-		}
-		if (num == IntPtr.Zero)
-		{
-			throw Interop.GetExceptionForIoErrno(Interop.Sys.GetLastErrorInfo());
-		}
-		if (memMappedFileHandle._inheritability == HandleInheritability.None)
-		{
-			DisableForkingIfPossible(num, newSize);
-		}
-		SafeMemoryMappedViewHandle safeMemoryMappedViewHandle = new SafeMemoryMappedViewHandle(num, ownsHandle: true);
-		safeMemoryMappedViewHandle.Initialize(newSize);
-		return new MemoryMappedView(safeMemoryMappedViewHandle, extraMemNeeded, requestedSize, access);
+		safeMemoryMappedViewHandle.Initialize((ulong)(size + extraMemNeeded));
+		return new MemoryMappedView(safeMemoryMappedViewHandle, extraMemNeeded, size, access);
 	}
 
 	public unsafe void Flush(nuint capacity)
 	{
-		if (capacity == UIntPtr.Zero)
-		{
-			return;
-		}
 		byte* pointer = null;
 		try
 		{
 			_viewHandle.AcquirePointer(ref pointer);
-			if (Interop.Sys.MSync((nint)pointer, capacity, Interop.Sys.MemoryMappedSyncFlags.MS_SYNC | Interop.Sys.MemoryMappedSyncFlags.MS_INVALIDATE) < 0)
+			if (Interop.Kernel32.FlushViewOfFile((nint)pointer, capacity))
 			{
-				throw Interop.GetExceptionForIoErrno(Interop.Sys.GetLastErrorInfo());
+				return;
 			}
+			int lastPInvokeError = Marshal.GetLastPInvokeError();
+			if (lastPInvokeError != 33)
+			{
+				throw Win32Marshal.GetExceptionForWin32Error(lastPInvokeError);
+			}
+			SpinWait spinWait = default;
+			for (int i = 0; i < 15; i++)
+			{
+				Thread.Sleep(1 << i);
+				for (int j = 0; j < 20; j++)
+				{
+					if (Interop.Kernel32.FlushViewOfFile((nint)pointer, capacity))
+					{
+						return;
+					}
+					lastPInvokeError = Marshal.GetLastPInvokeError();
+					if (lastPInvokeError != 33)
+					{
+						throw Win32Marshal.GetExceptionForWin32Error(lastPInvokeError);
+					}
+					spinWait.SpinOnce();
+				}
+			}
+			throw Win32Marshal.GetExceptionForWin32Error(lastPInvokeError);
 		}
 		finally
 		{
@@ -134,34 +131,10 @@ internal sealed class MemoryMappedView : IDisposable
 		}
 	}
 
-	private static void DisableForkingIfPossible(nint addr, ulong length)
+	private unsafe static int GetSystemPageAllocationGranularity()
 	{
-		if (length != 0)
-		{
-			Interop.Sys.MAdvise(addr, length, Interop.Sys.MemoryAdvice.MADV_DONTFORK);
-		}
-	}
-
-	internal static Interop.Sys.MemoryMappedProtections GetProtections(MemoryMappedFileAccess access, bool forVerification)
-	{
-		switch (access)
-		{
-		default:
-			return Interop.Sys.MemoryMappedProtections.PROT_READ;
-		case MemoryMappedFileAccess.Write:
-			return Interop.Sys.MemoryMappedProtections.PROT_WRITE;
-		case MemoryMappedFileAccess.ReadWrite:
-			return Interop.Sys.MemoryMappedProtections.PROT_READ | Interop.Sys.MemoryMappedProtections.PROT_WRITE;
-		case MemoryMappedFileAccess.ReadExecute:
-			return Interop.Sys.MemoryMappedProtections.PROT_READ | Interop.Sys.MemoryMappedProtections.PROT_EXEC;
-		case MemoryMappedFileAccess.ReadWriteExecute:
-			return Interop.Sys.MemoryMappedProtections.PROT_READ | Interop.Sys.MemoryMappedProtections.PROT_WRITE | Interop.Sys.MemoryMappedProtections.PROT_EXEC;
-		case MemoryMappedFileAccess.CopyOnWrite:
-			if (!forVerification)
-			{
-				return Interop.Sys.MemoryMappedProtections.PROT_READ | Interop.Sys.MemoryMappedProtections.PROT_WRITE;
-			}
-			return Interop.Sys.MemoryMappedProtections.PROT_READ;
-		}
+		Unsafe.SkipInit(out Interop.Kernel32.SYSTEM_INFO sYSTEM_INFO);
+		Interop.Kernel32.GetSystemInfo(&sYSTEM_INFO);
+		return sYSTEM_INFO.dwAllocationGranularity;
 	}
 }

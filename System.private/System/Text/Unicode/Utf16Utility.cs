@@ -1,5 +1,7 @@
+using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Runtime.Intrinsics;
+using System.Runtime.Intrinsics.X86;
 
 namespace System.Text.Unicode;
 
@@ -111,94 +113,142 @@ internal static class Utf16Utility
 		long num2 = 0L;
 		int num3 = 0;
 		char* ptr = pInputBuffer + (uint)inputLength;
-		if (false)
+		if (Sse2.IsSupported)
 		{
-		}
-		if (!Vector128.IsHardwareAccelerated || inputLength < Vector128<ushort>.Count)
-		{
-			goto IL_024c;
-		}
-		Vector128<ushort> right = Vector128.Create<ushort>((ushort)128);
-		Vector128<ushort> right2 = Vector128.Create<ushort>((ushort)1024);
-		Vector128<ushort> right3 = Vector128.Create<ushort>((ushort)2048);
-		Vector128<ushort> vector = Vector128.Create<ushort>((ushort)55296);
-		char* ptr2 = ptr - Vector128<ushort>.Count;
-		while (true)
-		{
-			Vector128<ushort> left = Vector128.Load((ushort*)pInputBuffer);
-			Vector128<ushort> vector2 = Vector128.GreaterThanOrEqual(left, right);
-			Vector128<ushort> vector3 = Vector128.GreaterThanOrEqual(left, right3);
-			Vector128<nuint> vector4 = (Vector128<ushort>.Zero - vector2 - vector3).AsNUInt();
-			nuint num4 = 0u;
-			for (int i = 0; i < Vector128<nuint>.Count; i++)
+			if (inputLength >= Vector128<ushort>.Count)
 			{
-				num4 += vector4[i];
-			}
-			uint num5 = (uint)num4;
-			_ = 8;
-			num5 += (uint)(int)(num4 >> (0x20 & 0x3F));
-			num5 = (ushort)num5 + (num5 >> 16);
-			left -= vector;
-			Vector128<ushort> vector5 = Vector128.LessThan(left, right3);
-			if (vector5 != Vector128<ushort>.Zero)
-			{
-				Vector128<ushort> right4 = Vector128.LessThan(left, right2);
-				Vector128<ushort> vector6 = Vector128.AndNot(vector5, right4);
-				if (vector6[0] != 0)
+				Vector128<ushort> right = Vector128.Create((ushort)128);
+				Vector128<ushort> vector = Vector128.Create((ushort)30720);
+				Vector128<ushort> vector2 = Vector128.Create((ushort)40960);
+				char* ptr2 = ptr - Vector128<ushort>.Count;
+				do
 				{
+					Vector128<ushort> vector3 = Vector128.Load((ushort*)pInputBuffer);
+					pInputBuffer += Vector128<ushort>.Count;
+					Vector128<ushort> vector4 = Vector128.Min(vector3, right);
+					Vector128<ushort> vector5 = Vector128.AddSaturate(vector3, vector);
+					uint value = (vector4 | vector5).AsByte().ExtractMostSignificantBits();
+					nuint num4 = (uint)BitOperations.PopCount(value);
+					value = Vector128.LessThan((vector3 + vector2).AsInt16(), vector.AsInt16()).AsByte().ExtractMostSignificantBits();
+					while (value != 65535)
+					{
+						value = ~value;
+						uint num5 = Vector128.ShiftRightLogical(vector3, 3).AsByte().ExtractMostSignificantBits();
+						uint num6 = num5 & value;
+						uint num7 = (num5 ^ 0x5555) & value;
+						num7 <<= 2;
+						if ((ushort)num7 == num6)
+						{
+							if (num7 > 65535)
+							{
+								num7 = (ushort)num7;
+								num4 -= 2;
+								pInputBuffer--;
+							}
+							nuint num8 = (uint)BitOperations.PopCount(num7);
+							num3 -= (int)num8;
+							_ = 8;
+							num2 -= (long)num8;
+							num2 -= (long)num8;
+							value = 65535u;
+							continue;
+						}
+						goto IL_0182;
+					}
+					num2 += (long)num4;
+					continue;
+					IL_0182:
+					pInputBuffer -= Vector128<ushort>.Count;
 					break;
 				}
-				ushort num6 = 0;
-				int num7 = 0;
-				while (num7 < Vector128<ushort>.Count - 1)
-				{
-					num6 -= right4[num7];
-					if (right4[num7] == vector6[num7 + 1])
-					{
-						num7++;
-						continue;
-					}
-					goto IL_024c;
-				}
-				if (right4[Vector128<ushort>.Count - 1] != 0)
-				{
-					pInputBuffer--;
-					num5 -= 2;
-				}
-				nint num8 = num6;
-				num3 -= (int)num8;
-				num2 -= num8;
-				num2 -= num8;
+				while (pInputBuffer <= ptr2);
 			}
-			num2 += num5;
-			pInputBuffer += Vector128<ushort>.Count;
-			if (pInputBuffer <= ptr2)
-			{
-				continue;
-			}
-			goto IL_024c;
 		}
-		goto IL_0250;
-		IL_024c:
+		else if (Vector128.IsHardwareAccelerated && inputLength >= Vector128<ushort>.Count)
+		{
+			Vector128<ushort> right2 = Vector128.Create<ushort>((ushort)128);
+			Vector128<ushort> right3 = Vector128.Create<ushort>((ushort)1024);
+			Vector128<ushort> right4 = Vector128.Create<ushort>((ushort)2048);
+			Vector128<ushort> vector6 = Vector128.Create<ushort>((ushort)55296);
+			char* ptr3 = ptr - Vector128<ushort>.Count;
+			while (true)
+			{
+				Vector128<ushort> left = Vector128.Load((ushort*)pInputBuffer);
+				Vector128<ushort> vector7 = Vector128.GreaterThanOrEqual(left, right2);
+				Vector128<ushort> vector8 = Vector128.GreaterThanOrEqual(left, right4);
+				Vector128<nuint> vector9 = (Vector128<ushort>.Zero - vector7 - vector8).AsNUInt();
+				nuint num9 = 0u;
+				for (int i = 0; i < Vector128<nuint>.Count; i++)
+				{
+					num9 += vector9[i];
+				}
+				uint num10 = (uint)num9;
+				_ = 8;
+				num10 += (uint)(int)(num9 >> (0x20 & 0x3F));
+				num10 = (ushort)num10 + (num10 >> 16);
+				left -= vector6;
+				Vector128<ushort> vector10 = Vector128.LessThan(left, right4);
+				if (vector10 != Vector128<ushort>.Zero)
+				{
+					Vector128<ushort> right5 = Vector128.LessThan(left, right3);
+					Vector128<ushort> vector11 = Vector128.AndNot(vector10, right5);
+					if (vector11[0] != 0)
+					{
+						break;
+					}
+					ushort num11 = 0;
+					int num12 = 0;
+					while (num12 < Vector128<ushort>.Count - 1)
+					{
+						num11 -= right5[num12];
+						if (right5[num12] == vector11[num12 + 1])
+						{
+							num12++;
+							continue;
+						}
+						goto IL_03a6;
+					}
+					if (right5[Vector128<ushort>.Count - 1] != 0)
+					{
+						pInputBuffer--;
+						num10 -= 2;
+					}
+					nint num13 = num11;
+					num3 -= (int)num13;
+					num2 -= num13;
+					num2 -= num13;
+				}
+				num2 += num10;
+				pInputBuffer += Vector128<ushort>.Count;
+				if (pInputBuffer <= ptr3)
+				{
+					continue;
+				}
+				goto IL_03a6;
+			}
+			goto IL_03aa;
+		}
+		goto IL_03a6;
+		IL_03a6:
 		while (pInputBuffer < ptr)
 		{
-			uint num9 = *pInputBuffer;
-			if (num9 > 127)
+			uint num14 = *pInputBuffer;
+			if (num14 > 127)
 			{
-				num2 += num9 + 129024 >> 16;
-				if (UnicodeUtility.IsSurrogateCodePoint(num9))
+				num2 += num14 + 129024 >> 16;
+				if (UnicodeUtility.IsSurrogateCodePoint(num14))
 				{
 					num2 -= 2;
 					if ((nuint)((byte*)ptr - (nuint)pInputBuffer) < (nuint)4u)
 					{
 						break;
 					}
-					num9 = Unsafe.ReadUnaligned<uint>(pInputBuffer);
-					uint num10 = num9;
+					num14 = Unsafe.ReadUnaligned<uint>(pInputBuffer);
+					uint num15 = num14;
 					if (!BitConverter.IsLittleEndian)
 					{
 					}
-					if ((((int)num10 - -603924480) & -67044352) != 0)
+					if ((((int)num15 - -603924480) & -67044352) != 0)
 					{
 						break;
 					}
@@ -209,8 +259,8 @@ internal static class Utf16Utility
 			}
 			pInputBuffer++;
 		}
-		goto IL_0250;
-		IL_0250:
+		goto IL_03aa;
+		IL_03aa:
 		utf8CodeUnitCountAdjustment = num2;
 		scalarCountAdjustment = num3;
 		return pInputBuffer;
