@@ -21,7 +21,7 @@ public sealed class GameplayTagRuntimeTable
 			}
 		}
 
-		public int Count => 15985;
+		public int Count => 15997;
 
 		public IEnumerable<int> Keys
 		{
